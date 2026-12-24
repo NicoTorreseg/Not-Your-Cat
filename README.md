@@ -24,11 +24,19 @@ Con Python 3.13, `pip install bpy==5.3.1 scikit-image scipy pillow pymeshlab ope
 
 Los colores están en `juego/datos/pelajes.json`: agregar un gato es agregar un bloque ahí.
 
+## Rehacer el pueblo
+
+    python arte/pueblo/vecinos.py    # pescador, posadera, monje y viajera
+    python arte/pueblo/objetos.py    # objetos y accesorios
+    python arte/pueblo/sonidos.py    # todos los sonidos, sintetizados
+    python arte/pueblo/iconos.py     # íconos de ánimo
+
 ## Jugarlo
 
 El último APK está en [Releases](https://github.com/NicoTorreseg/Not-Your-Cat/releases), con lo que hay
 que probar. En la computadora: abrir `juego/project.godot` y ejecutar. WASD para moverse, Shift para ir
-despacio, Espacio salta, E zarpazo, Q lengua y el mouse gira la cámara.
+despacio, Espacio salta, E zarpazo, Q lengua, R maúlla, F agarra, suelta o duerme, y el mouse gira la
+cámara.
 
 ## Revisar un cambio
 
@@ -39,6 +47,15 @@ Con pantalla, para mirar en vez de medir (el último argumento es la carpeta de 
 
     godot --path juego res://pruebas/jugar_con_dedos.tscn -- capturas
     godot --path juego res://pruebas/mirar_de_costado.tscn -- capturas
+
+De a dos, en dos terminales a la vez (`anfitrion` primero):
+
+    godot --path juego res://pruebas/jugar_de_a_dos.tscn -- anfitrion capturas
+    godot --path juego res://pruebas/jugar_de_a_dos.tscn -- invitado capturas
+
+Después de mover bloques en una zona hay que recalcular por dónde caminan los vecinos:
+
+    godot --headless --path juego res://herramientas/hornear_navegacion.tscn -- plaza
 
 Repetir un informe de "Algo anda mal":
 

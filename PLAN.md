@@ -99,34 +99,41 @@ Programado y probado en la nube; falta medirlo y jugarlo en los celulares.
 A32 jugable en calidad baja.
 
 ### 2. Molestar da gusto
-- [ ] **2.1 Objetos que se empujan, se caen y se llevan** en la boca.
-- [ ] **2.2 El pescador:** modelo simple, rutina, vista y oído.
-- [ ] **2.3 Sus reacciones:** los seis estados, con gestos claros y un ícono sobre la cabeza.
-- [ ] **2.4 Travesuras 1 a 3.**
-- [ ] **2.5 Escapar:** esconderse, techos y despertar en la guarida.
-- [ ] **2.6 Sonidos básicos:** pasos, maullido, golpes y quejas sin palabras.
+- [x] **2.1 Objetos que se empujan, se caen y se llevan** en la boca.
+- [x] **2.2 El pescador:** modelo simple, rutina, vista y oído.
+- [x] **2.3 Sus reacciones:** los seis estados, con gestos claros y un ícono sobre la cabeza.
+- [x] **2.4 Travesuras 1 a 3.**
+- [x] **2.5 Escapar:** esconderse, techos y despertar en la guarida.
+- [x] **2.6 Sonidos básicos:** pasos, maullido, golpes y quejas sin palabras.
+
+Programado y probado en la nube; falta jugarlo.
 
 **Prueba:** tres personas que no conocen el juego se ríen o quieren repetir. Si no pasa,
 se cambia esto antes de seguir. **Es la prueba más importante del proyecto.**
 
 ### 3. El pueblo (MVP)
-- [ ] **3.1 Escenario final:** muelle, calle, posada y templo, con la luz precalculada.
-- [ ] **3.2 Posadera y monje.**
-- [ ] **3.3 Travesuras 4 a 10.**
-- [ ] **3.4 Fama, accesorios y álbum de travesuras.**
-- [ ] **3.5 Guarida:** guardar partida, cambiar de pelaje y dormir.
-- [ ] **3.6 Historia:** principio en plena persecución, tres sueños con la viajera y un final
+- [ ] **3.1 Escenario final:** muelle, calle, posada y templo ya están, con bloques simples.
+      Faltan el arte definitivo y la luz precalculada; se deciden después de medir en el A32.
+- [x] **3.2 Posadera y monje.**
+- [x] **3.3 Travesuras 4 a 10.**
+- [x] **3.4 Fama, accesorios y álbum de travesuras.**
+- [x] **3.5 Guarida:** guardar partida, cambiar de pelaje y dormir.
+- [x] **3.6 Historia:** principio en plena persecución, tres sueños con la viajera y un final
       que muestra el despertar en París.
-- [ ] **3.7 Animaciones:** sentarse, dormir, llevar algo en la boca y maullar.
+- [x] **3.7 Animaciones:** sentarse, dormir, llevar algo en la boca y maullar.
+
+Programado y probado en la nube, salvo 3.1; falta jugarlo.
 
 **Prueba:** 20 minutos completos y estables, de principio a fin.
 **Acá se decide Godot o Unity.**
 
 ### 4. Dos gatos conectados
-- [ ] **4.1 Mismo wifi:** dos celulares en el mismo pueblo, sin servidor ni cuentas.
+- [x] **4.1 Mismo wifi:** dos celulares en el mismo pueblo, sin servidor ni cuentas.
 - [ ] **4.2 Internet:** comparar Epic Online Services y noray, y elegir uno.
 
 Detalle y costos en [ARQUITECTURA.md](ARQUITECTURA.md), sección 6.
+
+El 4.1 se probó con dos juegos abiertos a la vez en la nube; falta con dos celulares.
 
 **Prueba:** los dos ven la misma travesura y la misma reacción.
 
@@ -153,7 +160,7 @@ territorio en Buenos Aires.
 |---|---|
 | `gato.glb`: malla, esqueleto y animaciones | Sí, con el paquete glTFast de Unity |
 | `gato.blend` | Sí, y permite exportar a FBX |
-| Texturas PNG y `gatos.json` | Sí |
+| Texturas PNG y los `.json` de `datos/` | Sí |
 | `.gdshader`: mezcla de colores y ojos | No, se reescribe (es corto) |
 | `.gd` y `.tscn`: código y escenas | No, se rehace |
 

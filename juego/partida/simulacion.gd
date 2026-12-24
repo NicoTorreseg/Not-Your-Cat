@@ -7,6 +7,7 @@ const RUTA_ZONA := "res://mundo/zonas/%s.tscn"
 
 ## Metros de ventaja al empezar escapando.
 const VENTAJA := 2.6
+const SEPARACION := 0.45
 
 var zona: Zona
 var paso_actual := 0
@@ -48,13 +49,16 @@ func agregar_gato(fuente: FuenteIntencion) -> Gato:
 func quitar_gato(gato: Gato) -> void:
 	gato.manos.soltar()
 	_gatos.erase(gato)
+	for candidato in _vecinos:
+		candidato.olvidar(gato)
 	gato.queue_free()
 
 
 func llevar_al_inicio(gato: Gato) -> void:
 	var inicio := zona.punto_inicial()
 	var foto := FotoActor.new()
-	foto.posicion = inicio.origin
+	# Cada gato un poco al costado, para que no aparezcan uno adentro del otro.
+	foto.posicion = inicio.origin + inicio.basis.x * SEPARACION * (gato.numero - 1)
 	foto.rumbo = inicio.basis.get_euler().y
 	gato.manos.soltar()
 	gato.restaurar(foto)

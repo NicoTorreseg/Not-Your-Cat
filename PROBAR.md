@@ -1,9 +1,11 @@
-**Primera versión jugable: moverse por la plaza.** Instalar el APK y probar tres cosas:
+**Etapas 1 a 4: el pueblo, los vecinos, la historia y dos gatos por wifi.** Tres cosas para probar:
 
-1. **Subir a lo más alto.** Al techo de una casa por las cajas, y al mirador por las tablas. ¿El gato va adonde querés? ¿Los saltos se sienten justos?
-2. **La cámara.** Dar vueltas, meterse entre las casas y girarla con el dedo. ¿Marea? ¿Se mete donde no debe?
-3. **Los fps.** Están arriba a la izquierda. ¿Cuántos dan el A32 y el A34, y qué calidad eligió cada uno?
+1. **¿Molestar divierte?** Tocá "Partida nueva" y jugá diez minutos. Las pistas están en "Álbum". ¿Te reíste? ¿Los vecinos atrapan demasiado, o muy poco?
+2. **¿Se siente bien?** Saltos, cámara y botones. Y los fps, arriba a la izquierda: ¿cuántos dan el A32 y el A34?
+3. **De a dos.** Los dos celulares en el mismo wifi: uno toca "Jugar con alguien" y "Crear partida"; el otro, "Buscar partida". ¿Se encuentran? ¿El otro gato se mueve parejo?
 
-Si algo falla, tocá **"Algo anda mal"** enseguida: guarda un archivo con los últimos 30 segundos y te muestra dónde quedó. Mandalo con una línea de qué esperabas.
+Para guardar y ver la historia hay que dormir en la guarida: la caja de cartón con manta roja, al fondo del jardín cercado.
 
-Al instalar, Android avisa que la app no viene de Play Store: es normal en una versión de prueba.
+Si algo falla, tocá **"Algo anda mal"** enseguida y mandá el archivo con una línea de qué esperabas. El juego muestra dónde lo guardó.
+
+Si ya tenías una versión anterior, se instala encima.

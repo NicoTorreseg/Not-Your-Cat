@@ -83,6 +83,8 @@ func foto() -> FotoObjeto:
 ## Para el celular invitado: el objeto no decide nada, solo va donde le dicen.
 func reflejar(nueva: FotoObjeto) -> void:
 	freeze = true
+	if _llevado():
+		return
 	global_transform = nueva.lugar()
 
 

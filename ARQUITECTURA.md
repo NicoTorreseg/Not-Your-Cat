@@ -39,7 +39,7 @@ hay zarpazo; con algo en la boca no hay lengua; la lengua se corta si te movés.
 ```
 juego/
   nucleo/       reglas y datos puros, sin nodos ni archivos
-  contratos/    componentes que se tocan entre actores y objetos (etapa 2)
+  contratos/    componentes que se tocan entre actores y objetos
   entrada/      fuentes de intención y grabación
   actores/      gato/ y vecinos/
   vista/        modelo, animación, cámara
@@ -109,21 +109,37 @@ Tres dudas que esta tabla resuelve:
 
 | Carpeta | Clase | Única responsabilidad |
 |---|---|---|
-| contratos | `Golpeable`, `Agarrable`, `Rasgable` | Lo que un objeto permite que le hagan |
-| nucleo | `Hecho`, `Animo`, `ReglaTravesura`, `RegistroTravesuras` | Sucesos y cuentas |
-| mundo | `BusHechos`, `Escondite`, `Guarida` | Uno por zona, no global |
-| actores | `Vecino`, `SentidosVecino`, `Rutina` y sus estados | Pescador, posadera y monje son datos |
-| vista | `VistaVecino`, `SonidosActor` | Mostrar y hacer sonar |
+| contratos | `Golpeable`, `Agarrable`, `Rincon` | Lo que una cosa permite que le hagan, o un lugar donde estar tiene efecto |
+| contratos | `OrigenCuadros` | De dónde sale lo que se ve |
+| nucleo | `Hecho`, `Cuadro`, `FotoObjeto` | Qué pasó, y todo lo que hay que mostrar de un paso |
+| nucleo | `Paciencia`, `DatosVecino` | Cuánto aguanta un vecino y cómo es |
+| nucleo | `DatosTravesura`, `RegistroTravesuras` | Qué hecho cumple cada travesura, y contarlos |
+| actores/gato | `ManosGato`, `EntornoGato`, `MovimientoAtrapado` | Tocar cosas; saber en qué rincón está; que lo agarren |
+| actores/vecinos | `Vecino`, `SentidosVecino`, `Caminata` y seis `Animo...` | El mismo código para los tres vecinos |
+| mundo | `BusHechos`, `Objeto`, `FijoGolpeable` | Uno por zona; lo que se cae y lo que no |
+| vista | `Escenario`, `VistaVecino`, `SonidosPueblo`, `Parlantes`, `PosturaGato` | Poner un `Cuadro` en pantalla y hacerlo sonar |
+| interfaz | `PantallaJuego`, `Album`, `Avisos`, `Estilo` | Lo que se dibuja encima |
 
 ### Etapa 3
 
-`Fama`, `Progreso` e `Historia` (nucleo); `Guardado` (sistema); `EscenaSueno` (mundo);
-`Accesorio` (vista); `Album` y `MenuGuarida` (interfaz).
+| Carpeta | Clase | Única responsabilidad |
+|---|---|---|
+| nucleo | `Progreso`, `DatosSueno`, `DatosAccesorio` | Lo logrado, la historia y lo que se gana |
+| sistema | `Cuaderno`, `Guardado` | Anotar lo logrado; leer y escribir el archivo |
+| vista/sueno | `EscenaSueno`, `DecoradoSueno` | Los sueños, con las mismas vistas del juego |
+| interfaz | `Portada`, `Vestidor`, `TextoSueno` | Pantallas |
+| partida | `Inicio` | Portada, y armar la partida elegida |
 
 ### Etapa 4
 
-`Transporte` y `Sesion` (sistema), `FuenteRed` (entrada) y `GatoReflejo` (partida): recibe
-fotos y se las pasa a una `VistaGato` común.
+| Carpeta | Clase | Única responsabilidad |
+|---|---|---|
+| nucleo | `Mensaje` | Qué se dicen los celulares. Revisa todo lo que llega |
+| nucleo | `ColaCuadros`, `Prediccion` | Movimiento parejo de los demás; corregir el propio sin que se note |
+| entrada | `FuenteRed` | Los controles de otro celular, en orden y sin repetir |
+| sistema/red | `Transporte`, `TransporteWifi` | Cómo viajan los mensajes. Internet será otra clase con el mismo contrato |
+| sistema/red | `BuscadorPartidas`, `CartelPartida`, `Encuentro` | Encontrarse y saludarse |
+| partida | `Anfitrion`, `Invitado` | El que decide y el que muestra |
 
 ## 5. Las nueve vidas
 
@@ -133,7 +149,7 @@ Una vida es **un archivo de datos**, no código:
 |---|---|---|
 | `zona` | pueblo pesquero | restaurante |
 | `pelaje` | blanco y negro | por definir |
-| `habilidad` | por definir | sigilo |
+| `habilidad` | por definir | por definir (idea: sigilo) |
 | `vecinos` | pescador, posadera, monje | chef |
 | `travesuras` | las diez del plan | por definir |
 
@@ -158,7 +174,7 @@ Uno de los celulares es el **anfitrión**: es el único que decide.
 
 | Momento | Cómo se conectan | Servidor | Costo |
 |---|---|---|---|
-| Pruebas de la etapa 4 | Dos celulares en el mismo wifi | No | 0 |
+| Hoy | Hasta cuatro celulares en el mismo wifi | No | 0 |
 | Pruebas con amigos por internet | Un servicio que los presenta y, si hace falta, reenvía los datos | No propio | 0 con Epic Online Services |
 | Partidas con desconocidos y ranking | Servidor propio que decide | Sí | Se evalúa si el juego funciona |
 
@@ -177,9 +193,9 @@ amigos alcanza; para un ranking, no.
 - Cada actor tiene un número propio y cada paso está numerado.
 - `Simulacion` funciona sin pantalla: es lo que correría el anfitrión o un servidor.
 - El azar lleva semilla y vive en la partida.
-- `Transporte` será un contrato: wifi, Epic o noray se cambian sin tocar el juego.
+- `Transporte` es un contrato: wifi, Epic o noray se cambian sin tocar el juego.
 
-No se programa nada de red hasta la etapa 4.
+Lo de internet no está hecho: necesita una cuenta de Epic o un servidor chico, y eso lo decide Nicolás.
 
 ## 7. Reglas
 
@@ -222,7 +238,8 @@ Las reglas 1 a 4, 9 y las dependencias las controla `herramientas/revisar_arquit
 
 La repetición no siempre da idéntica: el procesador del celular redondea distinto y los objetos
 sueltos amplifican la diferencia. Por eso el informe guarda también una foto cada medio segundo,
-que sirve para encontrar el error aunque la repetición se desvíe.
+que sirve para encontrar el error aunque la repetición se desvíe. El informe graba solo al
+gato propio: si lo que falló depende de un vecino o de un objeto, la repetición ayuda menos.
 
 Queda en manos de Nicolás: decidir si es divertido y lindo, medir en los celulares, y la
 configuración de GitHub y Google Play.

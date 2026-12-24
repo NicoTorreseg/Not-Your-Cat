@@ -3,13 +3,18 @@ extends Control
 ## Todo lo que se dibuja encima del juego. Junta las piezas y avisa lo que se toca.
 
 signal arrastre_camara(cuanto: Vector2)
-signal pidio_album
-signal pidio_vestidor
-signal termino_sueno
+signal eligio_ropa(pelaje: String, accesorio: String)
+
+## Desde que parte de la atrapada se oscurece la pantalla.
+const FUNDIDO_AL_ATRAPAR := 0.55
 
 var menu := MenuPrueba.new()
-var album := Album.new()
-var vestidor := Vestidor.new()
+var progreso: Progreso
+var _album := Album.new()
+var _vestidor := Vestidor.new()
+var _travesuras: Array[DatosTravesura] = []
+var _pelajes: Dictionary[String, Pelaje] = {}
+var _accesorios: Dictionary[String, DatosAccesorio] = {}
 var _controles := ControlesTactiles.new()
 var _avisos := Avisos.new()
 var _medidas := Estilo.texto_sobre_juego(17)
@@ -36,9 +41,10 @@ func _init() -> void:
 	fundir(0.0)
 	add_child(_telon)
 	add_child(_avisos)
-	album.cerrado.connect(album.hide)
-	vestidor.cerrado.connect(vestidor.hide)
-	for panel: Control in [album, vestidor]:
+	_album.cerrado.connect(_album.hide)
+	_vestidor.cerrado.connect(_vestidor.hide)
+	_vestidor.eligio.connect(_al_elegir_ropa)
+	for panel: Control in [_album, _vestidor]:
 		add_child(panel)
 		panel.hide()
 
@@ -67,9 +73,23 @@ func mostrar_fama(texto: String) -> void:
 	_fama.text = texto
 
 
-func mostrar_situacion(texto: String, uso: Tipos.Uso) -> void:
-	_situacion.text = texto
+func llenar(
+	travesuras: Array[DatosTravesura],
+	pelajes: Dictionary[String, Pelaje],
+	accesorios: Dictionary[String, DatosAccesorio]
+) -> void:
+	_travesuras = travesuras
+	_pelajes = pelajes
+	_accesorios = accesorios
+
+
+## Lo que cambia en cada paso: que se puede usar, si hay que correr y el fundido al caer.
+func mostrar_situacion(cuadro: Cuadro, propia: FotoActor, uso: Tipos.Uso) -> void:
 	_controles.ofrecer_uso(uso)
+	_situacion.text = _texto_situacion(cuadro, propia)
+	var atrapado := propia.movimiento == Tipos.Movimiento.ATRAPADO
+	var oscuro := smoothstep(FUNDIDO_AL_ATRAPAR, 0.95, propia.avance_movimiento)
+	fundir(oscuro if atrapado else 0.0)
 
 
 ## Oscurece la pantalla: 0 nada, 1 todo negro.
@@ -86,17 +106,38 @@ func contar_sueno(titulo: String, lineas: PackedStringArray) -> void:
 	await relato.termino
 	relato.queue_free()
 	_mostrar_juego(true)
-	termino_sueno.emit()
 
 
 func _accesos() -> Control:
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 10)
-	fila.add_child(Estilo.boton("Álbum", pidio_album.emit, 120))
-	fila.add_child(Estilo.boton("Vestidor", pidio_vestidor.emit, 130))
+	fila.add_child(Estilo.boton("Álbum", _abrir_album, 120))
+	fila.add_child(Estilo.boton("Vestidor", _abrir_vestidor, 130))
 	return fila
 
 
 func _mostrar_juego(si: bool) -> void:
 	for pieza: Control in [_controles, menu, _izquierda, _situacion]:
 		pieza.visible = si
+
+
+func _abrir_album() -> void:
+	_album.mostrar(_travesuras, progreso)
+
+
+func _abrir_vestidor() -> void:
+	_vestidor.mostrar(_pelajes, _accesorios, progreso)
+
+
+func _al_elegir_ropa(pelaje: String, accesorio: String) -> void:
+	eligio_ropa.emit(pelaje, accesorio)
+	_abrir_vestidor()
+
+
+func _texto_situacion(cuadro: Cuadro, propia: FotoActor) -> String:
+	if propia.estado == 1:
+		return "Escondido"
+	for foto in cuadro.actores:
+		if foto.clase == Tipos.Clase.VECINO and foto.estado == Tipos.Animo.PERSIGUIENDO:
+			return "¡Corré! Subite a algo o escondete"
+	return ""

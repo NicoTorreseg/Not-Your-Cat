@@ -61,7 +61,7 @@ def revisar(archivo: Path, clases: dict) -> list:
         if ruta in TODAS and ruta != capa and ruta not in PUEDE_USAR[capa]:
             fallas.append(f"carga un archivo de '{ruta}'; '{capa}' no puede")
     for ajeno in re.findall(r"(\w+)\._[a-z]\w*", codigo):
-        if ajeno not in ("self", "super", "nueva"):
+        if ajeno not in ("self", "super", "nueva", "nuevo"):
             fallas.append(f"toca algo privado de '{ajeno}'")
     if re.search(r"\bget_parent\(|\bget_node\(\"\.\.", codigo):
         fallas.append("busca a su padre")

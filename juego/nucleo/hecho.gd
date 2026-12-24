@@ -36,6 +36,13 @@ static func crear(nuevo_tipo: Tipo, causante: int, sobre: StringName, lugar: Vec
 	return hecho
 
 
+static func es_lista_valida(datos: Variant) -> bool:
+	if not datos is Array or datos.size() != 5:
+		return false
+	var tipos_bien: bool = datos[0] is int and datos[1] is int and datos[3] is Vector3
+	return tipos_bien and datos[4] is int and datos[0] >= 0 and datos[0] < Tipo.size()
+
+
 static func desde_lista(datos: Array) -> Hecho:
 	var hecho := crear(datos[0] as Tipo, datos[1], StringName(str(datos[2])), datos[3])
 	hecho.valor = datos[4]

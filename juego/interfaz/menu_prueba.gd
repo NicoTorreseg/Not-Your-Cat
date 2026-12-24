@@ -4,7 +4,6 @@ extends VBoxContainer
 
 signal algo_anda_mal
 signal otra_calidad
-signal volver_al_inicio
 
 const ANCHO := 210.0
 
@@ -16,7 +15,6 @@ func _init() -> void:
 	add_child(Estilo.boton("Algo anda mal", algo_anda_mal.emit, ANCHO))
 	add_child(Estilo.boton("Opciones", _alternar_opciones, ANCHO))
 	_opciones.add_child(Estilo.boton("Calidad", otra_calidad.emit, ANCHO))
-	_opciones.add_child(Estilo.boton("Volver al inicio", volver_al_inicio.emit, ANCHO))
 	_opciones.hide()
 	add_child(_opciones)
 

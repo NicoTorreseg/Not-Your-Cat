@@ -99,6 +99,15 @@ func enterarse(hecho: Hecho) -> void:
 		_cambiar(Tipos.Animo.CURIOSO, gato, hecho.donde)
 
 
+## Ese gato ya no esta en la partida.
+func olvidar(gato: Gato) -> void:
+	_companeros.erase(gato)
+	if culpable == gato:
+		_animo.ir_a(Tipos.Animo.TRANQUILO)
+		culpable = null
+		_avisar_animo()
+
+
 func alcanza(gato: Gato) -> bool:
 	var falta := gato.global_position - global_position
 	var altura := falta.y

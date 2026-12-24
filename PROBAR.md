@@ -6,6 +6,8 @@
 
 Cuando aparece una luna a lo lejos, volvé a tu guarida (una caja de cartón con manta roja) y dormí: ahí sigue la historia. La partida se guarda sola.
 
+La dueña y el dueño del gato ya están modelados, pero todavía no aparecen en la partida.
+
 Si algo falla, tocá **"Algo anda mal"** enseguida y mandá el archivo con una línea de qué esperabas. El juego muestra dónde lo guardó.
 
 Si ya tenías una versión anterior, se instala encima.

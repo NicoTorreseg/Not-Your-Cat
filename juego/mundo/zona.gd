@@ -46,6 +46,11 @@ func todos_los_objetos() -> Array[FotoObjeto]:
 	return fotos
 
 
+func acercar_reflejos() -> void:
+	for candidato in _objetos:
+		candidato.acercarse_al_reflejo()
+
+
 func reflejar(fotos: Array[FotoObjeto]) -> void:
 	for foto in fotos:
 		if foto.numero >= 1 and foto.numero <= _objetos.size():

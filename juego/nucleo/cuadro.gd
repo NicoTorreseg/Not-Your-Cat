@@ -40,6 +40,15 @@ func a_bytes() -> PackedByteArray:
 	return datos
 
 
+## El mismo momento con todos los objetos, no solo los que se movieron.
+func completo(todos: Array[FotoObjeto]) -> Cuadro:
+	var copia := Cuadro.new()
+	copia.paso = paso
+	copia.actores = actores
+	copia.objetos = todos
+	return copia
+
+
 func actor(numero: int) -> FotoActor:
 	for foto in actores:
 		if foto.actor == numero:

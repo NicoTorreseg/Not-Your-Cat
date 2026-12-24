@@ -135,6 +135,26 @@ func prueba_el_invitado_se_lleva_un_pescado() -> void:
 	verificar(_hubo(_hechos_invitado, Hecho.Tipo.TRAVESURA), "la travesura vale para los dos")
 
 
+func prueba_un_objeto_que_cae_se_ve_parejo() -> void:
+	var red := RedFalsa.new(4, 0.1)
+	_armar(red.anfitrion, red.invitado)
+	red.conectar()
+	_guion.tramo(30, Vector3.ZERO)
+	await _jugar()
+	var original := _simulacion.zona.objeto(&"balde")
+	var reflejo := _invitado.zona.objeto(&"balde")
+	original.apply_impulse(Vector3(1.2, 2.0, 0))
+	var tiron := 0.0
+	for i in 90:
+		var antes := reflejo.global_position
+		_guion.tramo(1, Vector3.ZERO)
+		await _jugar()
+		tiron = maxf(tiron, antes.distance_to(reflejo.global_position))
+	verificar(tiron < 0.14, "mayor salto entre cuadros: %.3f" % tiron)
+	var diferencia := original.global_position.distance_to(reflejo.global_position)
+	cerca(diferencia, 0.0, 0.15, "termina en el mismo lugar")
+
+
 func prueba_atrapan_al_invitado() -> void:
 	var red := RedFalsa.new(5, 0.1)
 	_armar(red.anfitrion, red.invitado)

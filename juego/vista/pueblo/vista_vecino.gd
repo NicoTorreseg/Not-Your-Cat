@@ -21,13 +21,16 @@ const QUIETO_EN: Dictionary[Tipos.Animo, String] = {
 const BUCLES: Array[String] = [
 	"quieto", "caminar", "correr", "trabajar", "enojo", "cansado", "carino"
 ]
-const ALTURA_ICONO := 1.86
+const ALTURA_ICONO := 1.9
 const LADO_ICONO := 0.34
 const RAPIDEZ_CAMINAR := 0.12
 const RAPIDEZ_CORRER := 1.6
-const PASO_CAMINAR := 0.75
+const PASO_CAMINAR := 1.0
 const PASO_CORRER := 2.6
 const MEZCLA := 0.18
+## Lo mas arriba que puede quedar el icono, en partes de la pantalla.
+const BORDE_ICONO := 0.2
+const AL_COSTADO := 0.42
 ## Si queda pegado a la camara se desvanece, para no tapar al gato.
 const DESVANECE := Vector2(0.7, 1.7)
 
@@ -48,7 +51,8 @@ func _init(modelo: String) -> void:
 	_icono.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_icono.no_depth_test = true
 	_icono.render_priority = 5
-	_icono.position.y = ALTURA_ICONO
+	_icono.top_level = true
+	_icono.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_icono.pixel_size = LADO_ICONO / 128.0
 	_icono.hide()
 	add_child(_icono)
@@ -78,6 +82,24 @@ func _preparar_materiales(cuerpo: Node3D) -> void:
 			pintura.distance_fade_min_distance = DESVANECE.x
 			pintura.distance_fade_max_distance = DESVANECE.y
 			malla.set_surface_override_material(i, pintura)
+
+
+## Si la cabeza queda fuera de la pantalla, el icono baja para que se siga viendo.
+func _process(_delta: float) -> void:
+	var camara := get_viewport().get_camera_3d()
+	if not _icono.visible or camara == null:
+		return
+	var lugar := get_global_transform_interpolated().origin + Vector3.UP * ALTURA_ICONO
+	var lejos := -(camara.global_transform.affine_inverse() * lugar).z
+	if lejos > camara.near:
+		var punto := camara.unproject_position(lugar)
+		var alto := get_viewport().get_visible_rect().size.y
+		if punto.y < alto * BORDE_ICONO:
+			# Al bajar se corre al costado, para no taparle la cara.
+			punto.y = alto * BORDE_ICONO
+			punto.x += alto * AL_COSTADO / maxf(lejos, 1.0)
+		lugar = camara.project_position(punto, lejos)
+	_icono.global_position = lugar
 
 
 func _animar(nombre: String, ritmo: float) -> void:

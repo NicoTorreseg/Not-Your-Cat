@@ -65,6 +65,8 @@ func _ready() -> void:
 
 func paso(delta: float) -> void:
 	intencion = fuente.leer()
+	if intencion.pide(Tipos.Boton.GUARIDA):
+		ir_a_la_guarida()
 	_movimiento.paso(intencion, delta)
 	_accion.paso(intencion, delta)
 	manos.empujar(numero)

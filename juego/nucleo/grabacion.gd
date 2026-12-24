@@ -8,18 +8,29 @@ const PASOS_POR_FOTO := 30
 
 var _intenciones: Array[PackedByteArray] = []
 var _fotos: Array[FotoActor] = []
+## Como estaba todo lo demas en el momento de cada foto.
+var _mundos: Dictionary[int, PackedByteArray] = {}
 var _ultimo_paso := 0
+
+
+static func toca_foto(paso: int) -> bool:
+	return paso % PASOS_POR_FOTO == 0
+
+
+## Vecinos y objetos, completo. Se llama junto con cada foto.
+func anotar_mundo(mundo: Cuadro) -> void:
+	_mundos[mundo.paso] = mundo.a_bytes()
 
 
 func anotar(intencion: Intencion, foto: FotoActor) -> void:
 	_ultimo_paso = foto.paso
 	_intenciones.append(intencion.a_bytes())
-	if foto.paso % PASOS_POR_FOTO == 0:
+	if toca_foto(foto.paso):
 		_fotos.append(foto)
 	if _intenciones.size() > PASOS:
 		_intenciones.pop_front()
 	while _fotos.size() > 0 and _fotos[0].paso < _primer_paso() - 1:
-		_fotos.pop_front()
+		_mundos.erase(_fotos.pop_front().paso)
 
 
 ## Empieza en la primera foto con el actor en el suelo, que es un punto limpio para repetir.
@@ -34,9 +45,11 @@ func exportar() -> Dictionary:
 	for foto in _fotos:
 		if foto.paso >= inicio.paso:
 			fotos.append_array(foto.a_bytes())
+	var mundo: PackedByteArray = _mundos.get(inicio.paso, PackedByteArray())
 	return {
 		"controles": Marshalls.raw_to_base64(controles),
 		"fotos": Marshalls.raw_to_base64(fotos),
+		"mundo": "" if mundo.is_empty() else Marshalls.raw_to_base64(mundo),
 	}
 
 
@@ -46,6 +59,12 @@ static func leer_controles(datos: Dictionary) -> Array[Intencion]:
 	for desde in range(0, bytes.size(), Intencion.BYTES):
 		lista.append(Intencion.desde_bytes(bytes, desde))
 	return lista
+
+
+## Vecinos y objetos al empezar la grabacion, o null si es de una version vieja.
+static func leer_mundo(datos: Dictionary) -> Cuadro:
+	var texto: String = datos.get("mundo", "")
+	return null if texto.is_empty() else Cuadro.desde_bytes(Marshalls.base64_to_raw(texto))
 
 
 static func leer_fotos(datos: Dictionary) -> Array[FotoActor]:

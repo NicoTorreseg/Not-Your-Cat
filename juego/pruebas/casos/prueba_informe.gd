@@ -6,7 +6,7 @@ const CORRIDA_LARGA := 2400
 
 func prueba_informe_se_repite_igual() -> void:
 	var grabacion := await _jugar_y_grabar(700)
-	var datos := {"zona": "plaza", "grabacion": grabacion.exportar()}
+	var datos := {"vida": "japon", "grabacion": grabacion.exportar()}
 	var ruta := Informe.guardar(Image.create(8, 8, false, Image.FORMAT_RGB8), datos)
 	verificar(FileAccess.file_exists(ruta), "se guardo en " + ruta)
 	var leido := Informe.leer(ruta)
@@ -14,9 +14,34 @@ func prueba_informe_se_repite_igual() -> void:
 	verificar(leido.has("celular") and leido.has("version"), "trae el celular y la version")
 	var repetidor := Repetidor.new()
 	add_child(repetidor)
-	await repetidor.repetir(leido["zona"], leido["grabacion"])
+	await repetidor.repetir(leido["vida"], leido["grabacion"])
 	verificar(repetidor.pasos > 600, "repitio %d pasos" % repetidor.pasos)
 	cerca(repetidor.separacion_maxima, 0.0, 0.02, "separacion")
+
+
+## Lo que mas importa reproducir: que te corran, te atrapen, y pedir volver a la guarida.
+func prueba_repite_una_persecucion() -> void:
+	var simulacion := Simulacion.new()
+	add_child(simulacion)
+	simulacion.cargar_vida(Catalogo.vidas["japon"])
+	var guion := FuenteGuion.new().tramo(150, Vector3(0, 0, 0.5)).tramo(200, Vector3(0.6, 0, 0.3))
+	guion.tramo(60, Vector3.ZERO, Tipos.Boton.GUARIDA).tramo(120, Vector3(0, 0, -1))
+	var gato := simulacion.agregar_gato(guion)
+	simulacion.empezar_escapando(gato, "pescador", &"pescado")
+	var grabacion := Grabacion.new()
+	var atrapado := false
+	while not guion.termino():
+		await get_tree().physics_frame
+		var cuadro := simulacion.paso(get_physics_process_delta_time())
+		_grabar(grabacion, gato, simulacion, cuadro)
+		for hecho in cuadro.hechos:
+			atrapado = atrapado or hecho.tipo == Hecho.Tipo.ATRAPADO
+	verificar(atrapado, "lo atraparon")
+	simulacion.queue_free()
+	var repetidor := Repetidor.new()
+	add_child(repetidor)
+	await repetidor.repetir("japon", grabacion.exportar())
+	cerca(repetidor.separacion_maxima, 0.0, 0.3, "separacion")
 
 
 func prueba_guarda_solo_los_ultimos_segundos() -> void:
@@ -36,7 +61,7 @@ func prueba_guarda_solo_los_ultimos_segundos() -> void:
 func _jugar_y_grabar(pasos: int) -> Grabacion:
 	var simulacion := Simulacion.new()
 	add_child(simulacion)
-	simulacion.cargar_zona("plaza")
+	simulacion.cargar_vida(Catalogo.vidas["japon"])
 	var piloto := FuentePiloto.new()
 	var gato := simulacion.agregar_gato(piloto)
 	var camino: Array[Vector3] = [
@@ -51,7 +76,12 @@ func _jugar_y_grabar(pasos: int) -> Grabacion:
 	var grabacion := Grabacion.new()
 	for i in pasos:
 		await get_tree().physics_frame
-		var foto := simulacion.paso(get_physics_process_delta_time()).actores[0]
-		grabacion.anotar(gato.intencion, foto)
+		_grabar(grabacion, gato, simulacion, simulacion.paso(get_physics_process_delta_time()))
 	simulacion.queue_free()
 	return grabacion
+
+
+func _grabar(grabacion: Grabacion, gato: Gato, simulacion: Simulacion, cuadro: Cuadro) -> void:
+	grabacion.anotar(gato.intencion, cuadro.actores[0])
+	if Grabacion.toca_foto(cuadro.paso):
+		grabacion.anotar_mundo(cuadro.completo(simulacion.zona.todos_los_objetos()))

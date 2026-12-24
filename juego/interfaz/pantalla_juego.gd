@@ -7,6 +7,8 @@ signal eligio_ropa(pelaje: String, accesorio: String)
 
 ## Desde que parte de la atrapada se oscurece la pantalla.
 const FUNDIDO_AL_ATRAPAR := 0.55
+## Arriba al medio, lejos de los dedos; los avisos van abajo de esto.
+const ALTO_SITUACION := 16.0
 
 var menu := MenuPrueba.new()
 var progreso: Progreso
@@ -56,8 +58,8 @@ func _ready() -> void:
 	menu.offset_left = -MenuPrueba.ANCHO - 36
 	menu.offset_right = -36
 	menu.offset_top = 18
-	_situacion.set_anchors_and_offsets_preset(PRESET_CENTER_BOTTOM)
-	_situacion.offset_top = -76
+	_situacion.set_anchors_and_offsets_preset(PRESET_CENTER_TOP)
+	_situacion.offset_top = ALTO_SITUACION
 	_situacion.grow_horizontal = GROW_DIRECTION_BOTH
 
 

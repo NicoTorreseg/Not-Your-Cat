@@ -1,4 +1,4 @@
-**Etapas 1 a 4: el pueblo, los vecinos, la historia y dos gatos por wifi.** Tres cosas para probar:
+**Vecinos nuevos, con cuerpo y cara de personas, y cuatro arreglos.** Tres cosas para probar:
 
 1. **¿Molestar divierte?** Tocá "Partida nueva" y jugá diez minutos. Las pistas están en "Álbum". ¿Te reíste? ¿Los vecinos atrapan demasiado, o muy poco?
 2. **¿Se siente bien?** Saltos, cámara y botones. Y los fps, arriba a la izquierda: ¿cuántos dan el A32 y el A34?

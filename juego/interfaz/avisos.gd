@@ -15,7 +15,7 @@ func _init() -> void:
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_CENTER_TOP)
 	grow_horizontal = GROW_DIRECTION_BOTH
-	offset_top = 24
+	offset_top = 64
 
 
 func mostrar(titulo: String, detalle := "") -> void:

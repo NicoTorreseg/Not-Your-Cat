@@ -78,6 +78,20 @@ func empezar_escapando(gato: Gato, clave_vecino: String, robado: StringName) -> 
 	perseguidor.perseguir(gato)
 
 
+## Pone vecinos y objetos como estaban en una grabacion.
+func restaurar_mundo(mundo: Cuadro, gato: Gato) -> void:
+	for candidato in _vecinos:
+		var foto := mundo.actor(candidato.numero)
+		if foto != null:
+			candidato.restaurar(foto, gato)
+	for foto in mundo.objetos:
+		zona.objeto_numero(foto.numero).global_transform = foto.lugar()
+	var propia := mundo.actor(gato.numero)
+	var objeto := zona.objeto_numero(propia.carga) if propia != null else null
+	if objeto != null:
+		gato.manos.recibir(Agarrable.de(objeto), gato.numero)
+
+
 func paso(delta: float) -> Cuadro:
 	paso_actual += 1
 	var cuadro := Cuadro.new()

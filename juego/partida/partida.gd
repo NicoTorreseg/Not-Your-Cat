@@ -70,6 +70,8 @@ func _physics_process(delta: float) -> void:
 		_anfitrion.despues_del_paso(cuadro)
 	_foto = cuadro.actor(_gato.numero)
 	_grabacion.anotar(_gato.intencion, _foto)
+	if Grabacion.toca_foto(cuadro.paso):
+		_grabacion.anotar_mundo(cuadro.completo(_zona.todos_los_objetos()))
 	_escenario.mostrar(cuadro, delta)
 	for hecho in cuadro.hechos:
 		_cuaderno.anotar(hecho, _gato.numero)
@@ -106,7 +108,7 @@ func _empezar_aca() -> void:
 	simulacion.cargar_vida(_vida)
 	_zona = simulacion.zona
 	_gato = simulacion.agregar_gato(_fuente)
-	_pantalla.menu.agregar("Volver a la guarida", _gato.ir_a_la_guarida)
+	_pantalla.menu.agregar("Volver a la guarida", _fuente.pedir_guarida)
 	if _transporte != null:
 		_cartel = CartelPartida.new(OS.get_model_name())
 		_anfitrion = Anfitrion.new(_transporte, simulacion, _cuaderno.clave_vida())
@@ -191,7 +193,7 @@ func _al_vestirse_otro(numero: int, pelaje: String, accesorio: String) -> void:
 
 func _guardar_informe() -> void:
 	var datos := CalidadGrafica.medidas()
-	datos["zona"] = _vida.zona
+	datos["vida"] = _cuaderno.clave_vida()
 	datos["paso"] = _foto.paso
 	datos["progreso"] = _cuaderno.progreso.a_datos()
 	datos["grabacion"] = _grabacion.exportar()

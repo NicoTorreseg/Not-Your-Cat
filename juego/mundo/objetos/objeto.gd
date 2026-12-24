@@ -9,6 +9,8 @@ signal sucedio(hecho: Hecho)
 const CAIDA := 0.35
 const SEGUNDOS_PARA_VOLVER := 25.0
 const QUIETO := 0.02
+const REFLEJO_LEJOS := 1.5
+const REFLEJO_POR_PASO := 0.3
 const SEGUNDOS_ENTRE_GOLPES := 0.25
 
 @export var nombre := &""
@@ -27,6 +29,8 @@ var _fuera_de_lugar := 0.0
 var _desde_golpe := INF
 var _ultima := Transform3D.IDENTITY
 var _agarrable: Agarrable
+## Solo en el celular invitado: hacia donde va, segun el anfitrion.
+var _destino: FotoObjeto
 
 
 func _ready() -> void:
@@ -83,9 +87,19 @@ func foto() -> FotoObjeto:
 ## Para el celular invitado: el objeto no decide nada, solo va donde le dicen.
 func reflejar(nueva: FotoObjeto) -> void:
 	freeze = true
-	if _llevado():
+	_destino = nueva
+
+
+## Llegan 20 lugares por segundo y se ven 60 cuadros: se acerca de a poco para no ir a saltos.
+func acercarse_al_reflejo() -> void:
+	if _destino == null or _llevado():
 		return
-	global_transform = nueva.lugar()
+	var lugar := _destino.lugar()
+	if global_position.distance_to(lugar.origin) > REFLEJO_LEJOS:
+		global_transform = lugar
+		reset_physics_interpolation()
+	else:
+		global_transform = global_transform.interpolate_with(lugar, REFLEJO_POR_PASO)
 
 
 func volver_a_su_lugar() -> void:

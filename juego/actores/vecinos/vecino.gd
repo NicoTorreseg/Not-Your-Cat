@@ -78,6 +78,16 @@ func animo() -> Tipos.Animo:
 	return _animo.actual as Tipos.Animo
 
 
+## Lo deja como estaba en una foto. La paciencia y el camino no viajan: arrancan de nuevo.
+func restaurar(anterior: FotoActor, gato: Gato) -> void:
+	global_position = anterior.posicion
+	velocity = anterior.velocidad
+	rotation.y = anterior.rumbo
+	culpable = gato
+	sospecha = gato.global_position
+	_animo.ir_a(anterior.estado)
+
+
 ## Se entera de algo que paso, si lo vio o lo oyo.
 func enterarse(hecho: Hecho) -> void:
 	var gato := _gato_numero(hecho.quien)

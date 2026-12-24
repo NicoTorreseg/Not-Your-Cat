@@ -6,9 +6,10 @@ import numpy as np
 from mathutils import Vector
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 import vecinos as V
-from vecinos import abrir_frente, brazos, corte_mangas, faja, fuera_boca, pelo_corto, solapas, suela_de, tronco
+from vecinos import abrir_frente, brazos, corte_mangas, faja, solapas, suela_de, tronco
 from taller import limpiar
 from humano import Persona, alisar, color, suave
+from pelo import casco, centro, cola, direccion
 from armado import cejas, esqueleto, ojos, piel, terminar
 cos, sin, pi = math.cos, math.sin, math.pi; uni = lambda v: np.array(v, float) / (np.linalg.norm(v) + 1e-9)
 
@@ -18,11 +19,6 @@ def mecha(p, pts, ancho, tono, punta, grosor=.42, afuera=None, **k):
     P = np.array(pts, float); t = np.linspace(0, 1, 9); P = np.array([[np.interp(q, np.linspace(0, 1, len(P)), P[:, e]) for e in range(3)] for q in t]); P[1:-1] = (P[:-2] + 2 * P[1:-1] + P[2:]) / 4; P[1:-1] = (P[:-2] + 2 * P[1:-1] + P[2:]) / 4
     r = [ancho * (.55 + .45 * sin(pi * min(q * 1.6, .5) if q < .3125 else pi / 2)) * (1 - max(0, q - .35) / .65) ** .8 + .0008 for q in t]; a, b = color(tono), color(punta); L = np.linalg.norm(np.diff(P, axis=0), axis=1).sum(); o = P[0]
     p.tubo(P, [(q, q * grosor) for q in r], lambda v: a + (b - a) * (suave(.1, 1., np.linalg.norm(v - o, axis=1) / L))[:, None], 8, arriba=(0, 0, 1) if afuera is None else afuera, **{"fijo": "cabeza", **k})
-
-
-def craneo(p, az, el, sale=.0):
-    """Punto del craneo: az 0 al frente, positivo a su izquierda; el en grados desde la horizontal."""
-    c = np.array([0, p.oreja()[1] - .012, p.ojo["D"][0][2] + .022]); a, e = math.radians(az), math.radians(el); d = np.array([sin(a) * cos(e), -cos(a) * cos(e), sin(e)]); h = p._piel.ray_cast(Vector(c + d * .4), Vector(-d))[0]; return np.array(h) + d * sale, d
 
 
 def panuelo(p, tono, punta):
@@ -66,14 +62,34 @@ def bolsillo(p, x, z, medida, tono, tapa, lado, hueso):
     p.tubo([h + (0, 0, -a), h + (lado * .004, 0, -a * .9), h + (lado * .004, 0, a * .5), h + (0, 0, a * .6)], [(g * .5, w * .85), (g, w), (g, w), (g * .5, w)], tono, 10, arriba=(0, 1, 0), fijo=hueso); p.tubo([h + (lado * .003, 0, a * .25), h + (lado * .008, 0, a * .35), h + (lado * .006, 0, a * .75)], [(g * .8, w * 1.02), (g * 1.05, w * 1.08), (g * .6, w * 1.02)], tapa, 10, arriba=(0, 1, 0), fijo=hueso)
 
 
-def pecas(p, tono):
-    s = p.superficie(); e, r = p.ojo["D"]
-    for x, z, q in ((.60, -1.35, 1.), (.95, -1.55, .8), (1.25, -1.30, .9), (.85, -1.15, .7), (1.45, -1.60, .7)):
-        for l in (1, -1): p.bola(p.frente(s, l * (e[0] * .55 + r * x), e[2] + r * z, .0002)[0], .0013 * q, tono, 6, 4, cara=True, ao=0)
+CARA = {"head/head-age-decr": .5, "head/head-oval": .4, "mouth/mouth-angles-up": .55, "torso/measure-shoulder-dist-decr": .5, "*arms/upperarm-shoulder-muscle-decr": .7}
+
+
+def cuerpo_duena():
+    p = Persona("female", 0., -.1, -.35, 1.62, 1.25, CARA | {"*eyes/eye-scale-incr": 1., "*eyes/eye-bag-decr": .6, "nose/nose-scale-horiz-decr": .55, "nose/nose-point-up": .35, "chin/chin-triangle": .3, "torso/measure-waist-circ-decr": .35, "mouth/mouth-lowerlip-volume-incr": .3}, ojos=.30, juntar=4., origen="caucasian", piernas=1.06, curva_dedos=(20, 22), juntar_dedos=1.1); p.suavizar_cara(12, .9); p.cerrar_boca(); return p
+
+
+def cuerpo_dueno():
+    p = Persona("male", 0., .0, -.25, 1.74, 1.21, CARA | {"*eyes/eye-scale-incr": 1., "*eyes/eye-height2-incr": .5, "*eyes/eye-bag-decr": .8, "nose/nose-scale-horiz-decr": .7, "nose/nose-scale-vert-decr": .5, "nose/nose-scale-depth-decr": .4, "chin/chin-prominent-incr": .2}, ojos=.30, juntar=3.5, origen="caucasian", piernas=1.04, curva_dedos=(20, 22), juntar_dedos=1.1); p.suavizar_cara(12, .9); p.cerrar_boca(); return p
+
+
+def cabeza_duena(p):
+    """Pelo castano rojizo tirante hacia una cola de caballo."""
+    R, C = "8a4526", "b4633a"; ojos(p, "4f8a5e", "3b231a", False, 1.18, .42, 1.05); p.dientes(); cejas(p, "6b3820", 1.7, .30, .95, .04, True); nudo = (180, 24)
+    casco(p, [(-180, -58), (-145, -54), (-122, -42), (-106, -18), (-92, 1), (-80, -7), (-70, -18), (-58, -4), (-42, 7), (-24, 16), (-4, 25), (12, 31), (22, 30), (38, 20), (54, 3), (70, -18), (80, -7), (92, 1), (106, -18), (122, -42), (145, -54)], lambda a, e: .007 + .009 * suave(10, 60, e) * suave(150, 60, np.abs(a)), R, C, nudo, 10, .0024)
+    n = centro(p) + direccion(*nudo) * .108; cola(p, [n - (0, .012, 0), n + (0, .022, .010), n + (0, .050, -.010), n + (0, .058, -.065), n + (0, .046, -.130), n + (0, .040, -.190)], [.013, .017, .028, .031, .024, .003], R, C)
+    p.tubo([n + (0, .010, .004) + np.array([cos(a) * .016, sin(a) * .004, sin(a) * .015]) for a in np.linspace(0, math.tau, 16, False)], (.005, .006), "d9a441", 6, True, fijo="cabeza")
+
+
+def cabeza_dueno(p):
+    """Corto a los costados y con volumen arriba, peinado hacia un lado."""
+    R, C = "8a5c34", "cf9d62"; ojos(p, "5b86a8", "5a3d2a", False, 1.18, .22, 1.05); p.dientes(); cejas(p, "6e4a2e", 2.1, .24, .95, -.10, True)
+    alto = lambda a, e: .005 + .027 * suave(12, 50, e + 8 * np.cos(np.radians(a - 20))) * (.75 + .45 * np.cos(np.radians(a - 15)))
+    casco(p, [(0, 27), (20, 28), (36, 24), (50, 11), (60, 0), (70, -18), (79, -22), (85, -5), (96, 2), (108, -16), (124, -36), (145, -48), (180, -52)], alto, R, C, (128, 4), 9, .006)
 
 
 def duena():
-    p = Persona("female", 0., .1, -.12, 1.60, 1.24, {"head/head-age-decr": .9, "head/head-round": .45, "*eyes/eye-bag-decr": 1., "*eyes/eye-scale-incr": .8, "*eyes/eye-height2-incr": .35, "*eyes/eye-trans-down": .35, "mouth/mouth-trans-up": .35, "mouth/mouth-laugh-lines-out": .8, "nose/nose-hump-decr": .5, "*cheek/cheek-volume-incr": .4, "neck/neck-scale-horiz-decr": .4, "chin/chin-triangle": .4, "nose/nose-scale-vert-decr": .8, "nose/nose-scale-horiz-decr": .75, "nose/nose-scale-depth-decr": .5, "nose/nose-point-up": .5, "mouth/mouth-lowerlip-volume-incr": .45, "mouth/mouth-upperlip-volume-incr": .25, "*cheek/cheek-bones-incr": .3, "mouth/mouth-angles-up": .4}, ojos=.42, curva_dedos=(24, 26), juntar=4., origen="caucasian", piernas=1.09); p.alisar_ojeras(); J = p.j; T, B = tronco(p), brazos(p); cint = J["joint-spine-4"][2] + .010; zn = J["joint-neck"][2]
+    p = cuerpo_duena(); J = p.j; T, B = tronco(p), brazos(p); cint = J["joint-spine-4"][2] + .010; zn = J["joint-neck"][2]
     zapato(p, "8a5532", "f0e6d2", "6f4226", .262, (.266, "e9dfca", .015))
     pant = lambda v, w: .010 + .014 * suave(.62, .40, v[:, 2]) - .003 * suave(cint - .05, cint, v[:, 2])
     p.prenda(pant, [((0, 0, cint + .012), (0, 0, 1), None), ((0, 0, .285), (0, 0, -1), None)], "3f6f73", 9, .010, lambda v, w: .0032 * np.sin(v[:, 2] * 90 + v[:, 0] * 40) * suave(.60, .42, v[:, 2]))
@@ -82,42 +98,27 @@ def duena():
     faja(p, cint - .016, cint + .016, "7a4a2c", .006); s = p.superficie(); q = p.frente(s, 0, cint, .003)[0]; p.tubo([q + np.array([x, 0, z]) for x, z in ((-.017, -.015), (.017, -.015), (.017, .015), (-.017, .015))], (.003, .004), "e2b84e", 6, True, tela=True)
     # campera corta, mostaza, abierta y arremangada
     z0, z1 = zn + .000, cint + .055; ab = lambda z: .046 + .030 * (z0 - z) / (z0 - z1); k = len(p.partes)
-    p.prenda(lambda v, w: .017 + .010 * suave(z1 + .10, z1 + .02, v[:, 2]) + .006 * B(v), [((0, 0, z1), (0, 0, -1), lambda q, w=None: np.abs(q[:, 0]) < .20), ((0, J["joint-neck"][1] + .02, zn + .034), (0, -.25, 1), T)] + corte_mangas(p, 1.30), "e3a02f", 13, .011, minimo=.015, pliegues=lambda v, w: .0035 * np.sin(v[:, 2] * 78 + np.abs(v[:, 0]) * 60) * B(v)); abrir_frente(p, k, ab, J["joint-neck"][1], z1, z0); solapas(p, "b9761c", ab, z0, z1, .019); punos(p, 1.27, "b9761c", .012)
+    p.prenda(lambda v, w: .013 + .006 * suave(z1 + .10, z1 + .02, v[:, 2]) + .003 * B(v), [((0, 0, z1), (0, 0, -1), lambda q, w=None: np.abs(q[:, 0]) < .20), ((0, J["joint-neck"][1] + .02, zn + .034), (0, -.25, 1), T)] + corte_mangas(p, 1.30), "e3a02f", 13, .009, minimo=.011, pliegues=lambda v, w: .0035 * np.sin(v[:, 2] * 78 + np.abs(v[:, 0]) * 60) * B(v)); abrir_frente(p, k, ab, J["joint-neck"][1], z1, z0); solapas(p, "b9761c", ab, z0, z1, .019); punos(p, 1.27, "b9761c", .012)
     panuelo(p, "c9403a", "a92f2c")
     # morral cruzado, con una huellita
     f = tira(p, (-.092, zn - .006), (.135, cint - .035), "6b3f27", .012, sale=.010); tira(p, (-.092, zn - .006), (.135, cint - .035), "6b3f27", .012, True, .010); c = np.array([.178, .010, cint - .115]); caja_blanda(p, c, (.034, .080, .062), "8f5a35", (1, 0, 0), "raiz"); caja_blanda(p, c + (.012, 0, .030), (.030, .084, .036), "a86c41", (1, 0, 0), "raiz"); huella(p, c + (.040, 0, -.028), (1, 0, 0), .016, "f6e7cc", fijo="raiz"); reloj(p, "I", "35313a", "f1e2b8")
-    ojos(p, "3f8a5c", "3a2018", False); R, C, D = "a8431f", "e07a35", "7f2f17"; e, r = p.ojo["D"]; o = p.oreja()
-    pelo_corto(p, R, 2.75, .017, .012, .0, C, lambda v: np.arctan2(v[:, 0], v[:, 2] - e[2] - .02) * 15); cejas(p, D, 1.75, .42, .95, .05)
-    # cola alta, flequillo abierto y mechones sueltos
-    n, d = craneo(p, 180, 52, .020); d = uni(d + (0, .5, .2)); [p.tubo([n + d * .010 + (cos(a) * .017 * np.array([1, 0, 0]) + sin(a) * .017 * uni(np.cross(d, (1, 0, 0)))) for a in np.linspace(0, math.tau, 14, False)], (.006, .008), "c9403a", 6, True, fijo="cabeza")]
-    for i in range(9): a = (i - 4) / 4; w = .030 - .008 * abs(a); b = n + d * .012 + np.array([a * .012, 0, 0]); mecha(p, [b, b + d * .045 + (a * .030, .010, .020), b + d * .075 + (a * .050, .022, -.040), b + d * .070 + (a * .052, .026, -.115), b + d * .045 + (a * .030 + .012 * (-1) ** i, .030, -.185 - .02 * (i % 3))], w, (R, D, R)[i % 3], C, .55, (0, 1, .2))
-    for x, lista in ((1, ((6, 74, .030, .02), (20, 64, .032, .0), (40, 52, .030, -.01))), (-1, ((8, 76, .028, .02), (26, 62, .030, .0), (44, 50, .028, -.01)))):
-        for az, el, w, q in lista: a, dd = craneo(p, x * az, el, .012); m, _ = craneo(p, x * (az + 20), 40, .018); b, _ = craneo(p, x * (az + 34), 14, .015); mecha(p, [a, (a + m) / 2 + dd * .012, m, b, b + (x * .006, -.004, -.018 + q)], w, R, C, .34, dd)
-    for x in (1, -1): a, dd = craneo(p, x * 72, 30, .012); mecha(p, [a, a + (x * .008, -.012, -.040), a + (x * .010, -.018, -.090), a + (x * .002, -.022, -.135)], .013, D, C, .5, dd)
-    pecas(p, "c98258"); return terminar(p, "duena", piel(p, "f3c3a0", "c9535a", "e2705a", cuenca=.12)), p
+    cabeza_duena(p); return terminar(p, "duena", piel(p, "f6c4a2", "cf6f66", "e58d74", cuenca=.08)), p
 
 
 def dueno():
-    p = Persona("male", 0., .22, -.10, 1.72, 1.21, {"head/head-age-decr": .8, "head/head-round": .2, "*eyes/eye-bag-decr": 1., "*eyes/eye-scale-incr": .75, "*eyes/eye-height2-incr": .95, "*eyes/eye-trans-down": .3, "mouth/mouth-trans-up": .3, "mouth/mouth-laugh-lines-out": .8, "nose/nose-hump-decr": .5, "nose/nose-scale-horiz-decr": .5, "nose/nose-scale-vert-decr": .6, "nose/nose-scale-depth-decr": .3, "chin/chin-width-incr": .35, "chin/chin-prominent-incr": .3, "head/head-square": .25, "mouth/mouth-angles-up": .4, "mouth/mouth-scale-horiz-incr": .3}, ojos=.46, curva_dedos=(24, 26), juntar=3.5, origen="caucasian", piernas=1.07); p.alisar_ojeras(); J = p.j; T, B = tronco(p), brazos(p); cint = J["joint-spine-4"][2] - .012; zn = J["joint-neck"][2]
+    p = cuerpo_dueno(); J = p.j; T, B = tronco(p), brazos(p); cint = J["joint-spine-4"][2] - .012; zn = J["joint-neck"][2]
     zapato(p, "c8443a", "f6f1e6", "f6f1e6", .125, (.128, "f0e8d8", .010))
     p.prenda(lambda v, w: .011 + .012 * suave(.70, .30, v[:, 2]), [((0, 0, cint + .012), (0, 0, 1), None), ((0, 0, .135), (0, 0, -1), None)], lambda v: color("3c5a86") + (color("6d8db8") - color("3c5a86")) * (.65 * np.exp(-((v[:, 1] - J["joint-l-knee"][1] + .06) / .04) ** 2) * np.exp(-((v[:, 2] - .55) / .20) ** 2))[:, None], 9, .010, lambda v, w: .0035 * np.sin(v[:, 2] * 85 + v[:, 0] * 35) * (suave(.36, .20, v[:, 2]) + .5 * suave(.70, .55, v[:, 2]) * suave(.44, .55, v[:, 2])))
     vuelta(p, .143, "7f9dc4")
     p.prenda(lambda v, w: .012 + .006 * suave(cint + .06, cint, v[:, 2]), [((0, 0, cint - .040), (0, 0, -1), T), ((0, J["joint-neck"][1], zn + .008), (0, -.6, 1), T)] + corte_mangas(p, .55), "f4ecdb", 9, .008)
     # camisa abierta, arremangada
     z0, z1 = zn - .002, cint - .105; ab = lambda z: .055 + .040 * (z0 - z) / (z0 - z1); k = len(p.partes)
-    p.prenda(lambda v, w: .019 + .014 * suave(cint + .10, cint - .06, v[:, 2]) + .006 * B(v), [((0, 0, z1), (0, 0, -1), lambda q, w=None: np.abs(q[:, 0]) < .24), ((0, J["joint-neck"][1] + .02, zn + .036), (0, -.25, 1), T)] + corte_mangas(p, 1.05), "2f7d78", 13, .010, minimo=.017, pliegues=lambda v, w: .004 * np.sin(v[:, 2] * 74 + np.abs(v[:, 0]) * 55) * B(v) + .003 * np.sin(np.arctan2(v[:, 0], -v[:, 1]) * 8) * suave(cint + .08, cint - .08, v[:, 2])); abrir_frente(p, k, ab, J["joint-neck"][1], z1, z0); solapas(p, "3f9a92", ab, z0, z1, .017); punos(p, 1.02, "3f9a92", .016)
+    p.prenda(lambda v, w: .017 + .010 * suave(cint + .10, cint - .06, v[:, 2]) + .001 * B(v), [((0, 0, z1), (0, 0, -1), lambda q, w=None: np.abs(q[:, 0]) < .24), ((0, J["joint-neck"][1] + .02, zn + .036), (0, -.25, 1), T)] + corte_mangas(p, 1.05), "2f7d78", 13, .009, minimo=.015, pliegues=lambda v, w: .004 * np.sin(v[:, 2] * 74 + np.abs(v[:, 0]) * 55) * B(v) + .003 * np.sin(np.arctan2(v[:, 0], -v[:, 1]) * 8) * suave(cint + .08, cint - .08, v[:, 2])); abrir_frente(p, k, ab, J["joint-neck"][1], z1, z0); solapas(p, "3f9a92", ab, z0, z1, .017); punos(p, 1.02, "3f9a92", .016)
     # mochila con huellita
     c = np.array([0, p.frente(p.superficie(True), 0, (zn + cint) / 2, 0, True)[0][1] + .058, (zn + cint) / 2 + .012]); caja_blanda(p, c, (.125, .066, .165), "d98a34", (0, 1, 0), "torso"); caja_blanda(p, c + (0, .050, -.060), (.092, .036, .066), "c17326", (0, 1, 0), "torso"); caja_blanda(p, c + (0, .008, .120), (.120, .068, .050), "b8671f", (0, 1, 0), "torso"); huella(p, c + (0, .092, -.062), (0, 1, 0), .024, "fbeed6", fijo="torso"); p.tubo([c + (-.115, -.01, .178), c + (-.12, -.01, .185), c + (.12, -.01, .185), c + (.115, -.01, .178)], [(.02, .02), (.032, .032), (.032, .032), (.02, .02)], "5c7a4a", 12, fijo="torso")
     for x in (1, -1): tira(p, (x * .098, zn + .008), (x * .128, cint + .075), "8a4f1c", .015); s = p.superficie(True); P = []; [P.append(np.array(s.ray_cast(Vector((x * .098, y, zn + .2)), Vector((0, 0, -1)))[0]) + (0, 0, .004)) for y in np.linspace(J["joint-neck"][1] - .060, J["joint-neck"][1] + .075, 8)]; p.tubo(P, (.015, .004), "8a4f1c", 8, tela=True)
     reloj(p, "D", "6b3f27", "6b3f27"); reloj(p, "I", "35313a", "e9e2cf")
-    ojos(p, "3b7fb0", "5a3422", False); R, C, D = "9a5a26", "e0a349", "6f3f1c"; e, r = p.ojo["D"]
-    pelo_corto(p, R, 2.55, .013, .004, .010, C, lambda v: np.arctan2(v[:, 0], v[:, 2] - e[2] - .02) * 15); cejas(p, "6f3f1c", 2.0, .55, .98, .10)
-    # corto a los costados, largo arriba y peinado hacia un lado
-    for az, el, L, w, sube in [(-52, 40, .060, .024, .18), (-34, 47, .085, .030, .42), (-14, 52, .100, .034, .52), (8, 53, .100, .034, .50), (28, 50, .080, .030, .40)]:
-        a, d = craneo(p, az, el, .008); f = uni((.72, -.34, sube * .62)); mecha(p, [a - d * .008, a + f * L * .35 + d * .014, a + f * L * .75 + d * .006, a + f * L - d * .010], w * 1.15, (R, D)[abs(az) % 4 // 2], C, .45, d)
-    for q, (az, el) in enumerate([(-60, 62), (-20, 72), (30, 70), (70, 58), (110, 66), (180, 76), (250, 66), (140, 50), (180, 52), (220, 50), (100, 42), (260, 42), (160, 32), (200, 32)]):
-        a, d = craneo(p, az, el, .006); f = np.array([.35, .85, -.05]); f = uni(f - d * f.dot(d)); L = .075; mecha(p, [a - d * .004, a + f * L * .35 + d * .010, a + f * L * .7 + d * .004, a + f * L - d * .010], .030, (R, D, R)[q % 3], (C, R)[q % 2], .36, d)
-    return terminar(p, "dueno", piel(p, "eeb58e", "b9604f", "d8694e", cuenca=.14)), p
+    cabeza_dueno(p); return terminar(p, "dueno", piel(p, "f0b991", "d08a72", "dc8c6c", cuenca=.08)), p
 
 
 def vuelta(p, z, tono, alto=.017):
@@ -146,7 +147,8 @@ def caja_blanda(p, c, medida, tono, frente, hueso, n=20, m=9):
 
 
 if __name__ == "__main__":
-    V.GESTOS = dict(V.GESTOS, quieto={"alegria": .38}, caminar={"alegria": .3}, trabajar={"alegria": .2})
+    V.BAJAR = 37.; suelto = {"antebrazo_D": (17, 0, 0), "antebrazo_I": (17, 0, 0)}; poses = {"quieto": lambda t: V.quieto(t) | suelto, "caminar": lambda t: V.caminar(t, codo=0)}; V.ACC = [(k, n, poses.get(k, f)) for k, n, f in V.ACC]
+    V.GESTOS = dict(V.GESTOS, carino={"alegria": .7}, quieto={"alegria": .24}, caminar={"alegria": .3}, trabajar={"alegria": .2})
     for fn in (duena, dueno):
         if len(sys.argv) > 1 and fn.__name__ not in sys.argv[1:]: continue
         limpiar(); o, p = fn(); V.animar(esqueleto(p, o), o, getattr(p, "piso", 0)); bpy.ops.wm.save_as_mainfile(filepath=f"/tmp/{fn.__name__}.blend"); V.exportar(os.path.join(V.SALIDA, fn.__name__ + ".glb")); print(fn.__name__, sum(len(q.vertices) - 2 for q in o.data.polygons), "triangulos")

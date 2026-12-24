@@ -20,7 +20,7 @@ def abrir(n): return gzip.open(os.path.join(BASE, n), "rt")
 
 
 class Persona:
-    def __init__(self, genero, edad, musculo=0., peso=0., alto=1.6, cabeza=1.12, rasgos=None, curva_dedos=(13, 13), ojos=.26, juntar=4.):
+    def __init__(self, genero, edad, musculo=0., peso=0., alto=1.6, cabeza=1.12, rasgos=None, curva_dedos=(13, 13), ojos=.26, juntar=4., origen="asian", piernas=1.):
         v, self.caras, self.grupo, g = [], [], [], ""
         with abrir("base.obj.gz") as f:
             for l in f:
@@ -29,10 +29,10 @@ class Persona:
                 if p[0] == "v": v.append([float(x) for x in p[1:4]])
                 elif p[0] == "g": g = p[1]
                 elif p[0] == "f": self.caras.append([int(x.split("/")[0]) - 1 for x in p[1:]]); self.grupo.append(g)
-        self.n = len(v); v = np.array(v)
+        self.n = len(v); v = np.array(v); self.gestos = "cara-" if origen == "asian" else "carac-"
         for a, k in (("young", 1 - edad), ("old", edad)):
             if k <= 0: continue
-            v += k * self.blanco(f"asian-{genero}-{a}")
+            v += k * self.blanco(f"{origen}-{genero}-{a}")
             for mn, mk in (("averagemuscle", 1 - abs(musculo)), ("maxmuscle" if musculo > 0 else "minmuscle", abs(musculo))):
                 for wn, wk in (("averageweight", 1 - abs(peso)), ("maxweight" if peso > 0 else "minweight", abs(peso))):
                     if mk * wk > 0: v += k * mk * wk * self.blanco(f"universal-{genero}-{a}-{mn}-{wn}")
@@ -40,6 +40,8 @@ class Persona:
             for lado in (("l-", "r-") if t.startswith("*") else ("",)): v += k * self.blanco(lado + t.lstrip("*").split("/")[-1])
         self.v = np.stack([v[:, 0], -v[:, 2], v[:, 1]], 1) * .1; self._pesos(); self._medir()
         self._dedos(curva_dedos); self._juntar(juntar); self._medir()
+        if piernas != 1:      # piernas mas largas: silueta de dibujo animado
+            c = self.j["joint-pelvis"][2]; k = np.clip(sum(self.peso(h + s) for h in ("muslo_", "pierna_", "pie_") for s in "DI"), 0, 1); self.v[:, 2] += (self.v[:, 2] - c) * (piernas - 1) * k * (self.v[:, 2] < c); self._medir()
         # ojos un poco mas grandes y abiertos
         for s in "DI":
             c, r = self.ojo[s]; d2 = ((self.v - c) ** 2 * np.array([1, .5, 1.25])).sum(1) / (r * 2.0) ** 2; k = ojos * np.exp(-d2 ** 1.5); self.v = c + (self.v - c) * (1 + np.stack([k, k * .55, k * 1.12], 1))
@@ -49,7 +51,19 @@ class Persona:
         self.escala = alto / np.ptp(self.v[:CUERPO, 2]); self.v *= self.escala; self.v[:, 2] -= self.v[:CUERPO, 2].min(); self._medir()
         self.cabeza = cabeza; self.partes = []; self.ancho_boca = 1.
         # donde se tocan los labios: el punto mas hundido del frente, cerca de la boca
-        a = BVHTree.FromPolygons([Vector(x) for x in self.v], [c for c, g in zip(self.caras, self.grupo) if g == "body"]); m = self.j["joint-mouth"]; zs = np.linspace(m[2] - .058, m[2] - .028, 91); ys = np.array([a.ray_cast(Vector((.0015, -.6, z)), Vector((0, 1, 0)))[0][1] for z in zs]); fondo = ys - np.convolve(np.pad(ys, 12, "edge"), np.ones(25) / 25, "valid"); self.boca_z = zs[np.argmax(fondo)]; self._piel = a
+        a = BVHTree.FromPolygons([Vector(x) for x in self.v], [c for c, g in zip(self.caras, self.grupo) if g == "body"]); m = self.j["joint-mouth"]; zs = np.linspace(m[2] - .058, m[2] - .028, 91) if origen == "asian" else self._altura_labios() + np.linspace(-.008, .008, 91); ys = np.array([a.ray_cast(Vector((.0015, -.6, z)), Vector((0, 1, 0)))[0][1] for z in zs]); fondo = ys - np.convolve(np.pad(ys, 12, "edge"), np.ones(25) / 25, "valid"); self.boca_z = zs[np.argmax(fondo)]; self._piel = a
+
+    def _altura_labios(self):
+        """Altura de la union de los labios, segun que vertices mueve cada labio."""
+        zs = []
+        for t in ("mouth-upperlip-height-incr", "mouth-lowerlip-height-incr"): d = np.linalg.norm(self.blanco(t)[:CUERPO], axis=1); zs.append((self.v[:CUERPO, 2] * d).sum() / d.sum())
+        return sum(zs) / 2
+
+    def alisar_ojeras(self, veces=14):
+        """Borra el pliegue de abajo del ojo: una cara joven no tiene bolsas."""
+        c = [q for q in self.caras if max(q) < CUERPO]; q = alisar(self.v[:CUERPO], c, veces); k = np.zeros(CUERPO)
+        for s in "DI": o, r = self.ojo[s]; d = (self.v[:CUERPO] - o) / r; k += suave(2.1, 1.3, np.abs(d[:, 0])) * suave(-1.02, -1.30, d[:, 2]) * suave(-3.1, -2.3, d[:, 2]) * (d[:, 1] < .9)
+        self.v[:CUERPO] += (q - self.v[:CUERPO]) * np.clip(k, 0, 1)[:, None]
 
     def oreja(self):
         """Centro de la oreja derecha: lo mas saliente a la altura de los ojos."""

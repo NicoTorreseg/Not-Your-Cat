@@ -13,7 +13,8 @@ CARAS = {      # expresion: {gesto de MakeHuman: cuanto}
     "parpadeo": {"eye-left-closure": 1., "eye-right-closure": 1.}}
 
 
-def ojos(p, iris, parpados="2a1d1a"):
+def ojos(p, iris, parpados="2a1d1a", abajo=True):
+    """abajo: si lleva pestanas tambien en el parpado de abajo."""
     for s in "DI":
         c, r = p.ojo[s]; c = c + np.array([0, .0004, 0]); r *= .985; x = 1 if s == "D" else -1
         # mira apenas hacia adentro, como quien enfoca algo cercano
@@ -25,7 +26,20 @@ def ojos(p, iris, parpados="2a1d1a"):
             for h in range(n): f.append([q * n + h, q * n + (h + 1) % n, (q + 1) * n + (h + 1) % n, (q + 1) * n + h])
         t = np.array(t); p.agregar(v, f, lambda q, t=t: t, fijo="cabeza", ao=.18)
         b = c + r * 1.01 * (ad * .955 + la * .19 * -1 + ar * .22); p.bola(b, r * .10, "ffffff", 7, 4, fijo="cabeza", ao=0)
-    v, f, _ = p.sacar([f"helper-{l}-eyelashes-{k}" for l in "lr" for k in "12"]); p.agregar(v, f, parpados, cara=True, ao=0)
+    v, f, _ = p.sacar([f"helper-{l}-eyelashes-{k}" for l in "lr" for k in "12"]); f = f if abajo else _de_arriba(v, f, p.ojo["D"][0][2]); p.agregar(v, f, parpados, cara=True, ao=0)
+
+
+
+def _de_arriba(v, f, z):
+    """De las cuatro tiras de pestanas, solo las que quedan por encima del ojo."""
+    padre = list(range(len(v)))
+    def raiz(i):
+        while padre[i] != i: i = padre[i]
+        return i
+    for c in f:
+        for i in c[1:]: padre[raiz(i)] = raiz(c[0])
+    grupo = np.array([raiz(i) for i in range(len(v))]); alto = {g: v[grupo == g, 2].mean() for g in set(grupo)}
+    return [c for c in f if alto[grupo[c[0]]] > z]
 
 
 def cejas(p, tono, grueso=1., arco=.35, largo=1., caida=0.):
@@ -37,13 +51,13 @@ def cejas(p, tono, grueso=1., arco=.35, largo=1., caida=0.):
         P = np.array(pts); P[:, 1] = np.minimum(P[:, 1], np.convolve(np.pad(P[:, 1], 2, "edge"), np.ones(5) / 5, "valid") + .001); p.tubo(P, [(b, a_) for a_, b in rad], tono, 8, arriba=(0, 0, 1), cara=True, ao=.3)
 
 
-def piel(p, tono, labios, rubor="c8604a", barba=None, edad=0.):
+def piel(p, tono, labios, rubor="c8604a", barba=None, edad=0., cuenca=.5):
     B, L, U = color(tono), color(labios), color(rubor); m = p.j["joint-mouth"]; ds = p.ojo["D"][0]; r = p.ojo["D"][1]; fr = p.v[:CUERPO][np.abs(p.v[:CUERPO, 0]) < .004]; fr = fr[(np.abs(fr[:, 2] - m[2]) < .004)]; boca_y = fr[:, 1].min(); mz = p.boca_z
     def pinta(v):
         c = np.tile(B, (len(v), 1)); mez = lambda c, d, k: c + (d - c) * np.clip(k, 0, 1)[:, None]; ax = np.abs(v[:, 0]); y, z = v[:, 1], v[:, 2]; cab = suave(p.j["joint-neck"][2], p.j["joint-neck"][2] + .03, z) * (ax < .14)
         g = lambda cx, cy, cz, a, b, e: np.exp(-(((ax - cx) / a) ** 2 + ((y - cy) / b) ** 2 + ((z - cz) / e) ** 2))
         c = mez(c, U, .42 * g(ds[0] * 1.35, ds[1] + .004, (ds[2] + mz) / 2 + .004, .022, .03, .017)); nz = ds[2] - (ds[2] - mz) * .56; c = mez(c, U, .34 * g(0, boca_y - .006, nz, .016, .022, .011)); c = mez(c, U, .4 * (ax > .066 * p.escala / .1 * .1 / p.escala) * 0)
-        c = mez(c, B * .62, .5 * g(ds[0], ds[1] - r * .6, ds[2] + r * .15, r * 1.35, r * 1.5, r * 1.0)); c = mez(c, B * .72, edad * .5 * g(ds[0], ds[1] - r * .8, ds[2] - r * 1.35, r * 1.0, r, r * .45))
+        c = mez(c, B * .62, cuenca * g(ds[0], ds[1] - r * .6, ds[2] + r * .15, r * 1.35, r * 1.5, r * 1.0)); c = mez(c, B * .72, edad * .5 * g(ds[0], ds[1] - r * .8, ds[2] - r * 1.35, r * 1.0, r, r * .45))
         ll = (ax / (.031 * p.ancho_boca)) ** 2 + ((z - mz) / .0088) ** 2; c = mez(c, L, .92 * (1 - suave(.55, 1.15, ll)) * (y < boca_y + .016))
         if barba: c = mez(c, color(barba), .38 * suave(.0, .035, (ds[2] - .035) - z) * suave(.06, .0, y - boca_y - .035) * cab * (ll > .8))
         dentro = p.adentro(v); c = mez(c, color("4a1815"), dentro); return c
@@ -82,7 +96,7 @@ def terminar(p, nombre, pinta, manos="ultimo", detalle=.5):
     return o
 
 
-def _gesto(p, e): return sum(k * np.stack([d[:, 0], -d[:, 2], d[:, 1]], 1) for k, d in ((k, p.blanco("cara-" + g)) for g, k in e.items())) * .1 * p.escala * p.cabeza
+def _gesto(p, e): return sum(k * np.stack([d[:, 0], -d[:, 2], d[:, 1]], 1) for k, d in ((k, p.blanco(p.gestos + g)) for g, k in e.items())) * .1 * p.escala * p.cabeza
 def _encoger(t, caras, veces=2):
     """Saca de la seleccion los bordes, que se pueden ver de costado."""
     for _ in range(veces):

@@ -33,6 +33,9 @@ modifica al retocar el blanco y negro general: tiene su propio dibujo,
 
 ## Por decidir
 
+- **Papel de la dueña y el dueño:** los modelos están listos (`juego/personajes/vecinos/duena.glb` y
+  `dueno.glb`), pero todavía no aparecen en la partida. Falta decidir si se elige uno, si están los
+  dos y qué pasa con la viajera.
 - Qué lugar ocupa Luna: pelaje inicial, pelaje secreto o el gato con el que empieza la historia.
 - Tono de la historia: misterio emotivo o más cómico.
 - El gato de corteza y mimbre de las referencias. Propuesta: que sea la **novena

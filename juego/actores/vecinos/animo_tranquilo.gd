@@ -7,6 +7,7 @@ const SEGUNDOS_TRABAJANDO := 5.0
 var _vecino: Vecino
 var _proximo := 0
 var _trabajando := 0.0
+var _hacia := Vector3.BACK
 
 
 func _init(vecino: Vecino) -> void:
@@ -21,9 +22,11 @@ func paso(_intencion: Intencion, delta: float) -> int:
 	if _trabajando > 0.0 or _vecino.rutina.is_empty():
 		_trabajando -= delta
 		_vecino.caminata.quedarse(delta)
+		_vecino.caminata.mirar(_hacia, delta)
 		return SEGUIR
-	var destino := _vecino.rutina[_proximo]
+	var destino := _vecino.rutina[_proximo].origin
 	if _vecino.caminata.avanzar(destino, _vecino.datos.velocidad, delta):
 		_trabajando = SEGUNDOS_TRABAJANDO
+		_hacia = _vecino.rutina[_proximo].basis.z
 		_proximo = (_proximo + 1) % _vecino.rutina.size()
 	return SEGUIR

@@ -17,7 +17,7 @@ func _ready() -> void:
 	malla.geometry_collision_mask = Tipos.Capa.MUNDO
 	malla.agent_radius = 0.3
 	malla.agent_height = 1.5
-	malla.agent_max_climb = 0.25
+	malla.agent_max_climb = 0.35
 	malla.agent_max_slope = 40.0
 	malla.cell_size = 0.1
 	malla.cell_height = 0.05

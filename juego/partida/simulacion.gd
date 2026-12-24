@@ -128,7 +128,7 @@ func _agregar_vecino(datos: DatosVecino) -> void:
 	add_child(nuevo)
 	_vecinos.append(nuevo)
 	if not nuevo.rutina.is_empty():
-		nuevo.global_position = nuevo.rutina[0]
+		nuevo.global_position = nuevo.rutina[0].origin
 
 
 func _al_pasar(hecho: Hecho) -> void:

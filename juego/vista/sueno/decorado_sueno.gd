@@ -34,7 +34,8 @@ func _camino() -> void:
 		var costado := sin(i * 0.8) * 0.5
 		var alto := 0.12 + _azar.randf() * 0.5
 		var lugar := Vector3(costado, -alto * 0.5, -1.4 + i * 0.95)
-		_caja(lugar, Vector3(1.5, alto, 0.75), PIEDRA, _azar.randf_range(-0.15, 0.15))
+		var piedra := _caja(lugar, Vector3(1.5, alto, 0.75), PIEDRA)
+		piedra.rotation.y = _azar.randf_range(-0.15, 0.15)
 	for i in 4:
 		_poste(Vector3(1.4 if i % 2 == 0 else -1.4, 0, 1.2 + i * 2.6))
 
@@ -70,7 +71,7 @@ func _paris() -> void:
 		for j in 2:
 			if _azar.randf() < 0.7:
 				var ventana := lugar + Vector3(-0.4 + j * 0.8, alto * 0.2, -0.92)
-				_caja(ventana, Vector3(0.3, 0.45, 0.05), LUZ, 0.0, true)
+				_caja(ventana, Vector3(0.3, 0.45, 0.05), LUZ, true)
 	# Una torre de hierro, a lo lejos.
 	for i in 11:
 		var ancho := 2.6 * pow(1.0 - i / 11.5, 1.7) + 0.08
@@ -98,10 +99,10 @@ func _luz(lugar: Vector3, radio: float) -> void:
 	add_child(brillo)
 
 
-func _caja(lugar: Vector3, medida: Vector3, color: Color, giro := 0.0, brilla := false) -> void:
+func _caja(lugar: Vector3, medida: Vector3, color: Color, brilla := false) -> MeshInstance3D:
 	var caja := BoxMesh.new()
 	caja.size = medida
-	_pieza(caja, lugar, color, brilla).rotation.y = giro
+	return _pieza(caja, lugar, color, brilla)
 
 
 func _disco(lugar: Vector3, radio: float, color: Color) -> void:

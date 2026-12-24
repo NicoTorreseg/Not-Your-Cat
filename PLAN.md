@@ -20,6 +20,17 @@ y dejó de aparecer en sus sueños.
 | Online | Después del MVP, pero el código se ordena desde ahora para eso |
 | Unity | Puerta abierta. Se decide al terminar el MVP, no antes |
 
+## Luna
+
+El pelaje `luna` es un homenaje a Luna, el gato de Nicolás, y copia sus manchas reales. No se
+modifica al retocar el blanco y negro general: tiene su propio dibujo,
+`gato_mascaras_luna.png`.
+
+- Mancha del hocico completa del lado derecho y más o menos la mitad del izquierdo.
+- Nariz y mentón negros.
+- Patas traseras: blanco solo en la punta de los dedos.
+- Panza blanca que sube un poco por el costado.
+
 ## Por decidir
 
 - Tono de la historia: misterio emotivo o más cómico.
@@ -82,7 +93,7 @@ Son puntos de partida; se ajustan midiendo en el celular.
 | Cosa | Límite |
 |---|---|
 | Triángulos en pantalla | 150.000 |
-| Gato protagonista | 20.000 (hoy 19.658, sin contar versiones lejanas; a confirmar en celular) |
+| Gato protagonista | 20.000 (hoy 19.920, sin contar versiones lejanas; a confirmar en celular) |
 | Vecino | 8.000 |
 | Personajes animados a la vista | 10 |
 | Luces en tiempo real con sombra | 1, el sol. El resto va precalculado |
@@ -93,7 +104,7 @@ Son puntos de partida; se ajustan midiendo en el celular.
 - Versiones simplificadas para verlo de lejos.
 - Animaciones: sentarse, dormir, trepar, caer, llevar algo en la boca, maullar.
 - Pelo con volumen en los bordes, solo para calidad alta.
-- Gestos de la cara: parpadear, entrecerrar los ojos, abrir la boca para maullar.
+- Gestos de la cara: abrir la boca para maullar. Ya pestañea, guiña y saca la lengua.
 - La malla sale simplificada de forma automática. Alcanza para el MVP; para la versión
   final conviene rehacer su topología a mano o partir de un modelo comprado.
 

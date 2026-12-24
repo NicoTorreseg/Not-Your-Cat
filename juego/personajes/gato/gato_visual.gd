@@ -10,6 +10,7 @@ const MASCARAS := preload("res://personajes/gato/gato_mascaras.png")
 const DETALLE := preload("res://personajes/gato/gato_detalle.png")
 const OJO := preload("res://personajes/gato/gato_ojo.png")
 const RUTA_DATOS := "res://datos/gatos.json"
+const CARPETA := "res://personajes/gato/"
 const EN_BUCLE: Array[String] = ["quieto", "caminar", "correr"]
 
 var animador: AnimationPlayer
@@ -25,6 +26,8 @@ func _ready() -> void:
 	var modelo := MODELO.instantiate()
 	add_child(modelo)
 	animador = modelo.find_child("AnimationPlayer", true, false)
+	# Lo que una animacion no mueve vuelve a su lugar: si se corta el gesto, la lengua se guarda.
+	animador.deterministic = true
 	for nombre in EN_BUCLE:
 		animador.get_animation(nombre).loop_mode = Animation.LOOP_LINEAR
 	animador.animation_finished.connect(func(_n: StringName) -> void: animar("quieto"))
@@ -46,6 +49,9 @@ func vestir(datos: Dictionary) -> void:
 		_pelaje.set_shader_parameter(clave, Color(datos[clave]))
 	for clave: String in ["fuerza_rayas", "fuerza_blanco", "umbral_a", "umbral_b"]:
 		_pelaje.set_shader_parameter(clave, datos[clave])
+	_pelaje.set_shader_parameter("nariz", Color(datos.get("nariz", datos["piel"])))
+	# Un gato puede traer su propio dibujo de manchas, como Luna.
+	_pelaje.set_shader_parameter("mascaras", load(CARPETA + datos["mascaras"]) if datos.has("mascaras") else MASCARAS)
 	_ojos.set_shader_parameter("iris", Color(datos["ojos"]))
 
 

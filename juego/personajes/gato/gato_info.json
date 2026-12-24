@@ -1,12 +1,13 @@
 {
-  "triangulos": 19658,
-  "huesos": 30,
+  "triangulos": 19920,
+  "huesos": 33,
   "animaciones": {
     "quieto": 3.0,
     "caminar": 0.7,
     "correr": 0.433,
     "saltar": 0.8,
-    "zarpazo": 0.7
+    "zarpazo": 0.7,
+    "lengua": 2.6
   },
   "velocidad_cm_s": {
     "caminar": 25.8,

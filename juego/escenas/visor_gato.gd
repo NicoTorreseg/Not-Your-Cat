@@ -60,7 +60,7 @@ func _botones() -> void:
 	acciones.position = Vector2(24, 640)
 	acciones.size.x = 1200
 	capa.add_child(acciones)
-	for nombre: String in ["quieto", "caminar", "correr", "saltar", "zarpazo"]:
+	for nombre: String in ["quieto", "caminar", "correr", "saltar", "zarpazo", "lengua"]:
 		acciones.add_child(_boton(nombre.capitalize(), gato.animar.bind(nombre)))
 
 

@@ -39,3 +39,9 @@ if "anim" in que:
     for a, fs in (("caminar", (0, 5, 10, 16)), ("correr", (0, 3, 6, 10)), ("saltar", (4, 8, 14, 19)), ("zarpazo", (6, 10, 13, 17))):
         for f in fs: pose(a, f); r.append(foto("a", (-1.5, -.25, .30), (0, .03, .17), 62, (400, 300), 10))
     hoja(r, 4, "gato_animaciones.jpg")
+
+if "luna" in que:
+    pose("quieto", 0); color("luna"); P0 = (0, -.13, .27)
+    r = [foto("l1", (0, -1.3, .30), P0, 150, (640, 600), 40), foto("l2", (-.80, -1.1, .34), (0, .02, .17), 62, (640, 600), 36), foto("l3", (1.0, .55, .32), (0, .04, .16), 66, (640, 600), 36)]
+    pose("lengua", 24); r.append(foto("l5", (0, -1.3, .30), P0, 125, (640, 600), 40)); pose("lengua", 42); r.append(foto("l6", (0, -1.3, .30), P0, 125, (640, 600), 40)); pose("quieto", 58); r.append(foto("l7", (0, -1.3, .30), P0, 125, (640, 600), 40))
+    hoja(r, 3, "luna.jpg")

@@ -13,6 +13,22 @@
     "mancha_b": "#2a272d",
     "umbral_b": 2.0
   },
+  "luna": {
+    "nombre": "Luna",
+    "base": "#282426",
+    "rayas": "#282426",
+    "blanco": "#f6f1ea",
+    "piel": "#7d5a55",
+    "ojos": "#c9c765",
+    "fuerza_rayas": 0.0,
+    "fuerza_blanco": 1.0,
+    "mancha_a": "#282426",
+    "umbral_a": 2.0,
+    "mancha_b": "#282426",
+    "umbral_b": 2.0,
+    "nariz": "#231d1f",
+    "mascaras": "gato_mascaras_luna.png"
+  },
   "naranja": {
     "nombre": "Naranja atigrado",
     "base": "#c9803f",

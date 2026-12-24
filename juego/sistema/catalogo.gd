@@ -9,6 +9,7 @@ var pelajes: Dictionary[String, Pelaje] = {}
 var vecinos: Dictionary[String, DatosVecino] = {}
 var travesuras: Dictionary[String, DatosTravesura] = {}
 var accesorios: Dictionary[String, DatosAccesorio] = {}
+var suenos: Array[DatosSueno] = []
 var vidas: Dictionary[String, DatosVida] = {}
 var calidades: Dictionary[String, DatosCalidad] = {}
 var errores := PackedStringArray()
@@ -22,6 +23,7 @@ func _init() -> void:
 	_leer("vecinos.json", _agregar_vecino)
 	_leer("travesuras.json", _agregar_travesura)
 	_leer("accesorios.json", _agregar_accesorio)
+	_leer("suenos.json", _agregar_sueno)
 	_leer("vidas.json", _agregar_vida)
 	for error in errores:
 		push_error(error)
@@ -53,6 +55,20 @@ func _agregar_accesorio(nombre: String, lector: LectorDatos) -> void:
 
 func _agregar_travesura(nombre: String, lector: LectorDatos) -> void:
 	travesuras[nombre] = DatosTravesura.desde(nombre, lector)
+
+
+func _agregar_sueno(_nombre: String, lector: LectorDatos) -> void:
+	var sueno := DatosSueno.desde(lector)
+	suenos.append(sueno)
+	if not pelajes.has(sueno.pelaje):
+		lector.errores.append("datos/suenos.json: no existe el pelaje '%s'" % sueno.pelaje)
+
+
+func vecinos_de(vida: DatosVida) -> Array[DatosVecino]:
+	var lista: Array[DatosVecino] = []
+	for clave in vida.vecinos:
+		lista.append(vecinos[clave])
+	return lista
 
 
 func travesuras_de(vida: DatosVida) -> Array[DatosTravesura]:

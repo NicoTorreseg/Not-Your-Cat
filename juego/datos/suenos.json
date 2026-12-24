@@ -1,0 +1,18 @@
+{
+  "camino": {
+    "titulo": "La viajera", "fama": 10, "escenario": "camino", "pelaje": "blanco_y_negro",
+    "lineas": ["Siempre soñás con la misma mujer.", "Camina con un farol y conoce a todos los gatos por su nombre.", "A vos te llamaba de una forma que ya no podés recordar."]
+  },
+  "bote": {
+    "titulo": "Nueve platos", "fama": 45, "escenario": "bote", "pelaje": "blanco_y_negro",
+    "lineas": ["Dejaba un plato lleno en cada puerto del mundo.", "Nueve puertos. Nueve platos. Nueve gatos.", "Nunca se le ocurrió que fueran el mismo."]
+  },
+  "farol": {
+    "titulo": "El farol", "fama": 85, "escenario": "farol", "pelaje": "blanco_y_negro",
+    "lineas": ["Esta noche no vino.", "Dejó el farol encendido y una huella que no es tuya.", "Muy lejos, alguien acaba de despertarse con hambre."]
+  },
+  "paris": {
+    "titulo": "Otro techo, otra lluvia", "fama": 120, "escenario": "paris", "pelaje": "gris",
+    "lineas": ["Este cuerpo es gris y huele a manteca.", "Las tejas están frías. Abajo, una cocina.", "Y en la ventana de enfrente, un farol.", "Continuará en París."]
+  }
+}

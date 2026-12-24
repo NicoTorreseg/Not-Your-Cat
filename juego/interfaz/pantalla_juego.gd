@@ -4,15 +4,19 @@ extends Control
 
 signal arrastre_camara(cuanto: Vector2)
 signal pidio_album
+signal pidio_vestidor
+signal termino_sueno
 
 var menu := MenuPrueba.new()
 var album := Album.new()
+var vestidor := Vestidor.new()
 var _controles := ControlesTactiles.new()
 var _avisos := Avisos.new()
 var _medidas := Estilo.texto_sobre_juego(17)
 var _fama := Estilo.texto_sobre_juego(24)
 var _situacion := Estilo.texto_sobre_juego(26)
 var _telon := ColorRect.new()
+var _izquierda := VBoxContainer.new()
 
 
 func _init() -> void:
@@ -20,22 +24,23 @@ func _init() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
 	_controles.arrastre_camara.connect(arrastre_camara.emit)
 	add_child(_controles)
-	var arriba := VBoxContainer.new()
-	arriba.position = Vector2(36, 18)
-	arriba.mouse_filter = MOUSE_FILTER_IGNORE
-	arriba.add_child(_fama)
-	arriba.add_child(Estilo.boton("Álbum", pidio_album.emit, 120))
-	arriba.add_child(_medidas)
-	add_child(arriba)
+	_izquierda.position = Vector2(36, 18)
+	_izquierda.mouse_filter = MOUSE_FILTER_IGNORE
+	_izquierda.add_child(_fama)
+	_izquierda.add_child(_accesos())
+	_izquierda.add_child(_medidas)
+	add_child(_izquierda)
 	add_child(menu)
 	add_child(_situacion)
 	_telon.mouse_filter = MOUSE_FILTER_IGNORE
 	fundir(0.0)
 	add_child(_telon)
-	add_child(album)
-	album.cerrado.connect(album.hide)
-	album.hide()
 	add_child(_avisos)
+	album.cerrado.connect(album.hide)
+	vestidor.cerrado.connect(vestidor.hide)
+	for panel: Control in [album, vestidor]:
+		add_child(panel)
+		panel.hide()
 
 
 func _ready() -> void:
@@ -73,6 +78,25 @@ func fundir(cuanto: float) -> void:
 	_telon.visible = cuanto > 0.0
 
 
-func mostrar_controles(si: bool) -> void:
-	_controles.visible = si
-	menu.visible = si
+## Tapa todo con el texto de un sueno hasta que se termina de leer.
+func contar_sueno(titulo: String, lineas: PackedStringArray) -> void:
+	_mostrar_juego(false)
+	var relato := TextoSueno.new(titulo, lineas)
+	add_child(relato)
+	await relato.termino
+	relato.queue_free()
+	_mostrar_juego(true)
+	termino_sueno.emit()
+
+
+func _accesos() -> Control:
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 10)
+	fila.add_child(Estilo.boton("Álbum", pidio_album.emit, 120))
+	fila.add_child(Estilo.boton("Vestidor", pidio_vestidor.emit, 130))
+	return fila
+
+
+func _mostrar_juego(si: bool) -> void:
+	for pieza: Control in [_controles, menu, _izquierda, _situacion]:
+		pieza.visible = si

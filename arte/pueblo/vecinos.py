@@ -66,6 +66,16 @@ def monje(f):
         t = math.pi * (i / 14); f.bola((.115 * math.cos(t), -.135 - .055 * math.sin(t), 1.03 - .15 * math.sin(t)), .017, "5b2f22", "torso", 7, 5)
 
 
+def viajera(f):
+    """La mujer de los suenos: capa, sombrero ancho y un farol. La cara queda en sombra."""
+    cuerpo(f, dict(panza=1.0, tunica=True, falda="3c4a6b", ropa="46567c", faja="c98a4b", solapa="e9dfcb", manga=1.3, pantalon="2f3a55", zapato="5a4334", bota=True, ceja="5b4636"))
+    C, T, a = {"cabeza": 1.}, {"torso": 1.}, {"antebrazo_D": 1.}; Z = (0, 0, 1)
+    f.bola((0, .035, 1.31), (.225, .205, .225), "6b4a38", "cabeza", 20, 10, (-.9, 1)); f.tubo([((0, .13, 1.2), .07, .06, C), ((0, .17, 1.0), .06, .05, T), ((0, .175, .78), .03, .03, T)], "6b4a38", 10)
+    f.tubo([((0, 0, 1.40), .40, .40, C, Z), ((0, 0, 1.425), .24, .24, C, Z), ((0, 0, 1.52), .16, .16, C, Z), ((0, 0, 1.60), .05, .05, C, Z)], "c9a66b", 24); f.tubo([((0, 0, 1.43), .235, .235, C, Z), ((0, 0, 1.465), .205, .205, C, Z)], "8f3f3a", 24)
+    f.tubo([((0, .02, 1.07), .13, .12, T, Z), ((0, .035, .95), .225, .18, T, Z), ((0, .05, .72), .25, .21, {"torso": .5, "raiz": .5}, Z)], "2f3b5c", 18, False)
+    f.tubo([((.28, -.03, .56), .010, .010, a), ((.28, -.05, .48), .010, .010, a)], "3a3030", 6); f.tubo([((.28, -.05, .48), .055, .055, a, Z), ((.28, -.05, .455), .062, .062, a, Z)], "3a3030", 12); f.tubo([((.28, -.05, .455), .05, .05, a, Z), ((.28, -.05, .35), .05, .05, a, Z)], "ffd98a", 12); f.tubo([((.28, -.05, .35), .062, .062, a, Z), ((.28, -.05, .33), .055, .055, a, Z)], "3a3030", 12)
+
+
 G = math.radians; S = lambda t, k=1, d=0: math.sin(math.tau * (t * k + d))
 def quieto(t): return {"torso": (1.5*S(t), 0, 0), "cabeza": (0, 0, 9*S(t)), "brazo_D": (2*S(t), 0, 0), "brazo_I": (2*S(t), 0, 0)}
 PASO = 1.0      # las tunicas dan pasos cortos: si no, las piernas las atraviesan
@@ -112,6 +122,6 @@ def animar(e):
 
 
 if __name__ == "__main__":
-    for nombre, fn in (("pescador", pescador), ("posadera", posadera), ("monje", monje)):
+    for nombre, fn in (("pescador", pescador), ("posadera", posadera), ("monje", monje), ("viajera", viajera)):
         limpiar(); f = Figura(); PASO = 1.0 if nombre == "pescador" else .36; fn(f); o = f.objeto(nombre, 60); animar(esqueleto(o)); exportar(os.path.join(SALIDA, nombre + ".glb"), True)
         print(nombre, sum(len(p.vertices) - 2 for p in o.data.polygons), "triangulos"); bpy.ops.wm.save_as_mainfile(filepath=f"/tmp/{nombre}.blend")

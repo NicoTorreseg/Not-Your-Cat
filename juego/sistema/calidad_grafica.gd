@@ -61,5 +61,16 @@ func actual() -> DatosCalidad:
 	return Catalogo.calidades[NOMBRES[nivel]]
 
 
+## Renglon para mirar en pantalla mientras se prueba.
+func resumen() -> String:
+	var version: String = ProjectSettings.get_setting("application/config/version")
+	var valores := [version, cuadros.promedio(), cuadros.peor(), nombre()]
+	return "v%s  ·  %.0f fps (peor %.0f)  ·  %s" % valores
+
+
+func medidas() -> Dictionary:
+	return {"calidad": nombre(), "fps_promedio": cuadros.promedio(), "fps_peor": cuadros.peor()}
+
+
 func nombre() -> String:
 	return NOMBRES[nivel] + (" (auto)" if automatica else "")

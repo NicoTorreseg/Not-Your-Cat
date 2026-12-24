@@ -36,6 +36,11 @@ func rumbo() -> float:
 	return rotation.y
 
 
+## Vuelve a ser la que se ve, despues de un sueno.
+func activar() -> void:
+	_camara.current = true
+
+
 func girar(arrastre: Vector2) -> void:
 	_sin_tocar = 0.0
 	rotation.y = wrapf(rotation.y - arrastre.x * SENSIBILIDAD, -PI, PI)

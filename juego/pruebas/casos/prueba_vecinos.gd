@@ -113,7 +113,7 @@ func _paso() -> void:
 	await get_tree().physics_frame
 	var cuadro := _simulacion.paso(get_physics_process_delta_time())
 	_hechos.append_array(cuadro.hechos)
-	var animo := cuadro.actor(Simulacion.PRIMER_VECINO).estado
+	var animo := cuadro.actor(Cuadro.PRIMER_VECINO).estado
 	if _animos.is_empty() or _animos[-1] != animo:
 		_animos.append(animo)
 

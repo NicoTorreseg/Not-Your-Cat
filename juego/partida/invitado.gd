@@ -44,6 +44,7 @@ func paso(delta: float) -> Cuadro:
 	_transporte.actualizar()
 	_paso_propio += 1
 	gato.paso(delta)
+	zona.acercar_reflejos()
 	_mandar_controles()
 	_prediccion.anotar(_paso_propio, gato.global_position)
 	var recibido := _cola.avanzar(delta)

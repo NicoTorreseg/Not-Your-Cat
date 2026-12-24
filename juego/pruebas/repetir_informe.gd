@@ -14,7 +14,7 @@ func _ready() -> void:
 			print(clave, ": ", datos[clave])
 	var repetidor := Repetidor.new()
 	add_child(repetidor)
-	await repetidor.repetir(datos["zona"], datos["grabacion"])
+	await repetidor.repetir(datos.get("vida", "japon"), datos["grabacion"])
 	print("pasos repetidos: ", repetidor.pasos)
 	print("separacion maxima: %.3f m" % repetidor.separacion_maxima)
 	print("se separa en el paso: ", repetidor.paso_de_separacion)

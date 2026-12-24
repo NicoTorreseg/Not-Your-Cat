@@ -13,6 +13,12 @@ const BOTONES: Dictionary[StringName, Tipos.Boton] = {
 
 ## Lo actualiza la partida antes de cada paso.
 var rumbo_camara := 0.0
+var _a_la_guarida := false
+
+
+## Para salir de donde se trabo. Va como un control mas, asi queda grabado y viaja por la red.
+func pedir_guarida() -> void:
+	_a_la_guarida = true
 
 
 func leer() -> Intencion:
@@ -25,4 +31,7 @@ func leer() -> Intencion:
 			botones |= BOTONES[nombre]
 	if Input.is_action_pressed(&"saltar"):
 		botones |= Tipos.Boton.SALTO_SOSTENIDO
+	if _a_la_guarida:
+		botones |= Tipos.Boton.GUARIDA
+		_a_la_guarida = false
 	return Intencion.crear(CalculoMovimiento.segun_camara(palanca, rumbo_camara), botones)

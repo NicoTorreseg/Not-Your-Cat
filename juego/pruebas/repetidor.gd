@@ -10,15 +10,18 @@ var separacion_maxima := 0.0
 var paso_de_separacion := 0
 
 
-func repetir(zona: String, grabacion: Dictionary) -> void:
+func repetir(vida: String, grabacion: Dictionary) -> void:
 	var fotos := Grabacion.leer_fotos(grabacion)
 	var guion := FuenteGuion.new().agregar(Grabacion.leer_controles(grabacion))
 	var simulacion := Simulacion.new()
 	add_child(simulacion)
-	simulacion.cargar_zona(zona)
+	simulacion.cargar_vida(Catalogo.vidas[vida])
 	var gato := simulacion.agregar_gato(guion)
 	var inicio: FotoActor = fotos.pop_front()
 	gato.restaurar(inicio)
+	var mundo := Grabacion.leer_mundo(grabacion)
+	if mundo != null:
+		simulacion.restaurar_mundo(mundo, gato)
 	simulacion.paso_actual = inicio.paso
 	while not guion.termino():
 		await get_tree().physics_frame

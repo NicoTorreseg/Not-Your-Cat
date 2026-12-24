@@ -238,8 +238,9 @@ Las reglas 1 a 4, 9 y las dependencias las controla `herramientas/revisar_arquit
 
 La repetición no siempre da idéntica: el procesador del celular redondea distinto y los objetos
 sueltos amplifican la diferencia. Por eso el informe guarda también una foto cada medio segundo,
-que sirve para encontrar el error aunque la repetición se desvíe. El informe graba solo al
-gato propio: si lo que falló depende de un vecino o de un objeto, la repetición ayuda menos.
+que sirve para encontrar el error aunque la repetición se desvíe. El informe guarda también
+dónde estaban los vecinos y los objetos al empezar. No guarda su paciencia ni el camino que llevaban,
+así que una persecución se repite muy parecida, no idéntica.
 
 Queda en manos de Nicolás: decidir si es divertido y lindo, medir en los celulares, y la
 configuración de GitHub y Google Play.

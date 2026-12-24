@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpwlqn5tsvdfx"
-path="res://.godot/imported/gato_ojo_naranja.jpg-b3271177a5b60a1355bf33cff6dcd5c8.ctex"
+uid="uid://b84wu8g2dq5s4"
+path="res://.godot/imported/gato_ojo_blanco_y_negro.jpg-870850e4e15dcc536a1dec07194f9f12.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "d131412e5d1df7f01a089d79b1492afe"
+"md5": "571a015c3ecb970827976ea0cd8b4e78"
 }
 
 [deps]
 
-source_file="res://personajes/gato/gato_ojo_naranja.jpg"
-dest_files=["res://.godot/imported/gato_ojo_naranja.jpg-b3271177a5b60a1355bf33cff6dcd5c8.ctex"]
+source_file="res://personajes/gato/gato_ojo_blanco_y_negro.jpg"
+dest_files=["res://.godot/imported/gato_ojo_blanco_y_negro.jpg-870850e4e15dcc536a1dec07194f9f12.ctex"]
 
 [params]
 

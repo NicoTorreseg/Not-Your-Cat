@@ -79,58 +79,50 @@ def suave(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 
 
 def pinta(p, n):
     x, y, z = p[:, 0], p[:, 1], p[:, 2]; ax = np.abs(x)
+    c = M.a_cab(np.stack([ax, y, z], -1)).astype(np.float32); cy, cz, cx = c[:, 1], c[:, 2], c[:, 0]     # punto en medidas de la cabeza
     cab = suave(10.5, 14.5, y + (z - 24) * .5) * (z > 20)
-    cola = suave(-13.5, -15, y) * suave(4.5, 7, z) * (ax < 2.4)
-    pata = suave(14.5, 11.5, z) * (1 - cola)
-    torso = np.clip(1 - cab - cola - pata, 0, 1)
-    # --- pelo: hebras alargadas en el sentido en que crece
-    def hebra(c): return ruido(c) * .6 + ruido(c * 2.1 + 7) * .4
-    h_t = hebra(np.stack([x * 7, y * .9, (z + .25 * y) * 7], -1)); h_p = hebra(np.stack([x * 7, y * 7, z * .9], -1))
-    nz = p - M.v(0, 21.3, 27.7); r = np.linalg.norm(nz, axis=1) + 1e-3
-    h_c = hebra(np.stack([nz[:, 0] / r * 34, nz[:, 2] / r * 34, r * 1.1], -1))
-    pelo = h_t * torso + h_p * (pata + cola) + h_c * cab
-    pelo = np.clip((pelo - .5) * 1.7 + .5, 0, 1)
+    cola = suave(-15, -17, y) * suave(4.5, 6.5, z + .8 * (y < -20)) * (ax < 2.4) * (z > 4.8)
+    pata = suave(13, 10.5, z) * (1 - cola); torso = np.clip(1 - cab - cola - pata, 0, 1)
+    # --- pelo: hebras suaves en el sentido en que crece (dibujo animado, no foto)
+    def hebra(q): return ruido(q) * .7 + ruido(q * 2.1 + 7) * .3
+    h_t = hebra(np.stack([x * 4.5, y * .6, (z + .25 * y) * 4.5], -1)); h_p = hebra(np.stack([x * 4.5, y * 4.5, z * .6], -1))
+    nz = p - M.de_cab((0, 18.6, 25.2)); r = np.linalg.norm(nz, axis=1) + 1e-3
+    h_c = hebra(np.stack([nz[:, 0] / r * 22, nz[:, 2] / r * 22, r * .7], -1))
+    pelo = np.clip((h_t * torso + h_p * (pata + cola) + h_c * cab - .5) * .9 + .5, 0, 1)
     ondas = ruido(p * .45, 3) - .5
-    # --- rayas de atigrado
+    # --- rayas de atigrado (solo las usan los gatos atigrados)
     lomo = np.sin(y * 1.45 + ondas * 5 + ax * .25 + (z - 19) * .10)
     r_t = suave(.05, .75, lomo) * suave(13.5, 18, z) * (.55 + .45 * suave(17, 23, z))
-    r_t = np.maximum(r_t, suave(1.15, .5, ax) * suave(21, 23.5, z) * (y < 12))
-    r_p = suave(.25, .85, np.sin(z * 1.55 + ondas * 4)) * suave(1.8, 4, z)
-    largo = -y + (22 - z) * .6
-    r_c = np.maximum(suave(0, .6, np.sin(largo * 1.25 + ondas * 2)), suave(-29, -31, y))
-    frente = suave(.15, .8, np.cos(x * 2.75 + ondas * 1.2)) * suave(29.6, 30.8, z) * (n[:, 1] > -.6)
-    mejilla = suave(.35, .85, np.sin((z - 27.5) * 2.1 + ax * .9 + ondas * 2)) * suave(2.7, 3.7, ax) * suave(31, 29.5, z)
-    r_h = np.maximum(frente, mejilla)
-    rayas = np.clip(r_t * torso + r_p * pata + r_c * cola + r_h * cab, 0, 1)
-    rayas = np.clip(rayas + (pelo - .5) * .5 * (rayas > .04), 0, 1)
-    # --- zonas blancas: hocico, pecho, panza y medias
-    j = (pelo - .5) * 1.2 + ondas * 2.2
-    hocico = suave(1.0, .2, M.elip(p, (0, 20.0, 26.0), (2.3, 2.6, 1.9)) + j * .25)
-    pecho = suave(3.6, 2.6, ax + j * .6) * suave(8.6, 10.2, y + j * .4) * suave(13, 15, z) * suave(27, 25, z + j * .3)
-    panza = suave(-.45, -.8, n[:, 2] + j * .12) * (z > 11) * (z < 26) * (1 - cola)
-    media = suave(4.6, 3.4, z + j * .5) * (1 - cola)
-    blanco = np.clip(np.max([hocico, pecho, panza, media], 0), 0, 1)
+    r_t = np.maximum(r_t, suave(1.15, .5, ax) * suave(21, 23.5, z) * (y < 10))
+    r_p = suave(.25, .85, np.sin(z * 1.55 + ondas * 4)) * suave(1.8, 4, z); largo = -y + (22 - z) * .6
+    r_c = np.maximum(suave(0, .6, np.sin(largo * 1.25 + ondas * 2)), suave(-27, -29, y))
+    frente = suave(.15, .8, np.cos(cx * 2.75 + ondas * 1.2)) * suave(28.6, 29.8, cz) * (n[:, 1] > -.6)
+    mejilla = suave(.35, .85, np.sin((cz - 26.5) * 2.1 + cx * .9 + ondas * 2)) * suave(3.4, 4.1, cx) * suave(28.8, 27.5, cz)
+    rayas = np.clip(r_t * torso + r_p * pata + r_c * cola + np.maximum(frente, mejilla) * cab, 0, 1)
+    # --- blanco, copiado del gato de la lamina: bigote, pecho que baja en punta, linea de panza y medias
+    j = (pelo - .5) * .55 + ondas * .5
+    bigote = suave(.16, -.06, M.elip(c, (.66, 17.75, 24.42), (.86, 1.25, .56)) + j * .12)
+    ancho = np.interp(z, [10.8, 12.5, 14.5, 17, 19.5, 22, 23.4], [.5, 1.0, 1.7, 2.7, 3.2, 3.1, 2.6])
+    pecho = suave(.25, -.25, ax - ancho + j) * suave(6.8, 8.4, y + j) * suave(10.4, 11.6, z) * suave(24.0, 23.3, cz + j * .5) * (n[:, 1] > -.35)
+    panza = suave(-.35, -.7, n[:, 2] + j * .3) * suave(2.6, 1.9, ax + j) * (z > 10) * (z < 15) * (y < 6) * suave(-12, -10.5, y)
+    media = np.where(y > -3, suave(3.1, 2.6, z + j), suave(5.9, 5.3, z + .25 * (y + 12) + j)) * (1 - cola)
+    blanco = np.clip(np.max([bigote, pecho, panza, media], 0), 0, 1)
     # --- manchas (gata tricolor): ruido repartido parejo de 0 a 1
-    m = ruido(p * .105 + 11.3, 3) + ruido(p * .27 + 3, 3) * .3 + (pelo - .5) * .05
-    manchas = np.argsort(np.argsort(m)) / len(m)
-    # --- piel: nariz, oreja por dentro, almohadillas; linea oscura de ojos y boca
-    nariz = suave(.22, .02, M.elip(p, (0, 21.4, 27.8), (.75, .55, .5)))
-    og = np.stack([ax, y, z], -1) - M.v(2.75, 15.5, 30.6)
-    oreja = suave(.35, .75, n @ M.normal(M.v(0, .86, .1)) + np.abs(n[:, 0]) * .1) * suave(31.4, 32.8, z) * suave(.80, .45, np.abs(ax - 3.35 - (z - 33) * .25) / (2.1 * np.clip(1 - (z - 30.6) / 4.8, .02, 1) ** .72))
-    almoh = suave(-.8, -.95, n[:, 2]) * (z < .8)
-    piel = np.clip(np.max([nariz, oreja * .85, almoh], 0), 0, 1)
-    ojo = np.linalg.norm(np.stack([ax, y, z], -1) - M.v(*M.OJO), axis=1)
-    linea = suave(1.56, 1.40, ojo)
-    boca = suave(.13, .04, np.abs(z - 26.35 + .16 * ax + .0)) * (y > 18.9) * (ax < 1.9) * (z < 27)
-    filtro = suave(.1, .03, ax) * (y > 20.6) * (z > 26.2) * (z < 27.4)
+    m = ruido(p * .105 + 11.3, 3) + ruido(p * .27 + 3, 3) * .3 + (pelo - .5) * .05; manchas = np.argsort(np.argsort(m)) / len(m)
+    # --- piel: nariz, interior de la oreja, almohadillas
+    nariz = suave(.07, -.03, np.minimum(M.elip(c, (0, 18.62, 25.24), (.56, .50, .27)), M.elip(c, (0, 18.6, 24.98), (.27, .45, .22))))
+    t, a, nn, medio, _ = M.oreja_plano(c)
+    oreja = suave(.86, .66, np.abs(a) / np.maximum(medio, .05)) * suave(.10, .30, t) * suave(.97, .86, t) * (nn > 0) * (nn < .8) * (cz > 29)
+    almoh = suave(-.8, -.95, n[:, 2]) * (z < .6)
+    piel = np.clip(np.max([nariz, oreja * .9, almoh], 0), 0, 1)
+    _, _, e, abre = M.ojo_plano(c); linea = suave(.17, .06, abre) * (e > .3) * (cy > 14.5)
+    boca = suave(.075, .02, M.curva_boca(c)) * (cy > 16.3)
     # --- sombra propia, medida contra la forma original
     ao = np.zeros(len(p), np.float32)
     for hh, w in ((.7, .3), (1.8, .35), (4, .35)):
         for i in range(0, len(p), 200000):
-            sl = slice(i, i + 200000)
-            ao[sl] += w * np.clip(M.cuerpo((p[sl] + n[sl] * hh).astype(np.float32)) / hh, 0, 1)
-    ao = .45 + .55 * ao
-    ao *= 1 - .85 * np.clip(np.max([linea, boca, filtro], 0), 0, 1)
+            sl = slice(i, i + 200000); ao[sl] += w * np.clip(M.cuerpo((p[sl] + n[sl] * hh).astype(np.float32)) / hh, 0, 1)
+    ao = .58 + .42 * ao; ao *= 1 - .85 * np.clip(np.maximum(linea, boca), 0, 1)
     return np.stack([rayas, blanco, manchas], -1), np.stack([pelo, piel, ao], -1)
 
 if not GRIS:
@@ -156,18 +148,20 @@ def pinta_todo():
         r = m(r, lin(c["mancha_a"]), suave(c["umbral_a"] - .015, c["umbral_a"] + .015, masc[..., 2]))
         r = m(r, lin(c["mancha_b"]), suave(c["umbral_b"] - .015, c["umbral_b"] + .015, masc[..., 2]))
         r = m(r, lin(c["blanco"]), masc[..., 1] * c["fuerza_blanco"])
-        r = r * (.62 + .76 * det[..., :1]); r = m(r, lin(c["piel"]), det[..., 1]) * det[..., 2:]
+        r = r * (.82 + .36 * det[..., :1]); r = m(r, lin(c["piel"]), det[..., 1]) * det[..., 2:]
         return np.where(r <= .0031308, r * 12.92, 1.055 * np.clip(r, 0, 1) ** (1 / 2.4) - .055)
     RENDERS = os.path.join(AQUI, "renders"); os.makedirs(RENDERS, exist_ok=True)
     for k in GATOS: Image.fromarray((np.clip(albedo(k)[::-1], 0, 1) * 255).astype(np.uint8)).save(os.path.join("/tmp", f"albedo_{k}.png"))
 
-    # ojo: R = brillo del iris, G = pupila
-    yy, xx = np.mgrid[-1:1:256j, -1:1:256j]; rr = np.hypot(xx, yy); an = np.arctan2(yy, xx)
-    iris = (.62 + .38 * suave(.05, .6, rr)) * (.9 + .1 * np.sin(an * 37 + np.sin(an * 11) * 3)) * (1 - .8 * suave(.66, .82, rr))
-    pup = suave(1.12, .95, np.hypot(xx / .20, yy / .60))
-    Image.fromarray((np.stack([iris * (1 - pup), pup, iris * 0], -1)[::-1].clip(0, 1) * 255).astype(np.uint8)).save(os.path.join(SALIDA, "gato_ojo.png"))
+    # ojo: R = iris, G = pupila, B = brillos. El iris llena toda la abertura
+    yy, xx = np.mgrid[-1:1:512j, -1:1:512j]; xx, yy = xx / .72, yy / .72; rr = np.hypot(xx, yy)
+    global iris, pup, bri
+    iris = (.62 + .50 * suave(.55, -.75, yy)) * (1 - .55 * suave(.80, 1.0, rr))          # mas claro abajo: mirada humeda
+    pup = suave(1.04, .96, np.hypot(xx / .55, (yy - .02) / .66))
+    bri = np.maximum(suave(1.08, .92, np.hypot((xx + .27) / .22, (yy - .36) / .24)), .75 * suave(1.1, .9, np.hypot((xx - .27) / .11, (yy + .34) / .11)))
+    Image.fromarray((np.stack([iris * (1 - pup) * .8, pup, bri], -1)[::-1].clip(0, 1) * 255).astype(np.uint8)).save(os.path.join(SALIDA, "gato_ojo.png"))
     def ojo_color(k):
-        o = (iris * (1 - pup))[..., None] * lin(GATOS[k]["ojos"]) * 1.25 + .002
+        o = (iris * (1 - pup))[..., None] * lin(GATOS[k]["ojos"]) * 1.15 + .004; o = o + (1 - o) * bri[..., None]
         o = np.where(o <= .0031308, o * 12.92, 1.055 * np.clip(o, 0, 1) ** (1 / 2.4) - .055)
         Image.fromarray((o[::-1].clip(0, 1) * 255).astype(np.uint8)).save(f"/tmp/ojo_{k}.png")
     for k in GATOS: ojo_color(k)
@@ -189,34 +183,33 @@ if GRIS:                          # iris neutro, pupila ovalada y grande, un bri
     iris = iris * (1 - suave(1.06, .94, np.hypot(xx / .30, yy / .44))) + .02
     iris = np.maximum(iris, suave(1.15, .85, np.hypot((xx + .24) / .13, (yy - .30) / .15)))
     Image.fromarray((np.repeat(iris[::-1, :, None], 3, 2).clip(0, 1) * 255).astype(np.uint8)).save("/tmp/ojo_gris_forma.png")
-me.materials.append(material("pelaje", None if GRIS else "/tmp/albedo_naranja.png", .8, (.40, .40, .41) if GRIS else None))
-me.materials.append(material("ojos", "/tmp/ojo_gris_forma.png" if GRIS else "/tmp/ojo_naranja.png", .12))
+me.materials.append(material("pelaje", None if GRIS else "/tmp/albedo_blanco_y_negro.png", .8, (.40, .40, .41) if GRIS else None))
+me.materials.append(material("ojos", "/tmp/ojo_gris_forma.png" if GRIS else "/tmp/ojo_blanco_y_negro.png", .12))
 me.materials.append(material("bigotes", None, .5, (.85, .83, .8)))
 
 # ojos y bigotes, unidos a la misma malla
 extra = []
 for sx in (1, -1):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=M.R_OJO * .01, location=P(sx * M.GLOBO[0], M.GLOBO[1], M.GLOBO[2]))
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=14, radius=M.R_GLOBO * .01, location=P(sx * M.GLOBO[0], M.GLOBO[1], M.GLOBO[2]))
     o = bpy.context.object; bpy.ops.object.transform_apply(location=True)
-    mir = Vector((-sx * .10, -.99, .02)).normalized(); lado = Vector((0, 0, 1)).cross(mir).normalized(); alto = mir.cross(lado)
+    mir = Vector((-sx * .15, -.985, .02)).normalized(); lado = Vector((0, 0, 1)).cross(mir).normalized(); alto = mir.cross(lado)
     c = P(sx * M.GLOBO[0], M.GLOBO[1], M.GLOBO[2]); u = o.data.uv_layers[0].data
     for l in o.data.loops:
-        q = (o.data.vertices[l.vertex_index].co - c) / (M.R_OJO * .01)
+        q = (o.data.vertices[l.vertex_index].co - c) / (M.R_GLOBO * .01)
         a, b = q.dot(lado), q.dot(alto); f = 1.0 if q.dot(mir) > 0 else 1 / max(math.hypot(a, b), 1e-3)
         u[l.index].uv = (.5 + .499 * a * f, .5 + .499 * b * f)
     extra.append((o, 1))
 vs, fs = [], []
+PELOS = [((1.15, 18.05, 24.62), (1, .16, .22), 4.6), ((1.25, 17.95, 24.38), (1, .10, .03), 5.0), ((1.2, 17.85, 24.15), (1, .06, -.18), 4.4),
+         ((1.45, 17.45, 28.75), (.30, .55, 1), 2.6), ((1.95, 17.15, 28.6), (.60, .50, 1), 2.4)]        # tres de cada lado y dos cejas
 for sx in () if GRIS else (1, -1):
-    for i in range(6):
-        fila, col = i % 2, i // 2
-        ini = Vector((sx * (1.25 + .35 * col), 20.55 - .45 * col, 26.95 - .5 * fila))
-        dirr = Vector((sx * 1.0, .10 - .32 * col, .16 - .20 * fila)).normalized(); L = 5.6 + .5 * col
-        k0 = len(vs)
-        for s_ in range(5):
-            t = s_ / 4; c = ini + dirr * L * t + Vector((0, -.5 * t * t, -.9 * t * t)); rad = .035 * (1 - t) + .006
+    for ini_, dir_, L in PELOS:
+        ini = Vector(M.de_cab((sx * ini_[0], ini_[1], ini_[2])).tolist()); dirr = Vector((sx * dir_[0], dir_[1], dir_[2])).normalized(); k0 = len(vs)
+        for s_ in range(6):
+            t = s_ / 5; c = ini + dirr * L * t + Vector((0, -.6 * t * t, -.5 * t * t)); rad = .042 * (1 - t) + .008
             for q in range(3):
-                w = q * 2.094; vs.append(P(c.x, c.y + math.cos(w) * rad, c.z + math.sin(w) * rad))
-        for s_ in range(4):
+                w = q * 2.094; vs.append(P(c.x + math.sin(w) * rad * abs(dirr.z), c.y + math.cos(w) * rad, c.z + math.sin(w) * rad * abs(dirr.x)))
+        for s_ in range(5):
             for q in range(3):
                 a, b = k0 + s_ * 3 + q, k0 + s_ * 3 + (q + 1) % 3; fs.append((a, b, b + 3, a + 3))
 bmz = bpy.data.meshes.new("big"); bmz.from_pydata(vs, [], fs); bmz.uv_layers.new(name=me.uv_layers[0].name)

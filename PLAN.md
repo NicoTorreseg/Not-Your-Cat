@@ -13,6 +13,7 @@ y dejó de aparecer en sus sueños.
 |---|---|
 | Motor | Godot 4.8, GDScript, renderer Mobile |
 | Primer gato | Blanco y negro, como la lámina de referencia |
+| Estilo | Cuerpo creíble, cara de dibujo animado |
 | Primera vida | Pueblo pesquero en una isla de gatos, Japón |
 | Meta técnica | 30 fps estables en gama media de 2020, 4 GB de RAM, Android 10 o más |
 | Muerte | No hay. Si te atrapan, despertás en tu guarida |
@@ -33,9 +34,9 @@ Cada una termina cuando se cumple su prueba, no por fecha.
 Modelo, pelaje por datos, esqueleto y cinco animaciones: quieto, caminar, correr,
 saltar y zarpazo. **Prueba:** carga y se anima en Godot.
 
-**Forma v2, en revisión:** cuerpo, cara y patas rehechos sobre la lámina de referencia
-(4,7 % de diferencia de perfil). Está en `arte/gato/forma_v2`, en gris. Al aprobarla se
-pinta el pelaje blanco y negro y reemplaza al gato del juego.
+**Versión 2, ya en el juego:** cuerpo medido sobre la lámina de referencia (aprobado), cara
+en estilo animado y pelaje blanco y negro. El realismo queda para el cuerpo y el movimiento;
+la cara busca ternura: ojos grandes con brillo, hocico chico y sonrisa apenas marcada.
 
 ### 1. Moverse da gusto
 Joystick, cámara, correr, saltar y trepar en una plaza de cajas grises.
@@ -81,7 +82,7 @@ Son puntos de partida; se ajustan midiendo en el celular.
 | Cosa | Límite |
 |---|---|
 | Triángulos en pantalla | 150.000 |
-| Gato protagonista | 18.000 (forma v2: 17.078, sin contar versiones lejanas) |
+| Gato protagonista | 20.000 (hoy 19.658, sin contar versiones lejanas; a confirmar en celular) |
 | Vecino | 8.000 |
 | Personajes animados a la vista | 10 |
 | Luces en tiempo real con sombra | 1, el sol. El resto va precalculado |
@@ -92,7 +93,7 @@ Son puntos de partida; se ajustan midiendo en el celular.
 - Versiones simplificadas para verlo de lejos.
 - Animaciones: sentarse, dormir, trepar, caer, llevar algo en la boca, maullar.
 - Pelo con volumen en los bordes, solo para calidad alta.
-- Pulir la cara: es lo que más se mira y donde más se nota que es una primera versión.
+- Gestos de la cara: parpadear, entrecerrar los ojos, abrir la boca para maullar.
 - La malla sale simplificada de forma automática. Alcanza para el MVP; para la versión
   final conviene rehacer su topología a mano o partir de un modelo comprado.
 

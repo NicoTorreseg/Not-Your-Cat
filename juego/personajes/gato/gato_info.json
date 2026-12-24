@@ -1,5 +1,5 @@
 {
-  "triangulos": 13168,
+  "triangulos": 19658,
   "huesos": 30,
   "animaciones": {
     "quieto": 3.0,
@@ -10,6 +10,6 @@
   },
   "velocidad_cm_s": {
     "caminar": 25.8,
-    "correr": 129.0
+    "correr": 97.4
   }
 }

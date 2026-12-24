@@ -28,14 +28,14 @@ def hoja(ims, cols, n):
     g.save(os.path.join(OUT, n), quality=90)
 que = sys.argv[1:] or ["cara", "colores", "anim"]
 if "cara" in que:
-    pose("quieto", 0); color("naranja"); a = foto("cara", (-.22, -.95, .36), (0, -.13, .27), 95, (720, 640), 40)
-    b = foto("cuerpo", (-.85, -.95, .5), (0, .03, .17), 62, (720, 640), 40); hoja([b, a], 2, "gato_detalle.jpg")
+    pose("quieto", 0); color("blanco_y_negro"); a = foto("cara", (-.26, -1.0, .36), (0, -.13, .275), 88, (720, 640), 40)
+    b = foto("cuerpo", (-.85, -.95, .42), (0, .03, .17), 62, (720, 640), 40); hoja([b, a, foto("frente", (0, -1.3, .30), (0, -.13, .27), 105, (720, 640), 40), foto("perfil", (1.6, -.02, .24), (0, .05, .17), 78, (720, 640), 40)], 2, "gato_detalle.jpg")
 if "colores" in que:
     pose("quieto", 0); r = []
-    for k in ("naranja", "tricolor", "gris", "negro"): color(k); r.append(foto(k, (-.80, -.95, .42), (0, .03, .175), 62, (720, 560), 32))
+    for k in ("blanco_y_negro", "naranja", "tricolor", "gris"): color(k); r.append(foto(k, (-.80, -.95, .42), (0, .03, .175), 62, (720, 560), 32))
     hoja(r, 2, "gato_colores.jpg")
 if "anim" in que:
-    color("naranja"); r = []
+    color("blanco_y_negro"); r = []
     for a, fs in (("caminar", (0, 5, 10, 16)), ("correr", (0, 3, 6, 10)), ("saltar", (4, 8, 14, 19)), ("zarpazo", (6, 10, 13, 17))):
         for f in fs: pose(a, f); r.append(foto("a", (-1.5, -.25, .30), (0, .03, .17), 62, (400, 300), 10))
     hoja(r, 4, "gato_animaciones.jpg")

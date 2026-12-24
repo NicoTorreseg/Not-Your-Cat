@@ -7,3 +7,5 @@ __pycache__/
 *.blend1
 *.apk
 *.aab
+arte/**/gato_gris.*
+arte/gato/forma_v2/gato_info.json

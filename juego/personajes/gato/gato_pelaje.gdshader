@@ -20,7 +20,7 @@ void fragment() {
 	c = mix(c, mancha_a, smoothstep(umbral_a - 0.015, umbral_a + 0.015, m.b));
 	c = mix(c, mancha_b, smoothstep(umbral_b - 0.015, umbral_b + 0.015, m.b));
 	c = mix(c, blanco, m.g * fuerza_blanco);
-	c *= 0.72 + 0.56 * d.r;
+	c *= 0.82 + 0.36 * d.r;
 	c = mix(c, piel, d.g) * d.b;
 	// brillo suave en el contorno, como luz atravesando el pelo
 	float borde = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);

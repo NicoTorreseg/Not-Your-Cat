@@ -18,7 +18,7 @@ func _initialize() -> void:
 	var argumentos := OS.get_cmdline_user_args()
 	if argumentos.size() > 0:
 		var gatos := GatoVisual.leer_gatos()
-		var tomas := [["naranja", "quieto", 0.0], ["tricolor", "caminar", 0.2], ["gris", "correr", 0.1], ["negro", "zarpazo", 0.4]]
+		var tomas := [["blanco_y_negro", "quieto", 0.0], ["naranja", "caminar", 0.2], ["tricolor", "correr", 0.1], ["gris", "zarpazo", 0.4]]
 		for toma: Array in tomas:
 			gato.vestir(gatos[toma[0]])
 			gato.animador.play(toma[1])

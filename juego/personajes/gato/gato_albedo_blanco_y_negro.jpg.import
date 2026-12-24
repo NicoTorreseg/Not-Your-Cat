@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ch0xpk3ycxpsy"
-path="res://.godot/imported/gato_albedo_naranja.jpg-a74a5d8834c97f7672757f3473498680.ctex"
+uid="uid://cvockjnlg1lpm"
+path="res://.godot/imported/gato_albedo_blanco_y_negro.jpg-2a3259f85fdd03681ff0eb8ae55f7185.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "21f2b963a0c87cf63f8a4ee6bdc8264a"
+"md5": "b8a22c619f3e6d851e8f059f2a9b1954"
 }
 
 [deps]
 
-source_file="res://personajes/gato/gato_albedo_naranja.jpg"
-dest_files=["res://.godot/imported/gato_albedo_naranja.jpg-a74a5d8834c97f7672757f3473498680.ctex"]
+source_file="res://personajes/gato/gato_albedo_blanco_y_negro.jpg"
+dest_files=["res://.godot/imported/gato_albedo_blanco_y_negro.jpg-2a3259f85fdd03681ff0eb8ae55f7185.ctex"]
 
 [params]
 

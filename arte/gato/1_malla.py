@@ -54,9 +54,19 @@ CUELLO = [(13.5, 9.0, 4.0, 2.6), (16, 11.7, 4.0, 3.3), (18, 13.0, 4.0, 3.45), (2
           (24, 14.4, 5.6, 3.1), (25.5, 14.4, 7.4, 3.0)]
 COLA = [(0, -14.5, 21.1, 2.0), (0, -17.25, 19.25, 1.72), (0, -19.6, 15.05, 1.5), (0, -21.55, 10.55, 1.36),
         (0, -23.9, 7.75, 1.25), (0, -26.8, 6.8, 1.08), (0, -28.4, 6.75, 0.9)]
-OJO = (1.98, 16.45, 27.05); R_OJO = 1.3
-MIRA = normal(v(0.20, 0.98, 0.03))
-GLOBO = tuple(float(a) for a in v(*OJO) + MIRA * .17)          # centro del globo ocular
+# --- cabeza en estilo animado: se modela a escala real y despues se agranda
+CAB_E, CAB_C = 1.10, v(0, 12.5, 25.2)
+def a_cab(p): return (p - CAB_C) / CAB_E + CAB_C          # del cuerpo a la cabeza
+def de_cab(p): return (np.asarray(p, np.float32) - CAB_C) * CAB_E + CAB_C
+MIRA = normal(v(0.24, 0.97, 0.0))
+OJO = (1.98, 15.72, 26.55); R_OJO = 1.95                  # globo grande: se ve solo el iris, nunca blanco alrededor
+GLOBO, R_GLOBO = tuple(float(a) for a in de_cab(v(*OJO) + MIRA * .30)), R_OJO * CAB_E
+def ojo_plano(q):
+    """Coordenadas del ojo (costado, alto, frente) y distancia al borde de la abertura."""
+    g = q - v(*OJO); lado = normal(v(MIRA[1], -MIRA[0], .10)); alto = np.cross(lado, MIRA); alto *= np.sign(alto[2])
+    a, b, e = g @ lado, g @ alto, g @ MIRA
+    # arco de arriba redondo, el de abajo mas plano: ojo grande que sonrie
+    return a, b, e, np.maximum(np.hypot(a, b + .26) - 1.36, np.hypot(a, b - 1.05) - 2.20)
 # articulaciones: las usa tambien el esqueleto
 HOMBRO, CODO, MUNECA, MANO = (2.9, 8.3, 17.4), (2.85, 6.2, 11.4), (2.6, 7.6, 3.7), (2.6, 8.6, 1.3)
 CADERA, RODILLA, TALON, PIE = (2.6, -12.0, 18.6), (3.35, -9.6, 11.4), (3.0, -14.0, 6.4), (3.0, -11.0, 1.5)
@@ -71,7 +81,7 @@ def dedos(q, x, y, r, sep):
 def pata_delantera(q):
     f = cono(q, HOMBRO, CODO, 2.8, 2.3, .82)
     f = une(f, cono(q, CODO, MUNECA, 2.3, 1.3, .84), 2.4)
-    f = une(f, elip(q, (2.6, 7.65, 3.6), (1.08, 1.3, 1.3)), 1.4)               # muneca
+    f = une(f, elip(q, (2.6, 7.65, 3.6), (.96, 1.27, 1.3)), 1.6)               # muneca
     f = une(f, cono(q, MUNECA, (2.6, 7.9, 1.6), 1.3, 1.22, .86), 1.0)
     f = une(f, elip(q, (2.6, 8.7, 1.2), (1.45, 1.75, 1.2)), .7)
     return une(f, dedos(q, 2.6, 10.0, (.47, .95, .86), .74), .28)
@@ -88,19 +98,22 @@ def pata_trasera(q):
     t = une(t, elip(q, (3.0, -10.15, 1.22), (1.4, 1.95, 1.22)), .7)
     return une(t, dedos(q, 3.0, -8.75, (.45, .95, .82), .71), .28)
 
-def oreja(q):
-    base, punta = v(2.95, 13.9, 29.2), v(4.2, 15.8, 33.9)
+def oreja_plano(q):
+    base, punta = v(2.95, 13.8, 29.1), v(4.35, 14.9, 34.3)
     eje = punta - base; largo = np.linalg.norm(eje); eje /= largo
-    fr = v(0.50, 0.86, 0.0); fr = normal(fr - eje * (fr @ eje)); an = np.cross(eje, fr)
+    fr = v(0.42, 0.90, 0.0); fr = normal(fr - eje * (fr @ eje)); an = np.cross(eje, fr)
     g = q - base; t = g @ eje / largo; a = g @ an; n = g @ fr; u = np.clip(t, 0, 1)
-    medio = 1.78 * np.clip(1 - u ** 2.3, 0, 1) ** .62 * np.sqrt(np.clip((t + .3) / .5, .01, 1))
-    curva = .34 * a * a - .75 * (1 - u) - .1
-    lam = np.abs(n - curva) / np.sqrt(1 + (.68 * a) ** 2) - (.15 + .16 * (1 - u))
+    medio = 1.98 * np.clip(1 - u ** 2.1, 0, 1) ** .60 * np.clip((t + .42) / .62, .01, 1) ** .6
+    return t, a, n - (.30 * a * a - .75 * (1 - u) - .1), medio, largo
+
+def oreja(q):
+    t, a, n, medio, largo = oreja_plano(q); u = np.clip(t, 0, 1)
+    lam = np.abs(n) / np.sqrt(1 + (.60 * a) ** 2) - (.17 + .17 * (1 - u))
     borde = np.maximum(np.maximum((np.abs(a) - medio) * .8, (t - 1) * largo), -(t + .3) * largo)
-    return -une(-lam, -borde, .32)
+    return -une(-lam, -borde, .34)
 
 # boca en "Y" invertida: tallo desde la nariz y dos ramas bajo las almohadillas (x, z, grosor)
-BOCA = [(0, 24.92, .07), (0, 24.7, .11), (0, 24.45, .13), (0, 24.15, .13), (.24, 23.97, .13), (.5, 23.87, .13), (.78, 23.88, .12), (1.02, 24.0, .10), (1.22, 24.2, .05)]
+BOCA = [(0, 24.78, .05), (0, 24.55, .07), (0, 24.28, .08), (.26, 24.08, .08), (.56, 24.02, .08), (.86, 24.10, .08), (1.12, 24.32, .06), (1.24, 24.52, .03)]
 _linea = []
 def curva_boca(q):
     if not _linea:                                                            # se apoya sobre la superficie
@@ -110,26 +123,23 @@ def curva_boca(q):
     return np.min([cono(q, a, b, ga, gb) for (a, ga), (b, gb) in zip(_linea[:-1], _linea[1:])], 0)
 
 def cabeza(q, boca=True):
-    h = elip(q, (0, 14.2, 27.25), (4.2, 3.95, 3.75))
-    h = une(h, elip(q, (0, 15.5, 28.15), (2.9, 2.45, 2.0)), 1.8)                # frente
-    h = une(h, elip(q, (2.15, 14.7, 25.85), (2.2, 2.6, 2.1)), 1.9)              # pomulos
-    h = une(h, elip(q, (0, 15.5, 23.95), (1.75, 2.4, 1.05)), 1.0)               # mandibula
-    h = une(h, elip(q, (0, 16.95, 24.7), (1.65, 1.6, 1.3)), 1.3)
-    h = une(h, cono(q, (0, 16.7, 27.0), (0, 18.35, 25.6), .95, .62), 1.1)
-    h = une(h, elip(q, (0, 17.35, 23.42), (.85, .95, .58)), .5)                # menton
-    h = une(h, elip(q, (.70, 18.0, 24.38), (.86, 1.0, .70)), .4)              # almohadillas
-    h = une(h, elip(q, (0, 18.88, 25.50), (.70, .40, .27)), .20)               # nariz: ancha arriba
-    h = une(h, elip(q, (0, 18.92, 25.18), (.34, .32, .32)), .14)               # y angosta abajo
-    h = resta(h, elip(q, (.38, 19.18, 25.30), (.16, .34, .10)), .06)          # orificios
+    """Cara tierna: craneo redondo, cachetes llenos, hocico chico y corto, sonrisa apenas marcada."""
+    h = elip(q, (0, 14.2, 27.3), (4.45, 4.05, 3.85))
+    h = une(h, elip(q, (0, 15.3, 28.2), (3.0, 2.5, 2.1)), 1.8)                # frente
+    h = une(h, elip(q, (2.2, 14.7, 25.45), (2.35, 2.6, 2.1)), 1.9)            # cachetes
+    h = une(h, elip(q, (0, 15.6, 24.0), (1.8, 2.3, 1.05)), 1.0)
+    h = une(h, elip(q, (0, 16.75, 24.75), (1.6, 1.5, 1.15)), 1.5)             # hocico
+    h = une(h, cono(q, (0, 16.4, 26.6), (0, 17.75, 25.35), 1.0, .65), 1.5)
+    h = une(h, elip(q, (0, 17.05, 23.62), (.80, .80, .50)), .7)               # menton
+    h = une(h, elip(q, (.58, 17.45, 24.42), (.86, .92, .62)), .6)             # almohadillas
+    h = une(h, elip(q, (0, 18.52, 25.22), (.52, .36, .24)), .22)              # nariz: botoncito triangular
+    h = une(h, elip(q, (0, 18.52, 24.98), (.24, .30, .20)), .22)
     if not boca: return h
-    h = resta(h, curva_boca(q), .12)
-    # ojo: parpado con volumen y abertura casi redonda, borde externo apenas mas alto
-    h = une(h, elip(q, OJO, (R_OJO + .17,) * 3), .7)
-    g = q - v(*OJO); lado = normal(v(MIRA[1], -MIRA[0], .13)); alto = np.cross(lado, MIRA); alto *= np.sign(alto[2])
-    a, b, e = g @ lado, g @ alto, g @ MIRA
-    abre = np.maximum(np.hypot(a, b + .12) - 1.0, np.hypot(a, b - .10) - 1.0)
-    h = resta(h, np.maximum(abre, .3 - e), .24)
-    return une(h, oreja(q), 1.1)
+    h = resta(h, curva_boca(q), .10)
+    h = une(h, elip(q, OJO, (R_OJO + .13,) * 3), .9)
+    a, b, e, abre = ojo_plano(q)
+    h = resta(h, np.maximum(abre, .9 - e), .22)
+    return une(h, oreja(q), 1.0)
 
 def cola(p):
     from scipy.interpolate import CubicSpline
@@ -145,9 +155,9 @@ def cuerpo(p):
     d = une(d, pata_delantera(q), 1.7)
     d = une(d, pata_trasera(q), 2.6)
     d = une(d, cola(p), 2.0)
-    return une(d, cabeza(q), 1.2)
+    return une(d, cabeza(a_cab(q)) * CAB_E, 1.2)
 
-CAJA = v(-6.6, -31.6, -.8), v(6.6, 20.8, 36.0)
+CAJA = v(-6.8, -31.6, -.8), v(6.8, 21.2, 36.6)
 
 def malla():
     """Solo calcula cerca de la superficie: el resto se completa con el valor grueso."""
@@ -171,11 +181,11 @@ def tamano(p):
     t[(z > 8.5) & (z < 20) & (((y > 3) & (y < 11.5)) | ((y < -6) & (y > -16)))] = .84       # hombros y caderas
     t[(z < 10.5) | (y < -16)] = .68; t[(y > 9.5) & (z > 21.5)] = .68
     t[(z < 2.7) & (y > -18)] = .42
-    cara = (y > 13.2) & (z > 22.3); t[cara] = .42
-    ore = (z > 29.4) & (x > 1.2); t[ore] = .36
-    t[(y > 16.2) & (z > 22.7) & (z < 29)] = .27
-    ojo = np.linalg.norm(q - v(*OJO) - MIRA * .8, axis=1); t[(ojo < 1.6) & (y > 15.4)] = .16
-    t[(x < 1.45) & (z > 23.4) & (z < 25.95) & (y > 17.4)] = .13
+    c = a_cab(q); x, y, z = c.T
+    t[(y > 13.2) & (z > 22.5)] = .42; t[(z > 29.2) & (x > 1.0)] = .36
+    t[(y > 15.8) & (z > 22.9) & (z < 29.2)] = .27
+    a, b, e, abre = ojo_plano(c); t[(np.abs(abre) < .38) & (e > .5)] = .16
+    t[(x < 1.45) & (z > 23.7) & (z < 25.6) & (y > 16.9)] = .13
     return t
 
 def simplifica(vs, fs):

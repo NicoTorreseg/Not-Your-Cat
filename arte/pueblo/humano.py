@@ -20,7 +20,7 @@ def abrir(n): return gzip.open(os.path.join(BASE, n), "rt")
 
 
 class Persona:
-    def __init__(self, genero, edad, musculo=0., peso=0., alto=1.6, cabeza=1.12, rasgos=None, curva_dedos=(13, 13), ojos=.26, juntar=4., origen="asian", piernas=1.):
+    def __init__(self, genero, edad, musculo=0., peso=0., alto=1.6, cabeza=1.12, rasgos=None, curva_dedos=(13, 13), juntar_dedos=0., ojos=.26, juntar=4., origen="asian", piernas=1.):
         v, self.caras, self.grupo, g = [], [], [], ""
         with abrir("base.obj.gz") as f:
             for l in f:
@@ -39,7 +39,7 @@ class Persona:
         for t, k in (rasgos or {}).items():
             for lado in (("l-", "r-") if t.startswith("*") else ("",)): v += k * self.blanco(lado + t.lstrip("*").split("/")[-1])
         self.v = np.stack([v[:, 0], -v[:, 2], v[:, 1]], 1) * .1; self._pesos(); self._medir()
-        self._dedos(curva_dedos); self._juntar(juntar); self._medir()
+        self._cerrar_dedos(juntar_dedos); self._dedos(curva_dedos); self._juntar(juntar); self._medir()
         if piernas != 1:      # piernas mas largas: silueta de dibujo animado
             c = self.j["joint-pelvis"][2]; k = np.clip(sum(self.peso(h + s) for h in ("muslo_", "pierna_", "pie_") for s in "DI"), 0, 1); self.v[:, 2] += (self.v[:, 2] - c) * (piernas - 1) * k * (self.v[:, 2] < c); self._medir()
         # ojos un poco mas grandes y abiertos
@@ -59,11 +59,21 @@ class Persona:
         for t in ("mouth-upperlip-height-incr", "mouth-lowerlip-height-incr"): d = np.linalg.norm(self.blanco(t)[:CUERPO], axis=1); zs.append((self.v[:CUERPO, 2] * d).sum() / d.sum())
         return sum(zs) / 2
 
-    def alisar_ojeras(self, veces=14):
-        """Borra el pliegue de abajo del ojo: una cara joven no tiene bolsas."""
-        c = [q for q in self.caras if max(q) < CUERPO]; q = alisar(self.v[:CUERPO], c, veces); k = np.zeros(CUERPO)
-        for s in "DI": o, r = self.ojo[s]; d = (self.v[:CUERPO] - o) / r; k += suave(2.1, 1.3, np.abs(d[:, 0])) * suave(-1.02, -1.30, d[:, 2]) * suave(-3.1, -2.3, d[:, 2]) * (d[:, 1] < .9)
-        self.v[:CUERPO] += (q - self.v[:CUERPO]) * np.clip(k, 0, 1)[:, None]
+    def suavizar_cara(self, veces=6, cuanto=.8):
+        """Planos limpios de dibujo animado: borra pliegues sin tocar parpados, labios ni orejas."""
+        c = [q for q in self.caras if max(q) < CUERPO]; v = self.v[:CUERPO]; q = alisar(v, c, veces); k = self.peso("cabeza")[:CUERPO].copy(); o = self.oreja()
+        cerca = np.zeros(CUERPO); hondo = alisar(v, c, veces * 4)
+        for s in "DI": e, r = self.ojo[s]; d = (v - e) / r; cerca = np.maximum(cerca, suave(3.4, 2.2, np.linalg.norm(d, axis=1)) * suave(.3, -.3, d[:, 2])); k *= suave(1.05, 1.6, np.linalg.norm(d * np.stack([np.full(CUERPO, .8), np.full(CUERPO, .5), np.where(d[:, 2] < 0, 1.65, 1.2)], 1), axis=1))
+        m = np.array([0, self.j["joint-mouth"][1], self.boca_z]); k *= suave(.8, 1.5, np.linalg.norm((v - m) / (.042, .06, .030), axis=1)); ax = np.abs(v[:, 0]); k *= suave(.030, .042, np.hypot(v[:, 1] - o[1], v[:, 2] - o[2]) + .1 * (ax < .055)); ds = self.ojo["D"][0][2]; punta = np.array([0, v[ax < .01][:, 1].min(), ds - (ds - self.boca_z) * .55]); k *= suave(.012, .026, np.linalg.norm(v - punta, axis=1))
+        q = q + (hondo - q) * cerca[:, None]; self.v[:CUERPO] += (q - v) * (cuanto * k)[:, None]; self._piel = BVHTree.FromPolygons([Vector(x) for x in self.v], c)
+
+    def cerrar_boca(self, cuanto=.0034):
+        """Junta los labios: en reposo la boca es una linea, no un hueco."""
+        v = self.v[:CUERPO]; d = v[:, 2] - self.boca_z; frente = v[np.abs(v[:, 0]) < .006]; frente = frente[np.abs(frente[:, 2] - self.boca_z) < .012][:, 1].min()
+        k = suave(.034, .018, np.abs(v[:, 0])) * suave(.016, .004, np.abs(d)) * suave(.030, .016, v[:, 1] - frente); v[:, 2] -= np.sign(d) * np.minimum(np.abs(d), cuanto) * k; self._piel = BVHTree.FromPolygons([Vector(x) for x in v], [c for c in self.caras if max(c) < CUERPO])
+
+    def dientes(self):
+        for g, tono, baja in (("helper-upper-teeth", "f4efe6", .0035), ("helper-tongue", "c96a66", 0)): v, f, _ = self.sacar((g,)); self.agregar(v * (.72, 1, 1) + (0, .012, -baja), f, tono, fijo="cabeza", ao=.1)
 
     def oreja(self):
         """Centro de la oreja derecha: lo mas saliente a la altura de los ojos."""
@@ -108,6 +118,16 @@ class Persona:
         for s, l, x in (("D", "l", 1), ("I", "r", -1)):
             for hs, j, g in ((("muslo_", "pierna_", "pie_"), "upper-leg", grados), (("pie_",), "ankle", -grados)):
                 t = math.radians(g * x); R = np.array([[math.cos(t), 0, math.sin(t)], [0, 1, 0], [-math.sin(t), 0, math.cos(t)]]); self._medir(); c = self.j[f"joint-{l}-{j}"]; w = np.clip(sum(self.peso(h + s) for h in hs), 0, 1); self.v += ((self.v - c) @ R.T + c - self.v) * w[:, None]
+
+    def _cerrar_dedos(self, cuanto):
+        """Acerca los dedos al del medio: una mano tranquila no los abre en abanico."""
+        for l in "lr" if cuanto else "":
+            q = lambda k, f: self.j[f"joint-{l}-finger-{k}-{f}"]
+            n = np.cross(q(3, 4) - q(3, 1), q(5, 1) - q(2, 1)); n /= np.linalg.norm(n); medio = q(3, 4) - q(3, 1)
+            for k, d in ((2, "index"), (4, "ring"), (5, "pinky"), (1, "thumb")):
+                b = 1; a = q(k, b); u = q(k, 4) - a; t = cuanto * (.55 if k == 1 else 1) * math.atan2(np.cross(u, medio) @ n, u @ medio - (u @ n) * (medio @ n)); K = np.array([[0, -n[2], n[1]], [n[2], 0, -n[0]], [-n[1], n[0], 0]]); R = np.eye(3) + math.sin(t) * K + (1 - math.cos(t)) * K @ K
+                w = sum(self.crudo[f"{d}_0{i}_{l}"] for i in range(b, 4)); self.v += ((self.v - a) @ R.T + a - self.v) * np.clip(w, 0, 1)[:, None]
+        self._medir()
 
     def _dedos(self, curva):
         """Relaja las manos: cada falange gira un poco hacia la palma."""

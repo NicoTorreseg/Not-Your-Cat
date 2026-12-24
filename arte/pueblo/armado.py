@@ -13,21 +13,31 @@ CARAS = {      # expresion: {gesto de MakeHuman: cuanto}
     "parpadeo": {"eye-left-closure": 1., "eye-right-closure": 1.}}
 
 
-def ojos(p, iris, parpados="2a1d1a", abajo=True):
-    """abajo: si lleva pestanas tambien en el parpado de abajo."""
+def ojos(p, iris, parpados="2a1d1a", abajo=True, iris_tam=1., largo=1., globo=.985):
+    """abajo: si lleva pestanas tambien en el parpado de abajo; largo: 1 son las de la base."""
     for s in "DI":
-        c, r = p.ojo[s]; c = c + np.array([0, .0004, 0]); r *= .985; x = 1 if s == "D" else -1
+        c, r = p.ojo[s]; c = c + np.array([0, .0004 + r * (globo - .985), 0]); r *= globo; x = 1 if s == "D" else -1
         # mira apenas hacia adentro, como quien enfoca algo cercano
         ad = np.array([-x * .05, -1, -.02]); ad /= np.linalg.norm(ad); la = np.cross(ad, (0, 0, 1)); la /= np.linalg.norm(la); ar = np.cross(la, ad)
-        an = [0, 9, 10.5, 22, 24, 26.5, 28.5, 50, 75, 105, 150]; I = color(iris); tonos = ["140f10", "140f10", I * .55, I * 1.25, I * .75, "2a2322", "e9e3da", "f3eee6", "e8ded4", "d8c8bc", "d8c8bc"]; v, t, f, n = [], [], [], 20
+        an = [q * iris_tam for q in (0, 9, 10.5, 22, 24, 26.5, 28.5)] + [50, 75, 105, 150]; I = color(iris); tonos = ["140f10", "140f10", I * .55, I * 1.25, I * .75, "2a2322", "e9e3da" if globo < 1 else "f6f1ea", "f3eee6" if globo < 1 else "fbf8f3", "e8ded4", "d8c8bc", "d8c8bc"]; v, t, f, n = [], [], [], 20
         for q, a in enumerate(an):
             for h in range(n): b = math.tau * h / n; g = math.radians(max(a, .3)); v.append(c + r * (ad * math.cos(g) + math.sin(g) * (la * math.cos(b) + ar * math.sin(b)))); t.append(color(tonos[q]) if isinstance(tonos[q], str) else tonos[q] * (1 - .35 * max(0, math.sin(b))))
         for q in range(len(an) - 1):
             for h in range(n): f.append([q * n + h, q * n + (h + 1) % n, (q + 1) * n + (h + 1) % n, (q + 1) * n + h])
-        t = np.array(t); p.agregar(v, f, lambda q, t=t: t, fijo="cabeza", ao=.18)
+        t = np.array(t); p.agregar(v, f, lambda q, t=t: t, fijo="cabeza", ao=.18 if globo < 1 else .06)
         b = c + r * 1.01 * (ad * .955 + la * .19 * -1 + ar * .22); p.bola(b, r * .10, "ffffff", 7, 4, fijo="cabeza", ao=0)
-    v, f, _ = p.sacar([f"helper-{l}-eyelashes-{k}" for l in "lr" for k in "12"]); f = f if abajo else _de_arriba(v, f, p.ojo["D"][0][2]); p.agregar(v, f, parpados, cara=True, ao=0)
+    v, f, i = p.sacar([f"helper-{l}-eyelashes-{k}" for l in "lr" for k in "12"]); f = f if abajo else _de_arriba(v, f, p.ojo["D"][0][2]); v = _acortar(p, v, largo) if largo != 1 else v; p.agregar(v, f, parpados, cara=True, ao=0); p.partes[-1]["i"] = i if p.gestos != "cara-" else None
 
+
+
+def _acortar(p, v, largo):
+    """Acerca las pestanas al parpado: cortas parecen una linea, no maquillaje."""
+    raiz = np.array([p._piel.find_nearest(Vector(q))[0] for q in v]); return raiz + (v - raiz) * largo
+
+
+def _ojo_claro(p, v):
+    """Cuanta sombra pintar: casi nada alrededor de los ojos, donde parece ojera."""
+    return 1 - .8 * sum(np.exp(-(np.linalg.norm(v - p.ojo[s][0], axis=1) / (2.3 * p.ojo[s][1])) ** 4) for s in "DI").clip(0, 1)
 
 
 def _de_arriba(v, f, z):
@@ -42,17 +52,17 @@ def _de_arriba(v, f, z):
     return [c for c in f if alto[grupo[c[0]]] > z]
 
 
-def cejas(p, tono, grueso=1., arco=.35, largo=1., caida=0.):
+def cejas(p, tono, grueso=1., arco=.35, largo=1., caida=0., fina=False):
     a = p.superficie()
     for s, x in (("D", 1), ("I", -1)):
         c, r = p.ojo[s]; pts, rad = [], []
         for q in np.linspace(0, 1, 9):
-            px = c[0] + x * r * (-.95 + 2.15 * q * largo); pz = c[2] + r * (1.42 + arco * math.sin(math.pi * (q * .85 + .1)) - caida * q); pts.append(p.frente(a, px, pz, .0012)[0]); k = math.sin(math.pi * min(q * .8 + .2, 1)) ** .6; rad.append((r * .055 * grueso, r * .30 * grueso * (k + .12) * (1 - .45 * q)))
+            px = c[0] + x * r * (-.95 + 2.15 * q * largo); pz = c[2] + r * (1.42 + arco * math.sin(math.pi * (q * .85 + .1)) - caida * q); pts.append(p.frente(a, px, pz, .0026 if fina else .0012)[0]); k = math.sin(math.pi * (.07 + .86 * q ** .85)) ** .7 if fina else math.sin(math.pi * min(q * .8 + .2, 1)) ** .6; rad.append((r * .055 * grueso, r * .30 * grueso * (k + .12) * (1 - .45 * q)))
         P = np.array(pts); P[:, 1] = np.minimum(P[:, 1], np.convolve(np.pad(P[:, 1], 2, "edge"), np.ones(5) / 5, "valid") + .001); p.tubo(P, [(b, a_) for a_, b in rad], tono, 8, arriba=(0, 0, 1), cara=True, ao=.3)
 
 
 def piel(p, tono, labios, rubor="c8604a", barba=None, edad=0., cuenca=.5):
-    B, L, U = color(tono), color(labios), color(rubor); m = p.j["joint-mouth"]; ds = p.ojo["D"][0]; r = p.ojo["D"][1]; fr = p.v[:CUERPO][np.abs(p.v[:CUERPO, 0]) < .004]; fr = fr[(np.abs(fr[:, 2] - m[2]) < .004)]; boca_y = fr[:, 1].min(); mz = p.boca_z
+    B, L, U = color(tono), color(labios), color(rubor); m = p.j["joint-mouth"]; ds = p.ojo["D"][0]; r = p.ojo["D"][1]; fr = p.v[:CUERPO][np.abs(p.v[:CUERPO, 0]) < .004]; mz = p.boca_z; fr = fr[(np.abs(fr[:, 2] - (m[2] if p.gestos == "cara-" else mz)) < .006)]; boca_y = fr[:, 1].min()
     def pinta(v):
         c = np.tile(B, (len(v), 1)); mez = lambda c, d, k: c + (d - c) * np.clip(k, 0, 1)[:, None]; ax = np.abs(v[:, 0]); y, z = v[:, 1], v[:, 2]; cab = suave(p.j["joint-neck"][2], p.j["joint-neck"][2] + .03, z) * (ax < .14)
         g = lambda cx, cy, cz, a, b, e: np.exp(-(((ax - cx) / a) ** 2 + ((y - cy) / b) ** 2 + ((z - cz) / e) ** 2))
@@ -75,13 +85,13 @@ def terminar(p, nombre, pinta, manos="ultimo", detalle=.5):
     fuente = {k: _fuente(p, g) for k, g in ((True, ("helper-tights",)), (False, ("body",)))}; deltas = {k: _gesto(p, e) for k, e in CARAS.items()}
     V, F, C, W, D, A = [], [], [], [], {k: [] for k in CARAS}, []; b = 0
     for q in piezas:
-        vv = q["v"]; V.append(vv); F += [[b + i for i in c] for c in q["f"]]; b += len(vv); C.append(q["tono"](vv)); A.append(np.full(len(vv), q["ao"]))
+        vv = q["v"]; V.append(vv); F += [[b + i for i in c] for c in q["f"]]; b += len(vv); C.append(q["tono"](vv)); A.append(np.full(len(vv), q["ao"]) * (_ojo_claro(p, vv) if q is piezas[0] and p.gestos != "cara-" else 1))
         w = q["w"]
         if w is None:
             w = _pasar(fuente[bool(q["tela"])], vv, p.w)
             if q["tela"]: w = alisar(w, q["f"], 4)
         W.append(w)
-        for k, d in deltas.items(): D[k].append(_pasar(fuente[False], vv, d) if q["cara"] else np.zeros((len(vv), 3)))
+        for k, d in deltas.items(): D[k].append(d[q["i"]] if q.get("i") is not None else _pasar(fuente[False], vv, d) if q["cara"] else np.zeros((len(vv), 3)))
     V, C, W, A = np.concatenate(V), np.concatenate(C), np.concatenate(W), np.concatenate(A); D = {k: np.concatenate(d) for k, d in D.items()}
     C = C * _sombra(V, F, A)[:, None]
     me = bpy.data.meshes.new(nombre); me.from_pydata(V.tolist(), [], F); me.validate(); col = me.color_attributes.new("Color", "FLOAT_COLOR", "POINT"); col.data.foreach_set("color", np.c_[np.clip(C, 0, 1), np.ones(len(C))].astype("f").ravel())

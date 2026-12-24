@@ -27,7 +27,7 @@ Los colores están en `juego/datos/pelajes.json`: agregar un gato es agregar un 
 ## Rehacer el pueblo
 
     python arte/pueblo/vecinos.py    # pescador, posadera, monje y viajera (base humana CC0)
-    python arte/pueblo/duenos.py     # la dueña y el dueño del gato, sobre la misma base
+    python arte/pueblo/duenos.py     # la dueña y el dueño del gato, sobre la misma base (el pelo sale de pelo.py)
     python arte/pueblo/objetos.py    # objetos y accesorios
     python arte/pueblo/sonidos.py    # todos los sonidos, sintetizados
     python arte/pueblo/iconos.py     # íconos de ánimo

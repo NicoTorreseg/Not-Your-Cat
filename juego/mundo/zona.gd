@@ -82,14 +82,14 @@ func lugar_guarida() -> Transform3D:
 
 
 ## Convierte los nombres de una rutina en lugares. Un nombre que no esta se avisa.
-func lugares(nombres: PackedStringArray) -> Array[Vector3]:
-	var lista: Array[Vector3] = []
+func lugares(nombres: PackedStringArray) -> Array[Transform3D]:
+	var lista: Array[Transform3D] = []
 	for nombre in nombres:
 		var marca := find_child(nombre) as Marker3D
 		if marca == null:
 			push_error("%s: falta el lugar '%s'" % [name, nombre])
 			continue
-		lista.append(marca.global_position)
+		lista.append(marca.global_transform)
 	return lista
 
 

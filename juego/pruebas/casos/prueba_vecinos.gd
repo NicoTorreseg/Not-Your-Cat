@@ -21,6 +21,41 @@ func prueba_rutina_va_de_un_lugar_a_otro() -> void:
 	iguales(_animos, [Tipos.Animo.TRANQUILO], "sin motivos no se altera")
 
 
+## El pescador quedaba trabado para siempre en el escalon del muelle, y el monje en la escalera.
+func prueba_nadie_se_traba_en_su_rutina() -> void:
+	add_child(_simulacion)
+	_simulacion.cargar_vida(Catalogo.vidas["japon"])
+	_gato = _simulacion.agregar_gato(FuenteIntencion.new())
+	for clave in Catalogo.vidas["japon"].vecinos:
+		var vecino := _simulacion.vecino(clave)
+		var faltan: Array = vecino.rutina.map(
+			func(lugar: Transform3D) -> Vector3: return lugar.origin
+		)
+		for i in 7000:
+			await _paso()
+			var aca := vecino.global_position
+			faltan = faltan.filter(func(l: Vector3) -> bool: return l.distance_to(aca) > 0.6)
+			if faltan.is_empty():
+				break
+		iguales(faltan, [], "%s no llego a" % clave)
+
+
+func prueba_persigue_del_muelle_a_la_plaza() -> void:
+	var vecino := _empezar("pescador", Vector3(1.5, 0.1, -8))
+	_poner(vecino, Vector3(0.3, -0.06, -14.5), 0.0)
+	await _pasos(3)
+	vecino.perseguir(_gato)
+	await _pasos(260)
+	verificar(_hubo(Hecho.Tipo.ATRAPADO), "sube el escalon y lo atrapa")
+
+
+func prueba_corriendo_derecho_siempre_se_escapa() -> void:
+	for clave in Catalogo.vidas["japon"].vecinos:
+		var corre := Catalogo.vecinos[clave].velocidad_correr
+		var gato := Catalogo.movimientos["gato"].velocidad_correr
+		verificar(corre < gato, "%s corre a %.2f y el gato a %.2f" % [clave, corre, gato])
+
+
 func prueba_ve_el_robo_y_atrapa_al_que_no_escapa() -> void:
 	var vecino := _empezar("pescador", Vector3(0, 0.1, -6))
 	_poner(vecino, Vector3(0, 0, -9), 0.0)

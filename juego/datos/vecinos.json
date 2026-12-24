@@ -3,7 +3,7 @@
     "nombre": "Pescador", "modelo": "pescador",
     "cuida": ["balde", "pescado", "redes"],
     "rutina": ["Muelle1", "Muelle2", "Cajon"],
-    "persigue": true, "velocidad": 0.9, "velocidad_correr": 3.05, "aguante": 5.0,
+    "persigue": true, "velocidad": 0.9, "velocidad_correr": 2.75, "aguante": 6.0,
     "vista": 7.0, "oido": 5.0, "recuperacion": 0.03,
     "regalo": "pescado", "compania": 6.0, "tono_voz": 0.75
   },
@@ -11,7 +11,7 @@
     "nombre": "Posadera", "modelo": "posadera",
     "cuida": ["taza", "sabanas", "puerta", "futon"],
     "rutina": ["Posada1", "Posada2", "Tender"],
-    "persigue": true, "velocidad": 0.8, "velocidad_correr": 2.65, "aguante": 8.0,
+    "persigue": true, "velocidad": 0.8, "velocidad_correr": 2.6, "aguante": 8.0,
     "vista": 5.5, "oido": 9.0, "recuperacion": 0.04,
     "compania": 2.5, "tono_voz": 1.35
   },

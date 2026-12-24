@@ -124,6 +124,8 @@ se cambia esto antes de seguir. **Es la prueba más importante del proyecto.**
 - [x] **3.6 Historia:** principio en plena persecución, tres sueños con la viajera y un final
       que muestra el despertar en París.
 - [x] **3.7 Animaciones:** sentarse, dormir, llevar algo en la boca y maullar.
+- [x] **3.9 Vecinos que no se traban:** el pescador quedaba clavado en el escalón del muelle y el
+      monje en su escalera. Ahora siguen el mapa de caminos sin chocar, y hay prueba para cada uno.
 - [x] **3.8 Primeros comentarios del A32 (24/12):** sentada con los talones en el piso, gesto de
       pedir, y salto que cae con las manos primero. Se hicieron mirando videos de gatos reales.
 

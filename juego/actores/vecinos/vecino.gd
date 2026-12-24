@@ -17,8 +17,8 @@ var datos: DatosVecino
 var paciencia: Paciencia
 var sentidos: SentidosVecino
 var caminata: Caminata
-## Lugares de su rutina, ya convertidos a posiciones.
-var rutina: Array[Vector3] = []
+## Lugares de su rutina. La flecha azul de cada marca dice para donde mira al trabajar.
+var rutina: Array[Transform3D] = []
 ## A quien culpa y donde fue la ultima vez.
 var culpable: Gato
 var sospecha := Vector3.ZERO

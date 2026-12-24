@@ -38,6 +38,11 @@ func _ready() -> void:
 	_rehacer()
 
 
+## Queda solo el choque, para quien trae su propio modelo.
+func ocultar_caja() -> void:
+	_malla.hide()
+
+
 func _rehacer() -> void:
 	if not is_node_ready():
 		return

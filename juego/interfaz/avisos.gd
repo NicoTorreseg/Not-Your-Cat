@@ -1,0 +1,48 @@
+class_name Avisos
+extends VBoxContainer
+## Carteles que aparecen arriba y se van solos.
+
+const SEGUNDOS := 3.6
+const MAXIMO := 3
+
+
+func _init() -> void:
+	mouse_filter = MOUSE_FILTER_IGNORE
+	alignment = BoxContainer.ALIGNMENT_BEGIN
+	add_theme_constant_override("separation", 10)
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(PRESET_CENTER_TOP)
+	grow_horizontal = GROW_DIRECTION_BOTH
+	offset_top = 24
+
+
+func mostrar(titulo: String, detalle := "") -> void:
+	if get_child_count() >= MAXIMO:
+		get_child(0).queue_free()
+	var cartel := PanelContainer.new()
+	cartel.mouse_filter = MOUSE_FILTER_IGNORE
+	cartel.size_flags_horizontal = SIZE_SHRINK_CENTER
+	var texto := VBoxContainer.new()
+	texto.mouse_filter = MOUSE_FILTER_IGNORE
+	cartel.add_child(texto)
+	_agregar(texto, Estilo.texto(titulo, 26))
+	if not detalle.is_empty():
+		_agregar(texto, Estilo.texto(detalle, 19, Estilo.SUAVE))
+	add_child(cartel)
+	_animar(cartel)
+
+
+func _agregar(donde: Container, etiqueta: Label) -> void:
+	etiqueta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	donde.add_child(etiqueta)
+
+
+func _animar(cartel: Control) -> void:
+	cartel.modulate.a = 0.0
+	var animacion := cartel.create_tween()
+	animacion.tween_property(cartel, "modulate:a", 1.0, 0.18)
+	animacion.tween_interval(SEGUNDOS)
+	animacion.tween_property(cartel, "modulate:a", 0.0, 0.4)
+	animacion.tween_callback(cartel.queue_free)

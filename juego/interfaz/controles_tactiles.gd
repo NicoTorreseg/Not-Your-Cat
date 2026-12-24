@@ -5,15 +5,21 @@ extends Control
 
 signal arrastre_camara(cuanto: Vector2)
 
-const MARGEN := 44.0
+const MARGEN := 40.0
+const NOMBRES_USO: Dictionary[Tipos.Uso, String] = {
+	Tipos.Uso.TOMAR: "Agarrar", Tipos.Uso.SOLTAR: "Soltar", Tipos.Uso.DORMIR: "Dormir"
+}
 
 var _camara := Control.new()
 var _joystick := VirtualJoystick.new()
+var _usar := BotonTactil.new(&"usar", "Agarrar", 128.0)
 ## Cada boton con su distancia a la esquina de abajo a la derecha.
 var _botones: Dictionary[BotonTactil, Vector2] = {
-	BotonTactil.new(&"saltar", "Saltar", 168.0): Vector2(168, 168),
-	BotonTactil.new(&"zarpazo", "Zarpazo", 124.0): Vector2(318, 128),
-	BotonTactil.new(&"lengua", "Lengua", 104.0): Vector2(150, 296),
+	BotonTactil.new(&"saltar", "Saltar", 164.0): Vector2(164, 164),
+	BotonTactil.new(&"zarpazo", "Zarpazo", 124.0): Vector2(308, 124),
+	BotonTactil.new(&"maullido", "Miau", 104.0): Vector2(266, 246),
+	BotonTactil.new(&"lengua", "Lengua", 96.0): Vector2(134, 280),
+	_usar: Vector2(456, 132),
 }
 
 
@@ -32,12 +38,21 @@ func _init() -> void:
 	add_child(_joystick)
 	for boton in _botones:
 		add_child(boton)
+	_usar.destacar()
+	ofrecer_uso(Tipos.Uso.NADA)
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	resized.connect(_acomodar)
 	_acomodar()
+
+
+## El boton de usar aparece solo cuando hay algo para hacer.
+func ofrecer_uso(uso: Tipos.Uso) -> void:
+	_usar.visible = uso != Tipos.Uso.NADA
+	if _usar.visible:
+		_usar.escribir(NOMBRES_USO[uso])
 
 
 func _acomodar() -> void:

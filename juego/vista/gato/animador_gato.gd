@@ -3,9 +3,9 @@ extends AnimationTree
 ## Elige y mezcla las animaciones de un gato a partir de una foto. El cuerpo sigue el
 ## movimiento y, por encima, va el gesto: por eso puede correr y tirar un zarpazo a la vez.
 
-const EN_BUCLE: Array[String] = ["quieto", "caminar", "correr", "caer"]
+const EN_BUCLE: Array[String] = ["quieto", "caminar", "correr", "caer", "sentado", "atrapado"]
 const POSTURAS: Array[String] = [
-	"quieto", "caminar", "correr", "saltar", "caer", "aterrizar", "trepar"
+	"quieto", "caminar", "correr", "saltar", "caer", "aterrizar", "trepar", "sentado", "atrapado"
 ]
 ## Las que no corren solas: su momento lo marca la foto.
 const GUIADAS: Array[String] = ["saltar", "trepar"]
@@ -24,6 +24,7 @@ const CAIDA_FUERTE := -2.5
 const SUBIDA_PLENA := 5.0
 const TRAMO_SUBIDA := Vector2(0.30, 0.58)
 const MEZCLA := 0.12
+const SEGUNDOS_PARA_SENTARSE := 5.0
 
 var _animaciones: AnimationPlayer
 var _acciones: Dictionary[Tipos.Accion, DatosAccion] = {}
@@ -35,6 +36,7 @@ var _accion := Tipos.Accion.NINGUNA
 var _avance_accion := 0.0
 var _caida := 0.0
 var _aterrizando := 0.0
+var _quieto := 0.0
 
 
 func _init(animaciones: AnimationPlayer, acciones: Array[DatosAccion]) -> void:
@@ -58,6 +60,7 @@ func _ready() -> void:
 
 func mostrar(foto: FotoActor, delta: float) -> void:
 	_anotar_aterrizaje(foto, delta)
+	_anotar_quietud(foto, delta)
 	_pasar_a(_postura_para(foto))
 	_marcar_ritmo(foto)
 	_mostrar_gesto(foto)
@@ -68,16 +71,24 @@ func postura() -> String:
 
 
 func _postura_para(foto: FotoActor) -> String:
-	if foto.movimiento == Tipos.Movimiento.TREPAR:
-		return "trepar"
-	if foto.movimiento == Tipos.Movimiento.AIRE:
-		return "saltar" if foto.velocidad.y > 0.0 else "caer"
-	var rapidez := Vector2(foto.velocidad.x, foto.velocidad.z).length()
+	match foto.movimiento:
+		Tipos.Movimiento.TREPAR:
+			return "trepar"
+		Tipos.Movimiento.AIRE:
+			return "saltar" if foto.velocidad.y > 0.0 else "caer"
+		Tipos.Movimiento.ATRAPADO:
+			return "atrapado"
+	return _postura_en_suelo(Vector2(foto.velocidad.x, foto.velocidad.z).length())
+
+
+func _postura_en_suelo(rapidez: float) -> String:
 	if rapidez > RAPIDEZ_CORRER:
 		return "correr"
 	if _aterrizando > 0.0:
 		return "aterrizar"
-	return "caminar" if rapidez > RAPIDEZ_QUIETO else "quieto"
+	if rapidez > RAPIDEZ_QUIETO:
+		return "caminar"
+	return "sentado" if _quieto > SEGUNDOS_PARA_SENTARSE else "quieto"
 
 
 func _anotar_aterrizaje(foto: FotoActor, delta: float) -> void:
@@ -85,6 +96,16 @@ func _anotar_aterrizaje(foto: FotoActor, delta: float) -> void:
 	if foto.movimiento == Tipos.Movimiento.SUELO and _caida < CAIDA_FUERTE:
 		_aterrizando = _animaciones.get_animation("aterrizar").length
 	_caida = foto.velocidad.y if foto.movimiento == Tipos.Movimiento.AIRE else 0.0
+
+
+## Si lo dejan tranquilo un rato, se sienta. Es solo para mirar: el juego no se entera.
+func _anotar_quietud(foto: FotoActor, delta: float) -> void:
+	var hace_algo := foto.accion != Tipos.Accion.NINGUNA
+	var en_suelo := foto.movimiento == Tipos.Movimiento.SUELO
+	if hace_algo or not en_suelo or foto.velocidad.length() > RAPIDEZ_QUIETO:
+		_quieto = 0.0
+	else:
+		_quieto += delta
 
 
 func _pasar_a(nueva: String) -> void:
@@ -126,7 +147,7 @@ func _mostrar_gesto(foto: FotoActor) -> void:
 func _empezar_gesto(foto: FotoActor) -> void:
 	var datos := _acciones[foto.accion]
 	_gesto.animation = datos.animacion
-	_disparo.filter_enabled = _postura != "quieto"
+	_disparo.filter_enabled = _postura not in ["quieto", "sentado"]
 	var ritmo := _animaciones.get_animation(datos.animacion).length / datos.duracion
 	set("parameters/ritmo_gesto/scale", ritmo)
 	set("parameters/gesto/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)

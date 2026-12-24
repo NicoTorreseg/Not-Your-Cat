@@ -3,7 +3,22 @@
     "nombre": "La isla de los gatos",
     "zona": "plaza",
     "pelaje": "blanco_y_negro",
-    "vecinos": [],
-    "travesuras": []
+    "vecinos": [
+      "pescador",
+      "posadera",
+      "monje"
+    ],
+    "travesuras": [
+      "balde",
+      "pescado",
+      "redes",
+      "tazas",
+      "sabanas",
+      "puerta",
+      "futon",
+      "campana",
+      "sandalia",
+      "arena"
+    ]
   }
 }

@@ -25,7 +25,7 @@ func _ready() -> void:
 	_poner_camara()
 	for i in PRIMERA + CADA * FOTOS:
 		await get_tree().physics_frame
-		_vista.mostrar(simulacion.paso(1.0 / 60.0)[0], 1.0 / 60.0)
+		_vista.mostrar(simulacion.paso(1.0 / 60.0).actores[0], 1.0 / 60.0)
 		if i >= PRIMERA and (i - PRIMERA) % CADA == 0:
 			await RenderingServer.frame_post_draw
 			var ruta := "%s/costado_%03d.png" % [OS.get_cmdline_user_args()[0], i]

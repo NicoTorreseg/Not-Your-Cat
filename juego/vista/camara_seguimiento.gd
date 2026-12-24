@@ -2,8 +2,8 @@ class_name CamaraSeguimiento
 extends Node3D
 ## Sigue a alguien desde atras. Se gira con el dedo y, si no la tocan, se acomoda sola.
 
-const DISTANCIA := 1.45
-const ALTURA_MIRADA := 0.3
+const DISTANCIA := 1.75
+const ALTURA_MIRADA := 0.42
 const SENSIBILIDAD := 0.005
 const INCLINACION := Vector2(-1.25, 0.35)
 const SEGUIR_PLANO := 14.0
@@ -24,8 +24,8 @@ func _init() -> void:
 	var bola := SphereShape3D.new()
 	bola.radius = 0.12
 	_brazo.shape = bola
-	_brazo.rotation.x = -0.32
-	_camara.fov = 60.0
+	_brazo.rotation.x = -0.26
+	_camara.fov = 64.0
 	_camara.near = 0.05
 	_camara.far = 90.0
 	_brazo.add_child(_camara)

@@ -7,7 +7,7 @@ const PASOS_MAXIMOS := 1500
 func prueba_techo_de_la_casa() -> void:
 	await _recorrer(
 		[
-			Vector3(-1.6, 0, 5),
+			Vector3(-2.6, 0, 4),
 			Vector3(-2.6, 0.6, 6.4),
 			Vector3(-2.55, 1.15, 7.15),
 			Vector3(-2.6, 1.7, 8.2),
@@ -69,7 +69,7 @@ func _recorrer(camino: Array[Vector3]) -> void:
 	var foto: FotoActor
 	for i in PASOS_MAXIMOS:
 		await get_tree().physics_frame
-		foto = simulacion.paso(get_physics_process_delta_time())[0]
+		foto = simulacion.paso(get_physics_process_delta_time()).actores[0]
 		if piloto.llego():
 			break
 	verificar(piloto.llego(), "quedo en %s yendo a %s" % [foto.posicion, piloto.proximo()])

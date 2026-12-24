@@ -7,6 +7,8 @@ const BOTONES: Dictionary[StringName, Tipos.Boton] = {
 	&"saltar": Tipos.Boton.SALTAR,
 	&"zarpazo": Tipos.Boton.ZARPAZO,
 	&"lengua": Tipos.Boton.LENGUA,
+	&"usar": Tipos.Boton.USAR,
+	&"maullido": Tipos.Boton.MAULLIDO,
 }
 
 ## Lo actualiza la partida antes de cada paso.

@@ -1,13 +1,25 @@
 class_name Simulacion
-extends Node3D
-## El juego sin pantalla: una zona, sus gatos y el orden de cada paso. La usan igual la
-## partida, las pruebas, el repetidor de informes y, mas adelante, el celular anfitrion.
+extends OrigenCuadros
+## El juego sin pantalla: una zona, sus gatos, sus vecinos y el orden de cada paso. La usan
+## igual la partida, las pruebas, el repetidor de informes y el celular anfitrion.
 
 const RUTA_ZONA := "res://mundo/zonas/%s.tscn"
+## Los vecinos se numeran desde aca, en el orden de la vida.
+const PRIMER_VECINO := 10
 
 var zona: Zona
 var paso_actual := 0
 var _gatos: Array[Gato] = []
+var _vecinos: Array[Vecino] = []
+var _registro := RegistroTravesuras.new([])
+var _hechos: Array[Hecho] = []
+
+
+func cargar_vida(vida: DatosVida) -> void:
+	_registro = RegistroTravesuras.new(Catalogo.travesuras_de(vida))
+	cargar_zona(vida.zona)
+	for clave in vida.vecinos:
+		_agregar_vecino(Catalogo.vecinos[clave])
 
 
 func cargar_zona(nombre: String) -> void:
@@ -17,16 +29,25 @@ func cargar_zona(nombre: String) -> void:
 func usar_zona(nueva: Zona) -> void:
 	zona = nueva
 	add_child(zona)
+	zona.bus.publicado.connect(_al_pasar)
 
 
 func agregar_gato(fuente: FuenteIntencion) -> Gato:
 	var gato := Gato.new(Catalogo.movimientos["gato"], Catalogo.acciones)
-	gato.numero = _gatos.size() + 1
+	gato.numero = _numero_libre()
 	gato.fuente = fuente
+	gato.guarida = zona.lugar_guarida()
+	gato.sucedio.connect(zona.bus.publicar)
 	add_child(gato)
 	_gatos.append(gato)
 	llevar_al_inicio(gato)
 	return gato
+
+
+func quitar_gato(gato: Gato) -> void:
+	gato.manos.soltar()
+	_gatos.erase(gato)
+	gato.queue_free()
 
 
 func llevar_al_inicio(gato: Gato) -> void:
@@ -34,15 +55,60 @@ func llevar_al_inicio(gato: Gato) -> void:
 	var foto := FotoActor.new()
 	foto.posicion = inicio.origin
 	foto.rumbo = inicio.basis.get_euler().y
+	gato.manos.soltar()
 	gato.restaurar(foto)
 
 
-func paso(delta: float) -> Array[FotoActor]:
+func paso(delta: float) -> Cuadro:
 	paso_actual += 1
-	var fotos: Array[FotoActor] = []
+	var cuadro := Cuadro.new()
+	cuadro.paso = paso_actual
 	for gato in _gatos:
 		gato.paso(delta)
 		if zona.esta_en_el_agua(gato.global_position):
 			llevar_al_inicio(gato)
-		fotos.append(gato.foto(paso_actual))
-	return fotos
+		cuadro.actores.append(gato.foto())
+	for vecino in _vecinos:
+		vecino.paso(delta)
+		cuadro.actores.append(vecino.foto())
+	zona.paso(delta)
+	for foto in cuadro.actores:
+		foto.paso = paso_actual
+	cuadro.objetos = zona.objetos_movidos()
+	cuadro.hechos = _hechos
+	_hechos = []
+	return cuadro
+
+
+func vecino(clave: String) -> Vecino:
+	for candidato in _vecinos:
+		if candidato.datos.modelo == clave:
+			return candidato
+	return null
+
+
+func _agregar_vecino(datos: DatosVecino) -> void:
+	var nuevo := Vecino.new(datos, _gatos)
+	nuevo.numero = PRIMER_VECINO + _vecinos.size()
+	nuevo.rutina = zona.lugares(datos.rutina)
+	nuevo.sucedio.connect(zona.bus.publicar)
+	add_child(nuevo)
+	_vecinos.append(nuevo)
+	if not nuevo.rutina.is_empty():
+		nuevo.global_position = nuevo.rutina[0]
+
+
+func _al_pasar(hecho: Hecho) -> void:
+	_hechos.append(hecho)
+	for candidato in _vecinos:
+		candidato.enterarse(hecho)
+	for travesura in _registro.anotar(hecho):
+		var clave := StringName(travesura.clave)
+		zona.bus.publicar(Hecho.crear(Hecho.Tipo.TRAVESURA, hecho.quien, clave, hecho.donde))
+
+
+func _numero_libre() -> int:
+	var numero := 1
+	while _gatos.any(func(gato: Gato) -> bool: return gato.numero == numero):
+		numero += 1
+	return numero

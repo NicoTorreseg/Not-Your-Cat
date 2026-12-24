@@ -40,7 +40,7 @@ func _jugar_y_grabar(pasos: int) -> Grabacion:
 	var piloto := FuentePiloto.new()
 	var gato := simulacion.agregar_gato(piloto)
 	var camino: Array[Vector3] = [
-		Vector3(-1.6, 0, 5),
+		Vector3(-2.6, 0, 4),
 		Vector3(-2.6, 0.6, 6.4),
 		Vector3(-2.55, 1.15, 7.15),
 		Vector3(-2.6, 1.7, 8.2),
@@ -51,7 +51,7 @@ func _jugar_y_grabar(pasos: int) -> Grabacion:
 	var grabacion := Grabacion.new()
 	for i in pasos:
 		await get_tree().physics_frame
-		var foto := simulacion.paso(get_physics_process_delta_time())[0]
+		var foto := simulacion.paso(get_physics_process_delta_time()).actores[0]
 		grabacion.anotar(gato.intencion, foto)
 	simulacion.queue_free()
 	return grabacion

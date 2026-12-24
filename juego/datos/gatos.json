@@ -1,0 +1,26 @@
+{
+  "naranja": {
+    "nombre": "Naranja atigrado",
+    "base": "#c9803f", "rayas": "#8f4a1c", "blanco": "#f0dfc6", "piel": "#c98a7c", "ojos": "#c98a1e",
+    "fuerza_rayas": 0.85, "fuerza_blanco": 0.75,
+    "mancha_a": "#c9803f", "umbral_a": 2.0, "mancha_b": "#8f4a1c", "umbral_b": 2.0
+  },
+  "negro": {
+    "nombre": "Negro",
+    "base": "#2b292b", "rayas": "#1f1d1f", "blanco": "#f0ebe2", "piel": "#4a3431", "ojos": "#8fc23c",
+    "fuerza_rayas": 0.5, "fuerza_blanco": 0.0,
+    "mancha_a": "#2b292b", "umbral_a": 2.0, "mancha_b": "#2b292b", "umbral_b": 2.0
+  },
+  "tricolor": {
+    "nombre": "Tricolor japonesa (mike)",
+    "base": "#efe8dc", "rayas": "#d9c9b0", "blanco": "#f4efe6", "piel": "#d79a8f", "ojos": "#b7a53a",
+    "fuerza_rayas": 0.0, "fuerza_blanco": 1.0,
+    "mancha_a": "#c67a38", "umbral_a": 0.48, "mancha_b": "#2c2828", "umbral_b": 0.76
+  },
+  "gris": {
+    "nombre": "Gris atigrado",
+    "base": "#8d8478", "rayas": "#38332f", "blanco": "#ece6db", "piel": "#9a6a60", "ojos": "#7fa83a",
+    "fuerza_rayas": 0.9, "fuerza_blanco": 0.55,
+    "mancha_a": "#8d8478", "umbral_a": 2.0, "mancha_b": "#38332f", "umbral_b": 2.0
+  }
+}

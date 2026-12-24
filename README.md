@@ -1,1 +1,27 @@
-test
+# Not Your Cat
+
+Juego 3D para Android: sos un alma repartida en nueve gatos de nueve lugares del
+mundo. Al dormirte en uno, despertás en otro. La primera vida es una isla de gatos
+en Japón.
+
+- [PLAN.md](PLAN.md): qué hacemos, en qué orden y cuándo damos algo por terminado.
+- `juego/`: proyecto de Godot 4.8. Abrir `juego/project.godot`; arranca en el visor del gato.
+- `arte/`: originales de Blender y los scripts que los generan.
+- `test/`: imágenes de referencia.
+
+## Rehacer el gato
+
+Con Python 3.13, `pip install bpy==5.3.1 scikit-image scipy pillow` y después:
+
+    python arte/gato/1_malla.py     # forma: proporciones del cuerpo
+    python arte/gato/2_gato.py      # pelaje, esqueleto, animaciones y exportación
+    python arte/gato/3_renders.py   # imágenes de control en arte/gato/renders
+
+`2_gato.py` pisa `gato.blend`. Si lo retocás a mano en Blender, guardalo con otro nombre.
+
+Los colores están en `juego/datos/gatos.json`: agregar un gato es agregar un bloque ahí.
+
+## Probarlo
+
+    godot --headless --path juego --import
+    godot --path juego --script res://pruebas/prueba_gato.gd

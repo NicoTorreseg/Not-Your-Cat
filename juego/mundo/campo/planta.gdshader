@@ -24,8 +24,10 @@ void vertex() {
 
 void fragment() {
 	// Lo que se tine arranca del color del suelo y termina en una punta dorada.
-	float punta = smoothstep(0.62, 1.0, COLOR.g) * COLOR.a;
-	ALBEDO = COLOR.rgb * tinte * mix(vec3(1.0), vec3(1.5, 1.4, 1.05), punta);
+	// En los bordes de triangulos muy chicos el color se puede pasar de cero.
+	vec3 pintura = clamp(COLOR.rgb, 0.0, 1.0);
+	float punta = smoothstep(0.62, 1.0, pintura.g) * clamp(COLOR.a, 0.0, 1.0);
+	ALBEDO = pintura * max(tinte, vec3(0.0)) * mix(vec3(1.0), vec3(1.5, 1.4, 1.05), punta);
 	ROUGHNESS = 1.0;
 	// Se ilumina como el suelo, tambien del lado de atras.
 	NORMAL = normalize((VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);

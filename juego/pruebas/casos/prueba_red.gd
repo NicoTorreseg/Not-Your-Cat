@@ -5,6 +5,7 @@ const FRENTE := Vector3(0, 0, 1)
 const PUERTO_PRUEBA := 24899
 const DELTA := 1.0 / 60.0
 
+var _vida := "japon"
 var _simulacion: Simulacion
 var _anfitrion: Anfitrion
 var _invitado: Invitado
@@ -117,6 +118,23 @@ func prueba_dos_gatos_con_mala_conexion() -> void:
 	verificar(_cuadro_invitado.actor(Cuadro.PRIMER_VECINO) != null, "ve a los vecinos")
 	verificar(_hubo(_hechos_anfitrion, Hecho.Tipo.MAULLIDO), "el anfitrion lo oyo")
 	verificar(_hubo(_hechos_invitado, Hecho.Tipo.MAULLIDO), "y el invitado tambien")
+
+
+func prueba_al_invitado_tambien_lo_devuelve_el_rio() -> void:
+	_vida = "francia"
+	var red := RedFalsa.new(5, 0.1)
+	_armar(red.anfitrion, red.invitado)
+	red.conectar()
+	_guion.tramo(30, Vector3.ZERO)
+	await _jugar()
+	_ubicar(Vector3(11.5, 0.6, 14.0))
+	_guion.tramo(80, Vector3(1, 0, 0)).tramo(90, Vector3.ZERO)
+	await _jugar()
+	var suyo := _gato_de(_invitado.gato.numero)
+	verificar(_hubo(_hechos_invitado, Hecho.Tipo.AL_AGUA), "se mojo")
+	verificar(not _simulacion.zona.esta_en_el_agua(suyo.global_position), "salio del agua")
+	var diferencia := suyo.global_position.distance_to(_invitado.gato.global_position)
+	cerca(diferencia, 0.0, 0.05, "los dos lo ven en la misma orilla")
 
 
 func prueba_el_invitado_se_lleva_un_pescado() -> void:
@@ -237,9 +255,9 @@ func prueba_encontrar_una_partida_cercana() -> void:
 func _armar(servidor: Transporte, cliente: Transporte) -> void:
 	_simulacion = Simulacion.new()
 	_mundo().add_child(_simulacion)
-	_simulacion.cargar_vida(Catalogo.vidas["japon"])
+	_simulacion.cargar_vida(Catalogo.vidas[_vida])
 	_gato_anfitrion = _simulacion.agregar_gato(FuenteIntencion.new())
-	_anfitrion = Anfitrion.new(servidor, _simulacion, "japon")
+	_anfitrion = Anfitrion.new(servidor, _simulacion, _vida)
 	_invitado = Invitado.new(cliente)
 	_mundo().add_child(_invitado)
 	var encuentro := Encuentro.new(cliente, "luna", "")

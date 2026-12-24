@@ -5,6 +5,7 @@ extends Node
 
 const ALTO := 30.0
 const LADO := 200.0
+const ERROR_DE_ALTURA := 0.35
 
 
 func _ready() -> void:
@@ -22,6 +23,9 @@ func _ready() -> void:
 	malla.agent_max_slope = 40.0
 	malla.cell_size = 0.1
 	malla.cell_height = 0.05
+	# La altura exacta la pone un rayo al caminar. Aca alcanza con una aproximada: con menos
+	# poligonos, preguntar por donde se camina cuesta mucho menos.
+	malla.detail_sample_max_error = ERROR_DE_ALTURA / malla.cell_height
 	# Debajo del agua no se camina.
 	var esquina := Vector3(-LADO * 0.5, zona.altura_agua, -LADO * 0.5)
 	malla.filter_baking_aabb = AABB(esquina, Vector3(LADO, ALTO, LADO))

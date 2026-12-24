@@ -34,11 +34,12 @@ def objeto(nombre, clave, cual, medida, x, y, z, giro=0, peso=.3, echado=None, *
 def acostado(x, y, z, giro): c, s = math.cos(math.radians(giro)), math.sin(math.radians(giro)); return f"Transform3D({num(c)}, {num(s)}, 0, 0, 0, -1, {num(-s)}, {num(c)}, 0, {num(x)}, {num(y)}, {num(z)})"
 def fijo(nombre, clave, cual, medida, x, y, z, giro=0): nodo(nombre, "StaticBody3D", "Golpeables", transform=lugar(x, y, z, giro), script=guion("mundo/objetos/fijo_golpeable.gd"), nombre=f'&"{clave}"', medida=vec(medida), modelo=modelo(cual))
 def rincon(nombre, tipo, clave, medida, x, y, z, giro=0, metros=1.5): nodo(nombre, "Area3D", "Rincones", transform=lugar(x, y, z, giro), script=guion("contratos/rincon.gd"), tipo=tipo, nombre=f'&"{clave}"', metros=num(metros), medida=vec(medida))
-def repetidos(nombre, cual, puestos, choque=None, alto=.5, alcance=0, sombra=True):
+def repetidos(nombre, cual, puestos, choque=None, alto=.5, alcance=0, sombra=True, **datos_):
     datos = dict(terreno='NodePath("../Terreno")', modelo=modelo(cual), lugares="PackedVector4Array(" + ", ".join(num(q) for p in puestos for q in p) + ")")
     if choque: datos |= dict(choque=choque, altura_choque=num(alto))
     if alcance: datos["alcance"] = num(alcance)
     if not sombra: datos["con_sombra"] = "false"
+    datos |= datos_
     nodo(nombre, "StaticBody3D", "Bloques", ("terreno",), script=guion("mundo/campo/repetidos.gd"), **datos)
 def pradera(nombre, cual, canal, **datos): nodo(nombre, "Node3D", ".", ("terreno",), script=guion("mundo/campo/pradera.gd"), terreno='NodePath("../Bloques/Terreno")', modelo=modelo(cual), mapa=ext("res://mundo/zonas/campina/siembra.png", "Texture2D"), canal=canal, **datos)
 
@@ -65,7 +66,7 @@ def al_azar(cuantos, semilla, donde=lambda x, z: True, lejos=3., aire=2.2, taman
 
 def ambiente():
     ruido = ext("res://mundo/campo/ruido.png", "Texture2D"); forma("ShaderMaterial", "cielo", shader=ext("res://mundo/campo/cielo.gdshader", "Shader"), **{"shader_parameter/ruido": ruido}); forma("Sky", "sky", sky_material='SubResource("cielo")', radiance_size=0)
-    amb = forma("Environment", "ambiente", background_mode=2, sky='SubResource("sky")', ambient_light_source=2, ambient_light_color="Color(0.74, 0.78, 0.9, 1)", ambient_light_energy=.55, reflected_light_source=1, tonemap_mode=2, tonemap_white=1.6, fog_enabled="true", fog_light_color="Color(0.95, 0.86, 0.72, 1)", fog_density=.0017, fog_sky_affect=0.)
+    amb = forma("Environment", "ambiente", background_mode=2, sky='SubResource("sky")', ambient_light_source=2, ambient_light_color="Color(0.74, 0.78, 0.9, 1)", ambient_light_energy=.55, reflected_light_source=1, tonemap_mode=2, tonemap_white=1.6, fog_enabled="true", fog_light_color="Color(0.95, 0.86, 0.72, 1)", fog_density=.0012, fog_sky_affect=0.)
     nodo("Ambiente", "WorldEnvironment", environment=amb); a, b = math.radians(-32), math.radians(-128); cx, sx, cy, sy = math.cos(a), math.sin(a), math.cos(b), math.sin(b)
     nodo("Sol", "DirectionalLight3D", transform="Transform3D(" + ", ".join(num(q) for q in (cy, sy * sx, sy * cx, 0, cx, -sx, -sy, cy * sx, cy * cx, 0, 12, 0)) + ")", light_color="Color(1, 0.86, 0.64, 1)", light_energy=1.55, shadow_enabled="true", directional_shadow_mode=0, directional_shadow_max_distance=18.)
     agua = forma("ShaderMaterial", "agua", shader=ext("res://mundo/campo/agua.gdshader", "Shader"), **{"shader_parameter/ruido": ruido}); nodo("Fondo", "Node3D", ".", script=guion("mundo/campo/paisaje.gd"), modelo=modelo("fondo")); nodo("Rio", "Node3D", ".", script=guion("mundo/campo/paisaje.gd"), modelo=modelo("rio"), material=agua)
@@ -82,7 +83,7 @@ def terreno():
 def panaderia():
     y = piso(-13, 14); adorno("Panaderia", "panaderia", -15.6, 15, 90, y - .06); adorno("Horno", "horno", -15.6, 8.6, 90, y - .05)
     adorno("MesaAmasar", "mesa", -12.4, 8.0, 90, y, tapa_la_vista="false"); adorno("Harina", "harina", -12.4, 8.0, 90, y + .775, se_choca="false"); rincon("RinconHarina", 2, "harina", (.9, .6, 2.3), -12.4, y + 1.05, 8.0, metros=1.3)
-    adorno("MesaPan", "mesa", -11.25, 13.2, 90, y, tapa_la_vista="false"); [objeto(f"Pan{i + 1}", "pan", "pan", (.17, .15, .035), 0, 0, 0, peso=.15, se_agarra="true", radio_robo="4.5", echado=(-11.12 + .06 * (i % 2), y + .797, 12.5 + .22 * i, 78 + 14 * i)) for i in range(4)]; adorno("Baguettes", "baguettes", -11.3, 13.85, 80, y + .775, se_choca="false")
+    adorno("MesaPan", "mesa", -11.25, 13.2, 90, y, tapa_la_vista="false"); [objeto(f"Pan{i + 1}", "pan", "pan", (.17, .15, .035), 0, 0, 0, peso=.15, se_agarra="true", radio_robo="7.0", echado=(-11.12 + .06 * (i % 2), y + .797, 12.5 + .22 * i, 78 + 14 * i)) for i in range(4)]; adorno("Baguettes", "baguettes", -11.3, 13.85, 80, y + .775, se_choca="false")
     adorno("Canasta", "canasta", -11.7, 17.2, 90, y, tapa_la_vista="false"); rincon("CamaCanasta", 0, "canasta", (.85, .5, .95), -11.7, y + .3, 17.2)
     adorno("FarditoPan", "fardito", -9.95, 10.5, 80, y); adorno("Barril1", "barril", -10.85, 10.55, 0, y); adorno("FardoPan", "fardo", -12.05, 10.75, 0, y); adorno("FarditoPan2", "fardito", -12.05, 10.75, 8, y + 1.22); adorno("Barril2", "barril", -12.3, 18.5, 0, y); marca("Horno", -14.0, 8.6, -90, y); marca("Mesa", -11.5, 8.0, -90, y); marca("Mostrador", -12.25, 13.4, 90, y)
 def granja():
@@ -112,8 +113,8 @@ def plantas():
     choque = lambda n, r, h: forma("CylinderShape3D", n, radius=r, height=h); oeste = lambda x, z: z > -28
     repetidos("Alamos", "alamo", [(-4.6 + .3 * math.sin(i), 13.5 + 4.4 * i, i * 1.3, .9 + .16 * (i % 3)) for i in range(5)] + [(float(rio(z)) + 7.4 + .5 * math.sin(z), z, z, 1. + .12 * math.sin(z * 3)) for z in (17, 21.5, 26, 30.5, 34.5)] + [(19.5, -24, 1, 1.1), (21, -28, 2, .95)], choque("tronco_alamo", .16, 3), 1.5)
     repetidos("Robles", "roble", [(30.5, 11.5, .4, 1.15), (34, -9.5, 2, 1.0), (22.5, -19.5, 4, .9), (-20.5, 7.5, 1, 1.05), (-36.5, 5.5, 3, 1.1), (3.5, 10.5, 5, .95)] + al_azar(9, 31, oeste, 8., 4.), choque("tronco_roble", .28, 3), 1.5)
-    repetidos("Pinos", "pino", al_azar(16, 5, lambda x, z: z < -27 or (x > 35 and z < 0), 3.2), choque("tronco_pino", .2, 3), 1.5); repetidos("Arbustos", "arbusto", al_azar(30, 8, lejos=3., aire=1.8, tamano=(.7, 1.3)), choque("mata", .42, .7), .3, 55)
-    repetidos("Rocas", "roca", al_azar(18, 12, lejos=4., aire=1.8, tamano=(.8, 1.25)) + [(c, z, z, k) for z, k, c in ((-19, 1.1, float(rio(-19)) - 4.4), (-1, .9, float(rio(-1)) + 4.3), (16, 1.2, float(rio(16)) - 4.5), (24, 1., float(rio(24)) + 4.4))], choque("piedra", .55, .55), .2, 60)
+    repetidos("Pinos", "pino", al_azar(16, 5, lambda x, z: z < -27 or (x > 35 and z < 0), 3.2), choque("tronco_pino", .2, 3), 1.5); repetidos("Arbustos", "arbusto", al_azar(30, 8, lejos=3., aire=1.8, tamano=(.7, 1.3)), choque("mata", .42, .7), .3, 55, tapa_la_vista="true")
+    repetidos("Rocas", "roca", al_azar(18, 12, lejos=4., aire=1.8, tamano=(.8, 1.25)) + [(c, z, z, k) for z, k, c in ((-19, 1.1, float(rio(-19)) - 4.4), (-1, .9, float(rio(-1)) + 4.3), (16, 1.2, float(rio(16)) - 4.5), (24, 1., float(rio(24)) + 4.4))], choque("piedra", .55, .55), .2, 60, tapa_la_vista="true")
     x, z, a, b = LAVANDA; repetidos("Lavandas", "lavanda", [(x - a + .7 + 1.45 * i, z - b + .6 + .62 * j, i * 2.1 + j * 1.7, .95 + .2 * ((i + 2 * j) % 3) / 2) for i in range(11) for j in range(18)], None, alcance=26, sombra=False)
     pasto = "res://mundo/objetos/modelos/pasto.glb"
     for i, (x, z) in enumerate(((-3.5, 1.0), (-18.5, -2.5), (4.5, -10.5), (22.5, -5.0), (29.5, 3.5), (-22.5, -23.0))):

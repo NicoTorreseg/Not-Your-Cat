@@ -83,7 +83,7 @@ tonemap_mode = 2
 tonemap_white = 1.6
 fog_enabled = true
 fog_light_color = Color(0.95, 0.86, 0.72, 1)
-fog_density = 0.0017
+fog_density = 0.0012
 fog_sky_affect = 0.0
 
 [sub_resource type="ShaderMaterial" id="agua"]
@@ -269,7 +269,7 @@ nombre = &"pan"
 medida = Vector3(0.17, 0.15, 0.035)
 modelo = ExtResource("r24")
 se_agarra = true
-radio_robo = 4.5
+radio_robo = 7.0
 
 [node name="Pan2" type="RigidBody3D" parent="Objetos"]
 transform = Transform3D(-0.0349, 0.9994, 0, 0, 0, -1, -0.9994, -0.0349, 0, -11.06, 1.097, 12.72)
@@ -279,7 +279,7 @@ nombre = &"pan"
 medida = Vector3(0.17, 0.15, 0.035)
 modelo = ExtResource("r24")
 se_agarra = true
-radio_robo = 4.5
+radio_robo = 7.0
 
 [node name="Pan3" type="RigidBody3D" parent="Objetos"]
 transform = Transform3D(-0.2756, 0.9613, 0, 0, 0, -1, -0.9613, -0.2756, 0, -11.12, 1.097, 12.94)
@@ -289,7 +289,7 @@ nombre = &"pan"
 medida = Vector3(0.17, 0.15, 0.035)
 modelo = ExtResource("r24")
 se_agarra = true
-radio_robo = 4.5
+radio_robo = 7.0
 
 [node name="Pan4" type="RigidBody3D" parent="Objetos"]
 transform = Transform3D(-0.5, 0.866, 0, 0, 0, -1, -0.866, -0.5, 0, -11.06, 1.097, 13.16)
@@ -299,7 +299,7 @@ nombre = &"pan"
 medida = Vector3(0.17, 0.15, 0.035)
 modelo = ExtResource("r24")
 se_agarra = true
-radio_robo = 4.5
+radio_robo = 7.0
 
 [node name="Baguettes" type="StaticBody3D" parent="Bloques"]
 transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, -11.3, 1.075, 13.85)
@@ -726,6 +726,7 @@ lugares = PackedVector4Array(-25.1431, 35.1344, 0.7934, 1.1229, 45.9198, -22.085
 choque = SubResource("mata")
 altura_choque = 0.3
 alcance = 55
+tapa_la_vista = true
 
 [node name="Rocas" type="StaticBody3D" parent="Bloques" node_paths=PackedStringArray("terreno")]
 script = ExtResource("r35")
@@ -735,6 +736,7 @@ lugares = PackedVector4Array(-2.3395, 11.9679, 4.1851, 0.8642, -45.0008, -9.5187
 choque = SubResource("piedra")
 altura_choque = 0.2
 alcance = 60
+tapa_la_vista = true
 
 [node name="Lavandas" type="StaticBody3D" parent="Bloques" node_paths=PackedStringArray("terreno")]
 script = ExtResource("r35")

@@ -15,7 +15,7 @@ var _molde: Zona
 func prueba_robar_un_pan() -> void:
 	_junto_a("Objetos/Pan2", Vector3(0.3, 0.0, 0.0))
 	var guion := FuenteGuion.new().tramo(15, Vector3.ZERO).tramo(10, Vector3.ZERO, USAR)
-	await _hacer(guion.tramo(130, Vector3(0.5, 0, -1).normalized()))
+	await _hacer(guion.tramo(170, Vector3(0.5, 0, -1).normalized()))
 	verificar(_cumplio("pan"), "no cumplio: %s" % _gato.global_position)
 
 

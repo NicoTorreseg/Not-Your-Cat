@@ -15,6 +15,7 @@ y dejó de aparecer en sus sueños.
 | Primer gato | Blanco y negro, como la lámina de referencia |
 | Estilo | Cuerpo creíble, cara de dibujo animado |
 | Primera vida | Pueblo pesquero en una isla de gatos, Japón |
+| Segunda vida | Campo abierto en Francia, con el gato naranja |
 | Meta técnica | 30 fps estables en el A34 y jugable en el A32. Android 10 o más, 4 GB de RAM |
 | Muerte | No hay. Si te atrapan, despertás en tu guarida |
 | Online | Después del MVP, pero el código se ordena desde ahora para eso |
@@ -121,13 +122,18 @@ se cambia esto antes de seguir. **Es la prueba más importante del proyecto.**
 - [x] **3.3 Travesuras 4 a 10.**
 - [x] **3.4 Fama, accesorios y álbum de travesuras.**
 - [x] **3.5 Guarida:** guardar partida, cambiar de pelaje y dormir.
-- [x] **3.6 Historia:** principio en plena persecución, tres sueños con la viajera y un final
-      que muestra el despertar en París.
+- [x] **3.6 Historia:** principio en plena persecución, sueños con la viajera y un final que
+      despierta en otra vida.
 - [x] **3.7 Animaciones:** sentarse, dormir, llevar algo en la boca y maullar.
 - [x] **3.9 Vecinos que no se traban:** el pescador quedaba clavado en el escalón del muelle y el
       monje en su escalera. Ahora siguen el mapa de caminos sin chocar, y hay prueba para cada uno.
 - [x] **3.8 Primeros comentarios del A32 (24/12):** sentada con los talones en el piso, gesto de
       pedir, y salto que cae con las manos primero. Se hicieron mirando videos de gatos reales.
+
+- [x] **3.10 Segunda vida, el valle del pan:** campiña francesa abierta con el gato naranja, río,
+      puente, molino, cinco vecinos y diez travesuras. El último sueño de Japón despierta ahí.
+- [x] **3.11 Más historia:** nueve sueños en total, y cada vecino que se encariña con vos cuenta un
+      recuerdo de la viajera. Los textos son una propuesta, todos en `datos/`.
 
 Programado y probado en la nube, salvo 3.1; falta jugarlo.
 
@@ -149,7 +155,7 @@ El 4.1 se probó con dos juegos abiertos a la vez en la nube; falta con dos celu
       testers que Google pide a las cuentas personales nuevas.
 
 ### Después
-París como segunda vida, gatos contra un humano en línea, y las pandillas con peleas por
+París como tercera vida, gatos contra un humano en línea, y las pandillas con peleas por
 territorio en Buenos Aires.
 
 ## Celulares de prueba
@@ -182,7 +188,7 @@ Son puntos de partida; se ajustan midiendo en el celular.
 
 | Cosa | Límite |
 |---|---|
-| Triángulos en pantalla | 150.000 en el A34, 80.000 en el A32 |
+| Triángulos en pantalla | 150.000 en el A34, 80.000 en el A32 (el valle, lo más cargado: 120.000 en media y 67.000 en baja) |
 | Gato protagonista | 20.000 (hoy 19.920, sin contar versiones lejanas; a confirmar en celular) |
 | Vecino | 8.000 |
 | Personajes animados a la vista | 10 |
@@ -202,7 +208,7 @@ Son puntos de partida; se ajustan midiendo en el celular.
 
 | Riesgo | Qué hacemos |
 |---|---|
-| Querer nueve países de entrada | Uno solo hasta publicar |
+| Querer nueve países de entrada | Dos hasta publicar, y los dos con el mismo código |
 | Parecerse a *Little Kitty, Big City* | Otro gato, isla en vez de ciudad, vecinos con memoria y cambio de vidas |
 | Que sea lindo pero no divierta | La etapa 2 se prueba con cajas grises |
 | El A32 no alcanza | La etapa 1.1 lo mide antes de construir nada más |

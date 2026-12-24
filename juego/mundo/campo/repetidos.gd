@@ -16,10 +16,11 @@ const SECTOR := 24.0
 @export var altura_choque := 0.5
 @export var alcance := 0.0
 @export var con_sombra := true
+@export var tapa_la_vista := false
 
 
 func _ready() -> void:
-	collision_layer = Tipos.Capa.MUNDO
+	collision_layer = Tipos.Capa.MUNDO | (Tipos.Capa.CAMARA if tapa_la_vista else 0)
 	var grupos: Dictionary[Vector2i, Array] = {}
 	for lugar in lugares:
 		var suelo := Vector3(lugar.x, terreno.altura(lugar.x, lugar.y), lugar.y)

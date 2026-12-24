@@ -74,19 +74,19 @@ func _cuarto() -> void:
 func _campo() -> void:
 	_caja(Vector3(0, -0.25, 6), Vector3(30, 0.5, 26), Color("4a6b55"))
 	for i in 5:
-		var fardo := Vector3(-1.9 + i * 1.25, 0.32, 2.6 + absf(i - 2.0) * 0.7)
+		var fardo := Vector3(0.1 + i * 1.15, 0.32, 2.6 + absf(i - 2.0) * 0.7)
 		var paja := _caja(fardo, Vector3(0.95, 0.64, 0.6), Color("b99a55"))
 		paja.rotation.y = _azar.randf_range(-0.4, 0.4)
 	for i in 70:
 		var lugar := Vector3(_azar.randf_range(-6, 6), 0.22, _azar.randf_range(4.2, 9.0))
 		var espiga := _caja(lugar, Vector3(0.05, 0.5, 0.05), Color("a8924f"))
 		espiga.rotation.z = _azar.randf_range(-0.2, 0.2)
-	_caja(Vector3(-3.4, 1.7, 11), Vector3(1.7, 3.6, 1.7), PARED)
-	_caja(Vector3(-3.4, 3.8, 11), Vector3(1.4, 0.7, 1.4), TEJA)
-	for i in 4:
-		var aspa := _caja(Vector3(-3.4, 3.4, 9.95), Vector3(0.3, 4.6, 0.06), MADERA)
-		aspa.rotation.z = 0.4 + i * PI / 4.0
-	_caja(Vector3(-3.2, 1.5, 10.1), Vector3(0.34, 0.5, 0.05), LUZ, true)
+	_caja(Vector3(-1.7, 1.7, 11), Vector3(1.7, 3.6, 1.7), PARED)
+	_caja(Vector3(-1.7, 3.8, 11), Vector3(1.4, 0.7, 1.4), TEJA)
+	for i in 2:
+		var aspa := _caja(Vector3(-1.7, 3.4, 9.95), Vector3(0.3, 4.6, 0.06), MADERA)
+		aspa.rotation.z = 0.4 + i * PI / 2.0
+	_caja(Vector3(-1.6, 1.5, 10.1), Vector3(0.34, 0.5, 0.05), LUZ, true)
 
 
 ## La carpa junto al rio, con la vianda para dos.
@@ -95,7 +95,7 @@ func _campamento() -> void:
 	_caja(Vector3(5.6, 0.02, 5), Vector3(4.0, 0.06, 16), AGUA)
 	for x: float in [-1.0, 1.0]:
 		var lona := _caja(
-			Vector3(-1.9 + x * 0.46, 0.55, 3.4), Vector3(0.05, 1.5, 1.9), Color("b86b45")
+			Vector3(-1.35 + x * 0.46, 0.55, 3.6), Vector3(0.05, 1.5, 1.9), Color("b86b45")
 		)
 		lona.rotation.z = x * 0.68
 	for i in 5:

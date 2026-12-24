@@ -6,6 +6,8 @@ extends FuenteIntencion
 const CERCA := 0.22
 const DESNIVEL_PARA_SALTAR := 0.3
 const DISTANCIA_PARA_SALTAR := 1.25
+## En el aire y todavia lejos, no suelta el salto: si no, se queda corto.
+const DISTANCIA_PARA_SOSTENER := 0.8
 
 var _gato: Gato
 var _camino: Array[Vector3] = []
@@ -35,6 +37,8 @@ func leer() -> Intencion:
 		_camino.pop_front()
 		return super()
 	var botones := 0
+	if not en_suelo and plano.length() > DISTANCIA_PARA_SOSTENER:
+		botones = Tipos.Boton.SALTO_SOSTENIDO
 	if falta.y > DESNIVEL_PARA_SALTAR:
 		botones = Tipos.Boton.SALTO_SOSTENIDO
 		if en_suelo and plano.length() < DISTANCIA_PARA_SALTAR:

@@ -1,12 +1,12 @@
 # Not Your Cat
 
 Juego 3D para Android: sos un alma repartida en nueve gatos de nueve lugares del
-mundo. Al dormirte en uno, despertás en otro. La primera vida es una isla de gatos
-en Japón.
+mundo. Al dormirte en uno, despertás en otro. Ya hay dos vidas: una isla de gatos en
+Japón y un valle en el campo de Francia.
 
 - [PLAN.md](PLAN.md): qué hacemos, en qué orden y cuándo damos algo por terminado.
 - [ARQUITECTURA.md](ARQUITECTURA.md): cómo se organiza el código y sus reglas.
-- `juego/`: proyecto de Godot 4.8. Abrir `juego/project.godot`; arranca en la plaza; el visor del gato está en `herramientas/`.
+- `juego/`: proyecto de Godot 4.8. Abrir `juego/project.godot`; la portada deja elegir la vida; el visor del gato está en `herramientas/`.
 - `arte/`: originales de Blender y los scripts que los generan.
 - `test/`: imágenes de referencia.
 
@@ -33,6 +33,16 @@ Los colores están en `juego/datos/pelajes.json`: agregar un gato es agregar un 
     python arte/pueblo/sonidos.py    # todos los sonidos, sintetizados
     python arte/pueblo/iconos.py     # íconos de ánimo
 
+## Rehacer el campo
+
+    python arte/campo/valle.py       # la forma del valle: alturas, colores y qué crece en cada metro
+    python arte/campo/modelos.py     # casas, molino, puente, muebles, plantas y objetos (se le puede pasar un nombre)
+    python arte/campo/fondo.py       # las lomas, la sierra y el río
+    python arte/pueblo/campo.py      # panadero, granjera y pintora
+    python arte/campo/zona.py        # pone cada cosa en su lugar: escribe campina.tscn
+
+Para mover algo se cambia en `zona.py`, que pisa la escena entera, y después se recalculan los caminos (abajo).
+
 ## Jugarlo
 
 El último APK está en [Releases](https://github.com/NicoTorreseg/Not-Your-Cat/releases), con lo que hay
@@ -57,7 +67,7 @@ De a dos, en dos terminales a la vez (`anfitrion` primero):
 
 Después de mover bloques en una zona hay que recalcular por dónde caminan los vecinos:
 
-    godot --headless --path juego res://herramientas/hornear_navegacion.tscn -- plaza
+    godot --headless --path juego res://herramientas/hornear_navegacion.tscn -- plaza      # o campina
 
 Repetir un informe de "Algo anda mal":
 

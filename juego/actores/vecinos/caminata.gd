@@ -19,6 +19,9 @@ const FUERA_DEL_MAPA := 0.5
 ## Si en este tiempo no avanza ni una parte de lo que quiere, ya llego lo mas cerca que puede.
 const SEGUNDOS_SIN_AVANZAR := 0.5
 const PARTE_QUE_ES_AVANZAR := 0.2
+## Frenado justo antes de una esquina, primero va hasta la esquina misma.
+const SEGUNDOS_PARA_RODEAR := 0.1
+const EN_LA_ESQUINA := 0.01
 
 var _cuerpo: CharacterBody3D
 var _camino := PackedVector3Array()
@@ -26,6 +29,7 @@ var _destino := Vector3.INF
 var _siguiente := 0
 var _espera := 0
 var _sin_avanzar := 0.0
+var _rodeando := false
 var _rayo := PhysicsRayQueryParameters3D.new()
 
 
@@ -44,9 +48,9 @@ func avanzar(destino: Vector3, velocidad: float, delta: float) -> bool:
 	if _siguiente >= _camino.size() or _sin_avanzar > SEGUNDOS_SIN_AVANZAR:
 		quedarse(delta)
 		return true
-	var hacia := _plano(_camino[_siguiente]).normalized()
-	mirar(hacia, delta)
-	_mover(hacia * velocidad, delta)
+	var falta := _plano(_proxima_meta())
+	mirar(falta.normalized(), delta)
+	_mover(falta.limit_length(velocidad * delta) / delta, delta)
 	var avanza := _cuerpo.velocity.length() > velocidad * PARTE_QUE_ES_AVANZAR
 	_sin_avanzar = 0.0 if avanza else _sin_avanzar + delta
 	return false
@@ -64,6 +68,7 @@ func mirar(hacia: Vector3, delta: float) -> void:
 func olvidar() -> void:
 	_camino.clear()
 	_sin_avanzar = 0.0
+	_rodeando = false
 
 
 func _calcular(destino: Vector3) -> void:
@@ -73,6 +78,14 @@ func _calcular(destino: Vector3) -> void:
 	_destino = destino
 	_camino = NavigationServer3D.map_get_path(_mapa(), _cuerpo.global_position, destino, true)
 	_siguiente = 0
+
+
+func _proxima_meta() -> Vector3:
+	_rodeando = (_rodeando or _sin_avanzar > SEGUNDOS_PARA_RODEAR) and _siguiente > 0
+	if _rodeando and _plano(_camino[_siguiente - 1]).length() > EN_LA_ESQUINA:
+		return _camino[_siguiente - 1]
+	_rodeando = false
+	return _camino[_siguiente]
 
 
 ## Una esquina se puede cortar solo si de ahi en mas el paso esta libre.
@@ -110,6 +123,8 @@ func _plano(lugar: Vector3) -> Vector3:
 func _mover(pedida: Vector3, delta: float) -> void:
 	var antes := _cuerpo.global_position
 	var velocidad := CalculoMovimiento.acercar(_cuerpo.velocity, pedida, ACELERACION * delta)
+	if velocidad.is_zero_approx() and _cuerpo.velocity.is_zero_approx():
+		return
 	var lugar := antes + Vector3(velocidad.x, 0.0, velocidad.z) * delta
 	var afuera := _fuera_del_mapa(lugar)
 	if afuera.length() < FUERA_DEL_MAPA:

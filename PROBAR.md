@@ -1,18 +1,22 @@
-**El gato se sienta bien, pide y salta mejor.** Lo nuevo para mirar:
+**Segunda vida: el valle del pan.** Un campo abierto en Francia, con el gato naranja y un pan en la boca.
 
-- **Sentarse:** dejalo quieto cinco segundos y miralo de costado.
-- **Pedir:** botón nuevo, arriba de "Miau". Girá la cámara con el dedo para verle la cara. Si un vecino te ve, se ablanda.
-- **Saltar:** probá desde un lugar alto, corriendo y casi quieto.
+Para entrar directo: en la portada, **"Elegir vida"** y **"El valle del pan"**. (Por ahora están abiertas las dos para probar; jugando normal, se llega durmiendo hasta el final de Japón.)
 
-Y si todavía no lo hiciste:
+Lo que más me sirve saber:
 
-1. **¿Molestar divierte?** Tocá "Partida nueva" y jugá diez minutos. Las pistas están en "Álbum". ¿Te reíste? ¿Los vecinos atrapan demasiado, o muy poco?
-2. **¿Se siente bien?** Saltos, cámara y botones. Y los fps, arriba a la izquierda: ¿cuántos dan el A32 y el A34?
-3. **De a dos.** Los dos celulares en el mismo wifi: uno toca "Jugar con alguien" y "Crear partida"; el otro, "Buscar partida". ¿Se encuentran? ¿El otro gato se mueve parejo?
+1. **¿Cuántos fps da?** Arriba a la izquierda. Es un lugar mucho más grande que el pueblo: mirá sobre todo en el A32, corriendo por el pasto.
+2. **¿Dan ganas de recorrerlo?** Se puede cruzar el puente, saltar por las piedras del río, subir a los techos y esconderse en el trigo.
+3. **¿Los vecinos atrapan bien?** El panadero y la granjera corren. La pintora y los dos mochileros, no.
+4. **La historia.** Si un vecino se encariña con vos, te cuenta un recuerdo. Queda guardado en "Álbum".
 
-Cuando aparece una luna a lo lejos, volvé a tu guarida (una caja de cartón con manta roja) y dormí: ahí sigue la historia. La partida se guarda sola.
+También cambió:
 
-La dueña y el dueño del gato ya están modelados, pero todavía no aparecen en la partida.
+- Los vecinos ya no se quedan caminando contra algo ni clavados en una esquina.
+- Los carteles de arriba salen de a dos, para no tapar al gato.
+
+Si todavía no lo hiciste, probá **de a dos**: los dos celulares en el mismo wifi y con esta misma versión.
+
+Cuando aparece una luna a lo lejos, volvé a tu guarida y dormí: ahí sigue la historia. En el valle es el montón de paja al lado del molino. La partida se guarda sola.
 
 Si algo falla, tocá **"Algo anda mal"** enseguida y mandá el archivo con una línea de qué esperabas. El juego muestra dónde lo guardó.
 

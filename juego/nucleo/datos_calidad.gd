@@ -7,6 +7,8 @@ var suavizado: int
 var sombras: bool
 var distancia_sombras: float
 var detalle_modelos: float
+## Que parte del pasto se dibuja, de 0 a 1.
+var pasto: float
 
 
 static func desde(lector: LectorDatos) -> DatosCalidad:
@@ -16,4 +18,5 @@ static func desde(lector: LectorDatos) -> DatosCalidad:
 	datos.sombras = lector.si_o_no("sombras")
 	datos.distancia_sombras = lector.numero("distancia_sombras", 1.0, 60.0)
 	datos.detalle_modelos = lector.numero("detalle_modelos", 0.0, 16.0)
+	datos.pasto = lector.numero("pasto", 0.0, 1.0)
 	return datos

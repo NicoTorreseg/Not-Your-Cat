@@ -147,18 +147,33 @@ Tres dudas que esta tabla resuelve:
 
 ## 5. Las nueve vidas
 
-Una vida es **un archivo de datos**, no código:
+Una vida es **un bloque de datos** en `datos/vidas.json`, no código:
 
-| Campo de `DatosVida` | Japón | París (después) |
+| Campo de `DatosVida` | Japón | Francia |
 |---|---|---|
-| `zona` | pueblo pesquero | restaurante |
-| `pelaje` | blanco y negro | por definir |
-| `habilidad` | por definir | por definir (idea: sigilo) |
-| `vecinos` | pescador, posadera, monje | chef |
-| `travesuras` | las diez del plan | por definir |
+| `zona`, `ambiente` | `plaza`, el mar | `campina`, el campo |
+| `pelaje`, `movimiento` | blanco y negro, `gato` | naranja, `gato_campo` (corre y salta más) |
+| `vecinos` | pescador, posadera, monje | panadero, granjera, pintora y los dos mochileros |
+| `travesuras`, `suenos` | diez y cinco | diez y cuatro |
+| `persigue`, `robado`, `comienzo` | el pescador, un pescado | el panadero, un pan |
+| `despierta_en` | `francia` | vacío: ahí irá París |
 
-Cambiar de vida al dormir es cargar otro `DatosVida`. Las habilidades aprendidas quedan en
-`Progreso`, porque las comparten todos los gatos.
+Al ver el último sueño de una vida se carga la que dice `despierta_en`. Cada vida guarda su propio
+`Progreso`. Agregar la tercera es sumar su bloque, su escena en `mundo/zonas/`, sus vecinos y sus sueños.
+
+### Zonas abiertas
+
+Lo que necesita un lugar grande vive en `mundo/campo/` y sirve para cualquier zona:
+
+| Clase | Única responsabilidad |
+|---|---|
+| `Terreno` | Suelo con lomas a partir de imágenes; dice la altura y el color de cada lugar |
+| `Pradera` | Miles de matas según un mapa, repartidas en sectores; con menos calidad muestra menos |
+| `Adorno`, `Repetidos` | Una cosa grande que se choca; la misma cosa muchas veces, dibujada de una sola vez |
+| `Paisaje`, `Giratorio` | Lo que solo se mira; lo que da vueltas |
+
+`Zona.vuelve_a_la_orilla` hace que el gato que cae al agua salga de un salto por donde entró. En un
+lugar grande, mandarlo al inicio sería un castigo.
 
 ## 6. El online
 

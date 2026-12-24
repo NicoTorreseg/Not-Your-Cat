@@ -8,6 +8,11 @@ var fama: int
 var escenario: String
 var pelaje: String
 var lineas: PackedStringArray
+## Quien acompana al gato, si viene alguien: donde esta, para donde mira y si se va caminando.
+var quien: String
+var lugar := Vector3.ZERO
+var rumbo := 0.0
+var pasea := false
 
 
 static func desde(lector: LectorDatos) -> DatosSueno:
@@ -17,6 +22,12 @@ static func desde(lector: LectorDatos) -> DatosSueno:
 	datos.escenario = lector.texto("escenario")
 	datos.pelaje = lector.texto("pelaje")
 	datos.lineas = lector.textos("lineas")
+	datos.quien = lector.texto_opcional("quien", "")
+	if not datos.quien.is_empty():
+		datos.lugar.x = lector.numero("x", -5.0, 5.0)
+		datos.lugar.z = lector.numero("z", -5.0, 5.0)
+		datos.rumbo = deg_to_rad(lector.numero_opcional("rumbo", -360.0, 360.0, 0.0))
+		datos.pasea = lector.numero_opcional("pasea", 0.0, 1.0, 0.0) > 0.0
 	return datos
 
 

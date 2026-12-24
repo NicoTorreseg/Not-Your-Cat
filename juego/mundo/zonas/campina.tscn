@@ -1,0 +1,839 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://mundo/zona.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://mundo/campo/ruido.png" id="r2"]
+[ext_resource type="Shader" path="res://mundo/campo/cielo.gdshader" id="r3"]
+[ext_resource type="Shader" path="res://mundo/campo/agua.gdshader" id="r4"]
+[ext_resource type="Script" path="res://mundo/campo/paisaje.gd" id="r5"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/fondo.glb" id="r6"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/rio.glb" id="r7"]
+[ext_resource type="NavigationMesh" path="res://mundo/zonas/campina_navegacion.res" id="r8"]
+[ext_resource type="Script" path="res://mundo/campo/terreno.gd" id="r9"]
+[ext_resource type="Texture2D" path="res://mundo/zonas/campina/altura.png" id="r10"]
+[ext_resource type="Texture2D" path="res://mundo/zonas/campina/color.png" id="r11"]
+[ext_resource type="Script" path="res://mundo/campo/pradera.gd" id="r12"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/pasto.glb" id="r13"]
+[ext_resource type="Texture2D" path="res://mundo/zonas/campina/siembra.png" id="r14"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/flor.glb" id="r15"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/trigo.glb" id="r16"]
+[ext_resource type="Script" path="res://mundo/campo/adorno.gd" id="r17"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/panaderia.glb" id="r18"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/horno.glb" id="r19"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/mesa.glb" id="r20"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/harina.glb" id="r21"]
+[ext_resource type="Script" path="res://contratos/rincon.gd" id="r22"]
+[ext_resource type="Script" path="res://mundo/objetos/objeto.gd" id="r23"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/pan.glb" id="r24"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/baguettes.glb" id="r25"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/canasta.glb" id="r26"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/fardito.glb" id="r27"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/barril.glb" id="r28"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/fardo.glb" id="r29"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/granero.glb" id="r30"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/lechera.glb" id="r31"]
+[ext_resource type="Script" path="res://mundo/objetos/fijo_golpeable.gd" id="r32"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/espantapajaros.glb" id="r33"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/repollo.glb" id="r34"]
+[ext_resource type="Script" path="res://mundo/campo/repetidos.gd" id="r35"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/lavadero.glb" id="r36"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/queso.glb" id="r37"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/cerca.glb" id="r38"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/molino.glb" id="r39"]
+[ext_resource type="Script" path="res://mundo/campo/giratorio.gd" id="r40"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/aspas.glb" id="r41"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/cobertizo.glb" id="r42"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/carpa.glb" id="r43"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/fogon.glb" id="r44"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/tronco.glb" id="r45"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/mochila.glb" id="r46"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/frazada.glb" id="r47"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/mapa.glb" id="r48"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/muelle_rio.glb" id="r49"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/caballete.glb" id="r50"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/lienzo.glb" id="r51"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/tarro.glb" id="r52"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/banco.glb" id="r53"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/boina.glb" id="r54"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/puente.glb" id="r55"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/piedra_rio.glb" id="r56"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/alamo.glb" id="r57"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/roble.glb" id="r58"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/pino.glb" id="r59"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/arbusto.glb" id="r60"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/roca.glb" id="r61"]
+[ext_resource type="PackedScene" path="res://mundo/campo/modelos/lavanda.glb" id="r62"]
+[ext_resource type="PackedScene" path="res://mundo/objetos/modelos/pasto.glb" id="r63"]
+
+[sub_resource type="ShaderMaterial" id="cielo"]
+shader = ExtResource("r3")
+shader_parameter/ruido = ExtResource("r2")
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("cielo")
+radiance_size = 0
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.74, 0.78, 0.9, 1)
+ambient_light_energy = 0.55
+reflected_light_source = 1
+tonemap_mode = 2
+tonemap_white = 1.6
+fog_enabled = true
+fog_light_color = Color(0.95, 0.86, 0.72, 1)
+fog_density = 0.0012
+fog_sky_affect = 0.0
+
+[sub_resource type="ShaderMaterial" id="agua"]
+shader = ExtResource("r4")
+shader_parameter/ruido = ExtResource("r2")
+
+[sub_resource type="BoxShape3D" id="borde1"]
+size = Vector3(1, 40, 73)
+
+[sub_resource type="BoxShape3D" id="borde2"]
+size = Vector3(1, 40, 73)
+
+[sub_resource type="BoxShape3D" id="borde3"]
+size = Vector3(89, 40, 1)
+
+[sub_resource type="BoxShape3D" id="borde4"]
+size = Vector3(89, 40, 1)
+
+[sub_resource type="BoxShape3D" id="cerca"]
+size = Vector3(2.1, 0.95, 0.12)
+
+[sub_resource type="CylinderShape3D" id="tronco_alamo"]
+radius = 0.16
+height = 3
+
+[sub_resource type="CylinderShape3D" id="tronco_roble"]
+radius = 0.28
+height = 3
+
+[sub_resource type="CylinderShape3D" id="tronco_pino"]
+radius = 0.2
+height = 3
+
+[sub_resource type="CylinderShape3D" id="mata"]
+radius = 0.42
+height = 0.7
+
+[sub_resource type="CylinderShape3D" id="piedra"]
+radius = 0.55
+height = 0.55
+
+[node name="Campina" type="Node3D" node_paths=PackedStringArray("inicio", "guarida", "sol", "escape")]
+script = ExtResource("r1")
+altura_agua = -0.55
+hondura = 0.16
+vuelve_a_la_orilla = true
+inicio = NodePath("Lugares/Inicio")
+guarida = NodePath("Lugares/Guarida")
+sol = NodePath("Sol")
+escape = NodePath("Lugares/Escape")
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("ambiente")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.6157, 0.4176, -0.6683, 0, 0.848, 0.5299, 0.788, 0.3263, -0.5221, 0, 12, 0)
+light_color = Color(1, 0.86, 0.64, 1)
+light_energy = 1.55
+shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 18.0
+
+[node name="Fondo" type="Node3D" parent="."]
+script = ExtResource("r5")
+modelo = ExtResource("r6")
+
+[node name="Rio" type="Node3D" parent="."]
+script = ExtResource("r5")
+modelo = ExtResource("r7")
+material = SubResource("agua")
+
+[node name="Bloques" type="NavigationRegion3D" parent="."]
+navigation_mesh = ExtResource("r8")
+
+[node name="Terreno" type="StaticBody3D" parent="Bloques"]
+script = ExtResource("r9")
+alturas = ExtResource("r10")
+colores = ExtResource("r11")
+ruido = ExtResource("r2")
+
+[node name="Bordes" type="StaticBody3D" parent="Bloques"]
+
+[node name="Borde1" type="CollisionShape3D" parent="Bloques/Bordes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 44, 15, 0)
+shape = SubResource("borde1")
+
+[node name="Borde2" type="CollisionShape3D" parent="Bloques/Bordes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -44, 15, 0)
+shape = SubResource("borde2")
+
+[node name="Borde3" type="CollisionShape3D" parent="Bloques/Bordes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 15, 36)
+shape = SubResource("borde3")
+
+[node name="Borde4" type="CollisionShape3D" parent="Bloques/Bordes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 15, -36)
+shape = SubResource("borde4")
+
+[node name="Pasto" type="Node3D" parent="." node_paths=PackedStringArray("terreno")]
+script = ExtResource("r12")
+terreno = NodePath("../Bloques/Terreno")
+modelo = ExtResource("r13")
+mapa = ExtResource("r14")
+canal = 0
+por_metro = 7.0
+alcance = 17.0
+
+[node name="Flores" type="Node3D" parent="." node_paths=PackedStringArray("terreno")]
+script = ExtResource("r12")
+terreno = NodePath("../Bloques/Terreno")
+modelo = ExtResource("r15")
+mapa = ExtResource("r14")
+canal = 1
+por_metro = 1.6
+alcance = 19.0
+tintes = PackedColorArray(0.86, 0.27, 0.2, 1, 0.97, 0.95, 0.88, 1, 0.96, 0.79, 0.33, 1, 0.62, 0.5, 0.82, 1, 0.97, 0.95, 0.88, 1)
+
+[node name="Trigo" type="Node3D" parent="." node_paths=PackedStringArray("terreno")]
+script = ExtResource("r12")
+terreno = NodePath("../Bloques/Terreno")
+modelo = ExtResource("r16")
+mapa = ExtResource("r14")
+canal = 2
+por_metro = 5.0
+alcance = 21.0
+tamano = Vector2(0.9, 1.2)
+
+[node name="Lugares" type="Node3D" parent="."]
+
+[node name="Objetos" type="Node3D" parent="."]
+
+[node name="Golpeables" type="Node3D" parent="."]
+
+[node name="Rincones" type="Node3D" parent="."]
+
+[node name="Inicio" type="Marker3D" parent="Lugares"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -7, 0.2449, 11)
+
+[node name="Escape" type="Marker3D" parent="Lugares"]
+transform = Transform3D(-0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, -0.9903, -6.6, 0.24, 10.2)
+
+[node name="Panaderia" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15.6, 0.24, 15)
+script = ExtResource("r17")
+modelo = ExtResource("r18")
+
+[node name="Horno" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15.6, 0.25, 8.6)
+script = ExtResource("r17")
+modelo = ExtResource("r19")
+
+[node name="MesaAmasar" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12.4, 0.3, 8)
+script = ExtResource("r17")
+modelo = ExtResource("r20")
+tapa_la_vista = false
+
+[node name="Harina" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12.4, 1.075, 8)
+script = ExtResource("r17")
+modelo = ExtResource("r21")
+se_choca = false
+
+[node name="RinconHarina" type="Area3D" parent="Rincones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.4, 1.35, 8)
+script = ExtResource("r22")
+tipo = 2
+nombre = &"harina"
+metros = 1.3
+medida = Vector3(0.9, 0.6, 2.3)
+
+[node name="MesaPan" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -11.25, 0.3, 13.2)
+script = ExtResource("r17")
+modelo = ExtResource("r20")
+tapa_la_vista = false
+
+[node name="Pan1" type="RigidBody3D" parent="Objetos"]
+transform = Transform3D(0.2079, 0.9781, 0, 0, 0, -1, -0.9781, 0.2079, 0, -11.12, 1.097, 12.5)
+mass = 0.15
+script = ExtResource("r23")
+nombre = &"pan"
+medida = Vector3(0.17, 0.15, 0.035)
+modelo = ExtResource("r24")
+se_agarra = true
+radio_robo = 7.0
+
+[node name="Pan2" type="RigidBody3D" parent="Objetos"]
+transform = Transform3D(-0.0349, 0.9994, 0, 0, 0, -1, -0.9994, -0.0349, 0, -11.06, 1.097, 12.72)
+mass = 0.15
+script = ExtResource("r23")
+nombre = &"pan"
+medida = Vector3(0.17, 0.15, 0.035)
+modelo = ExtResource("r24")
+se_agarra = true
+radio_robo = 7.0
+
+[node name="Pan3" type="RigidBody3D" parent="Objetos"]
+transform = Transform3D(-0.2756, 0.9613, 0, 0, 0, -1, -0.9613, -0.2756, 0, -11.12, 1.097, 12.94)
+mass = 0.15
+script = ExtResource("r23")
+nombre = &"pan"
+medida = Vector3(0.17, 0.15, 0.035)
+modelo = ExtResource("r24")
+se_agarra = true
+radio_robo = 7.0
+
+[node name="Pan4" type="RigidBody3D" parent="Objetos"]
+transform = Transform3D(-0.5, 0.866, 0, 0, 0, -1, -0.866, -0.5, 0, -11.06, 1.097, 13.16)
+mass = 0.15
+script = ExtResource("r23")
+nombre = &"pan"
+medida = Vector3(0.17, 0.15, 0.035)
+modelo = ExtResource("r24")
+se_agarra = true
+radio_robo = 7.0
+
+[node name="Baguettes" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, -11.3, 1.075, 13.85)
+script = ExtResource("r17")
+modelo = ExtResource("r25")
+se_choca = false
+
+[node name="Canasta" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -11.7, 0.3, 17.2)
+script = ExtResource("r17")
+modelo = ExtResource("r26")
+tapa_la_vista = false
+
+[node name="CamaCanasta" type="Area3D" parent="Rincones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11.7, 0.6, 17.2)
+script = ExtResource("r22")
+tipo = 0
+nombre = &"canasta"
+metros = 1.5
+medida = Vector3(0.85, 0.5, 0.95)
+
+[node name="FarditoPan" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, -9.95, 0.3, 10.5)
+script = ExtResource("r17")
+modelo = ExtResource("r27")
+
+[node name="Barril1" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.85, 0.3, 10.55)
+script = ExtResource("r17")
+modelo = ExtResource("r28")
+
+[node name="FardoPan" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.05, 0.3, 10.75)
+script = ExtResource("r17")
+modelo = ExtResource("r29")
+
+[node name="FarditoPan2" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, -12.05, 1.52, 10.75)
+script = ExtResource("r17")
+modelo = ExtResource("r27")
+
+[node name="Barril2" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.3, 0.3, 18.5)
+script = ExtResource("r17")
+modelo = ExtResource("r28")
+
+[node name="Horno" type="Marker3D" parent="Lugares"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14, 0.3, 8.6)
+
+[node name="Mesa" type="Marker3D" parent="Lugares"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -11.5, 0.3, 8)
+
+[node name="Mostrador" type="Marker3D" parent="Lugares"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12.25, 0.3, 13.4)
+
+[node name="Granero" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.2, 0.5, -4)
+script = ExtResource("r17")
+modelo = ExtResource("r30")
+
+[node name="MesaTambo" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -24.6, 0.55, -7.6)
+script = ExtResource("r17")
+modelo = ExtResource("r20")
+tapa_la_vista = false
+
+[node name="Lechera1" type="RigidBody3D" parent="Objetos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -25.3, 1.594, -7.42)
+mass = 1.1
+script = ExtResource("r23")
+nombre = &"lechera"
+medida = Vector3(0.25, 0.53, 0.25)
+modelo = ExtResource("r31")
+
+[node name="Lechera2" type="RigidBody3D" parent="Objetos"]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -24.64, 1.594, -7.42)
+mass = 1.1
+script = ExtResource("r23")
+nombre = &"lechera"
+medida = Vector3(0.25, 0.53, 0.25)
+modelo = ExtResource("r31")
+
+[node name="Lechera3" type="RigidBody3D" parent="Objetos"]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, -23.98, 1.594, -7.42)
+mass = 1.1
+script = ExtResource("r23")
+nombre = &"lechera"
+medida = Vector3(0.25, 0.53, 0.25)
+modelo = ExtResource("r31")
+
+[node name="Fardo1" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.2, 0.55, 1.8)
+script = ExtResource("r17")
+modelo = ExtResource("r29")
+
+[node name="Fardo2" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(-0.0872, 0, 0.9962, 0, 1, 0, -0.9962, 0, -0.0872, -31.2, 0.55, 1.7)
+script = ExtResource("r17")
+modelo = ExtResource("r29")
+
+[node name="Fardo3" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.2, 1.77, 1.75)
+script = ExtResource("r17")
+modelo = ExtResource("r29")
+
+[node name="Fardito1" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, -28.3, 0.55, 2.2)
+script = ExtResource("r17")
+modelo = ExtResource("r27")
+
+[node name="Fardito2" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -27, 0.55, -8.2)
+script = ExtResource("r17")
+modelo = ExtResource("r27")
+
+[node name="Barril3" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -26, 0.55, -0.2)
+script = ExtResource("r17")
+modelo = ExtResource("r28")
+
+[node name="Tambo" type="Marker3D" parent="Lugares"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -24.6, 0.55, -6.7)
+
+[node name="Espantapajaros" type="StaticBody3D" parent="Golpeables"]
+transform = Transform3D(-0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, -0.9397, -15, 0.45, -14)
+script = ExtResource("r32")
+nombre = &"espantapajaros"
+medida = Vector3(0.36, 1.7, 0.3)
+modelo = ExtResource("r33")
+
+[node name="Huerta" type="Marker3D" parent="Lugares"]
+transform = Transform3D(-0.766, 0, -0.6428, 0, 1, 0, 0.6428, 0, -0.766, -13.6, 0.45, -12.3)
+
+[node name="Repollos" type="StaticBody3D" parent="Bloques" node_paths=PackedStringArray("terreno")]
+script = ExtResource("r35")
+terreno = NodePath("../Terreno")
+modelo = ExtResource("r34")
+lugares = PackedVector4Array(-18.5, -16.5, 0, 0.9, -18.5, -15.5, 1, 1.025, -18.5, -14.5, 2, 1.15, -18.5, -13.5, 3, 0.9, -18.5, -12.5, 4, 1.025, -18.5, -11.5, 5, 1.15, -17.5, -16.5, 1.7, 0.9, -17.5, -15.5, 2.7, 1.025, -17.5, -14.5, 3.7, 1.15, -17.5, -13.5, 4.7, 0.9, -17.5, -12.5, 5.7, 1.025, -17.5, -11.5, 6.7, 1.15, -16.5, -16.5, 3.4, 0.9, -16.5, -15.5, 4.4, 1.025, -16.5, -14.5, 5.4, 1.15, -16.5, -13.5, 6.4, 0.9, -16.5, -12.5, 7.4, 1.025, -16.5, -11.5, 8.4, 1.15, -15.5, -16.5, 5.1, 0.9, -15.5, -15.5, 6.1, 1.025, -15.5, -12.5, 9.1, 1.025, -15.5, -11.5, 10.1, 1.15, -14.5, -16.5, 6.8, 0.9, -14.5, -15.5, 7.8, 1.025, -14.5, -12.5, 10.8, 1.025, -14.5, -11.5, 11.8, 1.15, -13.5, -16.5, 8.5, 0.9, -13.5, -15.5, 9.5, 1.025, -13.5, -14.5, 10.5, 1.15, -13.5, -13.5, 11.5, 0.9, -13.5, -12.5, 12.5, 1.025, -13.5, -11.5, 13.5, 1.15, -12.5, -16.5, 10.2, 0.9, -12.5, -15.5, 11.2, 1.025, -12.5, -14.5, 12.2, 1.15, -12.5, -13.5, 13.2, 0.9, -12.5, -12.5, 14.2, 1.025, -12.5, -11.5, 15.2, 1.15, -11.5, -16.5, 11.9, 0.9, -11.5, -15.5, 12.9, 1.025, -11.5, -14.5, 13.9, 1.15, -11.5, -13.5, 14.9, 0.9, -11.5, -12.5, 15.9, 1.025, -11.5, -11.5, 16.9, 1.15)
+alcance = 30
+con_sombra = false
+
+[node name="Lavadero" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.85, 0.06, -6)
+script = ExtResource("r17")
+modelo = ExtResource("r36")
+
+[node name="Queso" type="RigidBody3D" parent="Objetos"]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 10.31, 0.674, -5.75)
+mass = 0.9
+script = ExtResource("r23")
+nombre = &"queso"
+medida = Vector3(0.36, 0.14, 0.36)
+modelo = ExtResource("r37")
+
+[node name="Lavadero" type="Marker3D" parent="Lugares"]
+transform = Transform3D(-0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, -0.9397, 8.5, 0.27, -5.2)
+
+[node name="Cercas" type="StaticBody3D" parent="Bloques" node_paths=PackedStringArray("terreno")]
+script = ExtResource("r35")
+terreno = NodePath("../Terreno")
+modelo = ExtResource("r38")
+lugares = PackedVector4Array(-20.4, -16.675, -1.5708, 1, -20.4, -14.825, -1.5708, 1, -20.4, -12.975, -1.5708, 1, -20.4, -11.125, -1.5708, 1, -19.6, -10.2, -0, 1, -18, -10.2, -0, 1, -10, -11.15, 1.5708, 1, -10, -13.05, 1.5708, 1, -10, -14.95, 1.5708, 1, -10, -16.85, 1.5708, 1, -11.04, -17.8, -3.1416, 1, -13.12, -17.8, -3.1416, 1, -15.2, -17.8, -3.1416, 1, -17.28, -17.8, -3.1416, 1, -19.36, -17.8, -3.1416, 1, -21.4, 17.35, -1.5708, 1, -21.4, 19.25, -1.5708, 1, -21.4, 21.15, -1.5708, 1, -21.4, 23.05, -1.5708, 1, -21.4, 24.95, -1.5708, 1, -21.4, 26.85, -1.5708, 1, -21.4, 28.75, -1.5708, 1, -21.4, 30.65, -1.5708, 1, -22.36, 31.6, -3.1416, 1, -24.28, 31.6, -3.1416, 1, -26.2, 31.6, -3.1416, 1, -28.12, 31.6, -3.1416, 1, -30.04, 31.6, -3.1416, 1, -31.96, 31.6, -3.1416, 1, -33.88, 31.6, -3.1416, 1, -35.8, 31.6, -3.1416, 1, -37.72, 31.6, -3.1416, 1, -39.64, 31.6, -3.1416, 1, -9.8, 23.55, -1.5708, 1, -9.8, 25.65, -1.5708, 1, -9.8, 27.75, -1.5708, 1, -9.8, 29.85, -1.5708, 1, -9.8, 31.95, -1.5708, 1)
+choque = SubResource("cerca")
+altura_choque = 0.48
+alcance = 45
+
+[node name="Molino" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.8192, 0, 0.5736, 0, 1, 0, -0.5736, 0, 0.8192, -32, 3.96, -25)
+script = ExtResource("r17")
+modelo = ExtResource("r39")
+
+[node name="Aspas" type="Node3D" parent="."]
+transform = Transform3D(0.8192, 0, 0.5736, 0, 1, 0, -0.5736, 0, 0.8192, -30.6578, 9.52, -23.0832)
+script = ExtResource("r40")
+
+[node name="Modelo" type="Node3D" parent="Aspas"]
+script = ExtResource("r5")
+modelo = ExtResource("r41")
+
+[node name="Cobertizo" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.8192, 0, 0.5736, 0, 1, 0, -0.5736, 0, 0.8192, -28, 4, -24.4)
+script = ExtResource("r17")
+modelo = ExtResource("r42")
+tapa_la_vista = false
+
+[node name="Guarida" type="Marker3D" parent="Lugares"]
+transform = Transform3D(0.8192, 0, 0.5736, 0, 1, 0, -0.5736, 0, 0.8192, -28.1434, 4.46, -24.6048)
+
+[node name="CamaGuarida" type="Area3D" parent="Rincones"]
+transform = Transform3D(0.8192, 0, 0.5736, 0, 1, 0, -0.5736, 0, 0.8192, -28.1434, 4.55, -24.6048)
+script = ExtResource("r22")
+tipo = 0
+nombre = &"guarida"
+metros = 1.5
+medida = Vector3(1.5, 0.8, 1.2)
+
+[node name="Barril4" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -31, 4, -22)
+script = ExtResource("r17")
+modelo = ExtResource("r28")
+
+[node name="Fardito3" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.6428, 0, 0.766, 0, 1, 0, -0.766, 0, 0.6428, -26.4, 4, -25.7)
+script = ExtResource("r17")
+modelo = ExtResource("r27")
+
+[node name="Carpa" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.766, 0, -0.6428, 0, 1, 0, 0.6428, 0, 0.766, 30.2, 0.45, -16.6)
+script = ExtResource("r17")
+modelo = ExtResource("r43")
+tapa_la_vista = false
+
+[node name="Fogon" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 27, 0.45, -13)
+script = ExtResource("r17")
+modelo = ExtResource("r44")
+
+[node name="Tronco1" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, 27.2, 0.45, -11.5)
+script = ExtResource("r17")
+modelo = ExtResource("r45")
+tapa_la_vista = false
+
+[node name="Tronco2" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, 25.4, 0.45, -12.6)
+script = ExtResource("r17")
+modelo = ExtResource("r45")
+tapa_la_vista = false
+
+[node name="Mochila1" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 28.7, 0.45, -17.3)
+script = ExtResource("r17")
+modelo = ExtResource("r46")
+tapa_la_vista = false
+
+[node name="Mochila2" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.6428, 0, -0.766, 0, 1, 0, 0.766, 0, 0.6428, 26, 0.45, -16.6)
+script = ExtResource("r17")
+modelo = ExtResource("r46")
+tapa_la_vista = false
+
+[node name="Frazada" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 24.4, 0.45, -15.6)
+script = ExtResource("r17")
+modelo = ExtResource("r47")
+se_choca = false
+
+[node name="Mapa" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 24.4, 0.47, -15.6)
+script = ExtResource("r17")
+modelo = ExtResource("r48")
+se_choca = false
+
+[node name="RinconMapa" type="Area3D" parent="Rincones"]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 24.4, 0.75, -15.6)
+script = ExtResource("r22")
+tipo = 2
+nombre = &"mapa"
+metros = 1.2
+medida = Vector3(1.5, 0.7, 1.2)
+
+[node name="Carpa" type="Marker3D" parent="Lugares"]
+transform = Transform3D(-0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, -0.766, 28.6, 0.45, -15)
+
+[node name="Fogon" type="Marker3D" parent="Lugares"]
+transform = Transform3D(-0.342, 0, -0.9397, 0, 1, 0, 0.9397, 0, -0.342, 28.3, 0.45, -12.6)
+
+[node name="Mapa" type="Marker3D" parent="Lugares"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 25.3, 0.45, -16.5)
+
+[node name="Fogon2" type="Marker3D" parent="Lugares"]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 26.6, 0.45, -14.3)
+
+[node name="Muelle" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.4946, -0.0398, -12)
+script = ExtResource("r17")
+modelo = ExtResource("r49")
+tapa_la_vista = false
+
+[node name="Muelle" type="Marker3D" parent="Lugares"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 14.5946, -0.0048, -12)
+
+[node name="Caballete" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0, 0, 0.72, 0, 0.72, 0, -0.72, 0, 0, 22.3, 0.2953, 9.6)
+script = ExtResource("r17")
+modelo = ExtResource("r50")
+tapa_la_vista = false
+
+[node name="Lienzo" type="StaticBody3D" parent="Golpeables"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 22.4, 1.1553, 9.6)
+script = ExtResource("r32")
+nombre = &"lienzo"
+medida = Vector3(0.95, 1.15, 0.1)
+modelo = ExtResource("r51")
+
+[node name="Caballete" type="Marker3D" parent="Lugares"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 23.35, 0.2953, 9.6)
+
+[node name="MesaPintora" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.6106, 0, 0.1077, 0, 0.62, 0, -0.1077, 0, 0.6106, 23.6, 0.2953, 11.4)
+script = ExtResource("r17")
+modelo = ExtResource("r20")
+tapa_la_vista = false
+
+[node name="Tarro1" type="RigidBody3D" parent="Objetos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 23.2, 0.8448, 11.52)
+mass = 0.2
+script = ExtResource("r23")
+nombre = &"tarro"
+medida = Vector3(0.095, 0.13, 0.095)
+modelo = ExtResource("r52")
+
+[node name="Tarro2" type="RigidBody3D" parent="Objetos"]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 23.5, 0.8448, 11.47)
+mass = 0.2
+script = ExtResource("r23")
+nombre = &"tarro"
+medida = Vector3(0.095, 0.13, 0.095)
+modelo = ExtResource("r52")
+
+[node name="Tarro3" type="RigidBody3D" parent="Objetos"]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, 23.8, 0.8448, 11.42)
+mass = 0.2
+script = ExtResource("r23")
+nombre = &"tarro"
+medida = Vector3(0.095, 0.13, 0.095)
+modelo = ExtResource("r52")
+
+[node name="Banco" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.342, 0, -0.9397, 0, 1, 0, 0.9397, 0, 0.342, 26.8, 0.2953, 7.4)
+script = ExtResource("r17")
+modelo = ExtResource("r53")
+tapa_la_vista = false
+
+[node name="Boina" type="RigidBody3D" parent="Objetos"]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, 26.8, 0.7893, 7)
+mass = 0.1
+script = ExtResource("r23")
+nombre = &"boina"
+medida = Vector3(0.26, 0.07, 0.24)
+modelo = ExtResource("r54")
+se_agarra = true
+radio_robo = 4.5
+
+[node name="Banco" type="Marker3D" parent="Lugares"]
+transform = Transform3D(-0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, -0.342, 25.7, 0.2953, 7.8)
+
+[node name="Orilla" type="Marker3D" parent="Lugares"]
+transform = Transform3D(0.1736, 0, -0.9848, 0, 1, 0, 0.9848, 0, 0.1736, 21.9981, 0.2669, 14.2)
+
+[node name="Puente" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 15.9786, 0, 4)
+script = ExtResource("r17")
+modelo = ExtResource("r55")
+
+[node name="Puente" type="Marker3D" parent="Lugares"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 15.7786, 1.25, 4.6)
+
+[node name="Piedra1" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.3996, -0.31, -24)
+script = ExtResource("r17")
+modelo = ExtResource("r56")
+tapa_la_vista = false
+
+[node name="Piedra2" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.2756, 0, 0.9613, 0, 1, 0, -0.9613, 0, 0.2756, 7.5796, -0.31, -23.7636)
+script = ExtResource("r17")
+modelo = ExtResource("r56")
+tapa_la_vista = false
+
+[node name="Piedra3" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(-0.848, 0, 0.5299, 0, 1, 0, -0.5299, 0, -0.848, 8.7596, -0.31, -24.3487)
+script = ExtResource("r17")
+modelo = ExtResource("r56")
+tapa_la_vista = false
+
+[node name="Piedra4" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(-0.7431, 0, -0.6691, 0, 1, 0, 0.6691, 0, -0.7431, 9.9396, -0.31, -23.7222)
+script = ExtResource("r17")
+modelo = ExtResource("r56")
+tapa_la_vista = false
+
+[node name="Piedra5" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.4384, 0, -0.8988, 0, 1, 0, 0.8988, 0, 0.4384, 11.1196, -0.31, -24.061)
+script = ExtResource("r17")
+modelo = ExtResource("r56")
+tapa_la_vista = false
+
+[node name="Piedra6" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 12.2996, -0.31, -24.1878)
+script = ExtResource("r17")
+modelo = ExtResource("r56")
+tapa_la_vista = false
+
+[node name="Alamos" type="StaticBody3D" parent="Bloques" node_paths=PackedStringArray("terreno")]
+script = ExtResource("r35")
+terreno = NodePath("../Terreno")
+modelo = ExtResource("r57")
+lugares = PackedVector4Array(-4.6, 13.5, 0, 0.9, -4.3476, 17.9, 1.3, 1.06, -4.3272, 22.3, 2.6, 1.22, -4.5577, 26.7, 3.9, 0.9, -4.827, 31.1, 5.2, 1.06, 23.8552, 17, 17, 1.0804, 24.1572, 21.5, 21.5, 1.1194, 23.5416, 26, 26, 1.0617, 21.731, 30.5, 30.5, 0.954, 21.092, 34.5, 34.5, 1.0206, 19.5, -24, 1, 1.1, 21, -28, 2, 0.95)
+choque = SubResource("tronco_alamo")
+altura_choque = 1.5
+
+[node name="Robles" type="StaticBody3D" parent="Bloques" node_paths=PackedStringArray("terreno")]
+script = ExtResource("r35")
+terreno = NodePath("../Terreno")
+modelo = ExtResource("r58")
+lugares = PackedVector4Array(30.5, 11.5, 0.4, 1.15, 34, -9.5, 2, 1, 22.5, -19.5, 4, 0.9, -20.5, 7.5, 1, 1.05, -36.5, 5.5, 3, 1.1, 3.5, 10.5, 5, 0.95, 14.9193, -27.62, 3.364, 1.0291, 40.4618, -7.3761, 1.2466, 0.9821, -12.4297, 34.5886, 1.3209, 0.9368, 41.7444, 25.7399, 2.2326, 0.9315, 30.95, 37.1623, 0.1907, 1.144, 33.8887, 11.4875, 1.3713, 1.1686, -42.19, -12.4632, 2.0997, 1.0085, 42.4418, 36.2087, 6.2392, 1.1659, -17.8192, -24.6013, 3.9172, 1.0683)
+choque = SubResource("tronco_roble")
+altura_choque = 1.5
+
+[node name="Pinos" type="StaticBody3D" parent="Bloques" node_paths=PackedStringArray("terreno")]
+script = ExtResource("r35")
+terreno = NodePath("../Terreno")
+modelo = ExtResource("r59")
+lugares = PackedVector4Array(36.8828, -29.3963, 2.9458, 0.9486, 27.3375, -27.4537, 3.8776, 0.9007, 36.2242, -15.292, 2.2683, 0.9164, 18.8296, -33.6679, 6.1236, 0.8591, -45.1648, -34.4487, 1.1362, 1.2321, -31.1393, -34.31, 6.1965, 1.0634, 31.1355, -28.0765, 4.5949, 1.2299, 43.7927, -3.531, 3.0656, 1.1418, 40.2391, -1.7298, 4.3422, 1.1379, -41.0188, -27.852, 1.993, 0.9226, -11.6031, -35.2593, 3.8532, 0.8879, -12.0113, -27.1995, 3.7425, 1.0755, 36.199, -37.928, 0.6777, 1.0763, 43.4658, -9.1367, 6.036, 1.2155, 44.2502, -0.2808, 2.6093, 0.9777, 44.9719, -15.7177, 3.8185, 1.0399)
+choque = SubResource("tronco_pino")
+altura_choque = 1.5
+
+[node name="Arbustos" type="StaticBody3D" parent="Bloques" node_paths=PackedStringArray("terreno")]
+script = ExtResource("r35")
+terreno = NodePath("../Terreno")
+modelo = ExtResource("r60")
+lugares = PackedVector4Array(-25.1431, 35.1344, 0.7934, 1.1229, 45.9198, -22.0858, 4.0309, 0.9755, -4.3118, -0.3813, 1.2072, 1.1983, -44.1608, -17.7257, 2.5601, 1.2412, -11.1251, -29.3564, 1.6225, 1.295, -40.1958, 9.1328, 2.3688, 1.0965, -0.2226, 11.3788, 5.6606, 1.0489, 41.0367, -0.8613, 1.2174, 1.2676, 7.2645, 17.3996, 5.5324, 0.8714, -13.1839, 28.7338, 0.8476, 1.1586, -37.0193, 14.4538, 4.4095, 1.27, 31.6014, 0.2752, 1.2412, 0.7901, 2.6423, 0.7441, 0.4485, 1.2419, 0.6824, 15.2984, 1.3813, 0.8463, -44.9037, -11.9144, 1.6758, 0.954, -11.3228, 25.408, 5.5984, 0.8052, -9.5437, -25.3702, 4.1647, 1.2849, -18.3959, -36.9955, 4.7998, 0.9051, -4.9631, -6.2349, 3.6958, 0.8732, -36.1998, 1.5918, 2.2618, 1.1846, 44.1666, -33.214, 0.1064, 0.7842, 42.7765, -37.7765, 5.2481, 0.826, 34.5165, -35.4828, 6.0612, 1.1556, 45.1223, 6.0806, 1.1166, 1.2819, -5.3798, -31.665, 3.8019, 0.9983, -2.4667, -26.2565, 0.7663, 1.0484, -9.7747, -10.5786, 1.4163, 0.8185, -12.503, -5.1361, 0.5861, 1.2807, 23.5181, 0.1963, 4.4285, 0.8204, -45.385, 8.6008, 5.7076, 1.146)
+choque = SubResource("mata")
+altura_choque = 0.3
+alcance = 55
+tapa_la_vista = true
+
+[node name="Rocas" type="StaticBody3D" parent="Bloques" node_paths=PackedStringArray("terreno")]
+script = ExtResource("r35")
+terreno = NodePath("../Terreno")
+modelo = ExtResource("r61")
+lugares = PackedVector4Array(-2.3395, 11.9679, 4.1851, 0.8642, -45.0008, -9.5187, 1.721, 1.1647, 5.3535, 12.2604, 0.9125, 0.998, -39.1359, 14.2079, 2.1164, 0.9821, 31.5011, -36.5861, 0.3817, 1.2118, 0.8212, -31.0857, 6.1992, 1.226, -35.6475, -5.8363, 0.8482, 0.9406, 18.1088, -34.0971, 1.0752, 1.1671, -9.1523, -6.1681, 3.7427, 1.0145, -10.6185, -35.6824, 4.5613, 1.2354, 43.8199, 12.4333, 2.2378, 0.9634, -43.4108, 24.5151, 2.7014, 1.0335, -36.5596, 3.7978, 1.1182, 1.1132, -42.6102, -16.9824, 2.1614, 1.0866, -41.2106, -3.0961, 1.3112, 0.9269, -12.4943, -23.6183, 4.7008, 1.2104, -23.774, -37.3441, 0.2513, 1.0786, 44.511, 37.8856, 3.1626, 0.8108, 5.8155, -19, -19, 1.1, 19.1825, -1, -1, 0.9, 12.4762, 16, 16, 1.2, 20.5373, 24, 24, 1)
+choque = SubResource("piedra")
+altura_choque = 0.2
+alcance = 60
+tapa_la_vista = true
+
+[node name="Lavandas" type="StaticBody3D" parent="Bloques" node_paths=PackedStringArray("terreno")]
+script = ExtResource("r35")
+terreno = NodePath("../Terreno")
+modelo = ExtResource("r62")
+lugares = PackedVector4Array(-4.3, 21.6, 0, 0.95, -4.3, 22.22, 1.7, 1.15, -4.3, 22.84, 3.4, 1.05, -4.3, 23.46, 5.1, 0.95, -4.3, 24.08, 6.8, 1.15, -4.3, 24.7, 8.5, 1.05, -4.3, 25.32, 10.2, 0.95, -4.3, 25.94, 11.9, 1.15, -4.3, 26.56, 13.6, 1.05, -4.3, 27.18, 15.3, 0.95, -4.3, 27.8, 17, 1.15, -4.3, 28.42, 18.7, 1.05, -4.3, 29.04, 20.4, 0.95, -4.3, 29.66, 22.1, 1.15, -4.3, 30.28, 23.8, 1.05, -4.3, 30.9, 25.5, 0.95, -4.3, 31.52, 27.2, 1.15, -4.3, 32.14, 28.9, 1.05, -2.85, 21.6, 2.1, 1.05, -2.85, 22.22, 3.8, 0.95, -2.85, 22.84, 5.5, 1.15, -2.85, 23.46, 7.2, 1.05, -2.85, 24.08, 8.9, 0.95, -2.85, 24.7, 10.6, 1.15, -2.85, 25.32, 12.3, 1.05, -2.85, 25.94, 14, 0.95, -2.85, 26.56, 15.7, 1.15, -2.85, 27.18, 17.4, 1.05, -2.85, 27.8, 19.1, 0.95, -2.85, 28.42, 20.8, 1.15, -2.85, 29.04, 22.5, 1.05, -2.85, 29.66, 24.2, 0.95, -2.85, 30.28, 25.9, 1.15, -2.85, 30.9, 27.6, 1.05, -2.85, 31.52, 29.3, 0.95, -2.85, 32.14, 31, 1.15, -1.4, 21.6, 4.2, 1.15, -1.4, 22.22, 5.9, 1.05, -1.4, 22.84, 7.6, 0.95, -1.4, 23.46, 9.3, 1.15, -1.4, 24.08, 11, 1.05, -1.4, 24.7, 12.7, 0.95, -1.4, 25.32, 14.4, 1.15, -1.4, 25.94, 16.1, 1.05, -1.4, 26.56, 17.8, 0.95, -1.4, 27.18, 19.5, 1.15, -1.4, 27.8, 21.2, 1.05, -1.4, 28.42, 22.9, 0.95, -1.4, 29.04, 24.6, 1.15, -1.4, 29.66, 26.3, 1.05, -1.4, 30.28, 28, 0.95, -1.4, 30.9, 29.7, 1.15, -1.4, 31.52, 31.4, 1.05, -1.4, 32.14, 33.1, 0.95, 0.05, 21.6, 6.3, 0.95, 0.05, 22.22, 8, 1.15, 0.05, 22.84, 9.7, 1.05, 0.05, 23.46, 11.4, 0.95, 0.05, 24.08, 13.1, 1.15, 0.05, 24.7, 14.8, 1.05, 0.05, 25.32, 16.5, 0.95, 0.05, 25.94, 18.2, 1.15, 0.05, 26.56, 19.9, 1.05, 0.05, 27.18, 21.6, 0.95, 0.05, 27.8, 23.3, 1.15, 0.05, 28.42, 25, 1.05, 0.05, 29.04, 26.7, 0.95, 0.05, 29.66, 28.4, 1.15, 0.05, 30.28, 30.1, 1.05, 0.05, 30.9, 31.8, 0.95, 0.05, 31.52, 33.5, 1.15, 0.05, 32.14, 35.2, 1.05, 1.5, 21.6, 8.4, 1.05, 1.5, 22.22, 10.1, 0.95, 1.5, 22.84, 11.8, 1.15, 1.5, 23.46, 13.5, 1.05, 1.5, 24.08, 15.2, 0.95, 1.5, 24.7, 16.9, 1.15, 1.5, 25.32, 18.6, 1.05, 1.5, 25.94, 20.3, 0.95, 1.5, 26.56, 22, 1.15, 1.5, 27.18, 23.7, 1.05, 1.5, 27.8, 25.4, 0.95, 1.5, 28.42, 27.1, 1.15, 1.5, 29.04, 28.8, 1.05, 1.5, 29.66, 30.5, 0.95, 1.5, 30.28, 32.2, 1.15, 1.5, 30.9, 33.9, 1.05, 1.5, 31.52, 35.6, 0.95, 1.5, 32.14, 37.3, 1.15, 2.95, 21.6, 10.5, 1.15, 2.95, 22.22, 12.2, 1.05, 2.95, 22.84, 13.9, 0.95, 2.95, 23.46, 15.6, 1.15, 2.95, 24.08, 17.3, 1.05, 2.95, 24.7, 19, 0.95, 2.95, 25.32, 20.7, 1.15, 2.95, 25.94, 22.4, 1.05, 2.95, 26.56, 24.1, 0.95, 2.95, 27.18, 25.8, 1.15, 2.95, 27.8, 27.5, 1.05, 2.95, 28.42, 29.2, 0.95, 2.95, 29.04, 30.9, 1.15, 2.95, 29.66, 32.6, 1.05, 2.95, 30.28, 34.3, 0.95, 2.95, 30.9, 36, 1.15, 2.95, 31.52, 37.7, 1.05, 2.95, 32.14, 39.4, 0.95, 4.4, 21.6, 12.6, 0.95, 4.4, 22.22, 14.3, 1.15, 4.4, 22.84, 16, 1.05, 4.4, 23.46, 17.7, 0.95, 4.4, 24.08, 19.4, 1.15, 4.4, 24.7, 21.1, 1.05, 4.4, 25.32, 22.8, 0.95, 4.4, 25.94, 24.5, 1.15, 4.4, 26.56, 26.2, 1.05, 4.4, 27.18, 27.9, 0.95, 4.4, 27.8, 29.6, 1.15, 4.4, 28.42, 31.3, 1.05, 4.4, 29.04, 33, 0.95, 4.4, 29.66, 34.7, 1.15, 4.4, 30.28, 36.4, 1.05, 4.4, 30.9, 38.1, 0.95, 4.4, 31.52, 39.8, 1.15, 4.4, 32.14, 41.5, 1.05, 5.85, 21.6, 14.7, 1.05, 5.85, 22.22, 16.4, 0.95, 5.85, 22.84, 18.1, 1.15, 5.85, 23.46, 19.8, 1.05, 5.85, 24.08, 21.5, 0.95, 5.85, 24.7, 23.2, 1.15, 5.85, 25.32, 24.9, 1.05, 5.85, 25.94, 26.6, 0.95, 5.85, 26.56, 28.3, 1.15, 5.85, 27.18, 30, 1.05, 5.85, 27.8, 31.7, 0.95, 5.85, 28.42, 33.4, 1.15, 5.85, 29.04, 35.1, 1.05, 5.85, 29.66, 36.8, 0.95, 5.85, 30.28, 38.5, 1.15, 5.85, 30.9, 40.2, 1.05, 5.85, 31.52, 41.9, 0.95, 5.85, 32.14, 43.6, 1.15, 7.3, 21.6, 16.8, 1.15, 7.3, 22.22, 18.5, 1.05, 7.3, 22.84, 20.2, 0.95, 7.3, 23.46, 21.9, 1.15, 7.3, 24.08, 23.6, 1.05, 7.3, 24.7, 25.3, 0.95, 7.3, 25.32, 27, 1.15, 7.3, 25.94, 28.7, 1.05, 7.3, 26.56, 30.4, 0.95, 7.3, 27.18, 32.1, 1.15, 7.3, 27.8, 33.8, 1.05, 7.3, 28.42, 35.5, 0.95, 7.3, 29.04, 37.2, 1.15, 7.3, 29.66, 38.9, 1.05, 7.3, 30.28, 40.6, 0.95, 7.3, 30.9, 42.3, 1.15, 7.3, 31.52, 44, 1.05, 7.3, 32.14, 45.7, 0.95, 8.75, 21.6, 18.9, 0.95, 8.75, 22.22, 20.6, 1.15, 8.75, 22.84, 22.3, 1.05, 8.75, 23.46, 24, 0.95, 8.75, 24.08, 25.7, 1.15, 8.75, 24.7, 27.4, 1.05, 8.75, 25.32, 29.1, 0.95, 8.75, 25.94, 30.8, 1.15, 8.75, 26.56, 32.5, 1.05, 8.75, 27.18, 34.2, 0.95, 8.75, 27.8, 35.9, 1.15, 8.75, 28.42, 37.6, 1.05, 8.75, 29.04, 39.3, 0.95, 8.75, 29.66, 41, 1.15, 8.75, 30.28, 42.7, 1.05, 8.75, 30.9, 44.4, 0.95, 8.75, 31.52, 46.1, 1.15, 8.75, 32.14, 47.8, 1.05, 10.2, 21.6, 21, 1.05, 10.2, 22.22, 22.7, 0.95, 10.2, 22.84, 24.4, 1.15, 10.2, 23.46, 26.1, 1.05, 10.2, 24.08, 27.8, 0.95, 10.2, 24.7, 29.5, 1.15, 10.2, 25.32, 31.2, 1.05, 10.2, 25.94, 32.9, 0.95, 10.2, 26.56, 34.6, 1.15, 10.2, 27.18, 36.3, 1.05, 10.2, 27.8, 38, 0.95, 10.2, 28.42, 39.7, 1.15, 10.2, 29.04, 41.4, 1.05, 10.2, 29.66, 43.1, 0.95, 10.2, 30.28, 44.8, 1.15, 10.2, 30.9, 46.5, 1.05, 10.2, 31.52, 48.2, 0.95, 10.2, 32.14, 49.9, 1.15)
+alcance = 26
+con_sombra = false
+
+[node name="Mata1" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, -3.5, 0.4648, 1)
+script = ExtResource("r17")
+modelo = ExtResource("r63")
+se_choca = false
+
+[node name="Escondite1" type="Area3D" parent="Rincones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.5, 0.8348, 1)
+script = ExtResource("r22")
+tipo = 1
+nombre = &"pasto"
+metros = 1.5
+medida = Vector3(1.3, 0.8, 1.3)
+
+[node name="Mata2" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.8035, 0, 0.9576, 0, 1.25, 0, -0.9576, 0, 0.8035, -18.5, 0.53, -2.5)
+script = ExtResource("r17")
+modelo = ExtResource("r63")
+se_choca = false
+
+[node name="Escondite2" type="Area3D" parent="Rincones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -18.5, 0.9, -2.5)
+script = ExtResource("r22")
+tipo = 1
+nombre = &"pasto"
+metros = 1.5
+medida = Vector3(1.3, 0.8, 1.3)
+
+[node name="Mata3" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(-0.2171, 0, 1.231, 0, 1.25, 0, -1.231, 0, -0.2171, 4.5, 0.0328, -10.5)
+script = ExtResource("r17")
+modelo = ExtResource("r63")
+se_choca = false
+
+[node name="Escondite3" type="Area3D" parent="Rincones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.5, 0.4028, -10.5)
+script = ExtResource("r22")
+tipo = 1
+nombre = &"pasto"
+metros = 1.5
+medida = Vector3(1.3, 0.8, 1.3)
+
+[node name="Mata4" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(-1.0825, 0, 0.625, 0, 1.25, 0, -0.625, 0, -1.0825, 22.5, 0.1982, -5)
+script = ExtResource("r17")
+modelo = ExtResource("r63")
+se_choca = false
+
+[node name="Escondite4" type="Area3D" parent="Rincones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 22.5, 0.5682, -5)
+script = ExtResource("r22")
+tipo = 1
+nombre = &"pasto"
+metros = 1.5
+medida = Vector3(1.3, 0.8, 1.3)
+
+[node name="Mata5" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(-1.1746, 0, -0.4275, 0, 1.25, 0, 0.4275, 0, -1.1746, 29.5, 0.2382, 3.5)
+script = ExtResource("r17")
+modelo = ExtResource("r63")
+se_choca = false
+
+[node name="Escondite5" type="Area3D" parent="Rincones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29.5, 0.6082, 3.5)
+script = ExtResource("r22")
+tipo = 1
+nombre = &"pasto"
+metros = 1.5
+medida = Vector3(1.3, 0.8, 1.3)
+
+[node name="Mata6" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(-0.4275, 0, -1.1746, 0, 1.25, 0, 1.1746, 0, -0.4275, -22.5, 2.564, -23)
+script = ExtResource("r17")
+modelo = ExtResource("r63")
+se_choca = false
+
+[node name="Escondite6" type="Area3D" parent="Rincones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -22.5, 2.934, -23)
+script = ExtResource("r22")
+tipo = 1
+nombre = &"pasto"
+metros = 1.5
+medida = Vector3(1.3, 0.8, 1.3)
+
+[node name="EsconditeTrigo" type="Area3D" parent="Rincones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -31, 1.0374, 24)
+script = ExtResource("r22")
+tipo = 1
+nombre = &"trigo"
+metros = 1.5
+medida = Vector3(17.4, 2, 13.4)

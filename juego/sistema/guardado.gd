@@ -11,6 +11,20 @@ static func existe(ruta := RUTA) -> bool:
 	return FileAccess.file_exists(ruta)
 
 
+## La ultima que se jugo, para seguir por ahi.
+static func ultima_vida(si_no_hay: String, ruta := RUTA) -> String:
+	if not existe(ruta):
+		return si_no_hay
+	var datos: Variant = JSON.parse_string(FileAccess.get_file_as_string(ruta))
+	return str(datos.get("vida", si_no_hay)) if datos is Dictionary else si_no_hay
+
+
+## Empezar de cero no borra: aparta lo anterior con otro nombre.
+static func apartar(ruta := RUTA) -> void:
+	if existe(ruta):
+		DirAccess.rename_absolute(ruta, ruta + ".anterior")
+
+
 static func guardar(vida: String, progreso: Progreso, ruta := RUTA) -> bool:
 	var al_costado := ruta + ".nueva"
 	# Las otras vidas quedan como estaban.

@@ -3,8 +3,11 @@ extends Node3D
 ## Un lugar del juego y lo que hay en el. Cada zona es una escena en mundo/zonas/: lo que se
 ## agrega ahi adentro se conecta solo.
 
-## Mas abajo que esto se considera caido al agua.
 @export var altura_agua := -0.5
+## Cuanto se puede meter un gato en el agua antes de darse cuenta de que es agua.
+@export var hondura := 0.0
+## Si se cae al agua sale por donde entro, en vez de volver al inicio.
+@export var vuelve_a_la_orilla := false
 @export var inicio: Marker3D
 @export var guarida: Marker3D
 @export var sol: DirectionalLight3D
@@ -70,7 +73,7 @@ func objeto_numero(numero: int) -> Objeto:
 
 
 func esta_en_el_agua(lugar: Vector3) -> bool:
-	return lugar.y < altura_agua
+	return lugar.y < altura_agua - hondura
 
 
 func punto_inicial() -> Transform3D:
@@ -81,11 +84,12 @@ func lugar_guarida() -> Transform3D:
 	return guarida.global_transform if guarida != null else punto_inicial()
 
 
-## Convierte los nombres de una rutina en lugares. Un nombre que no esta se avisa.
+## Convierte los nombres de una rutina en lugares: las marcas que cuelgan de Lugares. Un
+## nombre que no esta se avisa.
 func lugares(nombres: PackedStringArray) -> Array[Transform3D]:
 	var lista: Array[Transform3D] = []
 	for nombre in nombres:
-		var marca := find_child(nombre) as Marker3D
+		var marca := get_node_or_null("Lugares/" + nombre) as Marker3D
 		if marca == null:
 			push_error("%s: falta el lugar '%s'" % [name, nombre])
 			continue
@@ -94,6 +98,8 @@ func lugares(nombres: PackedStringArray) -> Array[Transform3D]:
 
 
 func aplicar_calidad(datos: DatosCalidad) -> void:
+	for pradera: Pradera in find_children("*", "Pradera", true, false):
+		pradera.mostrar(datos.pasto)
 	if sol == null:
 		return
 	sol.shadow_enabled = datos.sombras

@@ -2,6 +2,7 @@
   "japon": {
     "nombre": "La isla de los gatos",
     "zona": "plaza",
+    "ambiente": "mar",
     "pelaje": "blanco_y_negro",
     "vecinos": [
       "pescador",
@@ -19,6 +20,61 @@
       "campana",
       "sandalia",
       "arena"
-    ]
+    ],
+    "movimiento": "gato",
+    "suenos": [
+      "camino",
+      "bote",
+      "cuarto",
+      "farol",
+      "campo"
+    ],
+    "persigue": "pescador",
+    "robado": "pescado",
+    "comienzo": [
+      "¡Corré!",
+      "El pescado ya es tuyo. Falta convencer al pescador"
+    ],
+    "despierta_en": "francia"
+  },
+  "francia": {
+    "nombre": "El valle del pan",
+    "zona": "campina",
+    "ambiente": "campo",
+    "pelaje": "naranja",
+    "habilidad": "Piernas de campo: corre más rápido y salta más alto.",
+    "movimiento": "gato_campo",
+    "vecinos": [
+      "panadero",
+      "granjera",
+      "pintora",
+      "duena",
+      "dueno"
+    ],
+    "travesuras": [
+      "pan",
+      "harina",
+      "canasta",
+      "queso",
+      "lecheras",
+      "espantapajaros",
+      "tarros",
+      "lienzo",
+      "boina",
+      "mapa"
+    ],
+    "suenos": [
+      "ventana",
+      "nieta",
+      "dos_platos",
+      "paris"
+    ],
+    "persigue": "panadero",
+    "robado": "pan",
+    "comienzo": [
+      "¡Corré!",
+      "El pan ya es tuyo. Acá hay lugar para correr: usalo"
+    ],
+    "despierta_en": ""
   }
 }

@@ -64,7 +64,8 @@ class Figura:
         v = [(c[0] + (a * x) * co - (b * y) * si, c[1] + (a * x) * si + (b * y) * co, c[2] + d * z) for d in (-1, 1) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
         self.malla(v, [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], color, {hueso: 1.} if hueso else {})
 
-    def objeto(self, nombre, suave=35):
+    def objeto(self, nombre, suave=35, enderezar=True):
+        """enderezar: que Blender decida cual es el lado de afuera de cada cara."""
         me = bpy.data.meshes.new(nombre); me.from_pydata(self.v, [], self.f); me.validate()
         col = me.color_attributes.new("Color", "FLOAT_COLOR", "POINT")
         for i, c in enumerate(self.c): col.data[i].color = c
@@ -74,7 +75,7 @@ class Figura:
         m.node_tree.links.new(nodo.outputs[0], m.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
         m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = .85; me.materials.append(m)
         bpy.context.view_layer.objects.active = o; o.select_set(True)
-        bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.mesh.normals_make_consistent(inside=False); bpy.ops.object.mode_set(mode="OBJECT")
+        if enderezar: bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.mesh.normals_make_consistent(inside=False); bpy.ops.object.mode_set(mode="OBJECT")
         bpy.ops.object.shade_smooth_by_angle(angle=math.radians(suave))
         for i, p in enumerate(self.p):
             for h, w in p.items():

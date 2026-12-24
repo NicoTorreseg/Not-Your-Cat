@@ -1,13 +1,8 @@
 class_name EscenaSueno
 extends Node3D
-## Lo que se ve en un sueno: el decorado, el gato y, si vino, la viajera. Usa las mismas
+## Lo que se ve en un sueno: el decorado, el gato y, si vino alguien, esa persona. Usa las mismas
 ## vistas que el juego, con fotos inventadas.
 
-const CON_VIAJERA: Dictionary[String, Vector3] = {
-	"camino": Vector3(0.1, 0.0, 2.2),
-	"bote": Vector3(0.55, 0.0, 1.9),
-}
-const VIAJERA := "viajera"
 const PASEO := 0.42
 const VUELTA_CAMARA := 0.035
 const NOCHE := Color("151a33")
@@ -15,31 +10,31 @@ const NOCHE := Color("151a33")
 const LUGAR := Vector3(0, -300, 0)
 const VOLUMEN_MUSICA := -7.0
 
-var _escenario: String
+var _sueno: DatosSueno
 var _gato: VistaGato
-var _viajera: VistaVecino
+var _quien: VistaVecino
 var _foto_gato := FotoActor.new()
-var _foto_viajera := FotoActor.new()
+var _foto_quien := FotoActor.new()
 var _eje := Node3D.new()
 var _musica := AudioStreamPlayer.new()
 
 
 func _init(sueno: DatosSueno, pelaje: Pelaje, acciones: Array[DatosAccion]) -> void:
-	_escenario = sueno.escenario
+	_sueno = sueno
 	position = LUGAR
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	add_child(DecoradoSueno.new(_escenario))
+	add_child(DecoradoSueno.new(sueno.escenario))
 	_gato = VistaGato.new(acciones)
 	_gato.vestir(pelaje)
 	add_child(_gato)
-	if CON_VIAJERA.has(_escenario):
-		_viajera = VistaVecino.new(VIAJERA)
-		_viajera.con_icono = false
-		_foto_viajera.clase = Tipos.Clase.VECINO
-		_foto_viajera.posicion = CON_VIAJERA[_escenario]
-		_foto_viajera.estado = Tipos.Animo.CURIOSO
-		_foto_viajera.rumbo = PI if _escenario == "bote" else 0.0
-		add_child(_viajera)
+	if not sueno.quien.is_empty():
+		_quien = VistaVecino.new(sueno.quien)
+		_quien.con_icono = false
+		_foto_quien.clase = Tipos.Clase.VECINO
+		_foto_quien.posicion = sueno.lugar
+		_foto_quien.estado = Tipos.Animo.CURIOSO
+		_foto_quien.rumbo = sueno.rumbo
+		add_child(_quien)
 	_poner_camara()
 	_poner_luz()
 	_musica.stream = load("res://sonidos/sueno.wav")
@@ -53,16 +48,16 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_eje.rotation.y += VUELTA_CAMARA * delta
-	if _escenario == "camino":
-		# Ella se va alejando y el gato la sigue.
-		_foto_viajera.velocidad = Vector3(0, 0, PASEO)
+	if _sueno.pasea:
+		# Se va alejando y el gato va atras.
+		_foto_quien.velocidad = Vector3(0, 0, PASEO)
 		_foto_gato.velocidad = Vector3(0, 0, PASEO)
-		_foto_viajera.posicion.z = minf(_foto_viajera.posicion.z + PASEO * delta, 9.0)
+		_foto_quien.posicion.z = minf(_foto_quien.posicion.z + PASEO * delta, 9.0)
 		_foto_gato.posicion.z = minf(_foto_gato.posicion.z + PASEO * delta, 6.8)
 		_eje.position.z = _foto_gato.posicion.z
 	_gato.mostrar(_foto_gato, delta)
-	if _viajera != null:
-		_viajera.mostrar(_foto_viajera, delta)
+	if _quien != null:
+		_quien.mostrar(_foto_quien, delta)
 
 
 func _poner_camara() -> void:

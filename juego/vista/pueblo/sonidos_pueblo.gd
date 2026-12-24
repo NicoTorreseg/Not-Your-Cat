@@ -20,13 +20,13 @@ const DE_ANIMO: Dictionary[Tipos.Animo, String] = {
 	Tipos.Animo.CANSADO: "queja_cansado",
 	Tipos.Animo.ENCARINADO: "queja_carino",
 }
-const VOLUMEN_MAR := -20.0
+const VOLUMEN_AMBIENTE := -20.0
 const VOLUMEN_PREMIO := -6.0
 const METROS_POR_PASO := 0.34
 const VOLUMEN_PASOS := -9.0
 
 var _parlantes := Parlantes.new()
-var _mar := AudioStreamPlayer.new()
+var _ambiente := AudioStreamPlayer.new()
 var _premio := AudioStreamPlayer.new()
 var _andado: Dictionary[int, float] = {}
 var _antes: Dictionary[int, FotoActor] = {}
@@ -34,16 +34,20 @@ var _antes: Dictionary[int, FotoActor] = {}
 
 func _init() -> void:
 	add_child(_parlantes)
-	var olas: AudioStreamWAV = load("res://sonidos/mar.wav")
-	olas.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	olas.loop_end = roundi(olas.get_length() * olas.mix_rate)
-	_mar.stream = olas
-	_mar.volume_db = VOLUMEN_MAR
-	_mar.autoplay = true
-	add_child(_mar)
+	_ambiente.volume_db = VOLUMEN_AMBIENTE
+	_ambiente.autoplay = true
+	add_child(_ambiente)
 	_premio.stream = load("res://sonidos/travesura.wav")
 	_premio.volume_db = VOLUMEN_PREMIO
 	add_child(_premio)
+
+
+## Lo que suena siempre de fondo, sin corte: el mar, el campo.
+func ambientar(nombre: String) -> void:
+	var fondo: AudioStreamWAV = load("res://sonidos/%s.wav" % nombre)
+	fondo.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	fondo.loop_end = roundi(fondo.get_length() * fondo.mix_rate)
+	_ambiente.stream = fondo
 
 
 func oir_hecho(hecho: Hecho, tono_voz: float) -> void:

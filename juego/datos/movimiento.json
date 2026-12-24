@@ -18,5 +18,25 @@
     "alcance_trepar": 0.55,
     "velocidad_trepar": 1.7,
     "duracion_trepar_minima": 0.2
+  },
+  "gato_campo": {
+    "velocidad_caminar": 0.8,
+    "velocidad_correr": 3.7,
+    "aceleracion": 15.0,
+    "frenado": 18.0,
+    "aceleracion_aire": 8.5,
+    "giro": 11.0,
+    "giro_aire": 5.0,
+    "altura_salto": 1.05,
+    "gravedad": 13.0,
+    "gravedad_caida": 17.0,
+    "velocidad_caida_maxima": 9.0,
+    "corte_salto": 0.45,
+    "perdon_borde": 0.1,
+    "salto_anticipado": 0.12,
+    "altura_escalon": 0.32,
+    "alcance_trepar": 0.55,
+    "velocidad_trepar": 1.7,
+    "duracion_trepar_minima": 0.2
   }
 }

@@ -357,3 +357,10 @@ common/physics_interpolation=true
 
 renderer/rendering_method="mobile"
 textures/vram_compression/import_etc2_astc=true
+
+[shader_globals]
+
+lugar_gato={
+"type": "vec3",
+"value": Vector3(0, -100, 0)
+}

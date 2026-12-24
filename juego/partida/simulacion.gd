@@ -8,17 +8,24 @@ const RUTA_ZONA := "res://mundo/zonas/%s.tscn"
 ## Metros de ventaja al empezar escapando.
 const VENTAJA := 2.6
 const SEPARACION := 0.45
+## Tan arriba del agua se considera orilla, y con este envion sale el gato que se cayo.
+const ORILLA := 0.2
+const SALTO_DEL_AGUA := 3.2
 
 var zona: Zona
 var paso_actual := 0
+var _movimiento := "gato"
 var _gatos: Array[Gato] = []
 var _vecinos: Array[Vecino] = []
 var _registro := RegistroTravesuras.new([])
 var _hechos: Array[Hecho] = []
+## Ultimo lugar seco donde piso cada gato.
+var _orillas: Dictionary[int, Vector3] = {}
 
 
 func cargar_vida(vida: DatosVida) -> void:
 	_registro = RegistroTravesuras.new(Catalogo.travesuras_de(vida))
+	_movimiento = vida.movimiento
 	cargar_zona(vida.zona)
 	for clave in vida.vecinos:
 		_agregar_vecino(Catalogo.vecinos[clave])
@@ -35,7 +42,7 @@ func usar_zona(nueva: Zona) -> void:
 
 
 func agregar_gato(fuente: FuenteIntencion) -> Gato:
-	var gato := Gato.new(Catalogo.movimientos["gato"], Catalogo.acciones)
+	var gato := Gato.new(Catalogo.movimientos[_movimiento], Catalogo.acciones)
 	gato.numero = _numero_libre()
 	gato.fuente = fuente
 	gato.guarida = zona.lugar_guarida()
@@ -98,8 +105,7 @@ func paso(delta: float) -> Cuadro:
 	cuadro.paso = paso_actual
 	for gato in _gatos:
 		gato.paso(delta)
-		if zona.esta_en_el_agua(gato.global_position):
-			llevar_al_inicio(gato)
+		_cuidar_del_agua(gato)
 		cuadro.actores.append(gato.foto())
 	for vecino in _vecinos:
 		vecino.paso(delta)
@@ -111,6 +117,23 @@ func paso(delta: float) -> Cuadro:
 	cuadro.hechos = _hechos
 	_hechos = []
 	return cuadro
+
+
+func _cuidar_del_agua(gato: Gato) -> void:
+	var lugar := gato.global_position
+	if not zona.esta_en_el_agua(lugar):
+		if gato.is_on_floor() and lugar.y > zona.altura_agua + ORILLA:
+			_orillas[gato.numero] = lugar
+		return
+	if not zona.vuelve_a_la_orilla or not _orillas.has(gato.numero):
+		llevar_al_inicio(gato)
+		return
+	zona.bus.publicar(Hecho.crear(Hecho.Tipo.AL_AGUA, gato.numero, &"gato", lugar))
+	var foto := gato.foto()
+	foto.posicion = _orillas[gato.numero]
+	foto.velocidad = Vector3.UP * SALTO_DEL_AGUA
+	foto.movimiento = Tipos.Movimiento.AIRE
+	gato.restaurar(foto)
 
 
 func vecino(clave: String) -> Vecino:

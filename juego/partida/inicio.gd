@@ -3,11 +3,14 @@ extends Node
 ## Lo primero que se abre: la portada con el pueblo vivo de fondo. Arma la partida elegida y
 ## vuelve aca cuando se sale.
 
-const VIDA := "japon"
+const PRIMERA_VIDA := "japon"
+## Mientras probamos se puede entrar a todas. Para la tienda: solo a las que ya desperto.
+const TODAS_ABIERTAS := true
 const VUELTA := 0.05
 const ALTURA := 0.35
 const DISTANCIA := 1.9
 
+var _vida := PRIMERA_VIDA
 var _portada: Portada
 var _fondo: Node3D
 var _eje: Node3D
@@ -37,7 +40,9 @@ func _physics_process(delta: float) -> void:
 func _mostrar_portada() -> void:
 	_armar_fondo()
 	_portada = Portada.new(Guardado.existe())
+	_portada.ofrecer_vidas(_vidas_abiertas())
 	_portada.eligio_seguir.connect(_seguir)
+	_portada.eligio_vida.connect(_vivir)
 	_portada.eligio_nueva.connect(_empezar_de_cero)
 	_portada.eligio_crear.connect(_crear)
 	_portada.eligio_buscar.connect(_buscar)
@@ -49,23 +54,30 @@ func _mostrar_portada() -> void:
 
 
 func _armar_fondo() -> void:
-	var vida := Catalogo.vidas[VIDA]
+	_vida = Guardado.ultima_vida(PRIMERA_VIDA)
+	if not Catalogo.vidas.has(_vida):
+		_vida = PRIMERA_VIDA
+	var vida := Catalogo.vidas[_vida]
 	_fondo = Node3D.new()
 	add_child(_fondo)
 	_simulacion = Simulacion.new()
 	_fondo.add_child(_simulacion)
 	_simulacion.cargar_vida(vida)
-	_escenario = Escenario.new(Catalogo.vecinos_de(vida), Catalogo.acciones)
+	_escenario = Escenario.new(Catalogo.vecinos_de(vida), Catalogo.acciones, vida.ambiente)
 	_fondo.add_child(_escenario)
 	var gato := _simulacion.agregar_gato(FuenteIntencion.new())
 	# De frente a la camara.
 	var pose := gato.foto()
 	pose.rumbo = PI
 	gato.restaurar(pose)
-	var pelaje := Guardado.cargar(VIDA).pelaje
+	var pelaje := Guardado.cargar(_vida).pelaje
 	_escenario.vestir(
 		gato.numero, Catalogo.pelajes.get(pelaje, Catalogo.pelajes[vida.pelaje]), null
 	)
+	_armar_camara(gato)
+
+
+func _armar_camara(gato: Gato) -> void:
 	_eje = Node3D.new()
 	_eje.position = gato.global_position + Vector3.UP * 0.35
 	_eje.rotation.y = 2.6
@@ -80,11 +92,16 @@ func _armar_fondo() -> void:
 
 
 func _empezar_de_cero() -> void:
-	_abrir(Partida.new(VIDA, Progreso.new()))
+	Guardado.apartar()
+	_abrir(Partida.new(PRIMERA_VIDA, Progreso.new()))
 
 
 func _seguir() -> void:
-	_abrir(Partida.new(VIDA, Guardado.cargar(VIDA)))
+	_vivir(_vida)
+
+
+func _vivir(vida: String) -> void:
+	_abrir(Partida.new(vida, Guardado.cargar(vida)))
 
 
 func _crear() -> void:
@@ -92,7 +109,7 @@ func _crear() -> void:
 	if transporte == null:
 		_portada.mostrar_error("No se pudo abrir la partida")
 		return
-	_abrir(Partida.new(VIDA, Guardado.cargar(VIDA), transporte))
+	_abrir(Partida.new(_vida, Guardado.cargar(_vida), transporte))
 
 
 func _buscar() -> void:
@@ -115,7 +132,7 @@ func _unirse(direccion: String) -> void:
 	if _transporte == null:
 		_portada.mostrar_error("No se pudo entrar a la partida")
 		return
-	var progreso := Guardado.cargar(VIDA)
+	var progreso := Guardado.cargar(_vida)
 	_encuentro = Encuentro.new(_transporte, progreso.pelaje, progreso.accesorio)
 	_encuentro.listo.connect(_entrar)
 	_encuentro.fallo.connect(_no_entrar)
@@ -151,11 +168,28 @@ func _abrir(partida: Partida) -> void:
 	if _buscador != null:
 		_buscador.cerrar()
 		_buscador = null
-	_fondo.queue_free()
-	_fondo = null
+	if _fondo != null:
+		_fondo.queue_free()
+		_fondo = null
 	_partida = partida
 	_partida.salio.connect(_volver)
+	_partida.desperto_en.connect(_despertar_en)
 	add_child(_partida)
+
+
+## El ultimo sueno de una vida es el comienzo de la siguiente.
+func _despertar_en(vida: String) -> void:
+	_partida.queue_free()
+	_vivir(vida)
+
+
+func _vidas_abiertas() -> Dictionary[String, String]:
+	var abiertas: Dictionary[String, String] = {}
+	for clave in Catalogo.vidas:
+		var empezada := Guardado.cargar(clave).fama > 0 or clave == PRIMERA_VIDA
+		if TODAS_ABIERTAS or empezada:
+			abiertas[clave] = Catalogo.vidas[clave].nombre
+	return abiertas
 
 
 func _volver(motivo: String) -> void:

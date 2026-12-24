@@ -16,10 +16,11 @@ var _sonidos := SonidosPueblo.new()
 var _marca := Sprite3D.new()
 
 
-func _init(vecinos: Array[DatosVecino], acciones: Array[DatosAccion]) -> void:
+func _init(vecinos: Array[DatosVecino], acciones: Array[DatosAccion], ambiente: String) -> void:
 	_vecinos = vecinos
 	_acciones = acciones
 	add_child(_sonidos)
+	_sonidos.ambientar(ambiente)
 	_marca.texture = MARCA
 	_marca.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_marca.no_depth_test = true

@@ -29,7 +29,7 @@ func _init(transporte: Transporte) -> void:
 func cargar(vida: DatosVida, numero: int, fuente: FuenteIntencion) -> void:
 	zona = load(Simulacion.RUTA_ZONA % vida.zona).instantiate()
 	add_child(zona)
-	gato = Gato.new(Catalogo.movimientos["gato"], Catalogo.acciones)
+	gato = Gato.new(Catalogo.movimientos[vida.movimiento], Catalogo.acciones)
 	gato.numero = numero
 	gato.fuente = fuente
 	gato.guarida = zona.lugar_guarida()

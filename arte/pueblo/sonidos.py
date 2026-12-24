@@ -54,4 +54,12 @@ s = 24.0; x = np.zeros(int(R * s)); esc = (0, 1, 5, 7, 8, 12, 13, 17); r = np.ra
 while q < s - 5:
     n = esc[(k * 3 + int(r.integers(0, 3))) % 8] - 5; i = int(R * q); tt = np.arange(len(x) - i) / R; f = 440 * 2 ** (n / 12); x[i:] += (np.sin(2 * np.pi * f * tt) + .4 * np.sin(4 * np.pi * f * tt + .5) + .2 * np.sin(6 * np.pi * f * tt)) * np.exp(-tt * 1.5) * r.uniform(.5, 1); q += float(r.choice((.5, 1., 1., 1.5))); k += 1
 guardar("sueno", x, .5, 2.)
+# campo: brisa en los arboles, el rio lejos, grillos y pajaros que se contestan; tambien en bucle
+s = 16.0; n = int(R * s); r = np.random.default_rng(33); tt = np.arange(n) / R; fr = np.fft.rfftfreq(n, 1 / R)
+def fondo(a, b, k): e = np.fft.rfft(r.standard_normal(n)); return np.fft.irfft(e * (fr > a) * (fr < b) / (1 + (fr / k) ** 1.4), n)
+x = fondo(120, 2400, 420) * (.5 + .5 * np.sin(2 * np.pi * tt / 8) ** 2); x /= np.abs(x).max(); agua_ = fondo(500, 5000, 1600); x += .35 * agua_ / np.abs(agua_).max(); x += .035 * np.sin(2 * np.pi * 4300 * tt) * (np.sin(2 * np.pi * 21 * tt) > .2) * (np.sin(2 * np.pi * tt / 2) > .1)
+for k in range(15):
+    i = int(R * (.4 + k * 1.0 + r.uniform(0, .4))); base, vol = r.choice((2300, 2900, 3500)), r.uniform(.15, .5)
+    for j in range(int(r.integers(2, 6))): d = r.uniform(.05, .11); g = tono(curva(d, 0, base * r.uniform(.9, 1.2), .5, base * r.uniform(1.1, 1.4), 1, base * r.uniform(.85, 1.1))) * curva(d, 0, 0, .2, 1, 1, 0) * vol; x[i:i + len(g)] += g[:max(0, n - i)]; i += int(R * (d + r.uniform(.03, .09)))
+guardar("campo", x, .4, .0005)
 print(len(os.listdir(OUT)), "sonidos")

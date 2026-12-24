@@ -4,6 +4,8 @@ extends Node
 ## pantalla. Funciona igual jugando solo, siendo anfitrion o como invitado.
 
 signal salio(motivo: String)
+## Termino esta vida y se despierta en otra.
+signal desperto_en(clave_vida: String)
 
 const SEGUNDOS_ENTRE_MEDIDAS := 0.5
 const CAMA_GUARIDA := &"guarida"
@@ -34,12 +36,9 @@ func _init(
 	_vida = Catalogo.vidas[clave_vida]
 	_transporte = transporte
 	_bienvenida = bienvenida
-	if progreso.pelaje.is_empty():
-		progreso.pelaje = _vida.pelaje
-	_cuaderno = Cuaderno.new(clave_vida, progreso, Catalogo.travesuras_de(_vida))
-	_cuaderno.premios(Catalogo.accesorios.values(), Catalogo.suenos)
+	_cuaderno = Cuaderno.de_vida(clave_vida, progreso)
 	_cuaderno.aviso.connect(_pantalla.avisar)
-	_escenario = Escenario.new(Catalogo.vecinos_de(_vida), Catalogo.acciones)
+	_escenario = Escenario.new(Catalogo.vecinos_de(_vida), Catalogo.acciones, _vida.ambiente)
 
 
 func _ready() -> void:
@@ -115,8 +114,8 @@ func _empezar_aca() -> void:
 		_anfitrion.llego_invitado.connect(_al_llegar_invitado)
 		_pantalla.avisar("Partida abierta", "Ya pueden buscarla desde el otro celular")
 	elif _cuaderno.es_nuevo():
-		simulacion.empezar_escapando(_gato, "pescador", &"pescado")
-		_pantalla.avisar("¡Corré!", "El pescado ya es tuyo. Falta convencer al pescador")
+		simulacion.empezar_escapando(_gato, _vida.persigue, _vida.robado)
+		_pantalla.avisar(_vida.comienzo[0], _vida.comienzo[1])
 	else:
 		_gato.ir_a_la_guarida()
 
@@ -141,7 +140,7 @@ func _armar_pantalla() -> void:
 	capa.add_child(_pantalla)
 	_pantalla.arrastre_camara.connect(_camara.girar)
 	_pantalla.llenar(Catalogo.travesuras_de(_vida), Catalogo.pelajes, Catalogo.accesorios)
-	_pantalla.progreso = _cuaderno.progreso
+	_pantalla.conocer(_cuaderno.progreso, Catalogo.vecinos_de(_vida))
 	_pantalla.eligio_ropa.connect(_elegir_ropa)
 	_pantalla.menu.algo_anda_mal.connect(_guardar_informe)
 	_pantalla.menu.otra_calidad.connect(CalidadGrafica.rotar)
@@ -153,7 +152,7 @@ func _dormir(donde: StringName) -> void:
 	if donde != CAMA_GUARIDA or _sonando:
 		return
 	_cuaderno.guardar()
-	var sueno := DatosSueno.siguiente(Catalogo.suenos, _cuaderno.progreso)
+	var sueno := _cuaderno.proximo_sueno()
 	if sueno == null:
 		_pantalla.avisar("Dormiste bien", "Partida guardada")
 		return
@@ -161,10 +160,12 @@ func _dormir(donde: StringName) -> void:
 	var escena := EscenaSueno.new(sueno, Catalogo.pelajes[sueno.pelaje], Catalogo.acciones)
 	add_child(escena)
 	await _pantalla.contar_sueno(sueno.titulo, sueno.lineas)
+	if _cuaderno.sueno_visto() and Catalogo.vidas.has(_vida.despierta_en):
+		desperto_en.emit(_vida.despierta_en)
+		return
 	escena.queue_free()
 	_camara.activar()
 	_sonando = false
-	_cuaderno.sueno_visto()
 
 
 func _vestir(numero: int, pelaje: String, accesorio: String) -> void:
@@ -193,8 +194,6 @@ func _al_vestirse_otro(numero: int, pelaje: String, accesorio: String) -> void:
 
 func _guardar_informe() -> void:
 	var datos := CalidadGrafica.medidas()
-	datos["vida"] = _cuaderno.clave_vida()
-	datos["paso"] = _foto.paso
-	datos["progreso"] = _cuaderno.progreso.a_datos()
-	datos["grabacion"] = _grabacion.exportar()
+	datos.merge(_cuaderno.para_informe())
+	datos.merge({"paso": _foto.paso, "grabacion": _grabacion.exportar()})
 	_pantalla.avisar_informe(Informe.guardar(get_viewport().get_texture().get_image(), datos))

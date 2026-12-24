@@ -3,6 +3,7 @@ extends RefCounted
 ## Lo que el jugador lleva hecho en una vida: travesuras, fama y lo que se fue ganando.
 
 const FAMA_REPETIDA := 0.2
+const FAMA_RECUERDO := 5
 
 var fama := 0
 ## Cuantas veces cumplio cada travesura.
@@ -11,6 +12,8 @@ var pelaje := ""
 var accesorio := ""
 ## Suenos ya vistos: la historia avanza de a uno.
 var suenos := 0
+## Vecinos que ya le contaron su recuerdo.
+var recuerdos: Array[String] = []
 var atrapado := 0
 
 
@@ -21,6 +24,8 @@ static func desde(datos: Dictionary) -> Progreso:
 	nuevo.accesorio = str(datos.get("accesorio", ""))
 	nuevo.suenos = int(datos.get("suenos", 0))
 	nuevo.atrapado = int(datos.get("atrapado", 0))
+	for clave: String in datos.get("recuerdos", []):
+		nuevo.recuerdos.append(clave)
 	var hechas: Dictionary = datos.get("travesuras", {})
 	for clave: String in hechas:
 		nuevo.travesuras[clave] = int(hechas[clave])
@@ -34,6 +39,7 @@ func a_datos() -> Dictionary:
 		"pelaje": pelaje,
 		"accesorio": accesorio,
 		"suenos": suenos,
+		"recuerdos": recuerdos,
 		"atrapado": atrapado,
 	}
 
@@ -48,6 +54,15 @@ func cumplir(travesura: DatosTravesura) -> int:
 		ganada = maxi(roundi(travesura.fama * FAMA_REPETIDA), 1)
 	fama += ganada
 	return ganada
+
+
+## Anota que alguien le conto algo. Devuelve si era la primera vez.
+func recordar(vecino: String) -> bool:
+	if vecino in recuerdos:
+		return false
+	recuerdos.append(vecino)
+	fama += FAMA_RECUERDO
+	return true
 
 
 func distintas() -> int:

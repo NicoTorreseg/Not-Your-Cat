@@ -4,6 +4,7 @@ extends Control
 
 signal eligio_seguir
 signal eligio_nueva
+signal eligio_vida(clave: String)
 signal eligio_crear
 signal eligio_buscar
 signal eligio_partida(direccion: String)
@@ -14,6 +15,7 @@ const ANCHO := 340.0
 var _columna := VBoxContainer.new()
 var _estado := Estilo.texto_sobre_juego(22)
 var _hay_guardada: bool
+var _vidas: Dictionary[String, String] = {}
 
 
 func _init(hay_guardada: bool) -> void:
@@ -37,11 +39,19 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 
 
+## Clave y nombre de cada vida a la que se puede entrar.
+func ofrecer_vidas(vidas: Dictionary[String, String]) -> void:
+	_vidas = vidas
+	mostrar_inicio()
+
+
 func mostrar_inicio() -> void:
 	_vaciar("")
 	if _hay_guardada:
 		_agregar("Seguir jugando", eligio_seguir.emit)
 	_agregar("Partida nueva", _confirmar_nueva if _hay_guardada else eligio_nueva.emit)
+	if _vidas.size() > 1:
+		_agregar("Elegir vida", _mostrar_vidas)
 	_agregar("Jugar con alguien", _mostrar_compania)
 
 
@@ -61,6 +71,13 @@ func mostrar_error(texto: String) -> void:
 	_vaciar(texto)
 	_agregar("Buscar de nuevo", eligio_buscar.emit)
 	_agregar("Volver", _cancelar)
+
+
+func _mostrar_vidas() -> void:
+	_vaciar("¿Dónde querés despertar?")
+	for clave in _vidas:
+		_agregar(_vidas[clave], eligio_vida.emit.bind(clave))
+	_agregar("Volver", mostrar_inicio)
 
 
 func _mostrar_compania() -> void:

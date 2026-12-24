@@ -27,7 +27,7 @@ func _init() -> void:
 	_brazo.rotation.x = -0.26
 	_camara.fov = 64.0
 	_camara.near = 0.05
-	_camara.far = 90.0
+	_camara.far = 400.0
 	_brazo.add_child(_camara)
 	add_child(_brazo)
 
@@ -55,6 +55,8 @@ func ubicar(lugar: Vector3, rumbo_actor: float) -> void:
 
 ## Se llama en cada cuadro con el lugar ya suavizado de a quien sigue.
 func seguir(lugar: Vector3, velocidad: Vector3, delta: float) -> void:
+	# El pasto se abre alrededor de a quien se sigue.
+	RenderingServer.global_shader_parameter_set(&"lugar_gato", lugar)
 	var buscado := lugar + Vector3.UP * ALTURA_MIRADA
 	var plano := 1.0 - exp(-SEGUIR_PLANO * delta)
 	position.x = lerpf(position.x, buscado.x, plano)

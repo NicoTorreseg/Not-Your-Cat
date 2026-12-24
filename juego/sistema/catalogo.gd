@@ -9,7 +9,7 @@ var pelajes: Dictionary[String, Pelaje] = {}
 var vecinos: Dictionary[String, DatosVecino] = {}
 var travesuras: Dictionary[String, DatosTravesura] = {}
 var accesorios: Dictionary[String, DatosAccesorio] = {}
-var suenos: Array[DatosSueno] = []
+var suenos: Dictionary[String, DatosSueno] = {}
 var vidas: Dictionary[String, DatosVida] = {}
 var calidades: Dictionary[String, DatosCalidad] = {}
 var errores := PackedStringArray()
@@ -57,9 +57,9 @@ func _agregar_travesura(nombre: String, lector: LectorDatos) -> void:
 	travesuras[nombre] = DatosTravesura.desde(nombre, lector)
 
 
-func _agregar_sueno(_nombre: String, lector: LectorDatos) -> void:
+func _agregar_sueno(nombre: String, lector: LectorDatos) -> void:
 	var sueno := DatosSueno.desde(lector)
-	suenos.append(sueno)
+	suenos[nombre] = sueno
 	if not pelajes.has(sueno.pelaje):
 		lector.errores.append("datos/suenos.json: no existe el pelaje '%s'" % sueno.pelaje)
 
@@ -78,17 +78,28 @@ func travesuras_de(vida: DatosVida) -> Array[DatosTravesura]:
 	return lista
 
 
+func suenos_de(vida: DatosVida) -> Array[DatosSueno]:
+	var lista: Array[DatosSueno] = []
+	for clave in vida.suenos:
+		lista.append(suenos[clave])
+	return lista
+
+
 func _agregar_vida(nombre: String, lector: LectorDatos) -> void:
 	var vida := DatosVida.desde(lector)
 	vidas[nombre] = vida
 	if not pelajes.has(vida.pelaje):
 		lector.errores.append("datos/vidas.json, '%s': no existe el pelaje" % nombre)
-	for clave in vida.vecinos:
-		if not vecinos.has(clave):
-			lector.errores.append("datos/vidas.json: no existe el vecino '%s'" % clave)
-	for clave in vida.travesuras:
-		if not travesuras.has(clave):
-			lector.errores.append("datos/vidas.json: no existe la travesura '%s'" % clave)
+	_revisar_nombres(lector, vecinos, vida.vecinos)
+	_revisar_nombres(lector, travesuras, vida.travesuras)
+	_revisar_nombres(lector, suenos, vida.suenos)
+	_revisar_nombres(lector, movimientos, [vida.movimiento])
+
+
+func _revisar_nombres(lector: LectorDatos, hay: Dictionary, usa: PackedStringArray) -> void:
+	for clave in usa:
+		if not hay.has(clave):
+			lector.errores.append("datos/vidas.json: '%s' no existe" % clave)
 
 
 func _leer(archivo: String, agregar: Callable) -> void:

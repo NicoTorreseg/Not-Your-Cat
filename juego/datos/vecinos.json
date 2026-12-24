@@ -1,26 +1,10 @@
 {
-  "pescador": {
-    "nombre": "Pescador", "modelo": "pescador",
-    "cuida": ["balde", "pescado", "redes"],
-    "rutina": ["Muelle1", "Muelle2", "Cajon"],
-    "persigue": true, "velocidad": 0.9, "velocidad_correr": 2.75, "aguante": 6.0,
-    "vista": 7.0, "oido": 5.0, "recuperacion": 0.03,
-    "regalo": "pescado", "compania": 6.0, "tono_voz": 0.75
-  },
-  "posadera": {
-    "nombre": "Posadera", "modelo": "posadera",
-    "cuida": ["taza", "sabanas", "puerta", "futon"],
-    "rutina": ["Posada1", "Posada2", "Tender"],
-    "persigue": true, "velocidad": 0.8, "velocidad_correr": 2.6, "aguante": 8.0,
-    "vista": 5.5, "oido": 9.0, "recuperacion": 0.04,
-    "compania": 2.5, "tono_voz": 1.35
-  },
-  "monje": {
-    "nombre": "Monje", "modelo": "monje",
-    "cuida": ["campana", "sandalia", "arena"],
-    "rutina": ["Templo1", "Templo2", "Arena"],
-    "persigue": false, "velocidad": 0.6, "velocidad_correr": 0.6, "aguante": 0.0,
-    "vista": 8.0, "oido": 6.0, "recuperacion": 0.06,
-    "compania": 3.5, "tono_voz": 0.95
-  }
+  "pescador": {"nombre": "Pescador", "modelo": "pescador", "cuida": ["balde", "pescado", "redes"], "rutina": ["Muelle1", "Muelle2", "Cajon"], "persigue": true, "velocidad": 0.9, "velocidad_correr": 2.75, "aguante": 6.0, "vista": 7.0, "oido": 5.0, "recuperacion": 0.03, "regalo": "pescado", "compania": 6.0, "tono_voz": 0.75, "recuerdo": "Venía una mujer con un farol. Me compraba un pescado por día y nunca se lo comía ella."},
+  "posadera": {"nombre": "Posadera", "modelo": "posadera", "cuida": ["taza", "sabanas", "puerta", "futon"], "rutina": ["Posada1", "Posada2", "Tender"], "persigue": true, "velocidad": 0.8, "velocidad_correr": 2.6, "aguante": 8.0, "vista": 5.5, "oido": 9.0, "recuperacion": 0.04, "compania": 2.5, "tono_voz": 1.35, "recuerdo": "La pieza del fondo es suya. Pagó nueve noches y pidió que la ventana quedara abierta."},
+  "monje": {"nombre": "Monje", "modelo": "monje", "cuida": ["campana", "sandalia", "arena"], "rutina": ["Templo1", "Templo2", "Arena"], "persigue": false, "velocidad": 0.6, "velocidad_correr": 0.6, "aguante": 0.0, "vista": 8.0, "oido": 6.0, "recuperacion": 0.06, "compania": 3.5, "tono_voz": 0.95, "recuerdo": "Tocó la campana nueve veces y se fue. Le pregunté a quién llamaba. Me dijo: «A uno solo»."},
+  "panadero": {"nombre": "Panadero", "modelo": "panadero", "cuida": ["pan", "harina", "canasta"], "rutina": ["Horno", "Mesa", "Mostrador"], "persigue": true, "velocidad": 0.9, "velocidad_correr": 3.2, "aguante": 7.0, "vista": 9.0, "oido": 7.0, "recuperacion": 0.03, "regalo": "pan", "compania": 5.0, "tono_voz": 0.8, "recuerdo": "Mi madre le guardaba el pan de ayer a una señora con un farol. Lo partía en dos: la mitad era para un gato naranja."},
+  "granjera": {"nombre": "Granjera", "modelo": "granjera", "cuida": ["queso", "lechera", "espantapajaros"], "rutina": ["Tambo", "Huerta", "Lavadero"], "persigue": true, "velocidad": 1.05, "velocidad_correr": 3.35, "aguante": 9.0, "vista": 10.0, "oido": 8.0, "recuperacion": 0.04, "compania": 4.0, "tono_voz": 1.25, "recuerdo": "En el molino durmió una viajera. Dejó la puerta sin trabar, «por si vuelve». Nunca me animé a arreglarla."},
+  "pintora": {"nombre": "Pintora", "modelo": "pintora", "cuida": ["tarro", "lienzo", "boina"], "rutina": ["Caballete", "Orilla", "Banco"], "persigue": false, "velocidad": 0.7, "velocidad_correr": 0.7, "aguante": 0.0, "vista": 9.0, "oido": 5.0, "recuperacion": 0.06, "compania": 3.0, "tono_voz": 1.1, "recuerdo": "Pinto este río hace treinta años y siempre me sale un gato en la orilla. Una mujer me pidió que no lo borrara."},
+  "duena": {"nombre": "La mochilera", "modelo": "duena", "cuida": [], "rutina": ["Carpa", "Fogon", "Muelle"], "persigue": false, "velocidad": 1.0, "velocidad_correr": 1.0, "aguante": 0.0, "vista": 10.0, "oido": 8.0, "recuperacion": 0.2, "compania": 2.0, "tono_voz": 1.4, "recuerdo": "Mi abuela decía que ibas a aparecer el día que dejáramos de buscarte. …Hola."},
+  "dueno": {"nombre": "El mochilero", "modelo": "dueno", "cuida": ["mapa"], "rutina": ["Mapa", "Fogon2", "Puente"], "persigue": false, "velocidad": 1.0, "velocidad_correr": 1.0, "aguante": 0.0, "vista": 9.0, "oido": 7.0, "recuperacion": 0.1, "compania": 2.0, "tono_voz": 0.95, "recuerdo": "Te juro que te vi en Japón. Eras blanco y negro, pero te juro que eras vos."}
 }

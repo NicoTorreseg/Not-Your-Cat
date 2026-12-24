@@ -11,7 +11,8 @@ const FUNDIDO_AL_ATRAPAR := 0.55
 const ALTO_SITUACION := 16.0
 
 var menu := MenuPrueba.new()
-var progreso: Progreso
+var _progreso: Progreso
+var _vecinos: Array[DatosVecino] = []
 var _album := Album.new()
 var _vestidor := Vestidor.new()
 var _travesuras: Array[DatosTravesura] = []
@@ -92,6 +93,11 @@ func llenar(
 	_accesorios = accesorios
 
 
+func conocer(progreso: Progreso, vecinos: Array[DatosVecino]) -> void:
+	_progreso = progreso
+	_vecinos = vecinos
+
+
 ## Lo que cambia en cada paso: que se puede usar, si hay que correr y el fundido al caer.
 func mostrar_situacion(cuadro: Cuadro, propia: FotoActor, uso: Tipos.Uso) -> void:
 	_controles.ofrecer_uso(uso)
@@ -131,11 +137,12 @@ func _mostrar_juego(si: bool) -> void:
 
 
 func _abrir_album() -> void:
-	_album.mostrar(_travesuras, progreso)
+	_album.mostrar(_travesuras, _progreso)
+	_album.contar_recuerdos(_vecinos, _progreso)
 
 
 func _abrir_vestidor() -> void:
-	_vestidor.mostrar(_pelajes, _accesorios, progreso)
+	_vestidor.mostrar(_pelajes, _accesorios, _progreso)
 
 
 func _al_elegir_ropa(pelaje: String, accesorio: String) -> void:

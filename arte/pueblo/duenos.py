@@ -146,9 +146,13 @@ def caja_blanda(p, c, medida, tono, frente, hueso, n=20, m=9):
     f = [[q * n + h, q * n + (h + 1) % n, (q + 1) * n + (h + 1) % n, (q + 1) * n + h] for q in range(m) for h in range(n)]; p.agregar(v, f, tono, fijo=hueso)
 
 
-if __name__ == "__main__":
+def hacer(personas):
+    """Anima y exporta. Brazos caidos y una sonrisa apenas: es el modo de estar de esta gente."""
     V.BAJAR = 37.; suelto = {"antebrazo_D": (17, 0, 0), "antebrazo_I": (17, 0, 0)}; poses = {"quieto": lambda t: V.quieto(t) | suelto, "caminar": lambda t: V.caminar(t, codo=0)}; V.ACC = [(k, n, poses.get(k, f)) for k, n, f in V.ACC]
     V.GESTOS = dict(V.GESTOS, carino={"alegria": .7}, quieto={"alegria": .24}, caminar={"alegria": .3}, trabajar={"alegria": .2})
-    for fn in (duena, dueno):
+    for fn in personas:
         if len(sys.argv) > 1 and fn.__name__ not in sys.argv[1:]: continue
         limpiar(); o, p = fn(); V.animar(esqueleto(p, o), o, getattr(p, "piso", 0)); bpy.ops.wm.save_as_mainfile(filepath=f"/tmp/{fn.__name__}.blend"); V.exportar(os.path.join(V.SALIDA, fn.__name__ + ".glb")); print(fn.__name__, sum(len(q.vertices) - 2 for q in o.data.polygons), "triangulos")
+
+
+if __name__ == "__main__": hacer((duena, dueno))

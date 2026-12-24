@@ -1,6 +1,6 @@
 class_name Album
 extends PanelContainer
-## La lista de travesuras: las hechas con su nombre y las que faltan solo con una pista.
+## La lista de travesuras, con pistas de las que faltan, y lo que los vecinos le contaron.
 
 signal cerrado
 
@@ -45,23 +45,37 @@ func mostrar(travesuras: Array[DatosTravesura], progreso: Progreso) -> void:
 	show()
 
 
+func contar_recuerdos(vecinos: Array[DatosVecino], progreso: Progreso) -> void:
+	_lista.add_child(Estilo.texto("Lo que recuerdan de ella", 26))
+	for vecino in vecinos:
+		var lo_conto := vecino.modelo in progreso.recuerdos
+		var titulo := vecino.nombre if lo_conto else "¿?"
+		var pista := "%s sabe algo. Hacé que se encariñe con vos." % vecino.nombre
+		_lista.add_child(_fila(titulo, vecino.recuerdo if lo_conto else pista, lo_conto))
+
+
 func _renglon(travesura: DatosTravesura, veces: int) -> Control:
+	var titulo := travesura.nombre if veces > 0 else "¿?"
+	var fila := _fila(titulo, travesura.pista, veces > 0)
+	if veces > 1:
+		fila.add_child(Estilo.texto("×%d" % veces, 22, Estilo.SUAVE))
+	return fila
+
+
+func _fila(titulo: String, detalle: String, hecho: bool) -> Control:
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 16)
 	var marca := Panel.new()
 	marca.custom_minimum_size = Vector2(26, 26)
 	marca.size_flags_vertical = SIZE_SHRINK_CENTER
-	var color := Estilo.HECHO if veces > 0 else Estilo.PAPEL.darkened(0.14)
+	var color := Estilo.HECHO if hecho else Estilo.PAPEL.darkened(0.14)
 	marca.add_theme_stylebox_override("panel", Estilo.caja(color, 0))
 	fila.add_child(marca)
 	var textos := VBoxContainer.new()
 	textos.size_flags_horizontal = SIZE_EXPAND_FILL
-	var titulo := travesura.nombre if veces > 0 else "¿?"
 	textos.add_child(Estilo.texto(titulo, 23))
-	var pista := Estilo.texto(travesura.pista, 18, Estilo.SUAVE)
-	pista.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	textos.add_child(pista)
+	var texto := Estilo.texto(detalle, 18, Estilo.SUAVE)
+	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	textos.add_child(texto)
 	fila.add_child(textos)
-	if veces > 1:
-		fila.add_child(Estilo.texto("×%d" % veces, 22, Estilo.SUAVE))
 	return fila

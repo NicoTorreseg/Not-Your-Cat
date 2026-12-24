@@ -1,6 +1,6 @@
 class_name DatosVecino
 extends RefCounted
-## Como es un vecino. Sale de datos/vecinos.json: los tres usan el mismo codigo.
+## Como es un vecino. Sale de datos/vecinos.json: todos usan el mismo codigo.
 
 var nombre: String
 var modelo: String
@@ -20,6 +20,8 @@ var regalo: String
 ## Segundos de gato quieto a su lado para encarinarse.
 var compania: float
 var tono_voz: float
+## Lo que cuenta la primera vez que se encarina: un pedazo de la historia.
+var recuerdo: String
 
 
 static func desde(lector: LectorDatos) -> DatosVecino:
@@ -37,5 +39,6 @@ static func desde(lector: LectorDatos) -> DatosVecino:
 	datos.recuperacion = lector.numero("recuperacion", 0.0, 1.0)
 	datos.regalo = lector.texto_opcional("regalo", "")
 	datos.compania = lector.numero("compania", 0.5, 20.0)
+	datos.recuerdo = lector.texto("recuerdo")
 	datos.tono_voz = lector.numero("tono_voz", 0.4, 2.0)
 	return datos

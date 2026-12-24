@@ -3,6 +3,10 @@ extends VBoxContainer
 ## Carteles que aparecen arriba y se van solos.
 
 const SEGUNDOS := 3.6
+## Un texto largo se queda mas tiempo y se parte en renglones.
+const LETRAS_POR_SEGUNDO := 17.0
+const LETRAS_RENGLON := 62
+const ANCHO := 640.0
 const MAXIMO := 3
 
 
@@ -29,9 +33,13 @@ func mostrar(titulo: String, detalle := "") -> void:
 	cartel.add_child(texto)
 	_agregar(texto, Estilo.texto(titulo, 26))
 	if not detalle.is_empty():
-		_agregar(texto, Estilo.texto(detalle, 19, Estilo.SUAVE))
+		var chico := Estilo.texto(detalle, 19, Estilo.SUAVE)
+		if detalle.length() > LETRAS_RENGLON and not detalle.contains("\n"):
+			chico.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			chico.custom_minimum_size.x = ANCHO
+		_agregar(texto, chico)
 	add_child(cartel)
-	_animar(cartel)
+	_animar(cartel, maxf(SEGUNDOS, detalle.length() / LETRAS_POR_SEGUNDO))
 
 
 func _agregar(donde: Container, etiqueta: Label) -> void:
@@ -39,10 +47,10 @@ func _agregar(donde: Container, etiqueta: Label) -> void:
 	donde.add_child(etiqueta)
 
 
-func _animar(cartel: Control) -> void:
+func _animar(cartel: Control, segundos: float) -> void:
 	cartel.modulate.a = 0.0
 	var animacion := cartel.create_tween()
 	animacion.tween_property(cartel, "modulate:a", 1.0, 0.18)
-	animacion.tween_interval(SEGUNDOS)
+	animacion.tween_interval(segundos)
 	animacion.tween_property(cartel, "modulate:a", 0.0, 0.4)
 	animacion.tween_callback(cartel.queue_free)

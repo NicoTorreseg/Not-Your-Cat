@@ -11,6 +11,7 @@ var _clave_vida: String
 var _travesuras: Array[DatosTravesura]
 var _accesorios: Array[DatosAccesorio]
 var _suenos: Array[DatosSueno]
+var _vecinos: Array[DatosVecino]
 
 
 func _init(clave_vida: String, llevado: Progreso, travesuras: Array[DatosTravesura]) -> void:
@@ -19,10 +20,26 @@ func _init(clave_vida: String, llevado: Progreso, travesuras: Array[DatosTravesu
 	_travesuras = travesuras
 
 
+## El cuaderno de una vida, con todo lo que ahi se puede hacer, ganar y escuchar.
+static func de_vida(clave: String, llevado: Progreso) -> Cuaderno:
+	var vida := Catalogo.vidas[clave]
+	if llevado.pelaje.is_empty():
+		llevado.pelaje = vida.pelaje
+	var cuaderno := Cuaderno.new(clave, llevado, Catalogo.travesuras_de(vida))
+	cuaderno.premios(Catalogo.accesorios.values(), Catalogo.suenos_de(vida))
+	cuaderno.escuchar_a(Catalogo.vecinos_de(vida))
+	return cuaderno
+
+
 ## Lo que se consigue con fama, para avisar cuando se llega.
 func premios(accesorios: Array[DatosAccesorio], suenos: Array[DatosSueno]) -> void:
 	_accesorios = accesorios
 	_suenos = suenos
+
+
+## Quienes tienen un recuerdo para contar.
+func escuchar_a(vecinos: Array[DatosVecino]) -> void:
+	_vecinos = vecinos
 
 
 ## Las travesuras valen para todos los que estan jugando; que te atrapen, solo para vos.
@@ -31,6 +48,8 @@ func anotar(hecho: Hecho, numero_propio: int) -> void:
 		for travesura in _travesuras:
 			if travesura.clave == String(hecho.que):
 				_cumplir(travesura)
+	elif hecho.tipo == Hecho.Tipo.ANIMO and hecho.valor == Tipos.Animo.ENCARINADO:
+		_escuchar(String(hecho.que))
 	elif hecho.tipo == Hecho.Tipo.ATRAPADO and hecho.quien == numero_propio:
 		progreso.atrapado += 1
 		aviso.emit("¡Te atraparon!", "Despertás en tu guarida")
@@ -42,7 +61,7 @@ func clave_vida() -> String:
 
 ## Si ya hay fama para el proximo pedazo de la historia.
 func tiene_sueno() -> bool:
-	return DatosSueno.siguiente(_suenos, progreso) != null
+	return proximo_sueno() != null
 
 
 func es_nuevo() -> bool:
@@ -55,13 +74,24 @@ func vestir(pelaje: String, accesorio: String) -> void:
 	guardar()
 
 
-func sueno_visto() -> void:
+## El sueno que toca ahora, o null.
+func proximo_sueno() -> DatosSueno:
+	return DatosSueno.siguiente(_suenos, progreso)
+
+
+## Devuelve si era el ultimo: ahi termina esta vida.
+func sueno_visto() -> bool:
 	progreso.suenos += 1
 	guardar()
+	return progreso.suenos >= _suenos.size()
 
 
 func guardar() -> void:
 	Guardado.guardar(_clave_vida, progreso, ruta)
+
+
+func para_informe() -> Dictionary:
+	return {"vida": _clave_vida, "progreso": progreso.a_datos()}
 
 
 func resumen() -> String:
@@ -74,6 +104,19 @@ func _cumplir(travesura: DatosTravesura) -> void:
 	var tenia_sueno := tiene_sueno()
 	var ganada := progreso.cumplir(travesura)
 	aviso.emit(travesura.nombre, "+%d de fama" % ganada)
+	_premiar(antes, tenia_sueno)
+
+
+func _escuchar(modelo: String) -> void:
+	var antes := progreso.fama
+	var tenia_sueno := tiene_sueno()
+	for vecino in _vecinos:
+		if vecino.modelo == modelo and progreso.recordar(modelo):
+			aviso.emit("%s recuerda" % vecino.nombre, vecino.recuerdo)
+			_premiar(antes, tenia_sueno)
+
+
+func _premiar(antes: int, tenia_sueno: bool) -> void:
 	for accesorio in _accesorios:
 		if antes < accesorio.fama and progreso.fama >= accesorio.fama:
 			aviso.emit("¡%s!" % accesorio.nombre, "Te espera en el vestidor")

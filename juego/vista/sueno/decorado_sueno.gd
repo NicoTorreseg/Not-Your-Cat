@@ -18,15 +18,11 @@ var _azar := RandomNumberGenerator.new()
 func _init(escenario: String) -> void:
 	_azar.seed = hash(escenario)
 	_estrellas()
-	match escenario:
-		"camino":
-			_camino()
-		"bote":
-			_bote()
-		"farol":
-			_farol()
-		"paris":
-			_paris()
+	# Cada escenario es una funcion con su nombre.
+	if has_method("_" + escenario):
+		call("_" + escenario)
+	else:
+		push_error("No hay decorado para el sueno '%s'" % escenario)
 
 
 func _camino() -> void:
@@ -58,6 +54,56 @@ func _farol() -> void:
 	_luz(Vector3(0.45, 0.4, 2.0), 0.09)
 	for i in 5:
 		_disco(Vector3(-0.9 + i * 0.12, 0.012, 0.6 + i * 0.42), 0.07, TEJA)
+
+
+## Una pieza de noche, con la ventana abierta y la mesa donde alguien dibuja.
+func _cuarto() -> void:
+	_caja(Vector3(0, -0.1, 1.2), Vector3(4.4, 0.2, 5), MADERA)
+	_caja(Vector3(-1.5, 1.1, 3.6), Vector3(1.4, 2.4, 0.12), PARED)
+	_caja(Vector3(1.5, 1.1, 3.6), Vector3(1.4, 2.4, 0.12), PARED)
+	_caja(Vector3(0, 0.25, 3.6), Vector3(1.7, 0.7, 0.12), PARED)
+	_caja(Vector3(0, 2.1, 3.6), Vector3(1.7, 0.4, 0.12), PARED)
+	_caja(Vector3(1.15, 0.62, 1.7), Vector3(1.0, 0.06, 0.7), PIEDRA)
+	for x: float in [0.72, 1.58]:
+		_caja(Vector3(x, 0.3, 1.7), Vector3(0.07, 0.6, 0.6), PIEDRA)
+	_caja(Vector3(1.0, 0.66, 1.65), Vector3(0.34, 0.01, 0.26), Color("f3efe4"))
+	_luz(Vector3(1.42, 0.78, 1.85), 0.09)
+
+
+## Una pradera de noche: fardos, trigo y un molino.
+func _campo() -> void:
+	_caja(Vector3(0, -0.25, 6), Vector3(30, 0.5, 26), Color("4a6b55"))
+	for i in 5:
+		var fardo := Vector3(-1.9 + i * 1.25, 0.32, 2.6 + absf(i - 2.0) * 0.7)
+		var paja := _caja(fardo, Vector3(0.95, 0.64, 0.6), Color("b99a55"))
+		paja.rotation.y = _azar.randf_range(-0.4, 0.4)
+	for i in 70:
+		var lugar := Vector3(_azar.randf_range(-6, 6), 0.22, _azar.randf_range(4.2, 9.0))
+		var espiga := _caja(lugar, Vector3(0.05, 0.5, 0.05), Color("a8924f"))
+		espiga.rotation.z = _azar.randf_range(-0.2, 0.2)
+	_caja(Vector3(-3.4, 1.7, 11), Vector3(1.7, 3.6, 1.7), PARED)
+	_caja(Vector3(-3.4, 3.8, 11), Vector3(1.4, 0.7, 1.4), TEJA)
+	for i in 4:
+		var aspa := _caja(Vector3(-3.4, 3.4, 9.95), Vector3(0.3, 4.6, 0.06), MADERA)
+		aspa.rotation.z = 0.4 + i * PI / 4.0
+	_caja(Vector3(-3.2, 1.5, 10.1), Vector3(0.34, 0.5, 0.05), LUZ, true)
+
+
+## La carpa junto al rio, con la vianda para dos.
+func _campamento() -> void:
+	_caja(Vector3(0, -0.25, 3), Vector3(16, 0.5, 12), Color("4a6b55"))
+	_caja(Vector3(5.6, 0.02, 5), Vector3(4.0, 0.06, 16), AGUA)
+	for x: float in [-1.0, 1.0]:
+		var lona := _caja(
+			Vector3(-1.9 + x * 0.46, 0.55, 3.4), Vector3(0.05, 1.5, 1.9), Color("b86b45")
+		)
+		lona.rotation.z = x * 0.68
+	for i in 5:
+		var tronco := _caja(Vector3(0.25, 0.07, 2.4), Vector3(0.5, 0.08, 0.08), MADERA)
+		tronco.rotation.y = i * PI / 5.0
+	_luz(Vector3(0.25, 0.24, 2.4), 0.11)
+	for x: float in [0.72, 0.95]:
+		_disco(Vector3(x, 0.02, 1.35), 0.09, Color("f3efe4"))
 
 
 func _paris() -> void:

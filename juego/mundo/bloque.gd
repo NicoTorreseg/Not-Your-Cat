@@ -7,6 +7,9 @@ enum Forma { CAJA, TECHO }
 
 const SOMBREADOR := preload("res://mundo/bloque.gdshader")
 
+## Un bloque mas fino que esto en dos de sus lados no frena la camara.
+const ANCHO_QUE_TAPA := 0.6
+
 static var _materiales: Dictionary[Color, ShaderMaterial] = {}
 
 @export var forma := Forma.CAJA:
@@ -43,6 +46,15 @@ func _rehacer() -> void:
 	else:
 		_hacer_caja()
 	_malla.material_override = _material()
+	collision_layer = Tipos.Capa.MUNDO
+	if _tapa_la_vista():
+		collision_layer |= Tipos.Capa.CAMARA
+
+
+func _tapa_la_vista() -> bool:
+	var lados: Array[float] = [medida.x, medida.y, medida.z]
+	lados.sort()
+	return lados[1] > ANCHO_QUE_TAPA
 
 
 func _hacer_caja() -> void:

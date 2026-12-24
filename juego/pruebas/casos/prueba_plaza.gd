@@ -48,6 +48,18 @@ func prueba_bote_del_muelle() -> void:
 	)
 
 
+func prueba_la_camara_ignora_postes_y_no_paredes() -> void:
+	var poste := Bloque.new()
+	poste.medida = Vector3(0.24, 2.0, 0.24)
+	var pared := Bloque.new()
+	pared.medida = Vector3(3.0, 1.7, 0.16)
+	add_child(poste)
+	add_child(pared)
+	verificar(poste.collision_layer & Tipos.Capa.CAMARA == 0, "el poste no la frena")
+	verificar(pared.collision_layer & Tipos.Capa.CAMARA != 0, "la pared la frena")
+	verificar(poste.collision_layer & Tipos.Capa.MUNDO != 0, "el poste se sigue chocando")
+
+
 func _recorrer(camino: Array[Vector3]) -> void:
 	var simulacion := Simulacion.new()
 	add_child(simulacion)

@@ -7,8 +7,6 @@ const RADIO := 0.1
 const ALTO := 0.27
 const CABEZA := Vector3(0.0, 0.2, 0.12)
 const RADIO_CABEZA := 0.07
-const CAPA_MUNDO := 1
-const CAPA_ACTORES := 2
 
 var numero := 0
 var ajustes: AjustesMovimiento
@@ -25,8 +23,8 @@ var _accion := MaquinaEstados.new()
 func _init(nuevos_ajustes: AjustesMovimiento, acciones: Array[DatosAccion]) -> void:
 	ajustes = nuevos_ajustes
 	memoria_salto = MemoriaSalto.new(ajustes)
-	collision_layer = CAPA_ACTORES
-	collision_mask = CAPA_MUNDO
+	collision_layer = Tipos.Capa.ACTORES
+	collision_mask = Tipos.Capa.MUNDO
 	floor_snap_length = 0.08
 	floor_max_angle = deg_to_rad(50.0)
 	sensor = SensorTrepar.new(self)

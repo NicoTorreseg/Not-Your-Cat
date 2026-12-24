@@ -20,6 +20,7 @@ func _init() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_brazo.spring_length = DISTANCIA
 	_brazo.margin = 0.05
+	_brazo.collision_mask = Tipos.Capa.CAMARA
 	var bola := SphereShape3D.new()
 	bola.radius = 0.12
 	_brazo.shape = bola

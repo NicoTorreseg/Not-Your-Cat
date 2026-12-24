@@ -1,0 +1,51 @@
+class_name LectorDatos
+extends RefCounted
+## Lee los campos de un bloque de datos con su tipo y junta todos los errores, para
+## mostrarlos juntos al arrancar con el archivo y el campo que falla.
+
+var errores := PackedStringArray()
+var _datos: Dictionary
+var _origen: String
+
+
+func _init(datos: Dictionary, origen: String) -> void:
+	_datos = datos
+	_origen = origen
+
+
+func numero(clave: String, minimo: float, maximo: float) -> float:
+	var valor: Variant = _datos.get(clave)
+	if not (valor is float or valor is int):
+		return _falla(clave, "falta o no es un numero", minimo)
+	if valor < minimo or valor > maximo:
+		return _falla(clave, "tiene que estar entre %s y %s" % [minimo, maximo], minimo)
+	return valor
+
+
+func texto(clave: String) -> String:
+	var valor: Variant = _datos.get(clave)
+	return valor if valor is String else _falla(clave, "falta o no es un texto", "")
+
+
+func texto_opcional(clave: String, si_falta: String) -> String:
+	return texto(clave) if _datos.has(clave) else si_falta
+
+
+func si_o_no(clave: String) -> bool:
+	var valor: Variant = _datos.get(clave)
+	return valor if valor is bool else _falla(clave, "falta o no es true/false", false)
+
+
+func color(clave: String) -> Color:
+	var valor := texto(clave)
+	return Color(valor) if Color.html_is_valid(valor) else _falla(clave, "no es un color", Color())
+
+
+func textos(clave: String) -> PackedStringArray:
+	var valor: Variant = _datos.get(clave)
+	return PackedStringArray(valor) if valor is Array else _falla(clave, "no es una lista", [])
+
+
+func _falla(clave: String, motivo: String, reemplazo: Variant) -> Variant:
+	errores.append("%s, campo '%s': %s" % [_origen, clave, motivo])
+	return reemplazo

@@ -1,0 +1,73 @@
+class_name VistaGato
+extends Node3D
+## Lo que se ve de un gato. Solo recibe fotos y colores: no sabe si el gato es propio, de
+## otro celular o de una grabacion, y no decide nada del juego.
+
+const MODELO := preload("res://personajes/gato/gato.glb")
+const SOMBREADOR_PELAJE := preload("res://vista/gato/gato_pelaje.gdshader")
+const SOMBREADOR_OJO := preload("res://vista/gato/gato_ojo.gdshader")
+const DETALLE := preload("res://personajes/gato/gato_detalle.png")
+const OJO := preload("res://personajes/gato/gato_ojo.png")
+const CARPETA := "res://personajes/gato/"
+const INCLINARSE := 10.0
+## Un salto de posicion mayor que esto es un traslado, no un movimiento.
+const TRASLADO := 1.0
+
+var _pelaje := ShaderMaterial.new()
+var _ojos := ShaderMaterial.new()
+var _modelo: Node3D
+var _animador: AnimadorGato
+var _sombra := SombraGato.new()
+var _arriba := Vector3.UP
+
+
+func _init(acciones: Array[DatosAccion]) -> void:
+	_modelo = MODELO.instantiate()
+	add_child(_modelo)
+	add_child(_sombra)
+	var animaciones: AnimationPlayer = _modelo.find_child("AnimationPlayer", true, false)
+	_animador = AnimadorGato.new(animaciones, acciones)
+	_modelo.add_child(_animador)
+	_preparar_materiales()
+
+
+func vestir(pelaje: Pelaje) -> void:
+	for clave in pelaje.parametros:
+		_pelaje.set_shader_parameter(clave, pelaje.parametros[clave])
+	_pelaje.set_shader_parameter("mascaras", load(CARPETA + pelaje.mascaras))
+	_ojos.set_shader_parameter("iris", pelaje.ojos)
+
+
+func mostrar(foto: FotoActor, delta: float) -> void:
+	var se_traslado := position.distance_to(foto.posicion) > TRASLADO
+	position = foto.posicion
+	_sombra.apoyar()
+	_inclinar(foto, delta)
+	_animador.mostrar(foto, delta)
+	if se_traslado:
+		reset_physics_interpolation()
+
+
+## Acompana la pendiente del piso, para que las patas no queden en el aire en los techos.
+func _inclinar(foto: FotoActor, delta: float) -> void:
+	var en_suelo := foto.movimiento == Tipos.Movimiento.SUELO
+	var arriba := _sombra.normal if en_suelo else Vector3.UP
+	var frente := Vector3(sin(foto.rumbo), 0.0, cos(foto.rumbo))
+	# El rumbo ya viene suavizado por el gato; aca solo se suaviza la inclinacion.
+	_arriba = _arriba.slerp(arriba, 1.0 - exp(-INCLINARSE * delta)).normalized()
+	var costado := _arriba.cross(frente).normalized()
+	_modelo.basis = Basis(costado, _arriba, costado.cross(_arriba))
+
+
+func _preparar_materiales() -> void:
+	_pelaje.shader = SOMBREADOR_PELAJE
+	_pelaje.set_shader_parameter("detalle", DETALLE)
+	_ojos.shader = SOMBREADOR_OJO
+	_ojos.set_shader_parameter("mapa", OJO)
+	for malla: MeshInstance3D in _modelo.find_children("*", "MeshInstance3D", true, false):
+		for i in malla.mesh.get_surface_count():
+			match malla.mesh.surface_get_material(i).resource_name:
+				"pelaje":
+					malla.set_surface_override_material(i, _pelaje)
+				"ojos":
+					malla.set_surface_override_material(i, _ojos)

@@ -1,0 +1,4 @@
+{
+  "zarpazo": { "animacion": "zarpazo", "duracion": 0.45, "instante_efecto": 0.45 },
+  "lengua": { "animacion": "lengua", "duracion": 2.6, "instante_efecto": 0.5 }
+}

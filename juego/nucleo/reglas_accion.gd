@@ -1,0 +1,25 @@
+class_name ReglasAccion
+extends RefCounted
+## Unica tabla de que gesto se puede hacer en que situacion. Sirve para empezarlo y para seguirlo.
+
+const RAPIDEZ_QUIETO := 0.15
+
+
+static func puede(
+	accion: Tipos.Accion, movimiento: Tipos.Movimiento, rapidez: float, lleva_algo: bool
+) -> bool:
+	match accion:
+		Tipos.Accion.ZARPAZO:
+			return movimiento != Tipos.Movimiento.TREPAR
+		Tipos.Accion.LENGUA:
+			var quieto := movimiento == Tipos.Movimiento.SUELO and rapidez < RAPIDEZ_QUIETO
+			return quieto and not lleva_algo
+	return true
+
+
+static func pedida(intencion: Intencion) -> Tipos.Accion:
+	if intencion.pide(Tipos.Boton.ZARPAZO):
+		return Tipos.Accion.ZARPAZO
+	if intencion.pide(Tipos.Boton.LENGUA):
+		return Tipos.Accion.LENGUA
+	return Tipos.Accion.NINGUNA

@@ -3,18 +3,36 @@ extends Node3D
 ## Pone en pantalla un Cuadro: una vista por actor y los sonidos de cada hecho. No sabe si el
 ## cuadro lo calculo este celular o llego de otro.
 
+const MARCA := preload("res://vista/pueblo/iconos/dormir.png")
+const ALTURA_MARCA := 1.3
+const TAMANO_MARCA := 0.0007
+
 var _vecinos: Array[DatosVecino]
 var _acciones: Array[DatosAccion]
 var _vistas: Dictionary[int, Node3D] = {}
 ## Pelaje y accesorio de cada gato.
 var _ropa: Dictionary[int, Array] = {}
 var _sonidos := SonidosPueblo.new()
+var _marca := Sprite3D.new()
 
 
 func _init(vecinos: Array[DatosVecino], acciones: Array[DatosAccion]) -> void:
 	_vecinos = vecinos
 	_acciones = acciones
 	add_child(_sonidos)
+	_marca.texture = MARCA
+	_marca.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_marca.no_depth_test = true
+	_marca.fixed_size = true
+	_marca.pixel_size = TAMANO_MARCA
+	_marca.hide()
+	add_child(_marca)
+
+
+## Una luna que se ve desde cualquier lado y marca donde ir.
+func senalar(lugar: Vector3, si: bool) -> void:
+	_marca.position = lugar + Vector3.UP * ALTURA_MARCA
+	_marca.visible = si
 
 
 func mostrar(cuadro: Cuadro, delta: float) -> void:

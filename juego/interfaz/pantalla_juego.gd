@@ -65,6 +65,13 @@ func avisar(titulo: String, detalle := "") -> void:
 	_avisos.mostrar(titulo, detalle)
 
 
+func avisar_informe(ruta: String) -> void:
+	if ruta.is_empty():
+		avisar("No se pudo guardar el informe")
+	else:
+		avisar("Informe guardado", "%s\nen %s" % [ruta.get_file(), ruta.get_base_dir()])
+
+
 func mostrar_medidas(texto: String) -> void:
 	_medidas.text = texto
 

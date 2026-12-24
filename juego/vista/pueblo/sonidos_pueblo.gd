@@ -9,6 +9,7 @@ const DE_HECHO: Dictionary[Hecho.Tipo, String] = {
 	Hecho.Tipo.TOMADO: "toma",
 	Hecho.Tipo.SOLTADO: "toma",
 	Hecho.Tipo.ATRAPADO: "atrapado",
+	Hecho.Tipo.DURMIO: "ronroneo",
 }
 const DE_COSA: Dictionary[String, String] = {
 	"taza": "rompe", "campana": "campana", "puerta": "rasguno"
@@ -19,16 +20,30 @@ const DE_ANIMO: Dictionary[Tipos.Animo, String] = {
 	Tipos.Animo.CANSADO: "queja_cansado",
 	Tipos.Animo.ENCARINADO: "queja_carino",
 }
+const VOLUMEN_MAR := -20.0
+const VOLUMEN_PREMIO := -6.0
 const METROS_POR_PASO := 0.34
 const VOLUMEN_PASOS := -9.0
 
 var _parlantes := Parlantes.new()
+var _mar := AudioStreamPlayer.new()
+var _premio := AudioStreamPlayer.new()
 var _andado: Dictionary[int, float] = {}
 var _antes: Dictionary[int, FotoActor] = {}
 
 
 func _init() -> void:
 	add_child(_parlantes)
+	var olas: AudioStreamWAV = load("res://sonidos/mar.wav")
+	olas.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	olas.loop_end = roundi(olas.get_length() * olas.mix_rate)
+	_mar.stream = olas
+	_mar.volume_db = VOLUMEN_MAR
+	_mar.autoplay = true
+	add_child(_mar)
+	_premio.stream = load("res://sonidos/travesura.wav")
+	_premio.volume_db = VOLUMEN_PREMIO
+	add_child(_premio)
 
 
 func oir_hecho(hecho: Hecho, tono_voz: float) -> void:
@@ -38,6 +53,8 @@ func oir_hecho(hecho: Hecho, tono_voz: float) -> void:
 		var animo := hecho.valor as Tipos.Animo
 		if DE_ANIMO.has(animo):
 			_parlantes.sonar(DE_ANIMO[animo], hecho.donde, tono_voz)
+	elif hecho.tipo == Hecho.Tipo.TRAVESURA:
+		_premio.play()
 	elif DE_HECHO.has(hecho.tipo):
 		var propio := hecho.tipo in [Hecho.Tipo.GOLPE, Hecho.Tipo.TIRADO]
 		var comun := DE_HECHO[hecho.tipo]

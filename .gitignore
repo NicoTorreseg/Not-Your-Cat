@@ -1,6 +1,8 @@
 juego/.godot/
 juego/android/
 arte/**/_malla.npz
+arte/**/_final.npz
+arte/**/_fina.npz
 __pycache__/
 *.blend1
 *.apk

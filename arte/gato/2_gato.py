@@ -16,7 +16,8 @@ JUEGO = os.path.join(AQUI, "..", "..", "juego")
 SALIDA = os.path.join(JUEGO, "personajes", "gato")
 spec = importlib.util.spec_from_file_location("malla", os.path.join(AQUI, "1_malla.py"))
 M = importlib.util.module_from_spec(spec); spec.loader.exec_module(M)
-TRIS = 12000
+GRIS = "--gris" in sys.argv      # solo la forma, sin pelaje: para revisar antes de pintar
+if GRIS: SALIDA = os.path.join(AQUI, "forma_v2"); os.makedirs(SALIDA, exist_ok=True)
 TEX = 2048
 def P(x, y, z): return Vector((-x * .01, -y * .01, z * .01))
 
@@ -30,35 +31,27 @@ me = bpy.data.meshes.new("gato")
 me.from_pydata((d["v"] * [-.01, -.01, .01]).tolist(), [], d["f"].tolist())
 gato = bpy.data.objects.new("gato", me); esc.collection.objects.link(gato)
 bpy.context.view_layer.objects.active = gato; gato.select_set(True)
-bm = bmesh.new(); bm.from_mesh(me)
-restos, islas = set(bm.verts), []
-while restos:                                   # solo la pieza principal
-    pila = [restos.pop()]; isla = [pila[0]]
-    while pila:
-        for e in pila.pop().link_edges:
-            for w in e.verts:
-                if w in restos: restos.discard(w); pila.append(w); isla.append(w)
-    islas.append(isla)
-islas.sort(key=len)
-for i in islas[:-1]: bmesh.ops.delete(bm, geom=i, context="VERTS")
-bm.to_mesh(me); bm.free()
-g = gato.vertex_groups.new(name="detalle")      # mas poligonos en cara y dedos
-for w in me.vertices:
-    y, z = -w.co.y * 100, w.co.z * 100
-    peso = 1.0 if (y > 11 and z > 23.5) else (.5 if z < 3 else (.62 if y < -15.5 else .3))
-    g.add([w.index], 1 - peso * .72, "REPLACE")
-s = gato.modifiers.new("suave", "SMOOTH"); s.factor = .5; s.iterations = 4
-bpy.ops.object.modifier_apply(modifier="suave")
-dec = gato.modifiers.new("dec", "DECIMATE"); dec.ratio = TRIS / len(me.polygons)
-dec.vertex_group = "detalle"; dec.vertex_group_factor = 1.0; dec.use_symmetry = True; dec.symmetry_axis = "X"
-bpy.ops.object.modifier_apply(modifier="dec")
-gato.vertex_groups.clear()
 bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT")
 bpy.ops.mesh.normals_make_consistent(inside=False)
 bpy.ops.uv.smart_project(angle_limit=math.radians(70), island_margin=.004, scale_to_bounds=False)
 bpy.ops.object.mode_set(mode="OBJECT")
 me.shade_smooth()
+def gradiente(p, h=.07):
+    g_ = np.stack([M.cuerpo((p + h * e).astype(np.float32)) - M.cuerpo((p - h * e).astype(np.float32)) for e in np.eye(3)], -1)
+    return g_ / np.maximum(np.linalg.norm(g_, axis=1, keepdims=True), 1e-6)
+pv = np.array([w.co for w in me.vertices]) * [-100, -100, 100]
+for _ in range(3):                              # cada vertice vuelve a la superficie original
+    n_ = gradiente(pv); paso = np.clip(M.cuerpo(pv.astype(np.float32)), -.06, .06)[:, None] * n_; paso[np.abs(pv[:, 0]) < 1e-3, 0] = 0
+    pv = pv - np.where(pv[:, 2:3] < .15, 0, paso)
+me.vertices.foreach_set("co", (pv * [-.01, -.01, .01]).ravel()); me.update()
+tri_ = np.array([t.vertices for t in me.polygons]); np.savez(os.path.join(AQUI, "_final.npz"), v=pv.astype(np.float32), f=tri_)
+NORMALES = gradiente(pv); NORMALES[pv[:, 2] < .05] = [0, 0, -1]
 print("triangulos cuerpo", len(me.polygons))
+
+# sombreado: usa la curvatura de la forma original y no la de los triangulos
+real_ = np.array([w.normal for w in me.vertices]) * [-1, -1, 1]
+NORMALES = np.where((np.sum(real_ * NORMALES, 1) > .35)[:, None], NORMALES, real_)
+me.normals_split_custom_set_from_vertices((NORMALES * [-1, -1, 1]).tolist())
 
 # ---------------------------------------------------------------- texturas
 def hornea():
@@ -140,42 +133,46 @@ def pinta(p, n):
     ao *= 1 - .85 * np.clip(np.max([linea, boca, filtro], 0), 0, 1)
     return np.stack([rayas, blanco, manchas], -1), np.stack([pelo, piel, ao], -1)
 
-pos, nor, hay = hornea()
-A, B = pinta(pos[hay], nor[hay])
-idx = ndimage.distance_transform_edt(~hay, return_distances=False, return_indices=True)
-def llena(c):
-    t = np.zeros((TEX, TEX, 3), np.float32); t[hay] = c; return t[idx[0], idx[1]]
-masc, det = llena(A), llena(B)
-from PIL import Image
-def guarda(a, n):
-    os.makedirs(SALIDA, exist_ok=True)
-    Image.fromarray((np.clip(a[::-1], 0, 1) * 255).astype(np.uint8)).save(os.path.join(SALIDA, n))
-guarda(masc, "gato_mascaras.png"); guarda(det, "gato_detalle.png")
-print("texturas listas")
+if not GRIS:
+  pos, nor, hay = hornea(); A, B = pinta(pos[hay], nor[hay])
+def pinta_todo():
+    global masc, det
+    idx = ndimage.distance_transform_edt(~hay, return_distances=False, return_indices=True)
+    def llena(c):
+        t = np.zeros((TEX, TEX, 3), np.float32); t[hay] = c; return t[idx[0], idx[1]]
+    masc, det = llena(A), llena(B)
+    from PIL import Image
+    def guarda(a, n):
+        os.makedirs(SALIDA, exist_ok=True)
+        Image.fromarray((np.clip(a[::-1], 0, 1) * 255).astype(np.uint8)).save(os.path.join(SALIDA, n))
+    guarda(masc, "gato_mascaras.png"); guarda(det, "gato_detalle.png")
+    print("texturas listas")
 
-GATOS = json.load(open(os.path.join(JUEGO, "datos", "gatos.json"), encoding="utf8"))
-def lin(h): c = np.array([int(h[i:i+2], 16) for i in (1, 3, 5)]) / 255; return np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
-def albedo(k):
-    c = GATOS[k]; m = lambda a, b, t: a + (b - a) * t[..., None]
-    r = m(np.broadcast_to(lin(c["base"]), masc.shape), lin(c["rayas"]), masc[..., 0] * c["fuerza_rayas"])
-    r = m(r, lin(c["mancha_a"]), suave(c["umbral_a"] - .015, c["umbral_a"] + .015, masc[..., 2]))
-    r = m(r, lin(c["mancha_b"]), suave(c["umbral_b"] - .015, c["umbral_b"] + .015, masc[..., 2]))
-    r = m(r, lin(c["blanco"]), masc[..., 1] * c["fuerza_blanco"])
-    r = r * (.62 + .76 * det[..., :1]); r = m(r, lin(c["piel"]), det[..., 1]) * det[..., 2:]
-    return np.where(r <= .0031308, r * 12.92, 1.055 * np.clip(r, 0, 1) ** (1 / 2.4) - .055)
-RENDERS = os.path.join(AQUI, "renders"); os.makedirs(RENDERS, exist_ok=True)
-for k in GATOS: Image.fromarray((np.clip(albedo(k)[::-1], 0, 1) * 255).astype(np.uint8)).save(os.path.join("/tmp", f"albedo_{k}.png"))
+    GATOS = json.load(open(os.path.join(JUEGO, "datos", "gatos.json"), encoding="utf8"))
+    def lin(h): c = np.array([int(h[i:i+2], 16) for i in (1, 3, 5)]) / 255; return np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
+    def albedo(k):
+        c = GATOS[k]; m = lambda a, b, t: a + (b - a) * t[..., None]
+        r = m(np.broadcast_to(lin(c["base"]), masc.shape), lin(c["rayas"]), masc[..., 0] * c["fuerza_rayas"])
+        r = m(r, lin(c["mancha_a"]), suave(c["umbral_a"] - .015, c["umbral_a"] + .015, masc[..., 2]))
+        r = m(r, lin(c["mancha_b"]), suave(c["umbral_b"] - .015, c["umbral_b"] + .015, masc[..., 2]))
+        r = m(r, lin(c["blanco"]), masc[..., 1] * c["fuerza_blanco"])
+        r = r * (.62 + .76 * det[..., :1]); r = m(r, lin(c["piel"]), det[..., 1]) * det[..., 2:]
+        return np.where(r <= .0031308, r * 12.92, 1.055 * np.clip(r, 0, 1) ** (1 / 2.4) - .055)
+    RENDERS = os.path.join(AQUI, "renders"); os.makedirs(RENDERS, exist_ok=True)
+    for k in GATOS: Image.fromarray((np.clip(albedo(k)[::-1], 0, 1) * 255).astype(np.uint8)).save(os.path.join("/tmp", f"albedo_{k}.png"))
 
-# ojo: R = brillo del iris, G = pupila
-yy, xx = np.mgrid[-1:1:256j, -1:1:256j]; rr = np.hypot(xx, yy); an = np.arctan2(yy, xx)
-iris = (.62 + .38 * suave(.05, .6, rr)) * (.9 + .1 * np.sin(an * 37 + np.sin(an * 11) * 3)) * (1 - .8 * suave(.66, .82, rr))
-pup = suave(1.12, .95, np.hypot(xx / .20, yy / .60))
-Image.fromarray((np.stack([iris * (1 - pup), pup, iris * 0], -1)[::-1].clip(0, 1) * 255).astype(np.uint8)).save(os.path.join(SALIDA, "gato_ojo.png"))
-def ojo_color(k):
-    o = (iris * (1 - pup))[..., None] * lin(GATOS[k]["ojos"]) * 1.25 + .002
-    o = np.where(o <= .0031308, o * 12.92, 1.055 * np.clip(o, 0, 1) ** (1 / 2.4) - .055)
-    Image.fromarray((o[::-1].clip(0, 1) * 255).astype(np.uint8)).save(f"/tmp/ojo_{k}.png")
-for k in GATOS: ojo_color(k)
+    # ojo: R = brillo del iris, G = pupila
+    yy, xx = np.mgrid[-1:1:256j, -1:1:256j]; rr = np.hypot(xx, yy); an = np.arctan2(yy, xx)
+    iris = (.62 + .38 * suave(.05, .6, rr)) * (.9 + .1 * np.sin(an * 37 + np.sin(an * 11) * 3)) * (1 - .8 * suave(.66, .82, rr))
+    pup = suave(1.12, .95, np.hypot(xx / .20, yy / .60))
+    Image.fromarray((np.stack([iris * (1 - pup), pup, iris * 0], -1)[::-1].clip(0, 1) * 255).astype(np.uint8)).save(os.path.join(SALIDA, "gato_ojo.png"))
+    def ojo_color(k):
+        o = (iris * (1 - pup))[..., None] * lin(GATOS[k]["ojos"]) * 1.25 + .002
+        o = np.where(o <= .0031308, o * 12.92, 1.055 * np.clip(o, 0, 1) ** (1 / 2.4) - .055)
+        Image.fromarray((o[::-1].clip(0, 1) * 255).astype(np.uint8)).save(f"/tmp/ojo_{k}.png")
+    for k in GATOS: ojo_color(k)
+
+if not GRIS: pinta_todo()
 
 def material(nombre, img=None, rug=.75, color=None):
     m = bpy.data.materials.new(nombre); m.use_nodes = True
@@ -185,24 +182,31 @@ def material(nombre, img=None, rug=.75, color=None):
         m.node_tree.links.new(t.outputs[0], b.inputs["Base Color"])
     if color: b.inputs["Base Color"].default_value = (*color, 1)
     return m
-me.materials.append(material("pelaje", "/tmp/albedo_naranja.png", .8))
-me.materials.append(material("ojos", "/tmp/ojo_naranja.png", .08))
+if GRIS:                          # iris neutro, pupila ovalada y grande, un brillo
+    from PIL import Image
+    yy, xx = np.mgrid[-1:1:256j, -1:1:256j]; rr = np.hypot(xx, yy)
+    iris = .72 - .22 * suave(.2, .7, rr); iris = iris * (1 - .8 * suave(.70, .80, rr))
+    iris = iris * (1 - suave(1.06, .94, np.hypot(xx / .30, yy / .44))) + .02
+    iris = np.maximum(iris, suave(1.15, .85, np.hypot((xx + .24) / .13, (yy - .30) / .15)))
+    Image.fromarray((np.repeat(iris[::-1, :, None], 3, 2).clip(0, 1) * 255).astype(np.uint8)).save("/tmp/ojo_gris_forma.png")
+me.materials.append(material("pelaje", None if GRIS else "/tmp/albedo_naranja.png", .8, (.40, .40, .41) if GRIS else None))
+me.materials.append(material("ojos", "/tmp/ojo_gris_forma.png" if GRIS else "/tmp/ojo_naranja.png", .12))
 me.materials.append(material("bigotes", None, .5, (.85, .83, .8)))
 
 # ojos y bigotes, unidos a la misma malla
 extra = []
 for sx in (1, -1):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=M.R_OJO * .01, location=P(sx * M.OJO[0], M.OJO[1], M.OJO[2]))
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=M.R_OJO * .01, location=P(sx * M.GLOBO[0], M.GLOBO[1], M.GLOBO[2]))
     o = bpy.context.object; bpy.ops.object.transform_apply(location=True)
-    mir = Vector((-sx * .20, -.97, .04)).normalized(); lado = Vector((0, 0, 1)).cross(mir).normalized(); alto = mir.cross(lado)
-    c = P(sx * M.OJO[0], M.OJO[1], M.OJO[2]); u = o.data.uv_layers[0].data
+    mir = Vector((-sx * .10, -.99, .02)).normalized(); lado = Vector((0, 0, 1)).cross(mir).normalized(); alto = mir.cross(lado)
+    c = P(sx * M.GLOBO[0], M.GLOBO[1], M.GLOBO[2]); u = o.data.uv_layers[0].data
     for l in o.data.loops:
         q = (o.data.vertices[l.vertex_index].co - c) / (M.R_OJO * .01)
         a, b = q.dot(lado), q.dot(alto); f = 1.0 if q.dot(mir) > 0 else 1 / max(math.hypot(a, b), 1e-3)
         u[l.index].uv = (.5 + .499 * a * f, .5 + .499 * b * f)
     extra.append((o, 1))
 vs, fs = [], []
-for sx in (1, -1):
+for sx in () if GRIS else (1, -1):
     for i in range(6):
         fila, col = i % 2, i // 2
         ini = Vector((sx * (1.25 + .35 * col), 20.55 - .45 * col, 26.95 - .5 * fila))
@@ -219,21 +223,22 @@ bmz = bpy.data.meshes.new("big"); bmz.from_pydata(vs, [], fs); bmz.uv_layers.new
 big = bpy.data.objects.new("big", bmz); esc.collection.objects.link(big); extra.append((big, 2))
 
 # ---------------------------------------------------------------- esqueleto
+def lado(p, x): return (x * p[0], p[1], p[2])
 H = {  # hueso: (padre, inicio, fin) en cm
  "raiz": (None, (0,-9.5,0), (0,-4.5,0)),
- "cadera": ("raiz", (0,-7.5,21), (0,-12.6,22)), "lomo": ("raiz", (0,-7.5,21), (0,0,21)),
- "pecho": ("lomo", (0,0,21), (0,8,21)), "cuello": ("pecho", (0,8,21.2), (0,13.2,26.2)),
- "cabeza": ("cuello", (0,13.2,26.6), (0,20.6,28.2)),
+ "cadera": ("raiz", (0,-7.5,21.5), (0,-13.5,21)), "lomo": ("raiz", (0,-7.5,21.5), (0,0,21.5)),
+ "pecho": ("lomo", (0,0,21.5), (0,7.5,20.5)), "cuello": ("pecho", (0,7.5,20.5), (0,11.4,25.2)),
+ "cabeza": ("cuello", (0,11.4,25.6), (0,18.4,25.8)),
 }
 ant = "cadera"
 for i, (a, b) in enumerate(zip(M.COLA[:-1], M.COLA[1:])):
     H[f"cola{i+1}"] = (ant, a[:3], b[:3]); ant = f"cola{i+1}"
 for s_, x in (("D", 1), ("I", -1)):
-    H.update({f"oreja_{s_}": ("cabeza", (x*2.75,15.5,31.2), (x*4.1,15.1,35)),
-     f"escapula_{s_}": ("pecho", (x*2.1,6.2,24), (x*2.9,7,18.5)), f"brazo_{s_}": (f"escapula_{s_}", (x*2.9,7,18.5), (x*3.1,4.9,12.6)),
-     f"antebrazo_{s_}": (f"brazo_{s_}", (x*3.1,4.9,12.6), (x*2.85,6.2,4.4)), f"mano_{s_}": (f"antebrazo_{s_}", (x*2.85,6.2,4.4), (x*2.85,9.2,.9)),
-     f"muslo_{s_}": ("cadera", (x*2.8,-9.8,18.8), (x*3.5,-6.8,12.4)), f"pierna_{s_}": (f"muslo_{s_}", (x*3.5,-6.8,12.4), (x*3.2,-13.2,7.5)),
-     f"pie_{s_}": (f"pierna_{s_}", (x*3.2,-13.2,7.5), (x*3.2,-10.9,1.5)), f"dedos_{s_}": (f"pie_{s_}", (x*3.2,-10.9,1.5), (x*3.2,-8,.8))})
+    H.update({f"oreja_{s_}": ("cabeza", (x*2.95,14.0,30), (x*4.1,15.5,33.5)),
+     f"escapula_{s_}": ("pecho", (x*2.3,6.2,23.4), lado(M.HOMBRO, x)), f"brazo_{s_}": (f"escapula_{s_}", lado(M.HOMBRO, x), lado(M.CODO, x)),
+     f"antebrazo_{s_}": (f"brazo_{s_}", lado(M.CODO, x), lado(M.MUNECA, x)), f"mano_{s_}": (f"antebrazo_{s_}", lado(M.MUNECA, x), (x*2.6,10.2,.9)),
+     f"muslo_{s_}": ("cadera", lado(M.CADERA, x), lado(M.RODILLA, x)), f"pierna_{s_}": (f"muslo_{s_}", lado(M.RODILLA, x), lado(M.TALON, x)),
+     f"pie_{s_}": (f"pierna_{s_}", lado(M.TALON, x), lado(M.PIE, x)), f"dedos_{s_}": (f"pie_{s_}", lado(M.PIE, x), (x*3.0,-8.2,.8))})
 arm = bpy.data.armatures.new("esqueleto"); esq = bpy.data.objects.new("esqueleto", arm); esc.collection.objects.link(esq)
 bpy.ops.object.select_all(action="DESELECT"); bpy.context.view_layer.objects.active = esq; esq.select_set(True)
 bpy.ops.object.mode_set(mode="EDIT")
@@ -243,16 +248,54 @@ for n, (p, a, b) in H.items():
 arm.edit_bones["raiz"].use_deform = False
 bpy.ops.object.mode_set(mode="OBJECT")
 gato.select_set(True); bpy.context.view_layer.objects.active = esq
-bpy.ops.object.parent_set(type="ARMATURE_AUTO")
-sin = [w.index for w in me.vertices if not w.groups]
-print("vertices sin peso:", len(sin), "de", len(me.vertices))
-nombres = {g_.index: g_.name for g_ in gato.vertex_groups}
-# la cara es rigida: todo el craneo va con la cabeza
-for w in me.vertices:
-    y, z = -w.co.y * 100, w.co.z * 100
-    if y > 16.5 and z > 23.8 or w.index in set(sin):
-        for g_ in list(w.groups): gato.vertex_groups[g_.group].remove([w.index])
-        gato.vertex_groups["cabeza"].add([w.index], 1, "REPLACE")
+bpy.ops.object.parent_set(type="ARMATURE_NAME")
+from scipy import sparse
+def pesos():
+    """Peso de cada hueso segun a que parte del cuerpo pertenece el punto (las mismas formas de 1_malla.py)."""
+    p = (np.array([w.co for w in me.vertices]) * [-100, -100, 100]).astype(np.float32); q = p.copy(); q[:, 0] = np.abs(q[:, 0]); x, y, z = p.T
+    W = {n: np.zeros(len(p)) for n in H}
+    tronco = np.minimum(M.seccion(p, M.TORSO, 1), M.elip(p, (0, 9.0, 18.5), (3.5, 3.55, 4.5)))
+    del_ = np.minimum(M.cono(q, M.HOMBRO, M.CODO, 2.8, 2.3, .82), M.pata_delantera(q) + 50 * (z > 13))
+    tra_ = np.min([M.cono(q, (2.9, -11.4, 15.5), M.RODILLA, 3.35, 2.1, .74), M.cono(q, (2.9, -12.8, 14.5), (3.05, -13.5, 9.2), 2.0, 1.3, .75), M.pata_trasera(q) + 50 * (z > 11)], 0)
+    lF = suave(-.9, 1.5, tronco - del_) * suave(19.5, 14.0, z) * (y > 1) * (1 - suave(24, 26, z))
+    lH = suave(-2.0, 2.2, tronco - tra_) * suave(22.0, 15.5, z) * (y < -4) * np.where(z < 10.5, 1, suave(-4.0, -7.5, y))
+    # cola
+    pc = np.array(M.COLA)[:, :3]; mejor = np.full(len(p), 1e9); u = np.zeros(len(p))
+    for k, (a, b) in enumerate(zip(pc[:-1], pc[1:])):
+        t = np.clip((p - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1); dd = np.linalg.norm(p - a - t[:, None] * (b - a), axis=1); m = dd < mejor; mejor[m] = dd[m]; u[m] = (k + t)[m]
+    lC = suave(.25, 1.0, u) * (y < -14.5) * (mejor < 2.6) * (1 - lH * (u < 1.2))
+    lF, lH = lF * (1 - lC), lH * (1 - lC)
+    for k in range(6): W[f"cola{k+1}"] += lC * np.clip(1 - np.abs(np.clip(u, .5, 5.5) - k - .5), 0, 1)
+    # patas: reparto en cada articulacion sobre su plano bisector
+    def corta(A, J, B, anc):
+        n = M.normal(M.normal(M.v(*J) - M.v(*A)) + M.normal(M.v(*B) - M.v(*J))); return suave(-anc, anc, (q - M.v(*J)) @ n)
+    c1, c2 = corta(M.HOMBRO, M.CODO, M.MUNECA, 1.9), corta(M.CODO, M.MUNECA, M.MANO, 1.0)
+    h1, h2, h3 = corta(M.CADERA, M.RODILLA, M.TALON, 2.0), corta(M.RODILLA, M.TALON, M.PIE, 1.1), suave(-10.9, -9.6, y) * (z < 3.2)
+    h1 = np.where(z < 7.2, 1, h1); h2 = np.where(z > 9.5, 0, h2)
+    for s_, sg in (("D", 1), ("I", -1)):
+        l_ = np.where(x * sg > 0, 1, 0); f, t = lF * l_, lH * l_
+        W[f"brazo_{s_}"] += f * (1 - c1); W[f"antebrazo_{s_}"] += f * c1 * (1 - c2); W[f"mano_{s_}"] += f * c1 * c2
+        W[f"muslo_{s_}"] += t * (1 - h1); W[f"pierna_{s_}"] += t * h1 * (1 - h2); W[f"pie_{s_}"] += t * h1 * h2 * (1 - h3); W[f"dedos_{s_}"] += t * h1 * h2 * h3
+    # tronco, cuello y cabeza
+    r_ = np.clip(1 - lF - lH - lC, 0, 1); eje = M.v(0, 3.9, 4.7); t = ((p - M.v(0, 7.5, 20.5)) @ eje) / (eje @ eje)
+    n1, n2 = suave(-.25, .5, t), suave(.72, 1.25, t); n2 = np.maximum(n2, (y > 14.3) * (z > 22.2)); n1 = np.maximum(n1, n2)
+    b1, b2 = suave(-11, -4, y), suave(-3.5, 4.5, y)
+    W["cabeza"] += r_ * n2; W["cuello"] += r_ * n1 * (1 - n2); base = r_ * (1 - n1)
+    esc_ = suave(3.4, .6, np.hypot(y - 6.8, (z - 20) * .7)) * suave(1.2, 3.0, np.abs(x)) * .75 * base
+    for s_, sg in (("D", 1), ("I", -1)): W[f"escapula_{s_}"] += esc_ * (x * sg > 0)
+    base = base - esc_; W["cadera"] += base * (1 - b1); W["lomo"] += base * b1 * (1 - b2); W["pecho"] += base * b1 * b2
+    for s_, sg in (("D", 1), ("I", -1)):
+        o = suave(30.0, 31.6, z) * (np.abs(x) > 1.6) * (x * sg > 0) * W["cabeza"]; W[f"oreja_{s_}"] += o; W["cabeza"] = W["cabeza"] - o
+    nom = list(W); A = np.stack([W[n] for n in nom], 1)
+    e = np.array([k.vertices for k in me.edges]); nv = len(p); ad = sparse.coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (nv, nv)); ad = (ad + ad.T).tocsr()
+    ad = sparse.diags(1 / np.asarray(ad.sum(1)).ravel()) @ ad; cuerpo_ = ((y < 14) | (z < 22))[:, None]
+    cadera_ = ((z > 8.5) & (((y < -4)) | ((y > 2) & (y < 11) & (z < 20))))[:, None]      # hombro y cadera: transicion ancha
+    for k in range(16): A = np.where(cuerpo_ if k < 4 else cadera_, .5 * A + .5 * (ad @ A), A)
+    A /= A.sum(1, keepdims=True)
+    for k, n in enumerate(nom):
+        g_ = gato.vertex_groups[n] if n in gato.vertex_groups else gato.vertex_groups.new(name=n)
+        for i_ in np.nonzero(A[:, k] > .008)[0]: g_.add([int(i_)], float(A[i_, k]), "REPLACE")
+pesos()
 bpy.ops.object.select_all(action="DESELECT")
 for o, mi in extra:
     for n in ("pelaje", "ojos", "bigotes"): o.data.materials.append(bpy.data.materials[n])
@@ -280,13 +323,14 @@ class Pose:
         if pa is None: s.D[n] = s.r.get(n, np.eye(3)); s.p[n] = ini[n] + s.t; return
         s.calc(pa); s.p[n] = s.p[pa] + s.D[pa] @ (ini[n] - ini[pa]); s.D[n] = s.D[pa] @ s.r.get(n, np.eye(3))
     def pata(s, huesos, apoyo0, apoyo, fi, codo):
-        a, b, c = huesos; s.calc(a); S = s.p[a][1:]
+        a, b, c = huesos; s.calc(a); S = s.p[a][1:]; del_ = a.startswith("brazo")
         L1, L2 = np.linalg.norm((ini[b]-ini[a])[1:]), np.linalg.norm((ini[c]-ini[b])[1:])
-        for _ in range(40):
+        for _ in range(12 if del_ else 32):       # si no llega, levanta un poco la muneca o el talon
             T = np.array(apoyo) + (RX(G(fi)) @ (ini[c] - np.array(apoyo0)))[1:]; dd = np.linalg.norm(T - S)
             if dd < (L1 + L2) * .995: break
             fi -= 2
-        dd = min(max(dd, abs(L1-L2)+.2), (L1+L2)*.998); u = (T - S) / np.linalg.norm(T - S)
+        # limites de la articulacion: nunca se pliega ni se estira de mas
+        dd = min(max(dd, (L1+L2) * (.60 if del_ else .56)), (L1+L2)*.995); u = (T - S) / np.linalg.norm(T - S)
         ca = (L1*L1 + dd*dd - L2*L2) / (2*L1*dd); h_ = math.sqrt(max(0, 1-ca*ca)) * L1
         J = S + u*ca*L1 + codo * h_ * np.array([-u[1], u[0]]); T = S + u*dd
         def ang(v1, v0): return math.atan2(v1[1], v1[0]) - math.atan2(v0[1], v0[0])
@@ -316,7 +360,7 @@ def graba(nombre, n, f, ciclo=True):
 
 DEL = lambda s_: (f"brazo_{s_}", f"antebrazo_{s_}", f"mano_{s_}")
 TRA = lambda s_: (f"muslo_{s_}", f"pierna_{s_}", f"pie_{s_}")
-A_D, A_T = (2.85, 7.6, .6), (3.2, -10.4, 1.2)
+A_D, A_T = (2.6, 8.9, .5), (3.0, -10.3, .9)
 def apoya(po, s_, del_=True, dy=0, dz=0, fi=0):
     x = 1 if s_ == "D" else -1; a0 = A_D if del_ else A_T; a0 = (x*a0[0], a0[1], a0[2])
     f = po.pata(DEL(s_) if del_ else TRA(s_), a0, (a0[1] + dy, a0[2] + dz), fi, -1 if del_ else 1)
@@ -347,14 +391,15 @@ def caminar(t):
     cola(po, t, 9, 3, 7); return po
 
 def correr(t):
-    po = Pose(); c = math.cos(TAU*t); po.t[2] = -1.3 + 1.0*math.sin(TAU*t*1 + 2.2)
-    po.rot("raiz", 3*math.sin(TAU*t + .4)); po.rot("cadera", -13*c - 3); po.rot("lomo", 7*c - 2); po.rot("pecho", 9*c - 2)
-    po.rot("cuello", -16 - 5*c); po.mundo("cabeza", 2, 0, 0, .9)
-    for s_, ft, fd in (("I", 0, .52), ("D", .10, .64)):
-        dy, dz, fi = zancada(t + fd, 9.5, .34, 4.2, 65); po.rot(f"escapula_{s_}", 2.1*dy); apoya(po, s_, True, dy + .8, dz, fi)
-        dy, dz, fi = zancada(t + ft, 9.5, .34, 3.4, 42); apoya(po, s_, False, dy + 1.5, dz, fi)
-    for o in "DI": po.rot(f"oreja_{o}", -14)
-    cola(po, t, -14, 7, 3); return po
+    """Galope: las traseras empujan, vuelo estirado, caen las delanteras, vuelo recogido."""
+    po = Pose(); c = math.cos(TAU*t); po.t[2] = -1.2 + .8*math.sin(TAU*t + 2.4)
+    po.rot("raiz", 2.5*math.sin(TAU*t + .4)); po.rot("cadera", -10*c - 2); po.rot("lomo", 5*c - 1); po.rot("pecho", 7*c - 1)
+    po.rot("cuello", -10 - 4*c); po.mundo("cabeza", 1, 0, 0, .9)
+    for s_, ft, fd in (("I", 0, .58), ("D", .11, .69)):
+        dy, dz, fi = zancada(t + fd, 7.6, .36, 3.6, 62); po.rot(f"escapula_{s_}", 2.3*dy); apoya(po, s_, True, dy + 1.6, dz, fi)
+        dy, dz, fi = zancada(t + ft, 7.6, .36, 2.6, 34); apoya(po, s_, False, dy - .4, dz, fi)
+    for o in "DI": po.rot(f"oreja_{o}", -10)
+    cola(po, t, -11, 6, 3); return po
 
 def curva(t, *kv):
     ks = kv[::2]; vs_ = kv[1::2]
@@ -362,32 +407,49 @@ def curva(t, *kv):
         if t <= ks[i+1]: u = (t-ks[i])/(ks[i+1]-ks[i]); u = u*u*(3-2*u); return vs_[i] + (vs_[i+1]-vs_[i])*u
     return vs_[-1]
 
+def en_aire(po, s_, f, ext, adel=True, atras=True):
+    """Pose D de la lamina. f: 0 apoyado, 1 en el aire. ext: 1 estirado, 0 recogido para caer."""
+    x = 1 if s_ == "D" else -1
+    if adel: apoya(po, s_, True, f*(5.0 + .7*x + 3.4*ext), f*(5.2 + 3.6*ext + po.t[2] + .7*x), f*(-14 + 26*ext))
+    if atras: apoya(po, s_, False, f*(-12.5*ext + 2.6*(1 - ext) - .8*x), f*(1.8 + po.t[2] + .5*x), f*(-62*ext - 24*(1 - ext)))
+def cola_estirada(po, f):       # recta hacia atras y arriba
+    for i_, a in enumerate((-60, -22, -4, 16, 28, 14)): po.rot(f"cola{i_+1}", a * f)
+
 def saltar(t):
     """El desplazamiento lo pone el juego: aca solo cambia la postura."""
-    po = Pose(); po.t[2] = curva(t, 0,-.25, .18,-5, .32,1.5, .6,.5, .82,-4, 1,-.25)
-    po.rot("raiz", curva(t, 0,0, .18,-3, .34,20, .6,2, .75,-10, 1,0))
-    po.rot("lomo", curva(t, 0,0, .18,-6, .34,5, .6,-8, 1,0)); po.rot("cuello", curva(t, 0,0, .18,-8, .34,-12, .75,6, 1,0)); po.mundo("cabeza", 0, 0, 0, .85)
-    aire = curva(t, 0,0, .24,0, .38,1, .70,1, .80,0, 1,0); est = curva(t, 0,0, .22,0, .34,1, .55,.1, .8,0, 1,0)
+    po = Pose(); po.t[2] = curva(t, 0,-.25, .18,-3.6, .32,1.2, .6,.4, .82,-2.8, 1,-.25)
+    po.rot("raiz", curva(t, 0,0, .18,-2, .34,17, .6,2, .75,-9, 1,0))
+    po.rot("lomo", curva(t, 0,0, .18,-4, .34,4, .6,-5, 1,0)); po.rot("cuello", curva(t, 0,0, .18,-5, .34,-9, .75,5, 1,0)); po.mundo("cabeza", 0, 0, 0, .85)
+    des = curva(t, 0,0, .20,0, .30,1, 1,1); cae = curva(t, 0,0, .66,0, .80,1, 1,1); emp = curva(t, 0,0, .22,0, .36,1, 1,1)
+    ext = curva(t, 0,1, .50,1, .68,.25, 1,.25)
     for s_ in "DI":
-        apoya(po, s_, True, aire*3.5, aire*(5 + po.t[2]) , -aire*38); apoya(po, s_, False, -est*8 + aire*2.5*(1-est), aire*(3.2 + po.t[2])*(1-est*.7), -est*55 - aire*15)
-    cola(po, t, curva(t, 0,0, .3,-20, .7,-6, 1,0), 0, 0); return po
+        fd = des * (1 - cae); ft = emp * (1 - curva(t, 0,0, .70,0, .84,1, 1,1)); po.rot(f"escapula_{s_}", 14*fd)
+        en_aire(po, s_, fd, ext, atras=False); en_aire(po, s_, ft, ext, adel=False)
+    cola_estirada(po, curva(t, 0,0, .30,.75, .65,.6, 1,0)); return po
+
+def pose_d(t):
+    """Copia de la vista D, para probar hombros, codos, caderas, rodillas y talones."""
+    po = Pose(); po.t[2] = 5; po.rot("raiz", 9); po.rot("lomo", 2); po.rot("cuello", -4); po.mundo("cabeza", 0, 0, 0, .9)
+    for s_ in "DI": po.rot(f"escapula_{s_}", 15); en_aire(po, s_, 1, 1)
+    cola_estirada(po, 1); return po
 
 def zarpazo(t):
-    po = Pose(); g_ = curva(t, 0,0, .30,1, .72,.8, 1,0); golpe = curva(t, 0,0, .32,-1, .50,1, .7,.5, 1,0)
-    po.t[:] = (-.9*g_, -1.0*g_, -1.0*g_); po.rot("lomo", 4*g_, 3*g_, 0); po.rot("pecho", 3*g_, -3*g_, 5*golpe*g_)
-    po.rot("cuello", -2*g_, 0, 6*golpe*g_); po.mundo("cabeza", -9*g_, 0, 5*golpe*g_, .8)
+    po = Pose(); g_ = curva(t, 0,0, .30,1, .70,.9, 1,0); golpe = curva(t, 0,-.6, .32,-1, .50,1, .72,.35, 1,-.3)
+    po.t[:] = (-.8*g_, -.6*g_, -1.5*g_); po.rot("lomo", 2*g_, 3*g_, 0); po.rot("pecho", 1.5*g_, -3*g_, 5*golpe*g_)
+    po.rot("cuello", -2*g_, 0, 6*golpe*g_); po.mundo("cabeza", -7*g_, 0, 5*golpe*g_, .8)
     for s_ in "DI": apoya(po, s_, False)
-    apoya(po, "I"); po.rot("escapula_D", 14*g_)
-    apoya(po, "D", True, (4.6 + 2.6*golpe)*g_, (9.5 - 3.2*max(0, golpe))*g_, (18 + 42*golpe)*g_ if golpe > -2 else 0)
+    apoya(po, "I"); po.rot("escapula_D", 15*g_)
+    # la pata sube adelantada y baja adelantada: el codo queda atras y abajo, como en un gato
+    apoya(po, "D", True, (5.2 + 2.4*golpe) * g_**.7, (7.8 - 2.2*max(0, golpe)) * g_, (-4 + 40*golpe) * g_)
     cola(po, t, -6*g_, 5, 14, 2); return po
 
-ACC = [("quieto", 90, quieto, True), ("caminar", 21, caminar, True), ("correr", 13, correr, True), ("saltar", 24, saltar, False), ("zarpazo", 21, zarpazo, False)]
+ACC = [("quieto", 90, quieto, True), ("caminar", 21, caminar, True), ("correr", 13, correr, True), ("saltar", 24, saltar, False), ("zarpazo", 21, zarpazo, False)] + ([("pose_d", 2, pose_d, False)] if GRIS else [])
 for a in ACC: graba(*a)
 esq.animation_data.action = bpy.data.actions["quieto"]
 tris = sum(len(p.vertices) - 2 for p in gato.data.polygons)
 json.dump({"triangulos": tris, "huesos": len(H), "animaciones": {n: round(k/30, 3) for n, k, *_ in ACC},
-  "velocidad_cm_s": {"caminar": round(2*5.6/(.62*21/30), 1), "correr": round(2*9.5/(.34*13/30), 1)}}, open(os.path.join(SALIDA, "gato_info.json"), "w"), indent=2)
+  "velocidad_cm_s": {"caminar": round(2*5.6/(.62*21/30), 1), "correr": round(2*7.6/(.36*13/30), 1)}}, open(os.path.join(SALIDA, "gato_info.json"), "w"), indent=2)
 print("total triangulos", tris, "huesos", len(H))
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(AQUI, "gato.blend"), compress=True)
-bpy.ops.export_scene.gltf(filepath=os.path.join(SALIDA, "gato.glb"), export_format="GLB", export_animation_mode="ACTIONS",
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(SALIDA if GRIS else AQUI, "gato_gris.blend" if GRIS else "gato.blend"), compress=True)
+bpy.ops.export_scene.gltf(filepath=os.path.join(SALIDA, "gato_gris.glb" if GRIS else "gato.glb"), export_format="GLB", export_animation_mode="ACTIONS",
     export_image_format="JPEG", export_jpeg_quality=88, export_force_sampling=False, export_yup=True)

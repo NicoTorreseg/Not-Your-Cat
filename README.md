@@ -11,10 +11,12 @@ en Japón.
 
 ## Rehacer el gato
 
-Con Python 3.13, `pip install bpy==5.3.1 scikit-image scipy pillow` y después:
+Con Python 3.13, `pip install bpy==5.3.1 scikit-image scipy pillow pymeshlab opencv-python-headless` y después:
 
     python arte/gato/1_malla.py     # forma: proporciones del cuerpo
-    python arte/gato/2_gato.py      # pelaje, esqueleto, animaciones y exportación
+    python arte/gato/2_gato.py --gris   # esqueleto y animaciones, sin pelaje, en arte/gato/forma_v2
+    python arte/gato/medir.py       # compara el perfil con la foto de referencia
+    python arte/gato/2_gato.py      # versión final: pinta el pelaje y pisa el gato del juego
     python arte/gato/3_renders.py   # imágenes de control en arte/gato/renders
 
 `2_gato.py` pisa `gato.blend`. Si lo retocás a mano en Blender, guardalo con otro nombre.

@@ -12,6 +12,7 @@ y dejó de aparecer en sus sueños.
 | Tema | Decisión |
 |---|---|
 | Motor | Godot 4.8, GDScript, renderer Mobile |
+| Primer gato | Blanco y negro, como la lámina de referencia |
 | Primera vida | Pueblo pesquero en una isla de gatos, Japón |
 | Meta técnica | 30 fps estables en gama media de 2020, 4 GB de RAM, Android 10 o más |
 | Muerte | No hay. Si te atrapan, despertás en tu guarida |
@@ -20,9 +21,6 @@ y dejó de aparecer en sus sueños.
 
 ## Por decidir
 
-- Color del primer gato. Hay cuatro hechos: naranja, negro, tricolor y gris.
-  Recomendado: tricolor, muy asociada a Japón y distinta del gato negro de
-  *Little Kitty, Big City*.
 - Tono de la historia: misterio emotivo o más cómico.
 - El gato de corteza y mimbre de las referencias. Propuesta: que sea la **novena
   vida**, la que se desbloquea al final. Es la imagen más propia que tiene el juego.
@@ -34,6 +32,10 @@ Cada una termina cuando se cumple su prueba, no por fecha.
 ### 0. El gato (hecha en su primera versión)
 Modelo, pelaje por datos, esqueleto y cinco animaciones: quieto, caminar, correr,
 saltar y zarpazo. **Prueba:** carga y se anima en Godot.
+
+**Forma v2, en revisión:** cuerpo, cara y patas rehechos sobre la lámina de referencia
+(4,7 % de diferencia de perfil). Está en `arte/gato/forma_v2`, en gris. Al aprobarla se
+pinta el pelaje blanco y negro y reemplaza al gato del juego.
 
 ### 1. Moverse da gusto
 Joystick, cámara, correr, saltar y trepar en una plaza de cajas grises.
@@ -79,7 +81,7 @@ Son puntos de partida; se ajustan midiendo en el celular.
 | Cosa | Límite |
 |---|---|
 | Triángulos en pantalla | 150.000 |
-| Gato protagonista | 15.000 (hoy 13.168, sin contar versiones lejanas) |
+| Gato protagonista | 18.000 (forma v2: 17.078, sin contar versiones lejanas) |
 | Vecino | 8.000 |
 | Personajes animados a la vista | 10 |
 | Luces en tiempo real con sombra | 1, el sol. El resto va precalculado |

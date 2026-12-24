@@ -28,11 +28,15 @@ Correr con un pescado en la boca y tirar un zarpazo no entra en una sola máquin
 | Parte | Qué es | Valores |
 |---|---|---|
 | **Movimiento** | Máquina de estados | suelo, aire, trepar |
-| **Acción** | Otra máquina, en paralelo | ninguna, zarpazo, lengua |
+| **Acción** | Otra máquina, en paralelo | ninguna, zarpazo, lengua, maullido, dormir, pedir |
 | **Carga** | Un lugar, no una máquina | vacía, o el objeto que lleva (etapa 2) |
 
 Qué se puede combinar está en una sola tabla del núcleo, `ReglasAccion`. Ejemplos: trepando no
 hay zarpazo; con algo en la boca no hay lengua; la lengua se corta si te movés.
+
+**Sumar un gesto:** un valor en `Tipos.Accion` y su botón, un renglón en `ReglasAccion`, un bloque
+en `datos/acciones.json` y su animación en `arte/gato/animaciones.py`. Si además existe la misma
+animación terminada en `_sentado`, la vista la elige sola cuando el gato está sentado.
 
 ## 3. Carpetas y dependencias
 

@@ -22,6 +22,10 @@ func numero(clave: String, minimo: float, maximo: float) -> float:
 	return valor
 
 
+func numero_opcional(clave: String, minimo: float, maximo: float, si_falta: float) -> float:
+	return numero(clave, minimo, maximo) if _datos.has(clave) else si_falta
+
+
 func texto(clave: String) -> String:
 	var valor: Variant = _datos.get(clave)
 	return valor if valor is String else _falla(clave, "falta o no es un texto", "")

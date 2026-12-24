@@ -18,6 +18,7 @@ Con Python 3.13, `pip install bpy==5.3.1 scikit-image scipy pillow pymeshlab ope
     python arte/gato/2_gato.py --gris   # esqueleto y animaciones, sin pelaje, en arte/gato/forma_v2
     python arte/gato/medir.py       # compara el perfil con la foto de referencia
     python arte/gato/2_gato.py      # versión final: pinta el pelaje y pisa el gato del juego
+    python arte/gato/animaciones.py  # solo las animaciones, en segundos y sin tocar la malla ni el pelaje
     python arte/gato/3_renders.py   # imágenes de control en arte/gato/renders
 
 `2_gato.py` pisa `gato.blend`. Si lo retocás a mano en Blender, guardalo con otro nombre.
@@ -36,7 +37,7 @@ Los colores están en `juego/datos/pelajes.json`: agregar un gato es agregar un 
 
 El último APK está en [Releases](https://github.com/NicoTorreseg/Not-Your-Cat/releases), con lo que hay
 que probar. En la computadora: abrir `juego/project.godot` y ejecutar. WASD para moverse, Shift para ir
-despacio, Espacio salta, E zarpazo, Q lengua, R maúlla, F agarra, suelta o duerme, y el mouse gira la
+despacio, Espacio salta, E zarpazo, Q lengua, R maúlla, T pide, F agarra, suelta o duerme, y el mouse gira la
 cámara.
 
 ## Revisar un cambio

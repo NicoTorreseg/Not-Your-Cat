@@ -9,6 +9,7 @@ var _pista := Pista.new()
 var _simulacion := Simulacion.new()
 var _guion := FuenteGuion.new()
 var _fotos: Array[FotoActor] = []
+var _hechos: Array[Hecho] = []
 
 
 func prueba_corre_y_frena() -> void:
@@ -97,6 +98,13 @@ func prueba_lengua_se_corta_al_moverse() -> void:
 	iguales(_ultima().accion, Tipos.Accion.NINGUNA, "la guardo al correr")
 
 
+func prueba_pedir_avisa_una_vez_en_medio_del_gesto() -> void:
+	_guion.tramo(20, Vector3.ZERO).tramo(180, Vector3.ZERO, Tipos.Boton.PEDIR)
+	await _jugar()
+	iguales(_ultima().accion, Tipos.Accion.PEDIR, "sigue pidiendo")
+	iguales(_hechos.map(func(hecho: Hecho) -> int: return hecho.tipo), [Hecho.Tipo.PIDIO], "aviso")
+
+
 func prueba_caer_al_agua_vuelve_al_inicio() -> void:
 	_pista.altura_agua = -0.2
 	_guion.tramo(20, Vector3.ZERO).tramo(760, FRENTE)
@@ -129,7 +137,9 @@ func _jugar(pasos := 0) -> void:
 	_fotos.clear()
 	while not _guion.termino() or _fotos.size() < pasos:
 		await get_tree().physics_frame
-		_fotos.append(_simulacion.paso(get_physics_process_delta_time()).actores[0])
+		var cuadro := _simulacion.paso(get_physics_process_delta_time())
+		_fotos.append(cuadro.actores[0])
+		_hechos.append_array(cuadro.hechos)
 
 
 func _ultima() -> FotoActor:

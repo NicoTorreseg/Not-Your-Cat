@@ -24,12 +24,79 @@ func prueba_postura_segun_la_foto() -> void:
 	foto.velocidad.y = 3.0
 	iguales(await _postura(foto), "saltar", "subiendo")
 	foto.velocidad = Vector3(0, -4, 0)
-	iguales(await _postura(foto), "caer", "bajando")
+	iguales(await _postura(foto), "saltar", "bajando del mismo salto")
+	foto.velocidad = Vector3(0, -7, 0)
+	iguales(await _postura(foto), "caer", "de muy alto")
 	foto.movimiento = Tipos.Movimiento.SUELO
 	foto.velocidad = Vector3.ZERO
 	iguales(await _postura(foto), "aterrizar", "al tocar el piso")
 	foto.movimiento = Tipos.Movimiento.TREPAR
 	iguales(await _postura(foto), "trepar", "trepando")
+
+
+func prueba_un_escalon_no_es_un_salto() -> void:
+	var foto := FotoActor.new()
+	foto.velocidad = Vector3(0, -0.3, 2.9)
+	foto.movimiento = Tipos.Movimiento.AIRE
+	iguales(await _postura(foto), "correr", "recien deja el borde")
+	await _mostrar(foto, 5)
+	iguales(await _postura(foto), "saltar", "ya esta cayendo")
+
+
+func prueba_se_sienta_solo_y_no_se_para_para_un_gesto() -> void:
+	var foto := FotoActor.new()
+	await _mostrar(foto, 2)
+	_saltear(foto, PosturaGato.SEGUNDOS_PARA_SENTARSE)
+	iguales(await _postura(foto), "sentarse", "primero baja")
+	_saltear(foto, 1.0)
+	iguales(await _postura(foto), "sentado", "y se queda")
+	foto.accion = Tipos.Accion.MAULLIDO
+	await _mostrar(foto, 30)
+	iguales(_animador.postura(), "sentado", "maulla sentado")
+	foto.accion = Tipos.Accion.NINGUNA
+	foto.velocidad.z = 2.9
+	iguales(await _postura(foto), "correr", "se va enseguida")
+
+
+func prueba_sentado_apoya_los_talones() -> void:
+	var foto := FotoActor.new()
+	_saltear(foto, PosturaGato.SEGUNDOS_PARA_SENTARSE + 2.0)
+	await _mostrar(foto, 20)
+	for hueso: String in ["pie_D", "pie_I"]:
+		var talon := _altura(hueso)
+		verificar(talon < 0.025, "%s a %.3f del piso" % [hueso, talon])
+	verificar(_altura("cola3") > 0.0, "la cola no atraviesa el piso")
+
+
+func prueba_pedir_junta_las_manos_y_agranda_las_pupilas() -> void:
+	var foto := FotoActor.new()
+	foto.accion = Tipos.Accion.PEDIR
+	await _mostrar(foto, 110)
+	verificar(_altura("mano_D") > 0.18, "mano en alto: %.2f" % _altura("mano_D"))
+	var juntas := _lugar("mano_D").distance_to(_lugar("mano_I"))
+	verificar(juntas < 0.045, "manos juntas: %.3f" % juntas)
+	cerca(_pupilas(), 1.0, 0.01, "pupilas grandes")
+	foto.accion = Tipos.Accion.NINGUNA
+	iguales(await _postura(foto), "sentado", "despues se queda sentado")
+	await _mostrar(foto, 40)
+	cerca(_pupilas(), 0.0, 0.01, "pupilas normales")
+
+
+func prueba_el_salto_cae_con_las_manos_primero() -> void:
+	var foto := FotoActor.new()
+	foto.movimiento = Tipos.Movimiento.AIRE
+	foto.velocidad = Vector3(0, 5, 2.9)
+	await _mostrar(foto, 20)
+	verificar(_altura("pie_D") < _altura("mano_D"), "sale empujando con las de atras")
+	foto.velocidad.y = -5.0
+	await _mostrar(foto, 20)
+	verificar(_altura("mano_D") < _altura("pie_D") - 0.05, "llega con las manos")
+	foto.movimiento = Tipos.Movimiento.SUELO
+	foto.velocidad.y = 0.0
+	await _mostrar(foto, 1)
+	var galope: float = _animador.get("parameters/correr/current_position")
+	var largo: float = _animador.get("parameters/correr/current_length")
+	cerca(galope / largo, AnimadorGato.GALOPE_AL_CAER, 0.08, "sigue el galope desde las manos")
 
 
 func prueba_la_lengua_se_guarda_si_se_corta() -> void:
@@ -68,6 +135,47 @@ func prueba_zarpazo_corriendo_mueve_la_mano_y_no_las_patas() -> void:
 		giro_pata = maxf(giro_pata, pata_antes.angle_to(esqueleto.get_bone_pose_rotation(pata)))
 	verificar(giro_mano > 0.4, "la mano pega: %.2f" % giro_mano)
 	verificar(giro_pata > 0.4, "las patas siguen corriendo: %.2f" % giro_pata)
+
+
+func prueba_si_suelta_el_joystick_al_caer_aterriza_una_sola_vez() -> void:
+	var foto := FotoActor.new()
+	foto.movimiento = Tipos.Movimiento.AIRE
+	foto.velocidad = Vector3(0, -4.8, 2.5)
+	await _mostrar(foto, 10)
+	var posturas: Array[String] = []
+	for i in 40:
+		foto.velocidad.z = maxf(foto.velocidad.z - (0.12 if i < 3 else 0.3), 0.0)
+		if i == 3:
+			foto.movimiento = Tipos.Movimiento.SUELO
+			foto.velocidad.y = 0.0
+		var postura := await _postura(foto)
+		if posturas.is_empty() or posturas[-1] != postura:
+			posturas.append(postura)
+	iguales(posturas, ["saltar", "aterrizar", "quieto"] as Array[String], "secuencia")
+
+
+func _pupilas() -> float:
+	for malla: MeshInstance3D in _vista.find_children("*", "MeshInstance3D", true, false):
+		for i in malla.mesh.get_surface_count():
+			var material := malla.get_surface_override_material(i) as ShaderMaterial
+			if material != null and material.shader == VistaGato.SOMBREADOR_OJO:
+				return material.get_shader_parameter("pupilas")
+	return -1.0
+
+
+func _altura(hueso: String) -> float:
+	return _lugar(hueso).y
+
+
+func _lugar(hueso: String) -> Vector3:
+	var esqueleto: Skeleton3D = _vista.find_children("*", "Skeleton3D", true, false)[0]
+	var donde := esqueleto.get_bone_global_pose(esqueleto.find_bone(hueso)).origin
+	return esqueleto.global_transform * donde
+
+
+## Deja pasar tiempo sin esperar cuadro por cuadro.
+func _saltear(foto: FotoActor, segundos: float) -> void:
+	_vista.mostrar(foto, segundos)
 
 
 func _postura(foto: FotoActor) -> String:

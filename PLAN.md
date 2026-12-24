@@ -124,6 +124,8 @@ se cambia esto antes de seguir. **Es la prueba más importante del proyecto.**
 - [x] **3.6 Historia:** principio en plena persecución, tres sueños con la viajera y un final
       que muestra el despertar en París.
 - [x] **3.7 Animaciones:** sentarse, dormir, llevar algo en la boca y maullar.
+- [x] **3.8 Primeros comentarios del A32 (24/12):** sentada con los talones en el piso, gesto de
+      pedir, y salto que cae con las manos primero. Se hicieron mirando videos de gatos reales.
 
 Programado y probado en la nube, salvo 3.1; falta jugarlo.
 
@@ -156,6 +158,7 @@ territorio en Buenos Aires.
 | Procesador | Helio G80 (versión 4G) o Dimensity 720 (5G) | Dimensity 1080 |
 | Calidad | Baja: 720p, texturas de 512, sombra simple | Media: 900p, texturas de 1024 |
 | Meta | Jugable, 25 a 30 fps | 30 fps estables |
+| Medido | 44 fps, con bajones a 38 (v0.4.12, calidad baja) | falta |
 
 ## Qué sirve fuera de Godot
 

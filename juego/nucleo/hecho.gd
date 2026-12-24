@@ -16,6 +16,7 @@ enum Tipo {
 	ATRAPADO,
 	ANIMO,
 	TRAVESURA,
+	PIDIO,
 }
 
 var tipo: Tipo

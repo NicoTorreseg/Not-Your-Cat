@@ -13,6 +13,7 @@ const HECHO_DE_ACCION: Dictionary[Tipos.Accion, Hecho.Tipo] = {
 	Tipos.Accion.LENGUA: Hecho.Tipo.LENGUA,
 	Tipos.Accion.MAULLIDO: Hecho.Tipo.MAULLIDO,
 	Tipos.Accion.DORMIR: Hecho.Tipo.DURMIO,
+	Tipos.Accion.PEDIR: Hecho.Tipo.PIDIO,
 }
 
 var numero := 0

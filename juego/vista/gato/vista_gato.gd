@@ -13,6 +13,8 @@ const ACCESORIOS := "res://personajes/accesorios/%s.glb"
 const INCLINARSE := 10.0
 ## Un salto de posicion mayor que esto es un traslado, no un movimiento.
 const TRASLADO := 1.0
+## Cuanto cambian las pupilas por segundo.
+const PUPILAS := 2.5
 
 var _pelaje := ShaderMaterial.new()
 var _ojos := ShaderMaterial.new()
@@ -21,6 +23,7 @@ var _animador: AnimadorGato
 var _sombra := SombraGato.new()
 var _arriba := Vector3.UP
 var _puesto: Node3D
+var _pupilas := 0.0
 
 
 func _init(acciones: Array[DatosAccion]) -> void:
@@ -65,6 +68,7 @@ func mostrar(foto: FotoActor, delta: float) -> void:
 	_sombra.apoyar()
 	_inclinar(foto, delta)
 	_animador.mostrar(foto, delta)
+	_mirar(delta)
 	if se_traslado:
 		reset_physics_interpolation()
 
@@ -78,6 +82,12 @@ func _inclinar(foto: FotoActor, delta: float) -> void:
 	_arriba = _arriba.slerp(arriba, 1.0 - exp(-INCLINARSE * delta)).normalized()
 	var costado := _arriba.cross(frente).normalized()
 	_modelo.basis = Basis(costado, _arriba, costado.cross(_arriba))
+
+
+func _mirar(delta: float) -> void:
+	if _pupilas != _animador.pupilas():
+		_pupilas = move_toward(_pupilas, _animador.pupilas(), PUPILAS * delta)
+		_ojos.set_shader_parameter("pupilas", _pupilas)
 
 
 func _preparar_materiales() -> void:

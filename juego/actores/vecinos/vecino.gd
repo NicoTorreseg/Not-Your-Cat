@@ -96,8 +96,8 @@ func enterarse(hecho: Hecho) -> void:
 	var lo_vio := sentidos.ve(gato) and sentidos.ve_lugar(hecho.donde)
 	if hecho.tipo == Hecho.Tipo.SOLTADO and String(hecho.que) == datos.regalo:
 		_recibir_regalo(gato, hecho)
-	elif hecho.tipo == Hecho.Tipo.LENGUA and lo_vio and animo() != Tipos.Animo.CANSADO:
-		paciencia.calmar(0.8)
+	elif Paciencia.enternece(hecho.tipo) and lo_vio and animo() != Tipos.Animo.CANSADO:
+		paciencia.calmar(Paciencia.TERNURAS[hecho.tipo])
 		_cambiar(Tipos.Animo.ENCARINADO, gato, gato.global_position)
 	elif not (lo_vio or sentidos.oye(hecho)):
 		return

@@ -28,17 +28,17 @@ if que == "vistas":
       foto((0, .06, 2), (0, .0601, 0), .56, (.6, -.4, 1), R), foto((0, -2, .275), (0, 0, .275), .17, (.9, -.8, 1.1), R), foto((-.8, -1.0, .45), (0, .03, .165), 0, (-.4, -1, 1.2), R, 88)], 3)
 if que == "anim":
     r = []
-    for a, fs in (("caminar", (0, 5, 10, 16)), ("correr", (0, 3, 6, 10)), ("saltar", (4, 8, 14, 19)), ("zarpazo", (6, 10, 13, 17))):
+    for a, fs in (("caminar", (0, 5, 10, 16)), ("correr", (0, 3, 6, 10)), ("saltar", (0, 6, 14, 24)), ("zarpazo", (6, 10, 13, 17))):
         for f in fs: pose(a, f); r.append(foto((-2, -.02, .21), (0, -.0, .17), .60, (-1, -.5, 1.2), (440, 340)))
     junta(r, 4)
 if que == "aire":
     r = []
-    for a, fs in (("trepar", (0, 3, 7, 12)), ("caer", (0, 6, 12, 18)), ("aterrizar", (0, 2, 5, 9))):
+    for a, fs in (("trepar", (0, 3, 7, 12)), ("caer", (0, 6, 12, 18)), ("aterrizar", (0, 4, 8, 13))):
         for f in fs: pose(a, f); r.append(foto((-2, -.02, .21), (0, -.0, .17), .60, (-1, -.5, 1.2), (440, 340)))
     junta(r, 4)
 if que == "quietas":
     r = []
-    for a, fs in (("maullar", (0, 7, 12, 20)), ("sentado", (0, 30, 60, 90)), ("dormir", (12, 24, 60, 100)), ("atrapado", (0, 7, 15, 22))):
+    for a, fs in (("maullar", (0, 7, 12, 20)), ("sentarse", (5, 9, 14, 27)), ("sentado", (0, 30, 60, 90)), ("pedir", (24, 36, 60, 100)), ("dormir", (12, 24, 60, 100)), ("atrapado", (0, 7, 15, 22))):
         for k, f in enumerate(fs): pose(a, f); r.append(foto(((-2, -.02, .24), (-1.4, -1.5, .5))[k % 2], (0, 0, .19), .66, (-1, -.7, 1.2), (440, 340)))
     junta(r, 4)
 if que == "posed":

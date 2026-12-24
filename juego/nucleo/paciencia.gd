@@ -12,6 +12,11 @@ const COSTOS: Dictionary[Hecho.Tipo, float] = {
 	Hecho.Tipo.ROBADO: 0.7,
 	Hecho.Tipo.RINCON: 0.6,
 }
+## Hasta donde le devuelve la paciencia cada ternura.
+const TERNURAS: Dictionary[Hecho.Tipo, float] = {
+	Hecho.Tipo.LENGUA: 0.8,
+	Hecho.Tipo.PIDIO: 1.0,
+}
 
 var valor := 1.0
 var _por_segundo: float
@@ -35,6 +40,10 @@ func calmar(hasta: float) -> void:
 
 func se_enojo() -> bool:
 	return valor < PARA_ENOJARSE
+
+
+static func enternece(tipo: Hecho.Tipo) -> bool:
+	return TERNURAS.has(tipo)
 
 
 static func molesta(tipo: Hecho.Tipo) -> bool:

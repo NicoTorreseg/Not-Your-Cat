@@ -14,6 +14,9 @@ func prueba_gestos_segun_situacion() -> void:
 	verificar(ReglasAccion.puede(lengua, suelo, 0.0, false), "lengua quieto")
 	verificar(not ReglasAccion.puede(lengua, suelo, 0.0, true), "lengua con la boca ocupada")
 	verificar(not ReglasAccion.puede(lengua, suelo, 1.0, false), "lengua caminando")
+	verificar(not ReglasAccion.puede(Tipos.Accion.PEDIR, suelo, 1.0, false), "pedir caminando")
+	var dos := Tipos.Boton.PEDIR | Tipos.Boton.ZARPAZO
+	iguales(ReglasAccion.pedida(Intencion.crear(Vector3.ZERO, dos)), zarpazo, "gana el zarpazo")
 
 
 func prueba_memoria_de_salto() -> void:

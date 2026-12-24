@@ -9,6 +9,7 @@ const TOMAS: Dictionary[String, Dictionary] = {
 	"Caer": {"movimiento": Tipos.Movimiento.AIRE, "velocidad": Vector3(0, -3, 0)},
 	"Zarpazo": {"accion": Tipos.Accion.ZARPAZO},
 	"Lengua": {"accion": Tipos.Accion.LENGUA},
+	"Pedir": {"accion": Tipos.Accion.PEDIR},
 }
 
 var _vista := VistaGato.new(Catalogo.acciones)

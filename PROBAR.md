@@ -1,4 +1,10 @@
-**Vecinos nuevos, con cuerpo y cara de personas, y cuatro arreglos.** Tres cosas para probar:
+**El gato se sienta bien, pide y salta mejor.** Lo nuevo para mirar:
+
+- **Sentarse:** dejalo quieto cinco segundos y miralo de costado.
+- **Pedir:** botón nuevo, arriba de "Miau". Girá la cámara con el dedo para verle la cara. Si un vecino te ve, se ablanda.
+- **Saltar:** probá desde un lugar alto, corriendo y casi quieto.
+
+Y si todavía no lo hiciste:
 
 1. **¿Molestar divierte?** Tocá "Partida nueva" y jugá diez minutos. Las pistas están en "Álbum". ¿Te reíste? ¿Los vecinos atrapan demasiado, o muy poco?
 2. **¿Se siente bien?** Saltos, cámara y botones. Y los fps, arriba a la izquierda: ¿cuántos dan el A32 y el A34?

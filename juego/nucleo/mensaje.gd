@@ -6,7 +6,7 @@ extends RefCounted
 enum Tipo { HOLA, BIENVENIDA, RECHAZO, CONTROLES, CUADRO, HECHOS, ROPA }
 
 ## Cambia cuando dos versiones del juego dejan de entenderse.
-const VERSION := 1
+const VERSION := 2
 const LARGO_MAXIMO := 16384
 ## Cada paquete repite los ultimos controles: si uno se pierde, el siguiente lo trae.
 const CONTROLES_REPETIDOS := 12

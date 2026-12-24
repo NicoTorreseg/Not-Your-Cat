@@ -19,6 +19,7 @@ var _botones: Dictionary[BotonTactil, Vector2] = {
 	BotonTactil.new(&"zarpazo", "Zarpazo", 124.0): Vector2(308, 124),
 	BotonTactil.new(&"maullido", "Miau", 104.0): Vector2(266, 246),
 	BotonTactil.new(&"lengua", "Lengua", 96.0): Vector2(134, 280),
+	BotonTactil.new(&"pedir", "Pedir", 96.0): Vector2(244, 358),
 	_usar: Vector2(456, 132),
 }
 

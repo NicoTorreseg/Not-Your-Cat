@@ -47,7 +47,7 @@ func _init() -> void:
 
 
 func oir_hecho(hecho: Hecho, tono_voz: float) -> void:
-	if hecho.tipo == Hecho.Tipo.MAULLIDO:
+	if hecho.tipo in [Hecho.Tipo.MAULLIDO, Hecho.Tipo.PIDIO]:
 		_parlantes.sonar_variante("maullido", 3, hecho.donde)
 	elif hecho.tipo == Hecho.Tipo.ANIMO:
 		var animo := hecho.valor as Tipos.Animo

@@ -2,5 +2,6 @@
   "zarpazo": {"animacion": "zarpazo", "duracion": 0.45, "instante_efecto": 0.45},
   "lengua": {"animacion": "lengua", "duracion": 2.6, "instante_efecto": 0.5},
   "maullido": {"animacion": "maullar", "duracion": 0.8, "instante_efecto": 0.25},
-  "dormir": {"animacion": "dormir", "duracion": 6.0, "instante_efecto": 0.3}
+  "dormir": {"animacion": "dormir", "duracion": 6.0, "instante_efecto": 0.3},
+  "pedir": {"animacion": "pedir", "duracion": 3.6, "instante_efecto": 0.45, "pupilas": 1.0}
 }

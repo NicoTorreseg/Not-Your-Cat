@@ -5,9 +5,16 @@ extends RefCounted
 
 enum Clase { GATO, VECINO }
 enum Movimiento { SUELO, AIRE, TREPAR, ATRAPADO }
-enum Accion { NINGUNA, ZARPAZO, LENGUA, MAULLIDO, DORMIR }
+enum Accion { NINGUNA, ZARPAZO, LENGUA, MAULLIDO, DORMIR, PEDIR }
 enum Boton {
-	SALTAR = 1, SALTO_SOSTENIDO = 2, ZARPAZO = 4, LENGUA = 8, USAR = 16, MAULLIDO = 32, GUARIDA = 64
+	SALTAR = 1,
+	SALTO_SOSTENIDO = 2,
+	ZARPAZO = 4,
+	LENGUA = 8,
+	USAR = 16,
+	MAULLIDO = 32,
+	GUARIDA = 64,
+	PEDIR = 128,
 }
 enum Animo { TRANQUILO, CURIOSO, ENOJADO, PERSIGUIENDO, CANSADO, ENCARINADO }
 ## Que haria ahora el boton de usar.
@@ -21,4 +28,5 @@ const ACCIONES: Dictionary[String, Accion] = {
 	"lengua": Accion.LENGUA,
 	"maullido": Accion.MAULLIDO,
 	"dormir": Accion.DORMIR,
+	"pedir": Accion.PEDIR,
 }

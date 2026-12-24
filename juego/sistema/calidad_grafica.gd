@@ -1,0 +1,65 @@
+extends Node
+## Ajusta la calidad al celular: mide la fluidez y sube o baja de nivel solo.
+## Si el jugador elige un nivel a mano, deja de tocarlo.
+
+signal cambio(datos: DatosCalidad)
+
+const SEGUNDOS_POR_MEDICION := 3.0
+const CUADROS_MAXIMOS := 60
+const NOMBRES: Array[String] = ["baja", "media", "alta"]
+
+var nivel := Tipos.Calidad.MEDIA
+var automatica := true
+var cuadros := EstadisticaCuadros.new()
+var _regla := ReglaCalidad.new()
+var _desde_medicion := 0.0
+
+
+func _ready() -> void:
+	Engine.max_fps = CUADROS_MAXIMOS
+	aplicar(nivel)
+
+
+func _process(delta: float) -> void:
+	cuadros.anotar(delta)
+	_desde_medicion += delta
+	if _desde_medicion < SEGUNDOS_POR_MEDICION:
+		return
+	_desde_medicion = 0.0
+	if not automatica:
+		return
+	var conviene := _regla.revisar(nivel, cuadros.promedio())
+	if conviene != nivel:
+		aplicar(conviene)
+
+
+## Pasa al nivel siguiente y, despues del ultimo, vuelve a automatica.
+func rotar() -> void:
+	if automatica:
+		automatica = false
+		aplicar(Tipos.Calidad.BAJA)
+	elif nivel == Tipos.Calidad.ALTA:
+		automatica = true
+		_regla = ReglaCalidad.new()
+		aplicar(Tipos.Calidad.MEDIA)
+	else:
+		aplicar((nivel + 1) as Tipos.Calidad)
+
+
+func aplicar(nuevo: Tipos.Calidad) -> void:
+	nivel = nuevo
+	var datos := actual()
+	var pantalla := get_viewport()
+	pantalla.scaling_3d_scale = datos.escala
+	pantalla.msaa_3d = datos.suavizado as Viewport.MSAA
+	pantalla.mesh_lod_threshold = datos.detalle_modelos
+	cuadros.vaciar()
+	cambio.emit(datos)
+
+
+func actual() -> DatosCalidad:
+	return Catalogo.calidades[NOMBRES[nivel]]
+
+
+func nombre() -> String:
+	return NOMBRES[nivel] + (" (auto)" if automatica else "")

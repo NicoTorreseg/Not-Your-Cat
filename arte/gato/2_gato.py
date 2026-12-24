@@ -154,7 +154,7 @@ def pinta_todo():
     guarda(np.concatenate([det[..., :3], 1 - .9 * det[..., 3:]], -1), "gato_detalle.png")       # alfa: nariz (1 = nada)
     print("texturas listas")
 
-    GATOS = json.load(open(os.path.join(JUEGO, "datos", "gatos.json"), encoding="utf8"))
+    GATOS = json.load(open(os.path.join(JUEGO, "datos", "pelajes.json"), encoding="utf8"))
     def lin(h): c = np.array([int(h[i:i+2], 16) for i in (1, 3, 5)]) / 255; return np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
     def albedo(k):
         c = GATOS[k]; m = lambda a, b, t: a + (b - a) * t[..., None]
@@ -493,6 +493,32 @@ def saltar(t):
         en_aire(po, s_, fd, ext, atras=False); en_aire(po, s_, ft, ext, adel=False)
     cola_estirada(po, curva(t, 0,0, .30,.75, .65,.6, 1,0)); return po
 
+def caer(t):
+    """En el aire bajando: patas buscando el piso y cola de contrapeso. Va en bucle."""
+    po = Pose(); o = math.sin(TAU*t); po.t[2] = .6
+    po.rot("raiz", -7 + 1.2*o); po.rot("lomo", -4); po.rot("cuello", 5); po.mundo("cabeza", -4, 0, 0, .85)
+    for s_ in "DI":
+        x = 1 if s_ == "D" else -1; po.rot(f"escapula_{s_}", 8 + 1.5*o*x); en_aire(po, s_, 1, .28 + .05*o*x)
+        po.rot(f"oreja_{s_}", -8)
+    cola(po, t, 0, 5, 10); po.rot("cola1", -34 + 3*o); po.rot("cola2", -14); return po
+
+def aterrizar(t):
+    """Las patas ya estan en el piso: el cuerpo baja y vuelve."""
+    po = Pose(); g_ = curva(t, 0,.35, .26,1, .55,.45, 1,0); po.t[2] = -.25 - 3.9*g_
+    po.rot("raiz", -5*g_); po.rot("lomo", -4*g_); po.rot("cuello", 5*g_); po.mundo("cabeza", -2*g_, 0, 0, .85)
+    for s_ in "DI": apoya(po, s_, True, 1.0*g_); apoya(po, s_, False, .8*g_)
+    cola(po, 0, -10*g_, 0, 0); return po
+
+def trepar(t):
+    """El juego sube el cuerpo; aca se para contra la pared, tira con las manos y pasa las traseras."""
+    po = Pose(); par = curva(t, 0,0, .22,1, .50,.9, .82,0, 1,0); tira = curva(t, 0,0, .22,0, .60,1, 1,1); junta = curva(t, 0,0, .45,0, .72,1, 1,0)
+    po.rot("raiz", 50*par - 9*junta); po.t[:] = (0, -2.5*par, 3.2*par - 1.4*junta - .25); po.rot("lomo", 4*par - 6*junta); po.rot("cuello", -14*par); po.mundo("cabeza", 8*par, 0, 0, .75)
+    for s_ in "DI":
+        x = 1 if s_ == "D" else -1; po.rot(f"escapula_{s_}", 16*par*(1 - tira))
+        apoya(po, s_, True, par*(3.2 + .8*x*(1 - tira)), par*(21 - 9*tira + 1.6*x*(1 - tira)), 42*par*(1 - .5*tira))
+        apoya(po, s_, False, 5.5*junta + 1.5*par*x*tira, 3.6*junta + 2.6*par*tira*(.5 + .5*x), -30*par*tira - 16*junta)
+    cola_estirada(po, .45*par + .2*junta); return po
+
 def pose_d(t):
     """Copia de la vista D, para probar hombros, codos, caderas, rodillas y talones."""
     po = Pose(); po.t[2] = 5; po.rot("raiz", 9); po.rot("lomo", 2); po.rot("cuello", -4); po.mundo("cabeza", 0, 0, 0, .9)
@@ -520,7 +546,7 @@ def lengua(t):
     po.parpado("D", .16*g_); po.parpado("I", max(.16*g_, curva(t, 0,0, .44,0, .49,1, .60,1, .66,0, 1,0)))
     cola(po, t, -4*g_, 5, 14, 2); return po
 
-ACC = [("quieto", 90, quieto, True), ("caminar", 21, caminar, True), ("correr", 13, correr, True), ("saltar", 24, saltar, False), ("zarpazo", 21, zarpazo, False), ("lengua", 78, lengua, False)] + ([("pose_d", 2, pose_d, False)] if GRIS else [])
+ACC = [("quieto", 90, quieto, True), ("caminar", 21, caminar, True), ("correr", 13, correr, True), ("saltar", 24, saltar, False), ("zarpazo", 21, zarpazo, False), ("lengua", 78, lengua, False), ("caer", 24, caer, True), ("aterrizar", 9, aterrizar, False), ("trepar", 15, trepar, False)] + ([("pose_d", 2, pose_d, False)] if GRIS else [])
 for a in ACC: graba(*a)
 esq.animation_data.action = bpy.data.actions["quieto"]
 tris = sum(len(p.vertices) - 2 for p in gato.data.polygons)

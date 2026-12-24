@@ -7,7 +7,10 @@
     "correr": 0.433,
     "saltar": 0.8,
     "zarpazo": 0.7,
-    "lengua": 2.6
+    "lengua": 2.6,
+    "caer": 0.8,
+    "aterrizar": 0.3,
+    "trepar": 0.5
   },
   "velocidad_cm_s": {
     "caminar": 25.8,

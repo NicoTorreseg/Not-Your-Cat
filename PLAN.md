@@ -85,15 +85,15 @@ Modelo, seis pelajes, esqueleto y seis animaciones: quieto, caminar, correr, sal
 zarpazo y sacar la lengua.
 
 ### 1. Moverse da gusto
-- [ ] **1.1 APK de prueba** con el visor actual, armado por GitHub. Va primero porque es lo
-      único que nunca probamos, y mide cuánto pesa el gato en el A32 y el A34.
-- [ ] **1.2 Plaza de cajas grises:** piso, muros, escalones, techos bajos y una soga.
-- [ ] **1.3 Movimiento:** caminar, correr, saltar, trepar bordes y caer parado.
-- [ ] **1.4 Controles:** joystick a la izquierda, cámara con el dedo a la derecha y botones
-      de saltar, zarpazo y lengua.
-- [ ] **1.5 Cámara** que sigue al gato y no atraviesa paredes.
-- [ ] **1.6 Animaciones nuevas:** trepar, caer y aterrizar.
-- [ ] **1.7 Calidad automática** (baja, media, alta) y contador de cuadros por segundo.
+- [x] **1.1 Revisión automática y APK** armados por GitHub.
+- [x] **1.2 Núcleo del movimiento** con sus pruebas: intención, foto, ajustes y máquinas.
+- [x] **1.3 Gato en la plaza de cajas:** caminar, correr, saltar y caer parado.
+- [x] **1.4 Cámara y controles:** joystick, cámara con el dedo y botones.
+- [x] **1.5 Trepar** bordes, con las animaciones de trepar, caer y aterrizar.
+- [x] **1.6 "Algo anda mal":** informe con los últimos 30 segundos y su repetidor.
+- [x] **1.7 Calidad automática** (baja, media, alta) y contador de cuadros por segundo.
+
+Programado y probado en la nube; falta medirlo y jugarlo en los celulares.
 
 **Prueba:** cinco minutos de dar vueltas sin objetivo no aburren. A34 a 30 fps estables;
 A32 jugable en calidad baja.
@@ -123,7 +123,10 @@ se cambia esto antes de seguir. **Es la prueba más importante del proyecto.**
 **Acá se decide Godot o Unity.**
 
 ### 4. Dos gatos conectados
-- [ ] Dos celulares en el mismo pueblo, sin cuentas ni servidores propios todavía.
+- [ ] **4.1 Mismo wifi:** dos celulares en el mismo pueblo, sin servidor ni cuentas.
+- [ ] **4.2 Internet:** comparar Epic Online Services y noray, y elegir uno.
+
+Detalle y costos en [ARQUITECTURA.md](ARQUITECTURA.md), sección 6.
 
 **Prueba:** los dos ven la misma travesura y la misma reacción.
 

@@ -1,0 +1,22 @@
+{
+  "gato": {
+    "velocidad_caminar": 0.7,
+    "velocidad_correr": 2.9,
+    "aceleracion": 14.0,
+    "frenado": 18.0,
+    "aceleracion_aire": 7.0,
+    "giro": 11.0,
+    "giro_aire": 5.0,
+    "altura_salto": 0.95,
+    "gravedad": 13.0,
+    "gravedad_caida": 17.0,
+    "velocidad_caida_maxima": 9.0,
+    "corte_salto": 0.45,
+    "perdon_borde": 0.1,
+    "salto_anticipado": 0.12,
+    "altura_escalon": 0.32,
+    "alcance_trepar": 0.55,
+    "velocidad_trepar": 1.7,
+    "duracion_trepar_minima": 0.2
+  }
+}

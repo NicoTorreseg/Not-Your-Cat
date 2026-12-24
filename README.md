@@ -5,8 +5,8 @@ mundo. Al dormirte en uno, despertás en otro. La primera vida es una isla de ga
 en Japón.
 
 - [PLAN.md](PLAN.md): qué hacemos, en qué orden y cuándo damos algo por terminado.
-- [ARQUITECTURA.md](ARQUITECTURA.md): cómo se organiza el código y sus reglas (propuesta).
-- `juego/`: proyecto de Godot 4.8. Abrir `juego/project.godot`; arranca en el visor del gato.
+- [ARQUITECTURA.md](ARQUITECTURA.md): cómo se organiza el código y sus reglas.
+- `juego/`: proyecto de Godot 4.8. Abrir `juego/project.godot`; arranca en la plaza; el visor del gato está en `herramientas/`.
 - `arte/`: originales de Blender y los scripts que los generan.
 - `test/`: imágenes de referencia.
 
@@ -22,9 +22,27 @@ Con Python 3.13, `pip install bpy==5.3.1 scikit-image scipy pillow pymeshlab ope
 
 `2_gato.py` pisa `gato.blend`. Si lo retocás a mano en Blender, guardalo con otro nombre.
 
-Los colores están en `juego/datos/gatos.json`: agregar un gato es agregar un bloque ahí.
+Los colores están en `juego/datos/pelajes.json`: agregar un gato es agregar un bloque ahí.
 
-## Probarlo
+## Jugarlo
 
-    godot --headless --path juego --import
-    godot --path juego --script res://pruebas/prueba_gato.gd
+El último APK está en [Releases](https://github.com/NicoTorreseg/Not-Your-Cat/releases), con lo que hay
+que probar. En la computadora: abrir `juego/project.godot` y ejecutar. WASD para moverse, Shift para ir
+despacio, Espacio salta, E zarpazo, Q lengua y el mouse gira la cámara.
+
+## Revisar un cambio
+
+    pip install gdtoolkit==4.8.0
+    GODOT=/ruta/a/godot bash herramientas/revisar.sh
+
+Con pantalla, para mirar en vez de medir (el último argumento es la carpeta de las capturas):
+
+    godot --path juego res://pruebas/jugar_con_dedos.tscn -- capturas
+    godot --path juego res://pruebas/mirar_de_costado.tscn -- capturas
+
+Repetir un informe de "Algo anda mal":
+
+    godot --headless --fixed-fps 60 --path juego res://pruebas/repetir_informe.tscn -- informe.zip
+
+`herramientas/firma_pruebas.keystore` firma solo las versiones de prueba, para que cada APK se instale
+encima del anterior. Es pública a propósito; la de Google Play será otra y no va a estar en el repositorio.

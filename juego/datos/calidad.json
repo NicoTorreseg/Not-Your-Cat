@@ -1,0 +1,5 @@
+{
+  "baja": { "escala": 0.6, "suavizado": 0, "sombras": false, "distancia_sombras": 8.0, "detalle_modelos": 4.0 },
+  "media": { "escala": 0.8, "suavizado": 0, "sombras": true, "distancia_sombras": 10.0, "detalle_modelos": 2.0 },
+  "alta": { "escala": 1.0, "suavizado": 1, "sombras": true, "distancia_sombras": 18.0, "detalle_modelos": 1.0 }
+}

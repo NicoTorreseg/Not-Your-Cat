@@ -376,7 +376,7 @@ GIRO = np.diag([-1., -1., 1.])
 
 class Pose:
     """Rotaciones locales en grados (cabeceo, rolido, guiñada); patas por punto de apoyo."""
-    def __init__(s): s.t = np.zeros(3); s.r = {}; s.D = {}; s.p = {}; s.loc = {}
+    def __init__(s): s.t = np.zeros(3); s.r = {}; s.D = {}; s.p = {}; s.loc = {}; s.pliegue = 1.0      # menos de 1 deja doblar mas las patas, para echarse
     def rot(s, n, x=0, y=0, z=0): s.r[n] = RZ(G(z)) @ RY(G(y)) @ RX(G(x))
     def parpado(s, lado_, k):
         """k: 0 abierto, 1 cerrado."""
@@ -394,7 +394,7 @@ class Pose:
             if dd < (L1 + L2) * .995: break
             fi -= 2
         # limites de la articulacion: nunca se pliega ni se estira de mas
-        dd = min(max(dd, (L1+L2) * (.60 if del_ else .56)), (L1+L2)*.995); u = (T - S) / np.linalg.norm(T - S)
+        dd = min(max(dd, (L1+L2) * (.60 if del_ else .56) * s.pliegue), (L1+L2)*.995); u = (T - S) / np.linalg.norm(T - S)
         ca = (L1*L1 + dd*dd - L2*L2) / (2*L1*dd); h_ = math.sqrt(max(0, 1-ca*ca)) * L1
         J = S + u*ca*L1 + codo * h_ * np.array([-u[1], u[0]]); T = S + u*dd
         def ang(v1, v0): return math.atan2(v1[1], v1[0]) - math.atan2(v0[1], v0[0])
@@ -519,6 +519,43 @@ def trepar(t):
         apoya(po, s_, False, 5.5*junta + 1.5*par*x*tira, 3.6*junta + 2.6*par*tira*(.5 + .5*x), -30*par*tira - 16*junta)
     cola_estirada(po, .45*par + .2*junta); return po
 
+def maullar(t):
+    """Estira el cuello y levanta la cara para pedir algo."""
+    po = Pose(); g_ = curva(t, 0,0, .25,1, .65,.9, 1,0); po.t[2] = -.25
+    po.rot("raiz", 2*g_); po.rot("cuello", 9*g_); po.mundo("cabeza", 17*g_, 0, 0, .9)
+    for s_ in "DI":
+        apoya(po, s_); apoya(po, s_, False); po.parpado(s_, .55*g_); po.rot(f"oreja_{s_}", -9*g_)
+    cola(po, t, -26*g_, 3, 6); return po
+
+def _echado(po, g_, sienta):
+    """g_: cuanto se echo. sienta: 1 sentado con las manos firmes, 0 panza al piso."""
+    po.pliegue = 1 - .52*g_; po.rot("raiz", 31*sienta*g_); po.t[:] = (0, .6*sienta*g_, -.25 - (9.4*sienta + 10.4*(1 - sienta))*g_)
+    for s_ in "DI":
+        apoya(po, s_, True, (-3.4*sienta + 3.0*(1 - sienta))*g_, 0, 0); apoya(po, s_, False, (4.4*sienta + 5.5*(1 - sienta))*g_, 0, 0)
+
+def sentado(t):
+    po = Pose(); r = math.sin(TAU*t); po.rot("cadera", 6); po.rot("lomo", 5 + .7*r); _echado(po, 1, 1)
+    po.rot("cuello", -10); po.mundo("cabeza", 0, 0, 14*math.sin(TAU*t), .92)
+    for s_ in "DI": po.parpado(s_, curva(t, 0,0, .30,0, .335,1, .37,1, .42,0, 1,0))
+    cola(po, t, 0, 2, 9); po.rot("cola1", -46, 0, 20); po.rot("cola2", -24, 0, 14); po.rot("cola3", -8, 0, 12); return po
+
+def dormir(t):
+    """Baja, apoya la cabeza en las manos y respira hondo."""
+    po = Pose(); g_ = curva(t, 0,0, .13,1, .90,1, 1,0); d_ = curva(t, 0,0, .10,0, .20,1, .86,1, .93,0, 1,0); r = math.sin(TAU*3*t)*d_
+    _echado(po, g_, 0); po.rot("lomo", 1.4*r); po.rot("pecho", 1.6*r); po.rot("cuello", -30*d_); po.mundo("cabeza", -6*d_, 13*d_, 10*d_, .9)
+    for s_ in "DI": po.parpado(s_, d_); po.rot(f"oreja_{s_}", -8*d_)
+    cola(po, 0, 0, 0, 0)
+    for i in range(1, 7): po.rot(f"cola{i}", (0, -14, -26, -12, -4, 0, 0)[i]*g_, 0, 26*g_)
+    return po
+
+def atrapado(t):
+    """Colgado del cogote: patas flojas y cara de yo no fui."""
+    po = Pose(); o = math.sin(TAU*t); po.t[2] = 9; po.rot("raiz", 58 + 3*o, 0, 4*o); po.rot("lomo", -5); po.rot("cuello", -30); po.mundo("cabeza", -6, 7*o, 0, .85)
+    for s_ in "DI":
+        x = 1 if s_ == "D" else -1; po.rot(f"brazo_{s_}", -48 + 6*o*x); po.rot(f"antebrazo_{s_}", 16); po.rot(f"mano_{s_}", -34)
+        po.rot(f"muslo_{s_}", -34 + 7*o*x); po.rot(f"pierna_{s_}", 14); po.rot(f"pie_{s_}", -18); po.rot(f"oreja_{s_}", -16)
+    cola(po, t, -14, 5, 12); return po
+
 def pose_d(t):
     """Copia de la vista D, para probar hombros, codos, caderas, rodillas y talones."""
     po = Pose(); po.t[2] = 5; po.rot("raiz", 9); po.rot("lomo", 2); po.rot("cuello", -4); po.mundo("cabeza", 0, 0, 0, .9)
@@ -546,7 +583,7 @@ def lengua(t):
     po.parpado("D", .16*g_); po.parpado("I", max(.16*g_, curva(t, 0,0, .44,0, .49,1, .60,1, .66,0, 1,0)))
     cola(po, t, -4*g_, 5, 14, 2); return po
 
-ACC = [("quieto", 90, quieto, True), ("caminar", 21, caminar, True), ("correr", 13, correr, True), ("saltar", 24, saltar, False), ("zarpazo", 21, zarpazo, False), ("lengua", 78, lengua, False), ("caer", 24, caer, True), ("aterrizar", 9, aterrizar, False), ("trepar", 15, trepar, False)] + ([("pose_d", 2, pose_d, False)] if GRIS else [])
+ACC = [("quieto", 90, quieto, True), ("caminar", 21, caminar, True), ("correr", 13, correr, True), ("saltar", 24, saltar, False), ("zarpazo", 21, zarpazo, False), ("lengua", 78, lengua, False), ("caer", 24, caer, True), ("aterrizar", 9, aterrizar, False), ("trepar", 15, trepar, False), ("maullar", 24, maullar, False), ("sentado", 120, sentado, True), ("dormir", 180, dormir, False), ("atrapado", 30, atrapado, True)] + ([("pose_d", 2, pose_d, False)] if GRIS else [])
 for a in ACC: graba(*a)
 esq.animation_data.action = bpy.data.actions["quieto"]
 tris = sum(len(p.vertices) - 2 for p in gato.data.polygons)

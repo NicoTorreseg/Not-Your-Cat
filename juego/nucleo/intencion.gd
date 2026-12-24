@@ -51,5 +51,10 @@ func pide(boton: Tipos.Boton) -> bool:
 	return _botones & boton != 0
 
 
+## Si aprieta algo que no conviene perder. Sostener el salto no cuenta.
+func tiene_toques() -> bool:
+	return _botones & ~Tipos.Boton.SALTO_SOSTENIDO != 0
+
+
 func _rumbo() -> float:
 	return _angulo / VUELTA * TAU

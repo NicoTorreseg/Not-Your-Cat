@@ -11,6 +11,8 @@ const VIAJERA := "viajera"
 const PASEO := 0.42
 const VUELTA_CAMARA := 0.035
 const NOCHE := Color("151a33")
+## Lejos del pueblo, para que no se vean uno al otro.
+const LUGAR := Vector3(0, -300, 0)
 const VOLUMEN_MUSICA := -7.0
 
 var _escenario: String
@@ -24,6 +26,7 @@ var _musica := AudioStreamPlayer.new()
 
 func _init(sueno: DatosSueno, pelaje: Pelaje, acciones: Array[DatosAccion]) -> void:
 	_escenario = sueno.escenario
+	position = LUGAR
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(DecoradoSueno.new(_escenario))
 	_gato = VistaGato.new(acciones)

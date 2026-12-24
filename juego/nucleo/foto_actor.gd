@@ -29,12 +29,13 @@ static func desde_bytes(datos: PackedByteArray, desde := 0) -> FotoActor:
 		foto.posicion[eje] = datos.decode_float(desde + 5 + eje * 4)
 		foto.velocidad[eje] = datos.decode_half(desde + 17 + eje * 2)
 	foto.rumbo = datos.decode_half(desde + 23)
-	foto.movimiento = datos.decode_u8(desde + 25) as Tipos.Movimiento
-	foto.accion = datos.decode_u8(desde + 26) as Tipos.Accion
+	# Un numero que no existe (otra version, un dato roto) se toma como el primero.
+	foto.movimiento = _valido(datos.decode_u8(desde + 25), Tipos.Movimiento.size())
+	foto.accion = _valido(datos.decode_u8(desde + 26), Tipos.Accion.size())
 	foto.avance_movimiento = datos.decode_u8(desde + 27) / 255.0
 	foto.avance_accion = datos.decode_u8(desde + 28) / 255.0
 	foto.carga = datos.decode_u16(desde + 29)
-	foto.clase = datos.decode_u8(desde + 31) as Tipos.Clase
+	foto.clase = _valido(datos.decode_u8(desde + 31), Tipos.Clase.size())
 	foto.estado = datos.decode_u8(desde + 32)
 	return foto
 
@@ -56,6 +57,10 @@ func a_bytes() -> PackedByteArray:
 	datos.encode_u8(31, clase)
 	datos.encode_u8(32, estado)
 	return datos
+
+
+static func _valido(numero: int, cantidad: int) -> int:
+	return numero if numero < cantidad else 0
 
 
 ## Punto intermedio entre esta foto y la siguiente, para mostrar fluido lo que llega espaciado.

@@ -60,6 +60,10 @@ func objeto(nombre: StringName) -> Objeto:
 	return null
 
 
+func objeto_numero(numero: int) -> Objeto:
+	return _objetos[numero - 1] if numero >= 1 and numero <= _objetos.size() else null
+
+
 func esta_en_el_agua(lugar: Vector3) -> bool:
 	return lugar.y < altura_agua
 

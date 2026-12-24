@@ -37,6 +37,7 @@ func _init(
 	if progreso.pelaje.is_empty():
 		progreso.pelaje = _vida.pelaje
 	_cuaderno = Cuaderno.new(clave_vida, progreso, Catalogo.travesuras_de(_vida))
+	_cuaderno.premios(Catalogo.accesorios.values(), Catalogo.suenos)
 	_cuaderno.aviso.connect(_pantalla.avisar)
 	_escenario = Escenario.new(Catalogo.vecinos_de(_vida), Catalogo.acciones)
 
@@ -87,6 +88,7 @@ func _process(delta: float) -> void:
 		_desde_medidas = 0.0
 		_pantalla.mostrar_medidas(CalidadGrafica.resumen())
 		_pantalla.mostrar_fama(_cuaderno.resumen())
+		_escenario.senalar(_zona.lugar_guarida().origin, _cuaderno.tiene_sueno())
 
 
 ## Al pasar la app a segundo plano se guarda: en un celular puede no volver.
@@ -104,6 +106,7 @@ func _empezar_aca() -> void:
 	simulacion.cargar_vida(_vida)
 	_zona = simulacion.zona
 	_gato = simulacion.agregar_gato(_fuente)
+	_pantalla.menu.agregar("Volver a la guarida", _gato.ir_a_la_guarida)
 	if _transporte != null:
 		_cartel = CartelPartida.new(OS.get_model_name())
 		_anfitrion = Anfitrion.new(_transporte, simulacion, _cuaderno.clave_vida())
@@ -192,8 +195,4 @@ func _guardar_informe() -> void:
 	datos["paso"] = _foto.paso
 	datos["progreso"] = _cuaderno.progreso.a_datos()
 	datos["grabacion"] = _grabacion.exportar()
-	var ruta := Informe.guardar(get_viewport().get_texture().get_image(), datos)
-	if ruta.is_empty():
-		_pantalla.avisar("No se pudo guardar el informe")
-	else:
-		_pantalla.avisar("Informe guardado", "%s\nen %s" % [ruta.get_file(), ruta.get_base_dir()])
+	_pantalla.avisar_informe(Informe.guardar(get_viewport().get_texture().get_image(), datos))

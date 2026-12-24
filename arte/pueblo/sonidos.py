@@ -40,12 +40,12 @@ x[:int(R * .05)] += 2.2 * filtro(ruido(.05), 1500, 7000) * np.exp(-t_(.05) * 60)
 s = .9; guardar("chapuzon", filtro(ruido(s), 300, 2600) * curva(s, 0, 0, .04, 1, .25, .45, 1, 0) ** 1.4 + .5 * tono(curva(s, 0, 420, .25, 160, 1, 110)) * np.exp(-t_(s) * 9), .7)
 s = 3.2; tt = t_(s); guardar("campana", sum(a * np.sin(2 * np.pi * f * tt) * np.exp(-tt * d) for f, a, d in ((98, 1, .9), (196.8, .8, 1.2), (233, .5, 1.6), (293, .5, 1.9), (392, .4, 2.6), (587, .25, 4), (910, .18, 7))) * (1 + .12 * np.sin(2 * np.pi * 2.3 * tt)), .8)
 s = .28; guardar("rasguno", filtro(ruido(s), 1400, 6000) * (.4 + .6 * (np.sin(2 * np.pi * 34 * t_(s)) > 0)) * curva(s, 0, 0, .1, 1, .8, .8, 1, 0), .45)
-guardar("toma", tono(curva(.09, 0, 420, 1, 700)) * curva(.09, 0, 0, .2, 1, 1, 0), .35); guardar("boton", tono(np.full(int(R * .06), 660.)) * np.exp(-t_(.06) * 60), .3)
+guardar("toma", tono(curva(.09, 0, 420, 1, 700)) * curva(.09, 0, 0, .2, 1, 1, 0), .35)
 def arpegio(notas, d, cola): 
     x = np.zeros(int(R * (d * len(notas) + cola)))
     for k, n in enumerate(notas): i = int(R * d * k); tt = np.arange(len(x) - i) / R; f = 440 * 2 ** (n / 12); x[i:] += (np.sin(2 * np.pi * f * tt) + .35 * np.sin(4 * np.pi * f * tt) + .12 * np.sin(8 * np.pi * f * tt)) * np.exp(-tt * 6)
     return x
-guardar("travesura", arpegio((3, 7, 10, 15, 19), .085, .6), .55); guardar("nivel", arpegio((3, 5, 10, 12, 17, 22), .12, .9), .6); guardar("atrapado", arpegio((8, 6, 3, -4), .15, .6), .5)
+guardar("travesura", arpegio((3, 7, 10, 15, 19), .085, .6), .55); guardar("atrapado", arpegio((8, 6, 3, -4), .15, .6), .5)
 # mar y grillos lejanos, en bucle sin corte
 s = 8.0; n = int(R * s); espectro = np.fft.rfft(rng.standard_normal(n)); fr = np.fft.rfftfreq(n, 1 / R); espectro *= (fr > 90) * (fr < 1500) / (1 + (fr / 260) ** 1.6); mar = np.fft.irfft(espectro, n); tt = np.arange(n) / R
 guardar("mar", mar * (.55 + .45 * np.sin(2 * np.pi * tt / 8 * 1) ** 2), .32, .0005)

@@ -4,7 +4,7 @@
 2. **¿Se siente bien?** Saltos, cámara y botones. Y los fps, arriba a la izquierda: ¿cuántos dan el A32 y el A34?
 3. **De a dos.** Los dos celulares en el mismo wifi: uno toca "Jugar con alguien" y "Crear partida"; el otro, "Buscar partida". ¿Se encuentran? ¿El otro gato se mueve parejo?
 
-Para guardar y ver la historia hay que dormir en la guarida: la caja de cartón con manta roja, al fondo del jardín cercado.
+Cuando aparece una luna a lo lejos, volvé a tu guarida (una caja de cartón con manta roja) y dormí: ahí sigue la historia. La partida se guarda sola.
 
 Si algo falla, tocá **"Algo anda mal"** enseguida y mandá el archivo con una línea de qué esperabas. El juego muestra dónde lo guardó.
 

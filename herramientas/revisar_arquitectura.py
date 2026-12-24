@@ -26,7 +26,7 @@ MAX_LINEAS, MAX_FUNCION, MAX_PARAMETROS, MAX_CLASES_PARTIDA = 200, 30, 4, 5
 
 
 def sin_textos_ni_comentarios(codigo: str) -> str:
-    codigo = re.sub(r'"(?:\\.|[^"\\])*"', '""', codigo)
+    codigo = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', '""', codigo)
     return re.sub(r"#.*", "", codigo)
 
 

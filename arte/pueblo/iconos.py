@@ -16,3 +16,4 @@ for a in range(4):
 listo(im, "persiguiendo")
 im, d = globo((92, 146, 196)); d.polygon([(256, 78), (176, 262), (336, 262)], fill=B); d.ellipse((168, 206, 344, 382), fill=B); listo(im, "cansado")
 im, d = globo((232, 104, 142)); d.ellipse((134, 128, 268, 262), fill=B); d.ellipse((244, 128, 378, 262), fill=B); d.polygon([(142, 224), (370, 224), (256, 372)], fill=B); listo(im, "encarinado")
+im, d = globo((74, 82, 140)); d.ellipse((140, 116, 372, 348), fill=B); d.ellipse((206, 84, 420, 298), fill=(74, 82, 140)); listo(im, "dormir")

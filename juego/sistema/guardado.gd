@@ -13,24 +13,30 @@ static func existe(ruta := RUTA) -> bool:
 
 static func guardar(vida: String, progreso: Progreso, ruta := RUTA) -> bool:
 	var al_costado := ruta + ".nueva"
+	# Las otras vidas quedan como estaban.
+	var vidas := _leer_vidas(ruta)
+	vidas[vida] = progreso.a_datos()
+	var datos := {"version": VERSION, "vida": vida, "vidas": vidas}
 	var archivo := FileAccess.open(al_costado, FileAccess.WRITE)
 	if archivo == null:
 		return false
-	var datos := {"version": VERSION, "vida": vida, "vidas": {vida: progreso.a_datos()}}
 	archivo.store_string(JSON.stringify(datos, "  "))
 	archivo.close()
 	return DirAccess.rename_absolute(al_costado, ruta) == OK
 
 
-## Un archivo roto no traba el juego: se aparta para poder mirarlo y se empieza de cero.
 static func cargar(vida: String, ruta := RUTA) -> Progreso:
+	return Progreso.desde(_leer_vidas(ruta).get(vida, {}))
+
+
+## Un archivo roto no traba el juego: se aparta para poder mirarlo y se empieza de cero.
+static func _leer_vidas(ruta: String) -> Dictionary:
 	if not existe(ruta):
-		return Progreso.new()
+		return {}
 	var lector := JSON.new()
 	var entero := lector.parse(FileAccess.get_file_as_string(ruta)) == OK
 	var datos: Variant = lector.data if entero else null
-	if not datos is Dictionary or not datos.has("vidas"):
-		DirAccess.rename_absolute(ruta, ruta + ".rota")
-		return Progreso.new()
-	var vidas: Dictionary = datos["vidas"]
-	return Progreso.desde(vidas.get(vida, {}))
+	if datos is Dictionary and datos.get("vidas") is Dictionary:
+		return datos["vidas"]
+	DirAccess.rename_absolute(ruta, ruta + ".rota")
+	return {}

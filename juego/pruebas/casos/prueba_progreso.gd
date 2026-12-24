@@ -11,6 +11,8 @@ func prueba_guardar_y_cargar() -> void:
 	verificar(Guardado.guardar("japon", progreso, RUTA), "guarda")
 	iguales(Guardado.cargar("japon", RUTA).a_datos(), progreso.a_datos(), "vuelve igual")
 	iguales(Guardado.cargar("paris", RUTA).fama, 0, "otra vida empieza de cero")
+	Guardado.guardar("paris", Progreso.new(), RUTA)
+	iguales(Guardado.cargar("japon", RUTA).fama, progreso.fama, "y no pisa a la primera")
 	DirAccess.remove_absolute(RUTA)
 
 
@@ -65,3 +67,18 @@ func prueba_cada_sueno_se_puede_mostrar() -> void:
 		await get_tree().process_frame
 		verificar(escena.get_child_count() > 3, sueno.titulo)
 		escena.queue_free()
+
+
+func prueba_avisa_premios_y_sueno() -> void:
+	var travesuras := Catalogo.travesuras_de(Catalogo.vidas["japon"])
+	var cuaderno := Cuaderno.new("prueba_cuaderno", Progreso.new(), travesuras)
+	cuaderno.premios(Catalogo.accesorios.values(), Catalogo.suenos)
+	var titulos: Array[String] = []
+	cuaderno.aviso.connect(func(titulo: String, _d: String) -> void: titulos.append(titulo))
+	cuaderno.ruta = RUTA
+	for clave: String in ["balde", "pescado"]:
+		cuaderno.anotar(Hecho.crear(Hecho.Tipo.TRAVESURA, 1, StringName(clave), Vector3.ZERO), 1)
+	DirAccess.remove_absolute(RUTA)
+	verificar("Te dio sueño" in titulos, "avisa que hay sueno: %s" % [titulos])
+	verificar("¡Cascabel!" in titulos, "avisa el premio: %s" % [titulos])
+	verificar(cuaderno.tiene_sueno(), "marca la guarida")

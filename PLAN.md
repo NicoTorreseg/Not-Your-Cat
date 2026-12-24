@@ -156,14 +156,7 @@ territorio en Buenos Aires.
 
 ## Reglas del código
 
-Pensadas para el online y para poder pasar a Unity sin tirar todo.
-
-1. **Tres capas separadas.** Pedido (lo que toca el jugador), decisión (reglas y
-   estado) y vista (modelo, sonido, cámara). La vista nunca decide.
-2. **El contenido son datos.** Gatos, vecinos, travesuras y textos en `juego/datos/`.
-3. **Las reglas no dependen de Godot** cuando se pueda: cuentas y estados simples.
-4. **El azar lleva semilla**, para que dos celulares lleguen al mismo resultado.
-5. **Todo lo nuevo trae su prueba** en `juego/pruebas/`.
+Están en [ARQUITECTURA.md](ARQUITECTURA.md): capas, clases por etapa, reglas y forma de trabajo.
 
 ## Presupuesto gráfico inicial
 

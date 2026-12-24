@@ -5,6 +5,7 @@ mundo. Al dormirte en uno, despertás en otro. La primera vida es una isla de ga
 en Japón.
 
 - [PLAN.md](PLAN.md): qué hacemos, en qué orden y cuándo damos algo por terminado.
+- [ARQUITECTURA.md](ARQUITECTURA.md): cómo se organiza el código y sus reglas (propuesta).
 - `juego/`: proyecto de Godot 4.8. Abrir `juego/project.godot`; arranca en el visor del gato.
 - `arte/`: originales de Blender y los scripts que los generan.
 - `test/`: imágenes de referencia.

@@ -3,6 +3,9 @@ extends RefCounted
 ## Todo lo que hay que mostrar de un paso. Lo entrega la simulacion y es lo mismo que recibe
 ## el celular invitado: la pantalla no distingue uno de otro.
 
+## Los gatos usan los numeros de abajo; los vecinos, desde este, en el orden de la vida.
+const PRIMER_VECINO := 10
+
 var paso := 0
 var actores: Array[FotoActor] = []
 ## Solo los objetos que se movieron.

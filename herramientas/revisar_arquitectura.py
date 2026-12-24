@@ -37,7 +37,8 @@ def carpeta(archivo: Path) -> str:
 def funciones(codigo: str):
     """Nombre, parametros y cantidad de lineas de cada funcion."""
     for m in re.finditer(r"^(?:static )?func (\w+)\(([^)]*)\)[^\n]*:\n((?:[\t ]+[^\n]*\n|\n)*)", codigo, re.M):
-        parametros = [p for p in m[2].split(",") if p.strip()]
+        # Las comas dentro de Dictionary[A, B] no separan parametros.
+        parametros = [p for p in re.sub(r"\[[^\]]*\]", "", m[2]).split(",") if p.strip()]
         yield m[1], parametros, len(m[3].rstrip().splitlines())
 
 

@@ -31,6 +31,8 @@ const MEZCLA := 0.18
 ## Si queda pegado a la camara se desvanece, para no tapar al gato.
 const DESVANECE := Vector2(0.7, 1.7)
 
+## En los suenos no hace falta el icono.
+var con_icono := true
 var _animaciones: AnimationPlayer
 var _icono := Sprite3D.new()
 var _animo := Tipos.Animo.TRANQUILO
@@ -85,7 +87,7 @@ func _animar(nombre: String, ritmo: float) -> void:
 
 
 func _cambiar_icono(nuevo: Tipos.Animo) -> void:
-	_icono.visible = ICONOS.has(nuevo)
+	_icono.visible = con_icono and ICONOS.has(nuevo)
 	if not _icono.visible:
 		return
 	_icono.texture = ICONOS[nuevo]

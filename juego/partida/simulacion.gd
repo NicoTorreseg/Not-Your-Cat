@@ -4,8 +4,9 @@ extends OrigenCuadros
 ## igual la partida, las pruebas, el repetidor de informes y el celular anfitrion.
 
 const RUTA_ZONA := "res://mundo/zonas/%s.tscn"
-## Los vecinos se numeran desde aca, en el orden de la vida.
-const PRIMER_VECINO := 10
+
+## Metros de ventaja al empezar escapando.
+const VENTAJA := 2.6
 
 var zona: Zona
 var paso_actual := 0
@@ -59,6 +60,20 @@ func llevar_al_inicio(gato: Gato) -> void:
 	gato.restaurar(foto)
 
 
+## El comienzo de la historia: con algo robado en la boca y el dueno atras.
+func empezar_escapando(gato: Gato, clave_vecino: String, robado: StringName) -> void:
+	var salida := zona.escape.global_transform
+	var foto := FotoActor.new()
+	foto.posicion = salida.origin
+	foto.rumbo = salida.basis.get_euler().y
+	gato.restaurar(foto)
+	gato.manos.recibir(Agarrable.de(zona.objeto(robado)), gato.numero)
+	var perseguidor := vecino(clave_vecino)
+	perseguidor.global_position = salida.origin - salida.basis.z * VENTAJA
+	perseguidor.rotation.y = foto.rumbo
+	perseguidor.perseguir(gato)
+
+
 func paso(delta: float) -> Cuadro:
 	paso_actual += 1
 	var cuadro := Cuadro.new()
@@ -89,7 +104,7 @@ func vecino(clave: String) -> Vecino:
 
 func _agregar_vecino(datos: DatosVecino) -> void:
 	var nuevo := Vecino.new(datos, _gatos)
-	nuevo.numero = PRIMER_VECINO + _vecinos.size()
+	nuevo.numero = Cuadro.PRIMER_VECINO + _vecinos.size()
 	nuevo.rutina = zona.lugares(datos.rutina)
 	nuevo.sucedio.connect(zona.bus.publicar)
 	add_child(nuevo)

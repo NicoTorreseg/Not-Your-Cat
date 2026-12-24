@@ -45,4 +45,4 @@ def cascabel(f):
 
 for carpeta, lista in ((COSAS, (balde, pescado, taza, sandalia, redes, campana, pasto)), (PUESTOS, (sombrero, panuelo, cascabel))):
     for fn in lista:
-        limpiar(); f = Figura(); fn(f); o = f.objeto(fn.__name__, 45); exportar(os.path.join(carpeta, fn.__name__ + ".glb")); print(fn.__name__, len(o.data.polygons), "caras")
+        limpiar(); f = Figura(); fn(f); k = .68 if fn is sombrero else 1; f.v = [(x * k, y * k, z * k) for x, y, z in f.v]; o = f.objeto(fn.__name__, 45); exportar(os.path.join(carpeta, fn.__name__ + ".glb")); print(fn.__name__, len(o.data.polygons), "caras")

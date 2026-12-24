@@ -8,6 +8,8 @@ extends Node3D
 @export var inicio: Marker3D
 @export var guarida: Marker3D
 @export var sol: DirectionalLight3D
+## Donde arranca la historia, en plena persecucion.
+@export var escape: Marker3D
 
 var bus := BusHechos.new()
 var _objetos: Array[Objeto] = []
@@ -48,6 +50,14 @@ func reflejar(fotos: Array[FotoObjeto]) -> void:
 	for foto in fotos:
 		if foto.numero >= 1 and foto.numero <= _objetos.size():
 			_objetos[foto.numero - 1].reflejar(foto)
+
+
+## El primer objeto con ese nombre, o null.
+func objeto(nombre: StringName) -> Objeto:
+	for candidato in _objetos:
+		if candidato.nombre == nombre:
+			return candidato
+	return null
 
 
 func esta_en_el_agua(lugar: Vector3) -> bool:

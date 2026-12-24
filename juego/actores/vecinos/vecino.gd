@@ -106,6 +106,11 @@ func alcanza(gato: Gato) -> bool:
 	return falta.length() < DISTANCIA_ATRAPAR and altura < ALTURA_ALCANCE and altura > -0.5
 
 
+## Lo pone a correr a alguien ya mismo, como en el comienzo de la historia.
+func perseguir(gato: Gato) -> void:
+	_cambiar(Tipos.Animo.PERSIGUIENDO, gato, gato.global_position)
+
+
 func atrapar(gato: Gato) -> void:
 	gato.atrapar()
 	sucedio.emit(Hecho.crear(Hecho.Tipo.ATRAPADO, gato.numero, _nombre(), gato.global_position))

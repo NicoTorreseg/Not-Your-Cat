@@ -13,7 +13,9 @@ var _partida: Partida
 
 func _ready() -> void:
 	_carpeta = OS.get_cmdline_user_args()[0]
-	_partida = load("res://partida/partida.tscn").instantiate()
+	var progreso := Progreso.new()
+	progreso.fama = 1
+	_partida = Partida.new("japon", progreso)
 	add_child(_partida)
 	CalidadGrafica.automatica = false
 	CalidadGrafica.aplicar(Tipos.Calidad.ALTA)

@@ -64,6 +64,14 @@ func tomar(quien: int) -> void:
 		llevar()
 
 
+## Aparece con algo ya en la boca.
+func recibir(cosa: Agarrable, quien: int) -> void:
+	soltar()
+	_carga = cosa
+	_carga.tomar(quien)
+	llevar()
+
+
 func soltar(envion := Vector3.ZERO) -> void:
 	if _carga == null:
 		return

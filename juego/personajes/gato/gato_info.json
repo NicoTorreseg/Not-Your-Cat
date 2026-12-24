@@ -10,7 +10,11 @@
     "lengua": 2.6,
     "caer": 0.8,
     "aterrizar": 0.3,
-    "trepar": 0.5
+    "trepar": 0.5,
+    "maullar": 0.8,
+    "sentado": 4.0,
+    "dormir": 6.0,
+    "atrapado": 1.0
   },
   "velocidad_cm_s": {
     "caminar": 25.8,

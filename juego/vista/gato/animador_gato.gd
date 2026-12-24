@@ -1,11 +1,11 @@
 class_name AnimadorGato
 extends AnimationTree
-## Elige y mezcla las animaciones de un gato a partir de una foto. El cuerpo sigue el
+## Mezcla las animaciones de un gato a partir de una foto. El cuerpo sigue el
 ## movimiento y, por encima, va el gesto: por eso puede correr y tirar un zarpazo a la vez.
 
-const EN_BUCLE: Array[String] = ["quieto", "caminar", "correr", "caer"]
+const EN_BUCLE: Array[String] = ["quieto", "caminar", "correr", "caer", "sentado", "atrapado"]
 const POSTURAS: Array[String] = [
-	"quieto", "caminar", "correr", "saltar", "caer", "aterrizar", "trepar"
+	"quieto", "caminar", "correr", "saltar", "caer", "aterrizar", "trepar", "sentado", "atrapado"
 ]
 ## Las que no corren solas: su momento lo marca la foto.
 const GUIADAS: Array[String] = ["saltar", "trepar"]
@@ -18,9 +18,6 @@ const PASO_CAMINAR := 0.258
 const PASO_CORRER := 0.974
 const RITMO_MAXIMO_CAMINAR := 2.2
 const RITMO_MAXIMO_CORRER := 1.45
-const RAPIDEZ_QUIETO := 0.06
-const RAPIDEZ_CORRER := 1.1
-const CAIDA_FUERTE := -2.5
 const SUBIDA_PLENA := 5.0
 const TRAMO_SUBIDA := Vector2(0.30, 0.58)
 const MEZCLA := 0.12
@@ -31,14 +28,14 @@ var _mezclador := AnimationNodeBlendTree.new()
 var _gesto := AnimationNodeAnimation.new()
 var _disparo := AnimationNodeOneShot.new()
 var _postura := ""
+var _selector: PosturaGato
 var _accion := Tipos.Accion.NINGUNA
 var _avance_accion := 0.0
-var _caida := 0.0
-var _aterrizando := 0.0
 
 
 func _init(animaciones: AnimationPlayer, acciones: Array[DatosAccion]) -> void:
 	_animaciones = animaciones
+	_selector = PosturaGato.new(animaciones.get_animation("aterrizar").length)
 	for datos in acciones:
 		_acciones[datos.accion] = datos
 	for nombre in EN_BUCLE:
@@ -57,34 +54,13 @@ func _ready() -> void:
 
 
 func mostrar(foto: FotoActor, delta: float) -> void:
-	_anotar_aterrizaje(foto, delta)
-	_pasar_a(_postura_para(foto))
+	_pasar_a(_selector.elegir(foto, delta))
 	_marcar_ritmo(foto)
 	_mostrar_gesto(foto)
 
 
 func postura() -> String:
 	return _postura
-
-
-func _postura_para(foto: FotoActor) -> String:
-	if foto.movimiento == Tipos.Movimiento.TREPAR:
-		return "trepar"
-	if foto.movimiento == Tipos.Movimiento.AIRE:
-		return "saltar" if foto.velocidad.y > 0.0 else "caer"
-	var rapidez := Vector2(foto.velocidad.x, foto.velocidad.z).length()
-	if rapidez > RAPIDEZ_CORRER:
-		return "correr"
-	if _aterrizando > 0.0:
-		return "aterrizar"
-	return "caminar" if rapidez > RAPIDEZ_QUIETO else "quieto"
-
-
-func _anotar_aterrizaje(foto: FotoActor, delta: float) -> void:
-	_aterrizando = maxf(_aterrizando - delta, 0.0)
-	if foto.movimiento == Tipos.Movimiento.SUELO and _caida < CAIDA_FUERTE:
-		_aterrizando = _animaciones.get_animation("aterrizar").length
-	_caida = foto.velocidad.y if foto.movimiento == Tipos.Movimiento.AIRE else 0.0
 
 
 func _pasar_a(nueva: String) -> void:
@@ -126,7 +102,7 @@ func _mostrar_gesto(foto: FotoActor) -> void:
 func _empezar_gesto(foto: FotoActor) -> void:
 	var datos := _acciones[foto.accion]
 	_gesto.animation = datos.animacion
-	_disparo.filter_enabled = _postura != "quieto"
+	_disparo.filter_enabled = _postura not in ["quieto", "sentado"]
 	var ritmo := _animaciones.get_animation(datos.animacion).length / datos.duracion
 	set("parameters/ritmo_gesto/scale", ritmo)
 	set("parameters/gesto/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)

@@ -22,7 +22,7 @@ func repetir(zona: String, grabacion: Dictionary) -> void:
 	simulacion.paso_actual = inicio.paso
 	while not guion.termino():
 		await get_tree().physics_frame
-		var foto := simulacion.paso(get_physics_process_delta_time())[0]
+		var foto := simulacion.paso(get_physics_process_delta_time()).actores[0]
 		pasos += 1
 		if fotos.size() > 0 and fotos[0].paso == foto.paso:
 			_comparar(foto, fotos.pop_front())

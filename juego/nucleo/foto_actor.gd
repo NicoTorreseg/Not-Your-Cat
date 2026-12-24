@@ -3,9 +3,10 @@ extends RefCounted
 ## Como quedo un actor despues de un paso. Es lo unico que recibe la vista, y lo que se
 ## graba y se manda por la red: da igual si el actor se decidio aca o en otro celular.
 
-const BYTES := 31
+const BYTES := 33
 
 var actor := 0
+var clase := Tipos.Clase.GATO
 var paso := 0
 var posicion := Vector3.ZERO
 var velocidad := Vector3.ZERO
@@ -14,6 +15,8 @@ var movimiento := Tipos.Movimiento.SUELO
 var avance_movimiento := 0.0
 var accion := Tipos.Accion.NINGUNA
 var avance_accion := 0.0
+## Animo de un vecino, o 1 si un gato esta escondido.
+var estado := 0
 ## Numero del objeto que lleva encima; 0 es nada.
 var carga := 0
 
@@ -31,6 +34,8 @@ static func desde_bytes(datos: PackedByteArray, desde := 0) -> FotoActor:
 	foto.avance_movimiento = datos.decode_u8(desde + 27) / 255.0
 	foto.avance_accion = datos.decode_u8(desde + 28) / 255.0
 	foto.carga = datos.decode_u16(desde + 29)
+	foto.clase = datos.decode_u8(desde + 31) as Tipos.Clase
+	foto.estado = datos.decode_u8(desde + 32)
 	return foto
 
 
@@ -48,6 +53,8 @@ func a_bytes() -> PackedByteArray:
 	datos.encode_u8(27, roundi(clampf(avance_movimiento, 0.0, 1.0) * 255.0))
 	datos.encode_u8(28, roundi(clampf(avance_accion, 0.0, 1.0) * 255.0))
 	datos.encode_u16(29, carga)
+	datos.encode_u8(31, clase)
+	datos.encode_u8(32, estado)
 	return datos
 
 

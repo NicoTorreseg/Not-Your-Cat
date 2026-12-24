@@ -129,7 +129,7 @@ func _jugar(pasos := 0) -> void:
 	_fotos.clear()
 	while not _guion.termino() or _fotos.size() < pasos:
 		await get_tree().physics_frame
-		_fotos.append(_simulacion.paso(get_physics_process_delta_time())[0])
+		_fotos.append(_simulacion.paso(get_physics_process_delta_time()).actores[0])
 
 
 func _ultima() -> FotoActor:

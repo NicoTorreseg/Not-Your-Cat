@@ -9,6 +9,7 @@ const SOMBREADOR_OJO := preload("res://vista/gato/gato_ojo.gdshader")
 const DETALLE := preload("res://personajes/gato/gato_detalle.png")
 const OJO := preload("res://personajes/gato/gato_ojo.png")
 const CARPETA := "res://personajes/gato/"
+const ACCESORIOS := "res://personajes/accesorios/%s.glb"
 const INCLINARSE := 10.0
 ## Un salto de posicion mayor que esto es un traslado, no un movimiento.
 const TRASLADO := 1.0
@@ -19,6 +20,7 @@ var _modelo: Node3D
 var _animador: AnimadorGato
 var _sombra := SombraGato.new()
 var _arriba := Vector3.UP
+var _puesto: Node3D
 
 
 func _init(acciones: Array[DatosAccion]) -> void:
@@ -36,6 +38,25 @@ func vestir(pelaje: Pelaje) -> void:
 		_pelaje.set_shader_parameter(clave, pelaje.parametros[clave])
 	_pelaje.set_shader_parameter("mascaras", load(CARPETA + pelaje.mascaras))
 	_ojos.set_shader_parameter("iris", pelaje.ojos)
+
+
+## Le pone un accesorio de datos/accesorios.json; vacio se lo saca.
+func poner(accesorio: DatosAccesorio) -> void:
+	if _puesto != null:
+		_puesto.queue_free()
+		_puesto = null
+	if accesorio == null:
+		return
+	var esqueleto: Skeleton3D = _modelo.find_children("*", "Skeleton3D", true, false)[0]
+	var enganche := BoneAttachment3D.new()
+	enganche.bone_name = accesorio.hueso
+	esqueleto.add_child(enganche)
+	var pieza: Node3D = load(ACCESORIOS % accesorio.modelo).instantiate()
+	enganche.add_child(pieza)
+	# El lugar se da con el gato parado; se pasa al hueso, que esta girado.
+	var reposo := esqueleto.get_bone_global_rest(esqueleto.find_bone(accesorio.hueso))
+	pieza.transform = reposo.affine_inverse() * accesorio.lugar()
+	_puesto = enganche
 
 
 func mostrar(foto: FotoActor, delta: float) -> void:

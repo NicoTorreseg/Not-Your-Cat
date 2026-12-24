@@ -19,12 +19,12 @@ var _hueco := PhysicsShapeQueryParameters3D.new()
 
 func _init(cuerpo: CharacterBody3D) -> void:
 	_cuerpo = cuerpo
-	_consulta.collision_mask = cuerpo.collision_mask
+	_consulta.collision_mask = Tipos.Capa.MUNDO
 	_consulta.exclude = [cuerpo.get_rid()]
 	var esfera := SphereShape3D.new()
 	esfera.radius = RADIO_LIBRE
 	_hueco.shape = esfera
-	_hueco.collision_mask = cuerpo.collision_mask
+	_hueco.collision_mask = Tipos.Capa.MUNDO
 	_hueco.exclude = [cuerpo.get_rid()]
 
 

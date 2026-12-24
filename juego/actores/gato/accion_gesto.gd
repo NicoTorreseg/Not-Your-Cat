@@ -17,11 +17,14 @@ func entrar() -> void:
 
 
 func paso(_intencion: Intencion, delta: float) -> int:
+	if not _gato.puede(_datos.accion):
+		return Tipos.Accion.NINGUNA
+	var instante := _datos.instante_efecto * _datos.duracion
+	var antes := _tiempo
 	_tiempo += delta
-	var sigue := ReglasAccion.puede(
-		_datos.accion, _gato.movimiento_actual(), _gato.rapidez(), false
-	)
-	return SEGUIR if sigue and _tiempo < _datos.duracion else Tipos.Accion.NINGUNA
+	if antes < instante and _tiempo >= instante:
+		_gato.hacer_efecto(_datos.accion)
+	return SEGUIR if _tiempo < _datos.duracion else Tipos.Accion.NINGUNA
 
 
 func avance() -> float:

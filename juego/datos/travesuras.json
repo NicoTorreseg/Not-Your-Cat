@@ -1,0 +1,12 @@
+{
+  "balde": { "nombre": "¡Al agua, balde!", "pista": "Un balde muy cerca del borde del muelle.", "hecho": "al_agua", "sobre": "balde", "veces": 1, "vecino": "pescador", "fama": 10 },
+  "pescado": { "nombre": "Pesca del día", "pista": "El cajón del pescador huele demasiado bien. Llevate algo bien lejos.", "hecho": "robado", "sobre": "pescado", "veces": 1, "vecino": "pescador", "fama": 15 },
+  "redes": { "nombre": "Hecho un ovillo", "pista": "Las redes del muelle parecen un ovillo gigante. Caminá por encima.", "hecho": "rincon", "sobre": "redes", "veces": 1, "vecino": "pescador", "fama": 10 },
+  "tazas": { "nombre": "Una, dos y tres", "pista": "Tres tazas en una repisa. Ya sabés qué hacer.", "hecho": "tirado", "sobre": "taza", "veces": 3, "vecino": "posadera", "fama": 15 },
+  "sabanas": { "nombre": "Firma de autor", "pista": "Hay sábanas limpias que piden huellas. Pisalas.", "hecho": "rincon", "sobre": "sabanas", "veces": 1, "vecino": "posadera", "fama": 10 },
+  "puerta": { "nombre": "Arte moderno", "pista": "La puerta de papel de la posada está demasiado entera.", "hecho": "golpe", "sobre": "puerta", "veces": 3, "vecino": "posadera", "fama": 10 },
+  "futon": { "nombre": "Siesta de lujo", "pista": "El futón está recién hecho. Es para vos, obvio.", "hecho": "durmio", "sobre": "futon", "veces": 1, "vecino": "posadera", "fama": 15 },
+  "campana": { "nombre": "¡Gong!", "pista": "La cuerda de la campana del templo se mueve sola con el viento.", "hecho": "golpe", "sobre": "campana", "veces": 1, "vecino": "monje", "fama": 10 },
+  "sandalia": { "nombre": "Cenicienta", "pista": "El monje deja las sandalias en la entrada. Le sobra una.", "hecho": "robado", "sobre": "sandalia", "veces": 1, "vecino": "monje", "fama": 15 },
+  "arena": { "nombre": "Jardín abstracto", "pista": "Arena rastrillada, perfecta. Demasiado perfecta.", "hecho": "rincon", "sobre": "arena", "veces": 1, "vecino": "monje", "fama": 10 }
+}

@@ -10,10 +10,12 @@ static func puede(
 ) -> bool:
 	match accion:
 		Tipos.Accion.ZARPAZO:
-			return movimiento != Tipos.Movimiento.TREPAR
-		Tipos.Accion.LENGUA:
+			return movimiento in [Tipos.Movimiento.SUELO, Tipos.Movimiento.AIRE]
+		Tipos.Accion.LENGUA, Tipos.Accion.DORMIR:
 			var quieto := movimiento == Tipos.Movimiento.SUELO and rapidez < RAPIDEZ_QUIETO
 			return quieto and not lleva_algo
+		Tipos.Accion.MAULLIDO:
+			return movimiento != Tipos.Movimiento.ATRAPADO and not lleva_algo
 	return true
 
 
@@ -22,4 +24,6 @@ static func pedida(intencion: Intencion) -> Tipos.Accion:
 		return Tipos.Accion.ZARPAZO
 	if intencion.pide(Tipos.Boton.LENGUA):
 		return Tipos.Accion.LENGUA
+	if intencion.pide(Tipos.Boton.MAULLIDO):
+		return Tipos.Accion.MAULLIDO
 	return Tipos.Accion.NINGUNA

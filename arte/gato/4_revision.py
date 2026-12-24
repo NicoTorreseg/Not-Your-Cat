@@ -36,5 +36,10 @@ if que == "aire":
     for a, fs in (("trepar", (0, 3, 7, 12)), ("caer", (0, 6, 12, 18)), ("aterrizar", (0, 2, 5, 9))):
         for f in fs: pose(a, f); r.append(foto((-2, -.02, .21), (0, -.0, .17), .60, (-1, -.5, 1.2), (440, 340)))
     junta(r, 4)
+if que == "quietas":
+    r = []
+    for a, fs in (("maullar", (0, 7, 12, 20)), ("sentado", (0, 30, 60, 90)), ("dormir", (12, 24, 60, 100)), ("atrapado", (0, 7, 15, 22))):
+        for k, f in enumerate(fs): pose(a, f); r.append(foto(((-2, -.02, .24), (-1.4, -1.5, .5))[k % 2], (0, 0, .19), .66, (-1, -.7, 1.2), (440, 340)))
+    junta(r, 4)
 if que == "posed":
     pose("pose_d", 1); junta([foto((-1.25, -1.5, .5), (0, .02, .23), 0, (-.3, -1, 1.2), (900, 505), 78)], 1)

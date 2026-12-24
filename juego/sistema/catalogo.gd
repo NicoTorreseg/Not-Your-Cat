@@ -6,6 +6,9 @@ const CARPETA := "res://datos/"
 var movimientos: Dictionary[String, AjustesMovimiento] = {}
 var acciones: Array[DatosAccion] = []
 var pelajes: Dictionary[String, Pelaje] = {}
+var vecinos: Dictionary[String, DatosVecino] = {}
+var travesuras: Dictionary[String, DatosTravesura] = {}
+var accesorios: Dictionary[String, DatosAccesorio] = {}
 var vidas: Dictionary[String, DatosVida] = {}
 var calidades: Dictionary[String, DatosCalidad] = {}
 var errores := PackedStringArray()
@@ -16,6 +19,9 @@ func _init() -> void:
 	_leer("acciones.json", _agregar_accion)
 	_leer("pelajes.json", _agregar_pelaje)
 	_leer("calidad.json", _agregar_calidad)
+	_leer("vecinos.json", _agregar_vecino)
+	_leer("travesuras.json", _agregar_travesura)
+	_leer("accesorios.json", _agregar_accesorio)
 	_leer("vidas.json", _agregar_vida)
 	for error in errores:
 		push_error(error)
@@ -37,11 +43,36 @@ func _agregar_calidad(nombre: String, lector: LectorDatos) -> void:
 	calidades[nombre] = DatosCalidad.desde(lector)
 
 
+func _agregar_vecino(nombre: String, lector: LectorDatos) -> void:
+	vecinos[nombre] = DatosVecino.desde(lector)
+
+
+func _agregar_accesorio(nombre: String, lector: LectorDatos) -> void:
+	accesorios[nombre] = DatosAccesorio.desde(lector)
+
+
+func _agregar_travesura(nombre: String, lector: LectorDatos) -> void:
+	travesuras[nombre] = DatosTravesura.desde(nombre, lector)
+
+
+func travesuras_de(vida: DatosVida) -> Array[DatosTravesura]:
+	var lista: Array[DatosTravesura] = []
+	for clave in vida.travesuras:
+		lista.append(travesuras[clave])
+	return lista
+
+
 func _agregar_vida(nombre: String, lector: LectorDatos) -> void:
 	var vida := DatosVida.desde(lector)
 	vidas[nombre] = vida
 	if not pelajes.has(vida.pelaje):
 		lector.errores.append("datos/vidas.json, '%s': no existe el pelaje" % nombre)
+	for clave in vida.vecinos:
+		if not vecinos.has(clave):
+			lector.errores.append("datos/vidas.json: no existe el vecino '%s'" % clave)
+	for clave in vida.travesuras:
+		if not travesuras.has(clave):
+			lector.errores.append("datos/vidas.json: no existe la travesura '%s'" % clave)
 
 
 func _leer(archivo: String, agregar: Callable) -> void:

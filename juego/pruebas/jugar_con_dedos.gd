@@ -21,9 +21,7 @@ func _ready() -> void:
 	CalidadGrafica.aplicar(Tipos.Calidad.ALTA)
 	await _esperar(40)
 	await _captura("1_inicio")
-	await _tocar(_boton("Lengua"), 70)
-	await _captura("2_lengua")
-	await _esperar(130)
+	await _hacer_gestos()
 	await _mover(Vector2(-60, -80))
 	await _esperar(45)
 	await _captura("3_corriendo")
@@ -42,6 +40,15 @@ func _ready() -> void:
 	await _tocar_menu("Algo anda mal")
 	await _captura("7_menu_calidad_baja")
 	get_tree().quit()
+
+
+func _hacer_gestos() -> void:
+	await _tocar(_boton("Lengua"), 70)
+	await _captura("2_lengua")
+	await _esperar(130)
+	await _tocar(_boton("Pedir"), 120)
+	await _captura("2_pedir")
+	await _esperar(110)
 
 
 func _boton(texto: String) -> Vector2:

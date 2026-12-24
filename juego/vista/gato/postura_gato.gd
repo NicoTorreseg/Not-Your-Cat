@@ -1,58 +1,97 @@
 class_name PosturaGato
 extends RefCounted
-## Decide que postura corresponde a cada foto. Recuerda solo dos cosas que una foto suelta
-## no dice: si acaba de caer fuerte y hace cuanto que esta quieto.
+## Decide que postura corresponde a cada foto. Recuerda solo lo que una foto suelta no dice:
+## si acaba de caer fuerte, hace cuanto que esta en el aire y hace cuanto que esta quieto.
 
 const RAPIDEZ_QUIETO := 0.06
 const RAPIDEZ_CORRER := 1.1
 const CAIDA_FUERTE := -2.5
+## El salto entero, hasta tocar el piso, es una sola animacion. Mas rapido que esto ya es caer.
+const CAIDA_LARGA := -5.8
+## Bajar un escalon corriendo no llega a ser un salto.
+const SEGUNDOS_ESCALON := 0.07
 const SEGUNDOS_PARA_SENTARSE := 5.0
+## Si ya camina, se levanta de la caida sin esperar al final.
+const PARTE_ATERRIZAR_CAMINANDO := 0.5
+## Metros por segundo que pierde en un segundo quien solto el joystick, aun en el aire.
+const FRENADA := 5.0
 
 var _segundos_aterrizar: float
+var _sentado_del_todo: float
 var _caida := 0.0
 var _aterrizando := 0.0
+var _en_el_aire := 0.0
 var _quieto := 0.0
+var _rapidez := 0.0
+var _frena := false
 
 
-func _init(segundos_aterrizar: float) -> void:
+func _init(segundos_aterrizar: float, segundos_sentarse: float) -> void:
 	_segundos_aterrizar = segundos_aterrizar
+	_sentado_del_todo = SEGUNDOS_PARA_SENTARSE + segundos_sentarse
 
 
 func elegir(foto: FotoActor, delta: float) -> String:
-	_anotar_aterrizaje(foto, delta)
+	_anotar_aire(foto, delta)
 	_anotar_quietud(foto, delta)
+	_anotar_frenada(foto, delta)
 	match foto.movimiento:
 		Tipos.Movimiento.TREPAR:
 			return "trepar"
-		Tipos.Movimiento.AIRE:
-			return "saltar" if foto.velocidad.y > 0.0 else "caer"
 		Tipos.Movimiento.ATRAPADO:
 			return "atrapado"
-	return _en_suelo(Vector2(foto.velocidad.x, foto.velocidad.z).length())
+	if foto.movimiento == Tipos.Movimiento.AIRE and _en_el_aire > SEGUNDOS_ESCALON:
+		return "caer" if foto.velocidad.y < CAIDA_LARGA else "saltar"
+	return _en_suelo()
 
 
-func _en_suelo(rapidez: float) -> String:
-	if rapidez > RAPIDEZ_CORRER:
+## Que parte de la caida ya paso, por si se empieza a mostrar tarde.
+func avance_aterrizar() -> float:
+	return 1.0 - _aterrizando / _segundos_aterrizar
+
+
+func _en_suelo() -> String:
+	var se_clava := _aterrizando > 0.0 and _frena
+	if _rapidez > RAPIDEZ_CORRER and not se_clava:
 		return "correr"
-	if _aterrizando > 0.0:
+	var camina := _rapidez > RAPIDEZ_QUIETO and not se_clava
+	var falta := _segundos_aterrizar * PARTE_ATERRIZAR_CAMINANDO if camina else 0.0
+	if _aterrizando > falta:
 		return "aterrizar"
-	if rapidez > RAPIDEZ_QUIETO:
+	if camina:
 		return "caminar"
-	return "sentado" if _quieto > SEGUNDOS_PARA_SENTARSE else "quieto"
+	if _quieto >= _sentado_del_todo:
+		return "sentado"
+	return "sentarse" if _quieto > SEGUNDOS_PARA_SENTARSE else "quieto"
 
 
-func _anotar_aterrizaje(foto: FotoActor, delta: float) -> void:
+func _anotar_aire(foto: FotoActor, delta: float) -> void:
 	_aterrizando = maxf(_aterrizando - delta, 0.0)
 	if foto.movimiento == Tipos.Movimiento.SUELO and _caida < CAIDA_FUERTE:
 		_aterrizando = _segundos_aterrizar
-	_caida = foto.velocidad.y if foto.movimiento == Tipos.Movimiento.AIRE else 0.0
+	var en_el_aire := foto.movimiento == Tipos.Movimiento.AIRE
+	_caida = foto.velocidad.y if en_el_aire else 0.0
+	_en_el_aire = _en_el_aire + delta if en_el_aire else 0.0
+	if en_el_aire and (foto.velocidad.y > 0.0 or foto.velocidad.y < CAIDA_FUERTE):
+		_en_el_aire += SEGUNDOS_ESCALON
 
 
-## Si lo dejan tranquilo un rato, se sienta. Es solo para mirar: el juego no se entera.
+func _anotar_frenada(foto: FotoActor, delta: float) -> void:
+	var antes := _rapidez
+	_rapidez = Vector2(foto.velocidad.x, foto.velocidad.z).length()
+	_frena = antes - _rapidez > FRENADA * delta
+
+
+## Si lo dejan tranquilo un rato y no lleva nada en la boca, se sienta. Es solo para mirar:
+## el juego no se entera.
 func _anotar_quietud(foto: FotoActor, delta: float) -> void:
-	var hace_algo := foto.accion != Tipos.Accion.NINGUNA
-	var en_suelo := foto.movimiento == Tipos.Movimiento.SUELO
-	if hace_algo or not en_suelo or foto.velocidad.length() > RAPIDEZ_QUIETO:
+	var ocupado := foto.movimiento != Tipos.Movimiento.SUELO or foto.carga != 0
+	if ocupado or foto.velocidad.length() > RAPIDEZ_QUIETO:
 		_quieto = 0.0
+	elif foto.accion == Tipos.Accion.PEDIR:
+		_quieto = _sentado_del_todo
+	elif foto.accion != Tipos.Accion.NINGUNA:
+		# Un gesto no lo levanta si ya estaba sentado, pero tampoco lo sienta.
+		_quieto = _sentado_del_todo if _quieto > SEGUNDOS_PARA_SENTARSE else 0.0
 	else:
 		_quieto += delta

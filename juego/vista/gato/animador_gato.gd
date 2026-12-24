@@ -5,10 +5,26 @@ extends AnimationTree
 
 const EN_BUCLE: Array[String] = ["quieto", "caminar", "correr", "caer", "sentado", "atrapado"]
 const POSTURAS: Array[String] = [
-	"quieto", "caminar", "correr", "saltar", "caer", "aterrizar", "trepar", "sentado", "atrapado"
+	"quieto",
+	"caminar",
+	"correr",
+	"saltar",
+	"caer",
+	"aterrizar",
+	"trepar",
+	"sentarse",
+	"sentado",
+	"atrapado",
 ]
-## Las que no corren solas: su momento lo marca la foto.
-const GUIADAS: Array[String] = ["saltar", "trepar"]
+## Las que siguen el paso del gato y las que se pueden ubicar en un momento justo.
+const CON_RITMO: Array[String] = ["caminar", "correr"]
+const CON_MOMENTO: Array[String] = ["saltar", "trepar", "correr", "aterrizar"]
+const SENTADAS: Array[String] = ["sentarse", "sentado"]
+const EN_EL_AIRE: Array[String] = ["saltar", "caer"]
+## En estas las patas estan ocupadas: el gesto mueve solo la parte de adelante.
+const OCUPADAS: Array[String] = ["caminar", "correr", "saltar", "caer", "trepar"]
+## Un gesto que tiene otra version con este final la usa cuando el gato esta sentado.
+const VARIANTE_SENTADO := "_sentado"
 ## Huesos que mueve un gesto cuando las patas estan ocupadas.
 const DELANTEROS: Array[String] = [
 	"pecho", "cuello", "cabeza", "escapula_D", "brazo_D", "antebrazo_D", "mano_D"
@@ -18,9 +34,13 @@ const PASO_CAMINAR := 0.258
 const PASO_CORRER := 0.974
 const RITMO_MAXIMO_CAMINAR := 2.2
 const RITMO_MAXIMO_CORRER := 1.45
+## Velocidad vertical con la que sale un salto entero. Con la contraria toca el piso.
 const SUBIDA_PLENA := 5.0
-const TRAMO_SUBIDA := Vector2(0.30, 0.58)
+## Punto del galope en el que apoyan las manos: ahi sigue corriendo el que cae corriendo.
+const GALOPE_AL_CAER := 0.34
 const MEZCLA := 0.12
+const ENTRADA_GESTO := 0.06
+const ENTRADA_GESTO_SENTADO := 0.14
 
 var _animaciones: AnimationPlayer
 var _acciones: Dictionary[Tipos.Accion, DatosAccion] = {}
@@ -35,7 +55,8 @@ var _avance_accion := 0.0
 
 func _init(animaciones: AnimationPlayer, acciones: Array[DatosAccion]) -> void:
 	_animaciones = animaciones
-	_selector = PosturaGato.new(animaciones.get_animation("aterrizar").length)
+	var aterrizar := animaciones.get_animation("aterrizar").length
+	_selector = PosturaGato.new(aterrizar, animaciones.get_animation("sentarse").length)
 	for datos in acciones:
 		_acciones[datos.accion] = datos
 	for nombre in EN_BUCLE:
@@ -54,18 +75,27 @@ func _ready() -> void:
 
 
 func mostrar(foto: FotoActor, delta: float) -> void:
+	var sentado := _postura in SENTADAS
 	_pasar_a(_selector.elegir(foto, delta))
 	_marcar_ritmo(foto)
-	_mostrar_gesto(foto)
+	_mostrar_gesto(foto, sentado)
 
 
 func postura() -> String:
 	return _postura
 
 
+func pupilas() -> float:
+	return _acciones[_accion].pupilas if _acciones.has(_accion) else 0.0
+
+
 func _pasar_a(nueva: String) -> void:
 	if nueva == _postura:
 		return
+	if nueva == "correr" and _postura in EN_EL_AIRE:
+		_ubicar("correr", GALOPE_AL_CAER)
+	elif nueva == "aterrizar":
+		_ubicar("aterrizar", _selector.avance_aterrizar())
 	_postura = nueva
 	set("parameters/postura/transition_request", nueva)
 
@@ -77,8 +107,7 @@ func _marcar_ritmo(foto: FotoActor) -> void:
 	set("parameters/ritmo_caminar/scale", caminar)
 	set("parameters/ritmo_correr/scale", correr)
 	if _postura == "saltar":
-		var subida := clampf(1.0 - foto.velocidad.y / SUBIDA_PLENA, 0.0, 1.0)
-		_ubicar("saltar", lerpf(TRAMO_SUBIDA.x, TRAMO_SUBIDA.y, subida))
+		_ubicar("saltar", clampf(0.5 - 0.5 * foto.velocidad.y / SUBIDA_PLENA, 0.0, 1.0))
 	elif _postura == "trepar":
 		_ubicar("trepar", foto.avance_movimiento)
 
@@ -88,22 +117,26 @@ func _ubicar(nombre: String, parte: float) -> void:
 	set("parameters/momento_%s/seek_request" % nombre, momento)
 
 
-func _mostrar_gesto(foto: FotoActor) -> void:
+func _mostrar_gesto(foto: FotoActor, sentado: bool) -> void:
 	var empieza_otra_vez := foto.avance_accion < _avance_accion
 	_avance_accion = foto.avance_accion
 	if foto.accion == Tipos.Accion.NINGUNA:
 		if _accion != Tipos.Accion.NINGUNA:
 			set("parameters/gesto/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FADE_OUT)
 	elif foto.accion != _accion or empieza_otra_vez:
-		_empezar_gesto(foto)
+		_empezar_gesto(foto, sentado)
 	_accion = foto.accion
 
 
-func _empezar_gesto(foto: FotoActor) -> void:
+func _empezar_gesto(foto: FotoActor, sentado: bool) -> void:
 	var datos := _acciones[foto.accion]
-	_gesto.animation = datos.animacion
-	_disparo.filter_enabled = _postura not in ["quieto", "sentado"]
-	var ritmo := _animaciones.get_animation(datos.animacion).length / datos.duracion
+	var nombre := datos.animacion
+	if sentado and _animaciones.has_animation(nombre + VARIANTE_SENTADO):
+		nombre += VARIANTE_SENTADO
+	_gesto.animation = nombre
+	_disparo.filter_enabled = _postura in OCUPADAS
+	_disparo.fadein_time = ENTRADA_GESTO_SENTADO if sentado else ENTRADA_GESTO
+	var ritmo := _animaciones.get_animation(nombre).length / datos.duracion
 	set("parameters/ritmo_gesto/scale", ritmo)
 	set("parameters/gesto/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
@@ -121,22 +154,25 @@ func _armar_posturas() -> void:
 		_mezclador.connect_node("postura", i, _con_control(nombre))
 
 
-## Agrega el nodo que maneja el tiempo de una postura y devuelve que conectar.
+## Agrega los nodos que manejan el tiempo de una postura y devuelve cual conectar.
 func _con_control(nombre: String) -> String:
-	if nombre in GUIADAS:
-		_mezclador.add_node("momento_" + nombre, AnimationNodeTimeSeek.new())
-		_mezclador.connect_node("momento_" + nombre, 0, nombre)
-		return "momento_" + nombre
-	if nombre in ["caminar", "correr"]:
-		_mezclador.add_node("ritmo_" + nombre, AnimationNodeTimeScale.new())
-		_mezclador.connect_node("ritmo_" + nombre, 0, nombre)
-		return "ritmo_" + nombre
+	var ultimo := nombre
+	if nombre in CON_MOMENTO:
+		ultimo = _encadenar("momento_" + nombre, AnimationNodeTimeSeek.new(), ultimo)
+	if nombre in CON_RITMO:
+		ultimo = _encadenar("ritmo_" + nombre, AnimationNodeTimeScale.new(), ultimo)
+	return ultimo
+
+
+func _encadenar(nombre: String, nodo: AnimationNode, entrada: String) -> String:
+	_mezclador.add_node(nombre, nodo)
+	_mezclador.connect_node(nombre, 0, entrada)
 	return nombre
 
 
 func _armar_gestos() -> void:
 	_gesto.animation = _acciones.values()[0].animacion
-	_disparo.fadein_time = 0.06
+	_disparo.fadein_time = ENTRADA_GESTO
 	_disparo.fadeout_time = 0.14
 	for hueso in _pistas_de(DELANTEROS):
 		_disparo.set_filter_path(hueso, true)

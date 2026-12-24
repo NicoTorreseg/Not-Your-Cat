@@ -3,6 +3,13 @@ extends RefCounted
 ## Unica tabla de que gesto se puede hacer en que situacion. Sirve para empezarlo y para seguirlo.
 
 const RAPIDEZ_QUIETO := 0.15
+## Que gesto pide cada boton. Si aprieta varios a la vez, gana el primero.
+const DE_BOTON: Dictionary[Tipos.Boton, Tipos.Accion] = {
+	Tipos.Boton.ZARPAZO: Tipos.Accion.ZARPAZO,
+	Tipos.Boton.LENGUA: Tipos.Accion.LENGUA,
+	Tipos.Boton.MAULLIDO: Tipos.Accion.MAULLIDO,
+	Tipos.Boton.PEDIR: Tipos.Accion.PEDIR,
+}
 
 
 static func puede(
@@ -11,7 +18,7 @@ static func puede(
 	match accion:
 		Tipos.Accion.ZARPAZO:
 			return movimiento in [Tipos.Movimiento.SUELO, Tipos.Movimiento.AIRE]
-		Tipos.Accion.LENGUA, Tipos.Accion.DORMIR:
+		Tipos.Accion.LENGUA, Tipos.Accion.DORMIR, Tipos.Accion.PEDIR:
 			var quieto := movimiento == Tipos.Movimiento.SUELO and rapidez < RAPIDEZ_QUIETO
 			return quieto and not lleva_algo
 		Tipos.Accion.MAULLIDO:
@@ -20,10 +27,7 @@ static func puede(
 
 
 static func pedida(intencion: Intencion) -> Tipos.Accion:
-	if intencion.pide(Tipos.Boton.ZARPAZO):
-		return Tipos.Accion.ZARPAZO
-	if intencion.pide(Tipos.Boton.LENGUA):
-		return Tipos.Accion.LENGUA
-	if intencion.pide(Tipos.Boton.MAULLIDO):
-		return Tipos.Accion.MAULLIDO
+	for boton in DE_BOTON:
+		if intencion.pide(boton):
+			return DE_BOTON[boton]
 	return Tipos.Accion.NINGUNA

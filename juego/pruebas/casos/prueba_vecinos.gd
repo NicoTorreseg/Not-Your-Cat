@@ -67,11 +67,12 @@ func prueba_un_gato_quieto_lo_encarina() -> void:
 
 
 func prueba_la_lengua_da_ternura() -> void:
-	var vecino := _empezar("posadera", Vector3(0, 0.1, -3))
-	_poner(vecino, Vector3(0, 0, -6), 0.0)
-	_acusar(vecino, Hecho.Tipo.LENGUA, &"")
-	await _pasos(5)
-	verificar(Tipos.Animo.ENCARINADO in _animos, "se encarino")
+	await _enternecer(Hecho.Tipo.LENGUA)
+
+
+func prueba_pedir_da_ternura() -> void:
+	var vecino := await _enternecer(Hecho.Tipo.PIDIO)
+	iguales(vecino.paciencia.valor, 1.0, "le perdona todo")
 
 
 func prueba_no_oye_lo_que_pasa_lejos() -> void:
@@ -79,6 +80,16 @@ func prueba_no_oye_lo_que_pasa_lejos() -> void:
 	_acusar(vecino, Hecho.Tipo.TIRADO, &"balde")
 	await _pasos(5)
 	iguales(_animos, [Tipos.Animo.TRANQUILO], "ni se entero")
+
+
+func _enternecer(como: Hecho.Tipo) -> Vecino:
+	var vecino := _empezar("posadera", Vector3(0, 0.1, -3))
+	_poner(vecino, Vector3(0, 0, -6), 0.0)
+	vecino.paciencia.molestar(Hecho.Tipo.GOLPE)
+	_acusar(vecino, como, &"")
+	await _pasos(5)
+	verificar(Tipos.Animo.ENCARINADO in _animos, "se encarino")
+	return vecino
 
 
 func _empezar(clave: String, lugar_gato: Vector3) -> Vecino:

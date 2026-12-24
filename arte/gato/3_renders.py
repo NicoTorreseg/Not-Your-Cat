@@ -36,7 +36,7 @@ if "colores" in que:
     hoja(r, 2, "gato_colores.jpg")
 if "anim" in que:
     color("blanco_y_negro"); r = []
-    for a, fs in (("caminar", (0, 5, 10, 16)), ("correr", (0, 3, 6, 10)), ("saltar", (4, 8, 14, 19)), ("zarpazo", (6, 10, 13, 17))):
+    for a, fs in (("caminar", (0, 5, 10, 16)), ("correr", (0, 3, 6, 10)), ("saltar", (0, 6, 14, 24)), ("zarpazo", (6, 10, 13, 17))):
         for f in fs: pose(a, f); r.append(foto("a", (-1.5, -.25, .30), (0, .03, .17), 62, (400, 300), 10))
     hoja(r, 4, "gato_animaciones.jpg")
 

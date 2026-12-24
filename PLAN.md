@@ -15,7 +15,7 @@ y dejó de aparecer en sus sueños.
 | Primer gato | Blanco y negro, como la lámina de referencia |
 | Estilo | Cuerpo creíble, cara de dibujo animado |
 | Primera vida | Pueblo pesquero en una isla de gatos, Japón |
-| Meta técnica | 30 fps estables en gama media de 2020, 4 GB de RAM, Android 10 o más |
+| Meta técnica | 30 fps estables en el A34 y jugable en el A32. Android 10 o más, 4 GB de RAM |
 | Muerte | No hay. Si te atrapan, despertás en tu guarida |
 | Online | Después del MVP, pero el código se ordena desde ahora para eso |
 | Unity | Puerta abierta. Se decide al terminar el MVP, no antes |
@@ -33,47 +33,126 @@ modifica al retocar el blanco y negro general: tiene su propio dibujo,
 
 ## Por decidir
 
+- Qué lugar ocupa Luna: pelaje inicial, pelaje secreto o el gato con el que empieza la historia.
 - Tono de la historia: misterio emotivo o más cómico.
 - El gato de corteza y mimbre de las referencias. Propuesta: que sea la **novena
   vida**, la que se desbloquea al final. Es la imagen más propia que tiene el juego.
 
+## Cómo se juega
+
+Un ciclo de unos cinco minutos que se repite y crece:
+
+1. **Explorás** el pueblo caminando, corriendo y trepando techos.
+2. **Hacés una travesura** con algo del lugar o con un vecino.
+3. **El vecino reacciona:** se sorprende, se enoja y te persigue, o le causás ternura.
+4. **Escapás o te hacés querer:** te escondés, subís a un techo o sacás la lengua.
+5. **Ganás fama** en esa zona. Se abren lugares, accesorios y travesuras nuevas.
+6. **Dormís en tu guarida:** se guarda la partida y avanza la historia en el sueño.
+
+Si te atrapan no perdés nada: despertás en la guarida y el vecino queda de mal humor.
+
+### Vecinos del MVP
+
+| Vecino | Dónde | Cómo es | Cómo se lo calma |
+|---|---|---|---|
+| Pescador | Muelle | Gruñón. Corre rápido, se cansa pronto | Le devolvés un pescado |
+| Dueña de la posada | Posada y calle | Oye todo. Te corre con la escoba, pero tiene debilidad por vos | Ronroneás a sus pies |
+| Monje | Templo | Nunca corre. Te mira fijo, suspira y vuelve a ordenar | Te quedás quieto a su lado |
+
+Estados de todos: tranquilo, curioso, enojado, persiguiendo, cansado y encariñado.
+
+### Las diez travesuras del MVP
+
+| # | Travesura | Vecino | Etapa |
+|---|---|---|---|
+| 1 | Tirar el balde al agua | Pescador | 2 |
+| 2 | Robar un pescado del cajón | Pescador | 2 |
+| 3 | Enredarte en las redes | Pescador | 2 |
+| 4 | Tirar las tazas de la repisa, una por una | Posada | 3 |
+| 5 | Dejar huellas en las sábanas tendidas | Posada | 3 |
+| 6 | Rasguñar la puerta de papel | Posada | 3 |
+| 7 | Dormirte sobre el futón limpio | Posada | 3 |
+| 8 | Colgarte de la cuerda de la campana | Monje | 3 |
+| 9 | Llevarte una sandalia | Monje | 3 |
+| 10 | Pasear por el jardín de arena rastrillada | Monje | 3 |
+
 ## Etapas
 
-Cada una termina cuando se cumple su prueba, no por fecha.
+Cada una termina con un APK en tu celular y se cierra cuando pasa su prueba, no por fecha.
 
-### 0. El gato (hecha en su primera versión)
-Modelo, pelaje por datos, esqueleto y cinco animaciones: quieto, caminar, correr,
-saltar y zarpazo. **Prueba:** carga y se anima en Godot.
-
-**Versión 2, ya en el juego:** cuerpo medido sobre la lámina de referencia (aprobado), cara
-en estilo animado y pelaje blanco y negro. El realismo queda para el cuerpo y el movimiento;
-la cara busca ternura: ojos grandes con brillo, hocico chico y sonrisa apenas marcada.
+### 0. El gato: hecha
+Modelo, seis pelajes, esqueleto y seis animaciones: quieto, caminar, correr, saltar,
+zarpazo y sacar la lengua.
 
 ### 1. Moverse da gusto
-Joystick, cámara, correr, saltar y trepar en una plaza de cajas grises.
-GitHub Actions arma el APK. **Prueba:** cinco minutos de dar vueltas en tu celular,
-sin objetivo, no aburren, y va a 30 fps.
+- [ ] **1.1 APK de prueba** con el visor actual, armado por GitHub. Va primero porque es lo
+      único que nunca probamos, y mide cuánto pesa el gato en el A32 y el A34.
+- [ ] **1.2 Plaza de cajas grises:** piso, muros, escalones, techos bajos y una soga.
+- [ ] **1.3 Movimiento:** caminar, correr, saltar, trepar bordes y caer parado.
+- [ ] **1.4 Controles:** joystick a la izquierda, cámara con el dedo a la derecha y botones
+      de saltar, zarpazo y lengua.
+- [ ] **1.5 Cámara** que sigue al gato y no atraviesa paredes.
+- [ ] **1.6 Animaciones nuevas:** trepar, caer y aterrizar.
+- [ ] **1.7 Calidad automática** (baja, media, alta) y contador de cuadros por segundo.
+
+**Prueba:** cinco minutos de dar vueltas sin objetivo no aburren. A34 a 30 fps estables;
+A32 jugable en calidad baja.
 
 ### 2. Molestar da gusto
-Un pescador con rutina que ve, oye, se enoja, persigue y se calma. Tres travesuras:
-tirar un balde, robar un pescado, pisar las redes. **Prueba:** tres personas que no
-conocen el juego se ríen o quieren repetir. Si no pasa, se cambia esto antes de seguir.
+- [ ] **2.1 Objetos que se empujan, se caen y se llevan** en la boca.
+- [ ] **2.2 El pescador:** modelo simple, rutina, vista y oído.
+- [ ] **2.3 Sus reacciones:** los seis estados, con gestos claros y un ícono sobre la cabeza.
+- [ ] **2.4 Travesuras 1 a 3.**
+- [ ] **2.5 Escapar:** esconderse, techos y despertar en la guarida.
+- [ ] **2.6 Sonidos básicos:** pasos, maullido, golpes y quejas sin palabras.
+
+**Prueba:** tres personas que no conocen el juego se ríen o quieren repetir. Si no pasa,
+se cambia esto antes de seguir. **Es la prueba más importante del proyecto.**
 
 ### 3. El pueblo (MVP)
-Muelle, calle, posada y templo. Tres vecinos (pescador, dueña de la posada, monje),
-diez travesuras, fama por zona, guarida, guardado y el primer sueño: el final muestra
-el despertar en París. **Prueba:** 20 minutos de juego completos y estables.
+- [ ] **3.1 Escenario final:** muelle, calle, posada y templo, con la luz precalculada.
+- [ ] **3.2 Posadera y monje.**
+- [ ] **3.3 Travesuras 4 a 10.**
+- [ ] **3.4 Fama, accesorios y álbum de travesuras.**
+- [ ] **3.5 Guarida:** guardar partida, cambiar de pelaje y dormir.
+- [ ] **3.6 Historia:** principio en plena persecución, tres sueños con la viajera y un final
+      que muestra el despertar en París.
+- [ ] **3.7 Animaciones:** sentarse, dormir, llevar algo en la boca y maullar.
+
+**Prueba:** 20 minutos completos y estables, de principio a fin.
 **Acá se decide Godot o Unity.**
 
 ### 4. Dos gatos conectados
-Prueba técnica con dos celulares en el mismo pueblo. **Prueba:** los dos ven la
-misma travesura y la misma reacción.
+- [ ] Dos celulares en el mismo pueblo, sin cuentas ni servidores propios todavía.
 
-### 5. Publicar en prueba cerrada
-Tres niveles de calidad gráfica, sonido, tutorial sin texto, ficha de Google Play y
-los 12 testers que Google pide a las cuentas personales nuevas.
+**Prueba:** los dos ven la misma travesura y la misma reacción.
 
-Después: París como segunda vida, y el modo online de gatos contra un humano.
+### 5. Prueba cerrada en Google Play
+- [ ] Tutorial sin texto, sonido final, ficha de la tienda, política de privacidad y los 12
+      testers que Google pide a las cuentas personales nuevas.
+
+### Después
+París como segunda vida, gatos contra un humano en línea, y las pandillas con peleas por
+territorio en Buenos Aires.
+
+## Celulares de prueba
+
+| | Galaxy A32 | Galaxy A34 |
+|---|---|---|
+| Para qué | El mínimo que tiene que funcionar | El objetivo normal |
+| Procesador | Helio G80 (versión 4G) o Dimensity 720 (5G) | Dimensity 1080 |
+| Calidad | Baja: 720p, texturas de 512, sombra simple | Media: 900p, texturas de 1024 |
+| Meta | Jugable, 25 a 30 fps | 30 fps estables |
+
+## Qué sirve fuera de Godot
+
+| Parte | ¿Sirve en Unity? |
+|---|---|
+| `gato.glb`: malla, esqueleto y animaciones | Sí, con el paquete glTFast de Unity |
+| `gato.blend` | Sí, y permite exportar a FBX |
+| Texturas PNG y `gatos.json` | Sí |
+| `.gdshader`: mezcla de colores y ojos | No, se reescribe (es corto) |
+| `.gd` y `.tscn`: código y escenas | No, se rehace |
 
 ## Reglas del código
 
@@ -92,7 +171,7 @@ Son puntos de partida; se ajustan midiendo en el celular.
 
 | Cosa | Límite |
 |---|---|
-| Triángulos en pantalla | 150.000 |
+| Triángulos en pantalla | 150.000 en el A34, 80.000 en el A32 |
 | Gato protagonista | 20.000 (hoy 19.920, sin contar versiones lejanas; a confirmar en celular) |
 | Vecino | 8.000 |
 | Personajes animados a la vista | 10 |
@@ -102,7 +181,7 @@ Son puntos de partida; se ajustan midiendo en el celular.
 ## Qué le falta al gato
 
 - Versiones simplificadas para verlo de lejos.
-- Animaciones: sentarse, dormir, trepar, caer, llevar algo en la boca, maullar.
+- Animaciones: están repartidas en las etapas 1 y 3.
 - Pelo con volumen en los bordes, solo para calidad alta.
 - Gestos de la cara: abrir la boca para maullar. Ya pestañea, guiña y saca la lengua.
 - La malla sale simplificada de forma automática. Alcanza para el MVP; para la versión
@@ -115,4 +194,5 @@ Son puntos de partida; se ajustan midiendo en el celular.
 | Querer nueve países de entrada | Uno solo hasta publicar |
 | Parecerse a *Little Kitty, Big City* | Otro gato, isla en vez de ciudad, vecinos con memoria y cambio de vidas |
 | Que sea lindo pero no divierta | La etapa 2 se prueba con cajas grises |
+| El A32 no alcanza | La etapa 1.1 lo mide antes de construir nada más |
 | Online demasiado pronto | Etapa 4, con prueba chica antes de más contenido |

@@ -14,10 +14,10 @@ luz(3.6, (.75, .1, .55), (1, .93, .82), .15); luz(1.5, (1.0, 0, 3.6), (.8, .88, 
 bpy.ops.mesh.primitive_plane_add(size=400); pl = bpy.context.object; m = bpy.data.materials.new("piso"); m.use_nodes = True
 m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.55, .53, .5, 1); m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = .9; pl.data.materials.append(m)
 c = bpy.data.cameras.new("c"); cam = bpy.data.objects.new("c", c); s.collection.objects.link(cam); s.camera = cam
-def foto(n, pos, a, f, res, sm):
+def foto(n, pos, a, f, res, sm, modo="RGB"):
     cam.location = pos; c.lens = f; cam.rotation_euler = (Vector(a) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
     s.render.resolution_x, s.render.resolution_y = res; s.cycles.samples = sm; s.render.filepath = T + n + ".png"; bpy.ops.render.render(write_still=True)
-    return Image.open(T + n + ".png").convert("RGB")
+    return Image.open(T + n + ".png").convert(modo)
 def color(k):
     for mat, pre in (("pelaje", "albedo"), ("ojos", "ojo")):
         bpy.data.materials[mat].node_tree.nodes["albedo"].image = bpy.data.images.load(f"/tmp/{pre}_{k}.png")
@@ -45,3 +45,10 @@ if "luna" in que:
     r = [foto("l1", (0, -1.3, .30), P0, 150, (640, 600), 40), foto("l2", (-.80, -1.1, .34), (0, .02, .17), 62, (640, 600), 36), foto("l3", (1.0, .55, .32), (0, .04, .16), 66, (640, 600), 36)]
     pose("lengua", 24); r.append(foto("l5", (0, -1.3, .30), P0, 125, (640, 600), 40)); pose("lengua", 42); r.append(foto("l6", (0, -1.3, .30), P0, 125, (640, 600), 40)); pose("quieto", 58); r.append(foto("l7", (0, -1.3, .30), P0, 125, (640, 600), 40))
     hoja(r, 3, "luna.jpg")
+
+if "icono" in que:      # icono de la app: fondo de color y la cara mirando de costado
+    pl.hide_render = True; pose("quieto", 0); color("blanco_y_negro"); s.render.film_transparent = True; s.render.image_settings.color_mode = "RGBA"
+    cara = foto("icono", (-.32, -1.0, .33), (0, -.125, .272), 150, (864, 864), 48, "RGBA"); JUEGO = os.path.join(AQUI, "..", "..", "juego")
+    frente = Image.new("RGBA", (432, 432)); frente.paste(cara.resize((300, 300), Image.LANCZOS), (66, 66)); frente.save(os.path.join(JUEGO, "icono_frente.png"))
+    fondo = Image.new("RGBA", (432, 432), (242, 179, 104, 255)); fondo.save(os.path.join(JUEGO, "icono_fondo.png"))
+    fondo.alpha_composite(cara.resize((400, 400), Image.LANCZOS), (16, 26)); fondo.convert("RGB").resize((192, 192), Image.LANCZOS).save(os.path.join(JUEGO, "icono.png"))

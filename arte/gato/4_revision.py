@@ -31,5 +31,10 @@ if que == "anim":
     for a, fs in (("caminar", (0, 5, 10, 16)), ("correr", (0, 3, 6, 10)), ("saltar", (4, 8, 14, 19)), ("zarpazo", (6, 10, 13, 17))):
         for f in fs: pose(a, f); r.append(foto((-2, -.02, .21), (0, -.0, .17), .60, (-1, -.5, 1.2), (440, 340)))
     junta(r, 4)
+if que == "aire":
+    r = []
+    for a, fs in (("trepar", (0, 3, 7, 12)), ("caer", (0, 6, 12, 18)), ("aterrizar", (0, 2, 5, 9))):
+        for f in fs: pose(a, f); r.append(foto((-2, -.02, .21), (0, -.0, .17), .60, (-1, -.5, 1.2), (440, 340)))
+    junta(r, 4)
 if que == "posed":
     pose("pose_d", 1); junta([foto((-1.25, -1.5, .5), (0, .02, .23), 0, (-.3, -1, 1.2), (900, 505), 78)], 1)

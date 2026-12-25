@@ -5,6 +5,7 @@ mundo. Al dormirte en uno, despertás en otro. Ya hay dos vidas: una isla de gat
 Japón y un valle en el campo de Francia.
 
 - [PLAN.md](PLAN.md): qué hacemos, en qué orden y cuándo damos algo por terminado.
+- [PRUEBAS.md](PRUEBAS.md): cómo se revisa solo cada cambio y qué tiene que pasar en cada etapa.
 - [ARQUITECTURA.md](ARQUITECTURA.md): cómo se organiza el código y sus reglas.
 - `juego/`: proyecto de Godot 4.8. Abrir `juego/project.godot`; la portada deja elegir la vida; el visor del gato está en `herramientas/`.
 - `arte/`: originales de Blender y los scripts que los generan.

@@ -1,5 +1,5 @@
 {
-  "cascabel": { "nombre": "Cascabel", "modelo": "cascabel", "hueso": "cuello", "fama": 20, "altura": 0.225, "adelante": 0.098, "inclinacion": 38.0 },
-  "panuelo": { "nombre": "Pañuelo rojo", "modelo": "panuelo", "hueso": "cuello", "fama": 50, "altura": 0.225, "adelante": 0.098, "inclinacion": 38.0 },
-  "sombrero": { "nombre": "Sombrero de paja", "modelo": "sombrero", "hueso": "cabeza", "fama": 90, "altura": 0.318, "adelante": 0.118, "inclinacion": -6.0 }
+  "cascabel": { "modelo": "cascabel", "hueso": "cuello", "fama": 20, "altura": 0.225, "adelante": 0.098, "inclinacion": 38.0 },
+  "panuelo": { "modelo": "panuelo", "hueso": "cuello", "fama": 50, "altura": 0.225, "adelante": 0.098, "inclinacion": 38.0 },
+  "sombrero": { "modelo": "sombrero", "hueso": "cabeza", "fama": 90, "altura": 0.318, "adelante": 0.118, "inclinacion": -6.0 }
 }

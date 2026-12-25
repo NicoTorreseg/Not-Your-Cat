@@ -31,6 +31,7 @@ func mostrar(titulo: String, detalle := "") -> void:
 		_en_fila.append(PackedStringArray([titulo, detalle]))
 		return
 	_a_la_vista += 1
+	detalle = tr(detalle)
 	var cartel := PanelContainer.new()
 	cartel.mouse_filter = MOUSE_FILTER_IGNORE
 	cartel.size_flags_horizontal = SIZE_SHRINK_CENTER

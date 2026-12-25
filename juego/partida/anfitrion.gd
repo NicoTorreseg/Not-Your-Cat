@@ -77,7 +77,7 @@ func _al_llegar(quien: int, datos: PackedByteArray) -> void:
 
 func _recibir_invitado(quien: int, saludo: Dictionary) -> void:
 	if saludo.get("version") != Mensaje.VERSION:
-		var motivo := {"motivo": "Los dos celulares necesitan la misma versión del juego"}
+		var motivo := {"motivo": "red.otra_version"}
 		_transporte.enviar(quien, Mensaje.con_datos(Mensaje.Tipo.RECHAZO, motivo), true)
 		return
 	var gato := _simulacion.agregar_gato(FuenteRed.new())

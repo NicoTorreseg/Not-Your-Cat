@@ -71,9 +71,10 @@ func avisar(titulo: String, detalle := "") -> void:
 
 func avisar_informe(ruta: String) -> void:
 	if ruta.is_empty():
-		avisar("No se pudo guardar el informe")
+		avisar("aviso.informe.fallo")
 	else:
-		avisar("Informe guardado", "%s\nen %s" % [ruta.get_file(), ruta.get_base_dir()])
+		var lugar := [ruta.get_file(), ruta.get_base_dir()]
+		avisar("aviso.informe", tr("aviso.informe.detalle") % lugar)
 
 
 func mostrar_medidas(texto: String) -> void:
@@ -127,8 +128,8 @@ func contar_sueno(titulo: String, lineas: PackedStringArray) -> void:
 func _accesos() -> Control:
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 10)
-	fila.add_child(Estilo.boton("Álbum", _abrir_album, 120))
-	fila.add_child(Estilo.boton("Vestidor", _abrir_vestidor, 130))
+	fila.add_child(Estilo.boton("menu.album", _abrir_album, 120))
+	fila.add_child(Estilo.boton("menu.vestidor", _abrir_vestidor, 130))
 	return fila
 
 
@@ -153,8 +154,8 @@ func _al_elegir_ropa(pelaje: String, accesorio: String) -> void:
 
 func _texto_situacion(cuadro: Cuadro, propia: FotoActor) -> String:
 	if propia.estado == 1:
-		return "Escondido"
+		return "juego.escondido"
 	for foto in cuadro.actores:
 		if foto.clase == Tipos.Clase.VECINO and foto.estado == Tipos.Animo.PERSIGUIENDO:
-			return "¡Corré! Subite a algo o escondete"
+			return "juego.corre"
 	return ""

@@ -47,6 +47,7 @@ func _mostrar_portada() -> void:
 	_portada.eligio_buscar.connect(_buscar)
 	_portada.eligio_partida.connect(_unirse)
 	_portada.cancelo.connect(_busqueda.dejar)
+	_portada.cambio_idioma.connect(Idioma.rotar)
 	var capa := CanvasLayer.new()
 	_fondo.add_child(capa)
 	capa.add_child(_portada)
@@ -106,7 +107,7 @@ func _vivir(vida: String) -> void:
 func _crear() -> void:
 	var transporte := TransporteWifi.crear_partida()
 	if transporte == null:
-		_portada.mostrar_error("No se pudo abrir la partida")
+		_portada.mostrar_error("red.no_abrio")
 		return
 	_abrir(Partida.new(_vida, Guardado.cargar(_vida), transporte))
 

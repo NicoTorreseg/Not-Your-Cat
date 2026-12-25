@@ -16,10 +16,10 @@ func _init() -> void:
 	columna.add_theme_constant_override("separation", 12)
 	add_child(columna)
 	var titulo := HBoxContainer.new()
-	var nombre := Estilo.texto("Álbum de travesuras", 32)
+	var nombre := Estilo.texto("album.titulo", 32)
 	nombre.size_flags_horizontal = SIZE_EXPAND_FILL
 	titulo.add_child(nombre)
-	titulo.add_child(Estilo.boton("Cerrar", cerrado.emit, 130))
+	titulo.add_child(Estilo.boton("menu.cerrar", cerrado.emit, 130))
 	columna.add_child(titulo)
 	columna.add_child(_resumen)
 	var rollo := ScrollContainer.new()
@@ -39,23 +39,23 @@ func mostrar(travesuras: Array[DatosTravesura], progreso: Progreso) -> void:
 	for viejo in _lista.get_children():
 		viejo.queue_free()
 	var valores := [progreso.distintas(), travesuras.size(), progreso.fama]
-	_resumen.text = "%d de %d   ·   Fama %d" % valores
+	_resumen.text = tr("album.resumen") % valores
 	for travesura in travesuras:
 		_lista.add_child(_renglon(travesura, progreso.travesuras.get(travesura.clave, 0)))
 	show()
 
 
 func contar_recuerdos(vecinos: Array[DatosVecino], progreso: Progreso) -> void:
-	_lista.add_child(Estilo.texto("Lo que recuerdan de ella", 26))
+	_lista.add_child(Estilo.texto("album.recuerdos", 26))
 	for vecino in vecinos:
 		var lo_conto := vecino.modelo in progreso.recuerdos
-		var titulo := vecino.nombre if lo_conto else "¿?"
-		var pista := "%s sabe algo. Hacé que se encariñe con vos." % vecino.nombre
+		var titulo := vecino.nombre if lo_conto else "album.oculto"
+		var pista := tr("album.sabe_algo") % tr(vecino.nombre)
 		_lista.add_child(_fila(titulo, vecino.recuerdo if lo_conto else pista, lo_conto))
 
 
 func _renglon(travesura: DatosTravesura, veces: int) -> Control:
-	var titulo := travesura.nombre if veces > 0 else "¿?"
+	var titulo := travesura.nombre if veces > 0 else "album.oculto"
 	var fila := _fila(titulo, travesura.pista, veces > 0)
 	if veces > 1:
 		fila.add_child(Estilo.texto("×%d" % veces, 22, Estilo.SUAVE))

@@ -1,11 +1,11 @@
 {
-  "camino": {"titulo": "La viajera", "fama": 10, "escenario": "camino", "pelaje": "blanco_y_negro", "quien": "viajera", "x": 0.1, "z": 2.2, "pasea": 1, "lineas": ["Siempre soñás con la misma mujer.", "Camina con un farol y conoce a todos los gatos por su nombre.", "A vos te llamaba de una forma que ya no podés recordar."]},
-  "bote": {"titulo": "Nueve platos", "fama": 40, "escenario": "bote", "pelaje": "blanco_y_negro", "quien": "viajera", "x": 0.55, "z": 1.9, "rumbo": 180, "lineas": ["Dejaba un plato lleno en cada puerto del mundo.", "Nueve puertos. Nueve platos. Nueve gatos.", "Nunca se le ocurrió que fueran el mismo."]},
-  "cuarto": {"titulo": "No es tu gato", "fama": 70, "escenario": "cuarto", "pelaje": "blanco_y_negro", "quien": "viajera", "x": 1.0, "z": 2.5, "rumbo": 200, "lineas": ["Una nena le pregunta cuál de los nueve es el suyo.", "Ella dibuja un gato y nueve puertos en un cuaderno. No contesta enseguida.", "«Ninguno —dice al fin—. No es de nadie. Pero si lo ves, dejale la ventana abierta.»"]},
-  "farol": {"titulo": "El farol", "fama": 95, "escenario": "farol", "pelaje": "blanco_y_negro", "lineas": ["Esta noche no vino.", "Dejó el farol encendido y una huella que no es tuya.", "Muy lejos, alguien acaba de despertarse con hambre."]},
-  "campo": {"titulo": "Otro sol, otra hambre", "fama": 120, "escenario": "campo", "pelaje": "naranja", "lineas": ["Este cuerpo es naranja y tiene piernas de campo.", "No hay mar. Hay pasto hasta donde se acaba el mundo.", "Y huele a pan. Huele muchísimo a pan."]},
-  "ventana": {"titulo": "Pan tibio", "fama": 10, "escenario": "cuarto", "pelaje": "naranja", "quien": "viajera", "x": 0.9, "z": 2.4, "rumbo": 190, "lineas": ["La mujer del farol corta un pan en dos.", "Una mitad la guarda. La otra la deja en la ventana y se hace la distraída.", "Es esta ventana. Es este olor. Ya estuviste acá."]},
-  "nieta": {"titulo": "La nena del dibujo", "fama": 45, "escenario": "camino", "pelaje": "naranja", "quien": "duena", "x": 0.1, "z": 2.2, "pasea": 1, "lineas": ["La nena creció. Lleva una mochila y el cuaderno de su abuela.", "Camina los nueve puertos, uno por uno, preguntando por un gato.", "En el de Japón le dijeron que llegó tarde por un día."]},
-  "dos_platos": {"titulo": "Dos platos", "fama": 85, "escenario": "campamento", "pelaje": "naranja", "quien": "dueno", "x": -0.35, "z": 1.9, "rumbo": 160, "lineas": ["Él la acompaña, pero no le cree. Un gato no puede estar en dos lados.", "Hoy vio pasar uno naranja con un pan en la boca. Lo miró a los ojos y se quedó callado.", "Esta noche pusieron un plato en el pasto. Después de un rato, él puso otro."]},
-  "paris": {"titulo": "Otro techo, otra lluvia", "fama": 125, "escenario": "paris", "pelaje": "gris", "lineas": ["Te dormiste entre los dos, junto al fuego.", "Este cuerpo es gris y huele a manteca. Las tejas están frías.", "Y en la ventana de enfrente, un farol. Esta vez, alguien la dejó abierta.", "Continuará en París."]}
+  "camino": {"fama": 10, "escenario": "camino", "pelaje": "blanco_y_negro", "quien": "viajera", "x": 0.1, "z": 2.2, "pasea": 1, "lineas": 3},
+  "bote": {"fama": 40, "escenario": "bote", "pelaje": "blanco_y_negro", "quien": "viajera", "x": 0.55, "z": 1.9, "rumbo": 180, "lineas": 3},
+  "cuarto": {"fama": 70, "escenario": "cuarto", "pelaje": "blanco_y_negro", "quien": "viajera", "x": 1.0, "z": 2.5, "rumbo": 200, "lineas": 3},
+  "farol": {"fama": 95, "escenario": "farol", "pelaje": "blanco_y_negro", "lineas": 3},
+  "campo": {"fama": 120, "escenario": "campo", "pelaje": "naranja", "lineas": 3},
+  "ventana": {"fama": 10, "escenario": "cuarto", "pelaje": "naranja", "quien": "viajera", "x": 0.9, "z": 2.4, "rumbo": 190, "lineas": 3},
+  "nieta": {"fama": 45, "escenario": "camino", "pelaje": "naranja", "quien": "duena", "x": 0.1, "z": 2.2, "pasea": 1, "lineas": 3},
+  "dos_platos": {"fama": 85, "escenario": "campamento", "pelaje": "naranja", "quien": "dueno", "x": -0.35, "z": 1.9, "rumbo": 160, "lineas": 3},
+  "paris": {"fama": 125, "escenario": "paris", "pelaje": "gris", "lineas": 4}
 }

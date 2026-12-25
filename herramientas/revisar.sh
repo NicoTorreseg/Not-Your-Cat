@@ -24,6 +24,8 @@ CODIGO="$(find juego -name '*.gd' -not -path '*/.godot/*')"
 paso "formato" gdformat --check $CODIGO
 paso "estilo" gdlint $CODIGO
 paso "arquitectura" python3 herramientas/revisar_arquitectura.py
+paso "textos" python3 herramientas/revisar_textos.py
+paso "prueba de la prueba" python3 herramientas/pruebas/probar_textos.py
 paso "importar y tipos" sin_errores --import
 paso "pruebas" sin_errores --fixed-fps 60 res://pruebas/corredor.tscn
 

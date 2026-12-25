@@ -1,6 +1,5 @@
 {
   "blanco_y_negro": {
-    "nombre": "Blanco y negro",
     "base": "#2a272d",
     "rayas": "#2a272d",
     "blanco": "#f6f1ea",
@@ -14,7 +13,6 @@
     "umbral_b": 2.0
   },
   "luna": {
-    "nombre": "Luna",
     "base": "#282426",
     "rayas": "#282426",
     "blanco": "#f6f1ea",
@@ -30,7 +28,6 @@
     "mascaras": "gato_mascaras_luna.png"
   },
   "naranja": {
-    "nombre": "Naranja atigrado",
     "base": "#c9803f",
     "rayas": "#8f4a1c",
     "blanco": "#f0dfc6",
@@ -44,7 +41,6 @@
     "umbral_b": 2.0
   },
   "negro": {
-    "nombre": "Negro",
     "base": "#2b292b",
     "rayas": "#1f1d1f",
     "blanco": "#f0ebe2",
@@ -58,7 +54,6 @@
     "umbral_b": 2.0
   },
   "tricolor": {
-    "nombre": "Tricolor japonesa (mike)",
     "base": "#efe8dc",
     "rayas": "#d9c9b0",
     "blanco": "#f4efe6",
@@ -72,7 +67,6 @@
     "umbral_b": 0.76
   },
   "gris": {
-    "nombre": "Gris atigrado",
     "base": "#8d8478",
     "rayas": "#38332f",
     "blanco": "#ece6db",

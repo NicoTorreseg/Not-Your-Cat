@@ -14,9 +14,9 @@ var ojos: Color
 var mascaras: String
 
 
-static func desde(lector: LectorDatos) -> Pelaje:
+static func desde(clave_pelaje: String, lector: LectorDatos) -> Pelaje:
 	var pelaje := Pelaje.new()
-	pelaje.nombre = lector.texto("nombre")
+	pelaje.nombre = "pelaje." + clave_pelaje
 	pelaje.ojos = lector.color("ojos")
 	pelaje.mascaras = lector.texto_opcional("mascaras", MASCARAS_COMUNES)
 	for clave in COLORES:

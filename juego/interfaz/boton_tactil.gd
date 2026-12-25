@@ -55,6 +55,8 @@ func _notification(que: int) -> void:
 	var se_oculto := que == NOTIFICATION_VISIBILITY_CHANGED and not is_visible_in_tree()
 	if se_oculto or que in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_EXIT_TREE]:
 		_soltar()
+	if que == NOTIFICATION_TRANSLATION_CHANGED:
+		queue_redraw()
 
 
 func _has_point(punto: Vector2) -> bool:
@@ -69,7 +71,7 @@ func _draw() -> void:
 	var letra := get_theme_default_font()
 	var cuerpo := int(size.x * 0.19)
 	var alto := size.y * 0.5 + cuerpo * 0.35
-	draw_string(letra, Vector2(0, alto), _texto, HORIZONTAL_ALIGNMENT_CENTER, size.x, cuerpo)
+	draw_string(letra, Vector2(0, alto), tr(_texto), HORIZONTAL_ALIGNMENT_CENTER, size.x, cuerpo)
 
 
 func _soltar() -> void:

@@ -13,9 +13,9 @@ var adelante: float
 var inclinacion: float
 
 
-static func desde(lector: LectorDatos) -> DatosAccesorio:
+static func desde(clave: String, lector: LectorDatos) -> DatosAccesorio:
 	var datos := DatosAccesorio.new()
-	datos.nombre = lector.texto("nombre")
+	datos.nombre = "accesorio." + clave
 	datos.modelo = lector.texto("modelo")
 	datos.hueso = lector.texto("hueso")
 	datos.fama = roundi(lector.numero("fama", 0, 1000))

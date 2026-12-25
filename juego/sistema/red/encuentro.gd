@@ -27,7 +27,7 @@ func actualizar(delta: float) -> void:
 	_transporte.actualizar()
 	_tiempo += delta
 	if _tiempo > ESPERA:
-		_terminar_mal("No se pudo entrar a la partida")
+		_terminar_mal("red.no_entro")
 
 
 func _al_entrar(quien: int) -> void:
@@ -44,7 +44,7 @@ func _al_llegar(_quien: int, datos: PackedByteArray) -> void:
 		_terminado = true
 		listo.emit(mensaje.datos_variados())
 	elif mensaje.tipo == Mensaje.Tipo.RECHAZO:
-		_terminar_mal(str(mensaje.datos_variados().get("motivo", "No se pudo entrar")))
+		_terminar_mal(str(mensaje.datos_variados().get("motivo", "red.no_entro")))
 
 
 func _terminar_mal(motivo: String) -> void:

@@ -2,7 +2,8 @@ class_name Anfitrion
 extends RefCounted
 ## El celular que decide: suma un gato por invitado, usa sus controles y les manda lo que paso.
 
-signal llego_invitado(numero: int, pelaje: String, accesorio: String)
+signal llego_invitado
+signal ropa_de(numero: int, pelaje: String, accesorio: String)
 signal se_fue_invitado(numero: int)
 
 const PASOS_ENTRE_CUADROS := 3
@@ -43,7 +44,7 @@ func despues_del_paso(cuadro: Cuadro) -> void:
 		_mandar_cuadro(cuadro)
 
 
-func anunciar_ropa(numero: int, pelaje: String, accesorio: String) -> void:
+func anunciar_ropa(pelaje: String, accesorio: String, numero: int) -> void:
 	_ropa[numero] = [pelaje, accesorio]
 	var datos := {"numero": numero, "pelaje": pelaje, "accesorio": accesorio}
 	_transporte.enviar(Transporte.TODOS, Mensaje.con_datos(Mensaje.Tipo.ROPA, datos), true)
@@ -86,6 +87,7 @@ func _recibir_invitado(quien: int, saludo: Dictionary) -> void:
 	for foto in _simulacion.zona.todos_los_objetos():
 		_movidos[foto.numero] = foto
 	_cambiar_ropa(gato.numero, saludo)
+	llego_invitado.emit()
 
 
 func _cambiar_ropa(numero: int, datos: Dictionary) -> void:
@@ -93,8 +95,8 @@ func _cambiar_ropa(numero: int, datos: Dictionary) -> void:
 	if not Catalogo.pelajes.has(pelaje):
 		pelaje = Catalogo.vidas[_vida].pelaje
 	var accesorio := str(datos.get("accesorio", ""))
-	anunciar_ropa(numero, pelaje, accesorio)
-	llego_invitado.emit(numero, pelaje, accesorio)
+	anunciar_ropa(pelaje, accesorio, numero)
+	ropa_de.emit(numero, pelaje, accesorio)
 
 
 func _al_salir(quien: int) -> void:

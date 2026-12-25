@@ -7,8 +7,6 @@ signal salio(motivo: String)
 ## Termino esta vida y se despierta en otra.
 signal desperto_en(clave_vida: String)
 
-const CAMA_GUARIDA := &"guarida"
-
 var _vida: DatosVida
 var _cuaderno: Cuaderno
 var _transporte: Transporte
@@ -25,7 +23,8 @@ var _camara := CamaraSeguimiento.new()
 var _pantalla := PantallaJuego.new()
 var _foto := FotoActor.new()
 var _desde_medidas := 0.0
-var _sonando := false
+var _vestuario: Vestuario
+var _siesta: Siesta
 
 
 ## Sin transporte se juega solo. Con bienvenida se entra a la partida de otro.
@@ -49,7 +48,11 @@ func _ready() -> void:
 	add_child(_escenario)
 	add_child(_camara)
 	_armar_pantalla()
-	_vestir(_gato.numero, _cuaderno.progreso.pelaje, _cuaderno.progreso.accesorio)
+	_vestirse()
+	_siesta = Siesta.new(_cuaderno, _pantalla)
+	_siesta.desperto.connect(_camara.activar)
+	_siesta.desperto_en_otra.connect(desperto_en.emit)
+	add_child(_siesta)
 	CalidadGrafica.cambio.connect(_zona.aplicar_calidad)
 	_zona.aplicar_calidad(CalidadGrafica.actual())
 	_foto = _gato.foto()
@@ -58,7 +61,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	# Con invitados no se puede frenar el mundo mientras uno suena.
-	if _sonando and _transporte == null:
+	if _siesta.sonando and _transporte == null:
 		return
 	_fuente.rumbo_camara = _camara.rumbo()
 	if _anfitrion != null:
@@ -75,13 +78,13 @@ func _physics_process(delta: float) -> void:
 	for hecho in cuadro.hechos:
 		_cuaderno.anotar(hecho, _gato.numero)
 		if hecho.tipo == Hecho.Tipo.DURMIO and hecho.quien == _gato.numero:
-			_dormir(hecho.que)
+			_siesta.dormir(hecho.que)
 	_pantalla.mostrar_situacion(cuadro, _foto, _gato.uso_posible())
 
 
 func _process(delta: float) -> void:
 	var vista := _escenario.vista(_gato.numero)
-	if vista != null and not _sonando:
+	if vista != null and not _siesta.sonando:
 		var lugar := vista.get_global_transform_interpolated().origin
 		_camara.seguir(lugar, _foto.velocidad, delta)
 	_desde_medidas += delta
@@ -111,7 +114,9 @@ func _empezar_aca() -> void:
 	if _transporte != null:
 		_cartel = CartelPartida.new(OS.get_model_name())
 		_anfitrion = Anfitrion.new(_transporte, simulacion, _cuaderno.clave_vida())
-		_anfitrion.llego_invitado.connect(_al_llegar_invitado)
+		_anfitrion.llego_invitado.connect(
+			_pantalla.avisar.bind("Llegó otro gato", "Ahora son dos problemas")
+		)
 		_pantalla.avisar("Partida abierta", "Ya pueden buscarla desde el otro celular")
 	elif _cuaderno.es_nuevo():
 		simulacion.empezar_escapando(_gato, _vida.persigue, _vida.robado)
@@ -125,13 +130,9 @@ func _entrar_de_invitado() -> void:
 	_origen = invitado
 	add_child(invitado)
 	invitado.cargar(_vida, _bienvenida["numero"], _fuente)
-	invitado.ropa_de.connect(_al_vestirse_otro)
 	invitado.se_corto.connect(salio.emit.bind("Se cortó la conexión con la otra partida"))
 	_zona = invitado.zona
 	_gato = invitado.gato
-	var ropa: Dictionary = _bienvenida.get("ropa", {})
-	for numero: int in ropa:
-		_vestir(numero, ropa[numero][0], ropa[numero][1])
 
 
 func _armar_pantalla() -> void:
@@ -147,49 +148,25 @@ func _armar_pantalla() -> void:
 	_pantalla.menu.agregar("Salir al menú", salio.emit.bind(""))
 
 
-## Dormir en la guarida guarda y, si hay fama suficiente, trae un pedazo de la historia.
-func _dormir(donde: StringName) -> void:
-	if donde != CAMA_GUARIDA or _sonando:
-		return
-	_cuaderno.guardar()
-	var sueno := _cuaderno.proximo_sueno()
-	if sueno == null:
-		_pantalla.avisar("Dormiste bien", "Partida guardada")
-		return
-	_sonando = true
-	var escena := EscenaSueno.new(sueno, Catalogo.pelajes[sueno.pelaje], Catalogo.acciones)
-	add_child(escena)
-	await _pantalla.contar_sueno(sueno.titulo, sueno.lineas)
-	if _cuaderno.sueno_visto() and Catalogo.vidas.has(_vida.despierta_en):
-		desperto_en.emit(_vida.despierta_en)
-		return
-	escena.queue_free()
-	_camara.activar()
-	_sonando = false
-
-
-func _vestir(numero: int, pelaje: String, accesorio: String) -> void:
-	var datos: Pelaje = Catalogo.pelajes.get(pelaje, Catalogo.pelajes[_vida.pelaje])
-	_escenario.vestir(numero, datos, Catalogo.accesorios.get(accesorio))
-	if _anfitrion != null and numero == _gato.numero:
-		_anfitrion.anunciar_ropa(numero, pelaje, accesorio)
+## Los que ya estaban, el propio, y desde ahi cada cambio.
+func _vestirse() -> void:
+	_vestuario = Vestuario.new(_escenario, _cuaderno, _gato.numero)
+	var ropa: Dictionary = _bienvenida.get("ropa", {})
+	for numero: int in ropa:
+		_vestuario.vestir_a_otro(numero, ropa[numero][0], ropa[numero][1])
+	if _anfitrion != null:
+		_anfitrion.ropa_de.connect(_vestuario.vestir_a_otro)
+		_vestuario.anunciar = _anfitrion.anunciar_ropa.bind(_gato.numero)
+	_vestuario.vestir_propio()
+	if _origen is Invitado:
+		# Al saludar ya dijo que tenia puesto: solo hace falta avisar los cambios.
+		(_origen as Invitado).ropa_de.connect(_vestuario.vestir_a_otro)
+		_vestuario.anunciar = (_origen as Invitado).anunciar_ropa
 
 
 func _elegir_ropa(pelaje: String, accesorio: String) -> void:
 	_cuaderno.vestir(pelaje, accesorio)
-	_vestir(_gato.numero, pelaje, accesorio)
-	if _origen is Invitado:
-		(_origen as Invitado).anunciar_ropa(pelaje, accesorio)
-
-
-func _al_llegar_invitado(numero: int, pelaje: String, accesorio: String) -> void:
-	_vestir(numero, pelaje, accesorio)
-	_pantalla.avisar("Llegó otro gato", "Ahora son dos problemas")
-
-
-func _al_vestirse_otro(numero: int, pelaje: String, accesorio: String) -> void:
-	if numero != _gato.numero:
-		_vestir(numero, pelaje, accesorio)
+	_vestuario.elegir(pelaje, accesorio)
 
 
 func _guardar_informe() -> void:

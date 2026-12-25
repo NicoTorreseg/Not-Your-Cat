@@ -59,7 +59,7 @@ func paso(_intencion: Intencion, delta: float) -> int:
 
 func _correr(gato: Gato, delta: float) -> void:
 	var meta := _perro.banda.meta(_perro, gato)
-	if _perro.caminata.avanzar(meta, _perro.datos.velocidad_correr, delta):
+	if _perro.caminata.avanzar(meta, _perro.datos.velocidad_correr * _perro.banda.brio, delta):
 		_perro.mirar(_perro.banda.visto(gato), delta)
 
 

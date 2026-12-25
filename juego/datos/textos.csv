@@ -207,3 +207,57 @@ medir.relleno_100,"100,000 more triangles",100.000 triángulos más
 medir.relleno_300,"300,000 more triangles",300.000 triángulos más
 medir.vacio_media,"Village, medium","Pueblo, media"
 medir.vacio_alta,"Village, high","Pueblo, alta"
+mision.corre,Run!,¡Corre!
+mision.corre.despertar,Find your way out to the street,Busca la salida a la calle
+mision.corre.huir,Run! Into the alley!,¡Corre! ¡Al callejón!
+mision.corre.trepar,Up the iron stairs,Sube por la escalera de hierro
+mision.corre.techos,"Follow her across the rooftops, to the lit window","Síguela por los techos, hasta la ventana con luz"
+mision.techos,The rooftops,Los techos
+mision.techos.subir,Climb the vine up to the roof,Trepa por la enredadera hasta el techo
+mision.techos.marcar,Swipe the five scratching posts,Dale un zarpazo a los cinco postes
+mision.techos.pescado,Bring a fish up to the water tank,Lleva un pescado al tanque de agua
+mision.cuenta,%d of %d,%d de %d
+mision.lejos,%d m,%d m
+historia.gano.refugio,You have a place to sleep,Tienes dónde dormir
+historia.gano.mapa,Now you know the neighborhood,Ya conoces el barrio
+historia.gano.equilibrio,One night. For now,Una noche. Por ahora
+historia.gano.refugio.detalle,Come back to the balcony and sleep to save,Vuelve al balcón y duerme para guardar
+historia.gano.mapa.detalle,"The map shows posts, dogs and your den","El mapa muestra los postes, los perros y tu refugio"
+historia.gano.equilibrio.detalle,End of act one. The neighborhood is yours to explore,Fin del primer acto. El barrio queda abierto para ti
+historia.saltear,Skip,Saltar escena
+quien.gato,???,???
+quien.luna,Luna,Luna
+quien.hana,Hana,Hana
+quien.capitan,Captain,Capitán
+dialogo.encuentro.1,You.,Tú.
+dialogo.encuentro.2,Do I know you?,¿Me conoces?
+dialogo.encuentro.3,"You asked me that last time, too.",La última vez también preguntaste eso.
+dialogo.encuentro.4,This time you're not leaving.,Esta vez no te vas.
+dialogo.sube.1,Coming up? Or are you staying to chat?,¿Subes o te quedas a charlar?
+dialogo.ventana.1,"An open window, the light on, nobody home. Every single night.","Una ventana abierta, la luz prendida y nadie adentro. Todas las noches."
+dialogo.ventana.2,There's a photo on the wall. A woman with a lantern... and a cat.,Hay una foto en la pared. Una mujer con un farol... y un gato.
+dialogo.ventana.3,A cat with your exact spots. And a big piece torn off.,Un gato con tus mismas manchas. Y le falta un pedazo grande.
+dialogo.ventana.4,That's me.,Ese soy yo.
+dialogo.ventana.5,Then sleep. The dogs don't climb.,Entonces duerme. Los perros no trepan.
+dialogo.manana.1,You look like you fell off the moon.,Tienes cara de haberte caído de la luna.
+dialogo.manana.2,I don't remember my name.,No me acuerdo de mi nombre.
+dialogo.manana.3,Done. Luna.,Listo. Luna.
+dialogo.manana.4,Luna? Just like that?,¿Luna? ¿Así nada más?
+dialogo.manana.5,Names are free. Everything else up here costs something.,"Los nombres son gratis. Todo lo demás, aquí arriba, cuesta algo."
+dialogo.manana.6,Come up to the roof. Dig your claws in and don't look down.,Sube al techo. Clava las uñas y no mires para abajo.
+dialogo.regla.1,Rule one: the street belongs to the dogs.,Regla uno: la calle es de los perros.
+dialogo.regla.2,Rule two: the rooftops belong to me.,Regla dos: los techos son míos.
+dialogo.regla.3,And what's mine?,¿Y qué es mío?
+dialogo.regla.4,There are five posts. Leave your mark on every one and they'll all know you live here.,Hay cinco postes. Deja tu marca en todos y van a saber que vives aquí.
+dialogo.regla.5,Two are across the street. Don't give me that look.,Dos están del otro lado de la calle. No me mires así.
+dialogo.alquiler.1,"All five in one day. Not bad, for something that fell off the moon.","Los cinco en un día. Nada mal, para alguien que se cayó de la luna."
+dialogo.alquiler.2,"Now, the rent: one fish. From the fish shop, right under their noses.","Ahora, el alquiler: un pescado. De la pescadería, en las narices de los perros."
+dialogo.alquiler.3,What if I drop it?,¿Y si se me cae?
+dialogo.alquiler.4,"Then you go to bed hungry. And so do I, which is worse.","Entonces te duermes con hambre. Y yo también, que es peor."
+dialogo.alquiler.5,I'll be at the water tank. The highest one.,Te espero en el tanque de agua. El más alto.
+dialogo.una_noche.1,You climbed all that with your mouth full. Show-off.,Trepaste todo eso con la boca llena. Presumido.
+dialogo.una_noche.2,Can I stay?,¿Me puedo quedar?
+dialogo.una_noche.3,One night.,Una noche.
+dialogo.una_noche.4,That big dog. He knew me.,Ese perro grande. Me conocía.
+dialogo.una_noche.5,Captain doesn't chase strangers like that. What did you do to him?,Capitán no persigue así a un desconocido. ¿Qué le hiciste?
+dialogo.una_noche.6,I wish I knew.,Ojalá lo supiera.

@@ -64,7 +64,7 @@ func _recorrer(camino: Array[Vector3]) -> void:
 	var simulacion := Simulacion.new()
 	add_child(simulacion)
 	simulacion.cargar_zona("plaza")
-	var piloto := FuentePiloto.new()
+	var piloto := GuiaGato.new()
 	piloto.conducir(simulacion.agregar_gato(piloto), camino)
 	var foto: FotoActor
 	for i in PASOS_MAXIMOS:

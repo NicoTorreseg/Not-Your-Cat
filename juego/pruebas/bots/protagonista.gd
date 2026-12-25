@@ -1,0 +1,135 @@
+class_name Protagonista
+extends FuenteIntencion
+## Juega la historia: para cada paso sabe por donde ir. El habil no se equivoca; el torpe va
+## torcido, salta tarde y se olvida de saltos, igual que los otros bots.
+
+const TOQUE := 24
+## Antes de bajar a la calle mira que no haya un perro a menos de esto de donde va a caer.
+const CALLE_LIBRE := 11.0
+const EN_LA_CALLE := 1.0
+const SE_MOVIO := 0.5
+const PACIENCIA_QUIETO := 60 * 5
+const MUY_ALTO := 3.1
+const PACIENCIA := 60 * 25
+
+var _gato: Gato
+var _historia: Historia
+var _caminos: Dictionary[String, Array] = {}
+var _torpe := false
+var _paso: DatosPaso
+var _bot: Bot
+var _restan: Array = []
+var _reloj := 0
+var _espera := 0
+var _empezo_a := 0.0
+var _tramo: Array[Vector3] = []
+var _estaba := Vector3.ZERO
+var _quieto := 0
+## Donde estan los perros ahora. La prueba lo completa en cada paso.
+var perros: Array[Vector3] = []
+## Devuelve por donde volver a subir si se cayo de un techo.
+var desde_la_calle: Callable
+
+
+## Cada camino es una lista de lugares; una cadena es un boton: "zarpazo" o "usar".
+func _init(
+	gato: Gato, historia: Historia, caminos: Dictionary[String, Array], torpe: bool
+) -> void:
+	_gato = gato
+	_historia = historia
+	_caminos = caminos
+	_torpe = torpe
+	gato.fuente = self
+
+
+func leer() -> Intencion:
+	_reloj += 1
+	var ahora := _historia.paso_actual()
+	if ahora == null:
+		return Intencion.new()
+	if ahora != _paso:
+		_paso = ahora
+		volver_a_empezar()
+	if _bot != null and _se_cayo():
+		volver_a_empezar(desde_la_calle.call())
+	if _bot != null and _se_trabo():
+		_intentar()
+	if _bot != null:
+		var intencion := _bot.leer()
+		if _bot.llego():
+			_bot = null
+		return intencion
+	return _seguir()
+
+
+## Despues de que lo atrapan el camino empieza otra vez, o el que
+## le digan si desde el refugio conviene otro.
+func volver_a_empezar(antes: Array = []) -> void:
+	_restan = _caminos.get(_paso.cartel, []).duplicate()
+	if not antes.is_empty():
+		_restan = antes.duplicate()
+	_bot = null
+
+
+func donde() -> String:
+	return "%s, faltan %d, en %s" % [_paso.cartel, _restan.size(), _gato.global_position]
+
+
+func _seguir() -> Intencion:
+	if _restan.is_empty():
+		# Llego y no alcanzo: se le cayo el pescado, o se salteo un poste.
+		if _se_trabo():
+			_quieto = 0
+			_restan = desde_la_calle.call().duplicate()
+		return Intencion.new()
+	if _restan[0] is String:
+		return _apretar()
+	if _es_bajada(_gato.global_position.y) and _hay_perros(_restan[0]) and _espera < PACIENCIA:
+		_espera += 1
+		return Intencion.new()
+	_espera = 0
+	var tramo: Array[Vector3] = [_restan.pop_front()]
+	while not _restan.is_empty() and _restan[0] is Vector3 and not _es_bajada(tramo[-1].y):
+		tramo.append(_restan.pop_front())
+	_tramo = tramo
+	_intentar()
+	return Intencion.new()
+
+
+func _intentar() -> void:
+	_empezo_a = _tramo[0].y
+	_quieto = 0
+	_bot = Bot.torpe(_gato, _tramo, _reloj) if _torpe else Bot.habil(_gato, _tramo)
+	_gato.fuente = self
+
+
+## Hace rato que no se mueve del lugar: vuelve al principio del tramo y prueba otra vez.
+func _se_trabo() -> bool:
+	if _gato.global_position.distance_to(_estaba) > SE_MOVIO:
+		_estaba = _gato.global_position
+		_quieto = 0
+	_quieto += 1
+	return _quieto > PACIENCIA_QUIETO
+
+
+## El tramo empezaba en un techo y esta parado en la calle.
+func _se_cayo() -> bool:
+	var pisa := _gato.movimiento_actual() == Tipos.Movimiento.SUELO
+	return pisa and _empezo_a > MUY_ALTO and _gato.global_position.y < EN_LA_CALLE
+
+
+func _es_bajada(desde: float) -> bool:
+	var sigue: Vector3 = _restan[0]
+	return desde > EN_LA_CALLE * 2.0 and sigue.y < EN_LA_CALLE
+
+
+func _hay_perros(donde: Vector3) -> bool:
+	return perros.any(func(perro: Vector3) -> bool: return perro.distance_to(donde) < CALLE_LIBRE)
+
+
+func _apretar() -> Intencion:
+	var usar: bool = _restan[0] == "usar"
+	if _reloj % TOQUE != 0:
+		return Intencion.new()
+	_restan.pop_front()
+	return Intencion.crear(Vector3.ZERO, Tipos.Boton.USAR if usar else Tipos.Boton.ZARPAZO)

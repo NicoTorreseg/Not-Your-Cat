@@ -25,6 +25,8 @@ const GRUPO: Dictionary[Tipo, StringName] = {
 	Tipo.MADERA: &"madera", Tipo.ENREDADERA: &"blando", Tipo.REJA: &"madera"
 }
 
+const ANCHO_TUBO := 0.36
+
 static var _pintura: StandardMaterial3D
 
 @export var tipo := Tipo.MADERA:
@@ -64,7 +66,7 @@ func _rehacer() -> void:
 		return
 	var grosor := GROSOR[tipo]
 	var caja := BoxShape3D.new()
-	caja.size = Vector3(0.14 if tipo == Tipo.TUBO else ancho, alto, grosor)
+	caja.size = Vector3(ANCHO_TUBO if tipo == Tipo.TUBO else ancho, alto, grosor)
 	_choque.shape = caja
 	_choque.position = Vector3(0.0, alto * 0.5, grosor * 0.5)
 	_trepable.costo = COSTO[tipo]

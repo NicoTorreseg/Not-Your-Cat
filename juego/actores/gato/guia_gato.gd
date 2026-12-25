@@ -1,7 +1,7 @@
-class_name FuentePiloto
+class_name GuiaGato
 extends FuenteIntencion
 ## Lleva a un gato por una lista de lugares, saltando cuando el siguiente queda mas alto.
-## Sirve para comprobar que se puede llegar a cada rincon de una zona.
+## Asi se mueven los gatos de la historia y los bots de las pruebas.
 
 const CERCA := 0.22
 const DESNIVEL_PARA_SALTAR := 0.3

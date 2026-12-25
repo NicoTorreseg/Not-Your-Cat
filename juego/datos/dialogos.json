@@ -1,0 +1,9 @@
+{
+  "encuentro": {"quienes": ["capitan", "gato", "capitan", "capitan"]},
+  "sube": {"quienes": ["hana"]},
+  "ventana": {"quienes": ["hana", "gato", "hana", "gato", "hana"]},
+  "manana": {"quienes": ["hana", "gato", "hana", "luna", "hana", "hana"]},
+  "regla": {"quienes": ["hana", "hana", "luna", "hana", "hana"]},
+  "alquiler": {"quienes": ["hana", "hana", "luna", "hana", "hana"]},
+  "una_noche": {"quienes": ["hana", "luna", "hana", "luna", "hana", "luna"]}
+}

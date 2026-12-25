@@ -9,7 +9,8 @@ const ENTRE_BARROTES := 0.13
 const LAMA := 0.11
 const HOJAS_POR_METRO := 85.0
 const RADIO_TUBO := 0.05
-const LADOS_TUBO := 8
+const LADOS_TUBO := 6
+const SEPARACION_TUBO := 0.11
 
 var _ancho: float
 var _alto: float
@@ -98,20 +99,24 @@ func _barrotes() -> void:
 		_caja(Vector3(0, y, 0.014), Vector3(_ancho, BARROTE, BARROTE), _tono(0.05))
 
 
+## Dos canos juntos y sus grampas: uno solo es tan fino que casi nadie se agarra.
 func _tubo() -> void:
-	var centro := 0.07
+	for lado: float in [-SEPARACION_TUBO, SEPARACION_TUBO]:
+		_cano(Vector3(lado, 0, 0.07))
+	var y := 0.4
+	while y < _alto:
+		_caja(Vector3(0, y, 0.06), Vector3(0.38, 0.05, 0.12), _color.darkened(0.35))
+		y += 1.1
+
+
+func _cano(eje: Vector3) -> void:
 	for i in LADOS_TUBO:
 		var a := Vector3(cos(TAU * i / LADOS_TUBO), 0, sin(TAU * i / LADOS_TUBO))
 		var b := Vector3(cos(TAU * (i + 1) / LADOS_TUBO), 0, sin(TAU * (i + 1) / LADOS_TUBO))
 		var arriba := Vector3.UP * _alto
-		var eje := Vector3(0, 0, centro)
 		for punto: Array in [[a, 0], [b, 0], [b, 1], [a, 0], [b, 1], [a, 1]]:
 			var lado: Vector3 = punto[0]
 			_punto(eje + lado * RADIO_TUBO + arriba * float(punto[1]), lado, _color)
-	var y := 0.4
-	while y < _alto:
-		_caja(Vector3(0, y, 0.06), Vector3(0.16, 0.05, 0.12), _color.darkened(0.35))
-		y += 1.1
 
 
 func _lamas() -> void:

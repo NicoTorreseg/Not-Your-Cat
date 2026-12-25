@@ -1,10 +1,11 @@
 class_name Bot
-extends FuentePiloto
+extends GuiaGato
 ## Un jugador automatico. Los cuatro estilos se diferencian en como fallan, no en lo que saben:
 ## directo, habil, torpe y curioso. Con la misma semilla juega siempre igual.
 
 ## Si lo que sigue quedo tan arriba, es que se cayo y hay que empezar de nuevo.
 const SE_CAYO := 1.25
+const PERDIO_ALTURA := 0.5
 ## Aprieta medio segundo tarde y tuerce el rumbo hasta unos veinte grados.
 const PASOS_DE_TORPE := 30
 const TUERCE_EL_TORPE := 0.35
@@ -21,6 +22,8 @@ const BOTONES_DE_CURIOSO: Array[Tipos.Boton] = [
 var _azar := RandomNumberGenerator.new()
 var _retardo := 0
 var _falla := 0.0
+## La altura del ultimo lugar al que llego.
+var _ultimo := -INF
 var _curioso := false
 var _entero: Array[Vector3] = []
 var _botones_tarde: Array[int] = []
@@ -67,10 +70,21 @@ func leer() -> Intencion:
 	if _curioso:
 		return _curiosear()
 	var en_suelo := _gato.movimiento_actual() == Tipos.Movimiento.SUELO
-	if not llego() and en_suelo and proximo().y - _gato.global_position.y > SE_CAYO:
-		conducir(_gato, _entero)
+	var antes := proximo()
+	if not llego() and en_suelo and _se_cayo(antes):
+		_ultimo = -INF
+		_camino = _entero.duplicate()
 	var ahora := super()
+	if proximo() != antes:
+		_ultimo = antes.y
 	return _con_torpeza(ahora) if _retardo > 0 else ahora
+
+
+## Lo que sigue quedo lejos hacia arriba y ademas esta mas abajo que lo ultimo que piso: si no,
+## solo tiene que trepar.
+func _se_cayo(sigue: Vector3) -> bool:
+	var alto := _gato.global_position.y
+	return sigue.y - alto > SE_CAYO and alto < _ultimo - PERDIO_ALTURA
 
 
 func _con_torpeza(ahora: Intencion) -> Intencion:

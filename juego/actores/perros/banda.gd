@@ -13,6 +13,8 @@ const ABRIRSE := 1.7
 const DIRECTO := 1.8
 const ANTICIPO := Vector2(0.3, 1.7)
 
+## Con cuantas ganas corren: 1 es lo normal. La historia lo baja en la primera persecucion.
+var brio := 1.0
 var presentes: Presentes
 var _perros: Array[Perro] = []
 var _rastros: Dictionary[Gato, Rastro] = {}
@@ -32,6 +34,10 @@ func _init(nuevos_presentes: Presentes) -> void:
 func suma(perro: Perro) -> void:
 	_perros.append(perro)
 	_papeles[perro] = 0
+
+
+func todos() -> Array[Perro]:
+	return _perros
 
 
 func paso(delta: float) -> void:
@@ -79,6 +85,11 @@ func visto(gato: Gato) -> Vector3:
 
 func dejar(gato: Gato) -> void:
 	_desinteres[gato] = DESINTERES
+
+
+func interesarse(gato: Gato) -> void:
+	_desinteres[gato] = 0.0
+	lo_veo(gato)
 
 
 func festejar(gato: Gato) -> void:

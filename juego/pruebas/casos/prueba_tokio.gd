@@ -136,7 +136,8 @@ func _subidas() -> Array[Superficie]:
 func _mallas() -> Array[MeshInstance3D]:
 	var todas: Array[MeshInstance3D] = []
 	for malla: MeshInstance3D in _simulacion.zona.find_children("*", "MeshInstance3D", true, false):
-		if not String(malla.name) in ["suelo", "blando"]:
+		var suelta := _simulacion.zona.get_node("Objetos").is_ancestor_of(malla)
+		if not suelta and not String(malla.name) in ["suelo", "blando"]:
 			todas.append(malla)
 	for subida in _subidas():
 		todas.append(subida.get_child(0, true))

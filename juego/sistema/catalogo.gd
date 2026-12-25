@@ -11,6 +11,8 @@ var perros: Dictionary[String, DatosPerro] = {}
 var travesuras: Dictionary[String, DatosTravesura] = {}
 var accesorios: Dictionary[String, DatosAccesorio] = {}
 var suenos: Dictionary[String, DatosSueno] = {}
+var dialogos: Dictionary[String, DatosDialogo] = {}
+var misiones: Dictionary[String, DatosMision] = {}
 var vidas: Dictionary[String, DatosVida] = {}
 var calidades: Dictionary[String, DatosCalidad] = {}
 var errores := PackedStringArray()
@@ -28,6 +30,8 @@ func _init() -> void:
 	_leer("accesorios.json", _agregar_accesorio)
 	_leer("suenos.json", _agregar_sueno)
 	_leer("vidas.json", _agregar_vida)
+	_leer("dialogos.json", _agregar_dialogo)
+	_leer("misiones.json", _agregar_mision)
 	for error in errores:
 		push_error(error)
 
@@ -100,6 +104,28 @@ func suenos_de(vida: DatosVida) -> Array[DatosSueno]:
 	return lista
 
 
+## En el orden del archivo, que es el de la historia.
+func misiones_de(clave_vida: String) -> Array[DatosMision]:
+	var lista: Array[DatosMision] = []
+	for mision: DatosMision in misiones.values():
+		if mision.vida == clave_vida:
+			lista.append(mision)
+	return lista
+
+
+func _agregar_dialogo(nombre: String, lector: LectorDatos) -> void:
+	dialogos[nombre] = DatosDialogo.desde(nombre, lector)
+
+
+func _agregar_mision(nombre: String, lector: LectorDatos) -> void:
+	var mision := DatosMision.desde(nombre, lector)
+	misiones[nombre] = mision
+	_revisar_nombres(lector, vidas, [mision.vida])
+	for paso in mision.pasos:
+		if not paso.dialogo.is_empty():
+			_revisar_nombres(lector, dialogos, [paso.dialogo])
+
+
 func _agregar_vida(nombre: String, lector: LectorDatos) -> void:
 	var vida := DatosVida.desde(nombre, lector)
 	vidas[nombre] = vida
@@ -115,7 +141,7 @@ func _agregar_vida(nombre: String, lector: LectorDatos) -> void:
 func _revisar_nombres(lector: LectorDatos, hay: Dictionary, usa: PackedStringArray) -> void:
 	for clave in usa:
 		if not hay.has(clave):
-			lector.errores.append("datos/vidas.json: '%s' no existe" % clave)
+			lector.anotar("'%s' no existe" % clave)
 
 
 func _leer(archivo: String, agregar: Callable) -> void:

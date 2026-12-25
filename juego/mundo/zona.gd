@@ -11,6 +11,8 @@ extends Node3D
 @export var inicio: Marker3D
 @export var guarida: Marker3D
 @export var sol: DirectionalLight3D
+## Borde de luz sobre el lomo del gato, para que no se pierda en los lugares oscuros.
+@export var contraluz := Color.BLACK
 ## Donde arranca la historia, en plena persecucion.
 @export var escape: Marker3D
 
@@ -29,6 +31,7 @@ func _ready() -> void:
 	transito.conocer(self)
 	transito.sucedio.connect(bus.publicar)
 	add_child(transito)
+	RenderingServer.global_shader_parameter_set(&"contraluz", contraluz)
 
 
 func paso(delta: float) -> void:

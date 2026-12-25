@@ -95,6 +95,9 @@ func para_informe() -> Dictionary:
 
 
 func resumen() -> String:
+	# En una vida que avanza con la historia no hay nada para contar.
+	if _travesuras.is_empty():
+		return ""
 	var valores := [progreso.fama, progreso.distintas(), _travesuras.size()]
 	return tr("juego.fama") % valores
 

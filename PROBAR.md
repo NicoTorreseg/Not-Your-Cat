@@ -1,21 +1,18 @@
-**Etapa 3: la camioneta. Subite, agarrate y frenala.**
+**Etapa 4: la calle de Tokio.**
 
-En la portada: **Elegir vida → Zona de práctica**. En el baldío de la derecha hay una camioneta gris dando vueltas a la manzana.
+En la portada: **Elegir vida → Tokio (en obra)**. Empezás en el balcón de una casa vieja, con Luna. Todavía no hay historia: es para recorrer, trepar y escaparte.
 
-Cómo se juega:
+Para probar:
 
-1. **Subirse:** trepá una de las casetas de madera que están pegadas a los toldos rojos. Desde el toldo, saltá al techo cuando pasa.
-2. **Agarrarse:** arriba aparece el botón **Aferrarse**. Mantenelo en las curvas y abajo del cartel azul. Gasta uñas, así que no se puede tener siempre.
-3. **Frenarla:** agarrá un pescado o una sandalia del techo, andá para adelante y tocá **Zarpazo**: lo tira al parabrisas y apunta solo. A la tercera, frena contra la arena.
-
-Si te caés después del primer acierto, volvés a un toldo. Cuando frena, a los diez segundos arranca otra vez.
+1. **Bajar y pasear:** el puesto de fideos de Kenji, el mercado, la placita, el callejón con la escalera de hierro.
+2. **Subir:** se trepa por la enredadera, la madera, las rejas y los caños. También saltando: máquina de bebidas, toldo y aires acondicionados hasta el techo de Kenji.
+3. **Los perros:** Capitán y su banda hacen ronda por la calle. Arriba no te alcanzan.
+4. **La camioneta** da vueltas a la manzana.
 
 Tres preguntas:
 
-1. **¿Emociona, aunque todo lo demás sean bloques?**
-2. **¿Se entiende cuándo hay que agarrarse?** ¿Se cae de forma justa?
-3. **¿Cómo se siente saltar arriba?** ¿Muy fácil, muy difícil?
-
-Tirar cosas con la boca también funciona en los otros lugares.
+1. **¿Se parece a las imágenes que mandaste?**
+2. **¿Cuántos fps da en el A32?** Está arriba a la izquierda. Una captura en el medio de la calle alcanza.
+3. **¿Hay algún lugar donde te trabás o no se entiende por dónde subir?**
 
 Si algo falla, tocá **"Algo anda mal"** enseguida y mandá el archivo con una línea de qué esperabas.

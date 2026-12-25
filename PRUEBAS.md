@@ -117,8 +117,8 @@ no dicen si algo es lindo.
 
 | Prueba | Pasa si |
 |---|---|
-| Peso en pantalla | Desde 30 lugares, hasta 80.000 triángulos en baja y 150.000 en media |
-| Choques | Lo que se ve y lo que se choca difieren en menos de 5 cm |
+| Peso en pantalla | Desde 30 lugares, hasta 80.000 triángulos en baja y 150.000 en media (`pesar_zona.sh`) |
+| Choques | Lo que se ve y lo que se choca difieren en menos de 5 cm. Aparte van lo que deja ver a través (vidrios, barandas, escalera, bicis) y lo blando que se atraviesa (hojas y faroles de papel) |
 | Subidas | Hay una a menos de 10 m de cualquier punto de la calle, y dos por edificio |
 | El gato se distingue | Se recorta del fondo en todas las fotos, también de noche en el callejón |
 | Carteles | Todas las marcas salen de una lista de marcas inventadas |

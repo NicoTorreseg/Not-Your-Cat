@@ -79,8 +79,9 @@ de todas las anteriores, no por fecha.
 - [x] **3. La camioneta, en gris.** Subirse a un vehículo en marcha, no caerse y tirarle cosas, con
       bloques. En el pueblo pesquero.
       *¿Emociona aunque sean bloques?*
-- [ ] **4. Un pedazo de Tokio terminado.** Cuarenta metros de calle, callejón, escalera y techo con
-      la luz y los carteles finales.
+- [x] **4. Un pedazo de Tokio terminado.** Salió el barrio entero: nueve edificios, callejón, escalera,
+      placita y techos, con la luz y los carteles finales. En calidad baja, el peor lugar dibuja
+      53.000 triángulos de los 80.000 permitidos.
       *¿Se parece a las imágenes? ¿Cuántos fps da el A32?*
 - [ ] **5. El acto 1 completo.** Misiones y diálogos como datos, cámara de escena, Hana y la casa.
       *¿Alguien que no conoce el juego quiere seguir?*

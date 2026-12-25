@@ -13,6 +13,8 @@ uniform float fuerza_rayas = 0.85;
 uniform float fuerza_blanco = 0.75;
 uniform float umbral_a = 2.0;
 uniform float umbral_b = 2.0;
+// El color del cielo que le da en el lomo. Lo pone cada zona: en una calle oscura lo separa del piso.
+global uniform vec4 contraluz : source_color;
 
 void fragment() {
 	vec3 m = texture(mascaras, UV).rgb;
@@ -27,6 +29,8 @@ void fragment() {
 	// brillo suave en el contorno, como luz atravesando el pelo
 	float borde = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 	ALBEDO = c * (1.0 + 0.35 * borde);
+	float hacia_arriba = 0.35 + 0.65 * clamp((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y, 0.0, 1.0);
+	EMISSION = contraluz.rgb * pow(borde, 2.4) * hacia_arriba;
 	ROUGHNESS = 0.82;
 	SPECULAR = 0.3;
 }

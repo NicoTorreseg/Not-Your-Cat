@@ -87,6 +87,9 @@ vida.japon.comienzo.detalle,The fish is yours. Now convince the fisherman,El pes
 vida.francia.nombre,Bread Valley,El valle del pan
 vida.francia.comienzo,Run!,¡Corre!
 vida.francia.comienzo.detalle,The bread is yours. There's plenty of room to run: use it,El pan ya es tuyo. Aquí hay lugar para correr: úsalo
+vida.tokio.nombre,Tokyo (work in progress),Tokio (en obra)
+vida.tokio.comienzo,A street at dusk,Una calle al atardecer
+vida.tokio.comienzo.detalle,The dogs rule the street. The rooftops are yours,Los perros mandan en la calle. Los techos son tuyos
 vida.practica.nombre,Practice ground,Zona de práctica
 vida.practica.comienzo,Four dogs are loose,Hay cuatro perros sueltos
 vida.practica.comienzo.detalle,"Run at wood, ivy, fences or pipes to climb them","Corre contra la madera, la enredadera, la reja o un tubo para trepar"
@@ -106,6 +109,10 @@ vecino.duena.nombre,The backpacker,La mochilera
 vecino.duena.recuerdo,My grandmother said you'd show up the day we stopped looking for you. …Hi.,Mi abuela decía que ibas a aparecer el día que dejáramos de buscarte. …Hola.
 vecino.dueno.nombre,Her friend,El mochilero
 vecino.dueno.recuerdo,"I swear I saw you in Japan. You were black and white, but I swear it was you.","Te juro que te vi en Japón. Eras blanco y negro, pero te juro que eras tú."
+vecino.kenji.nombre,Kenji,Kenji
+vecino.kenji.recuerdo,"You used to sit right there, next to a dog. Funny pair.","Antes te sentabas justo ahí, al lado de un perro. Qué pareja."
+vecino.aiko.nombre,Mrs. Aiko,La señora Aiko
+vecino.aiko.recuerdo,"I took your picture once, on my balcony. I still have it.","Una vez te tomé una foto en mi balcón. Todavía la tengo."
 travesura.balde.nombre,Bucket overboard!,"¡Al agua, balde!"
 travesura.balde.pista,"A bucket, very close to the edge of the pier.",Un balde muy cerca del borde del muelle.
 travesura.pescado.nombre,Catch of the day,Pesca del día

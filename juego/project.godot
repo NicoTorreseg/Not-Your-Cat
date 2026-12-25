@@ -360,6 +360,14 @@ textures/vram_compression/import_etc2_astc=true
 
 [shader_globals]
 
+contraluz={
+"type": "color",
+"value": Color(0, 0, 0, 1)
+}
+faroles={
+"type": "float",
+"value": 1.0
+}
 lugar_gato={
 "type": "vec3",
 "value": Vector3(0, -100, 0)

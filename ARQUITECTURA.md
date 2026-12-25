@@ -346,6 +346,28 @@ El gato no usa las plataformas móviles de Godot: guarda su lugar sobre el vehí
 con él. Por eso no se corre ni 2 cm en un minuto. La velocidad de su foto es la que tiene **respecto
 de lo que pisa**, así la vista lo muestra quieto aunque el techo vaya a 4 m/s.
 
+### El barrio (etapa 4)
+
+| Carpeta | Clase | Única responsabilidad |
+|---|---|---|
+| mundo/barrio | `Barrio` | Lo que se ve: un modelo por edificio, todos con los mismos seis materiales |
+| mundo/barrio | `Solido` | Lo que se choca: muchas cajas en un solo cuerpo |
+
+El plan era armar los edificios en el celular, con clases. Se cambió: los arma Python antes, en
+`arte/tokio/`. Así la luz de los faroles y la sombra de los rincones vienen calculadas en el color de
+cada pared y al A32 no le cuestan nada. Quién hace qué:
+
+- `plano.py`: calles y lotes en metros. Lo leen todos los demás.
+- `constructor.py`: la clase `Obra`. Cada pieza anota a la vez lo que se ve, lo que se choca y lo que
+  se trepa, para que nunca digan cosas distintas.
+- `piezas_calle.py`: el juego de piezas (ventana, toldo, balcón, cartel, máquina, bici).
+- `barrio.py`: una función por edificio. Un edificio nuevo es una función nueva.
+- `piso.py`, `carteles.py`, `ciudad.py`: el suelo pintado, los carteles y la ciudad del fondo.
+- `zona.py`: escribe `tokio.tscn`.
+
+Dos valores globales de los sombreadores: `faroles` (cuánto alumbran, de 0 a 1) y `contraluz` (el
+borde de luz del gato, que pone cada `Zona`).
+
 ### Lo que falta
 
 | Etapa | Carpeta | Clase o archivo | Única responsabilidad |
@@ -354,7 +376,6 @@ de lo que pisa**, así la vista lo muestra quieto aunque el techo vaya a 4 m/s.
 | 0 | sistema | `Idioma` | Elegir el idioma: el guardado o el del celular. Fuera del español, inglés |
 | 0 | pruebas/bots | `Bot` y sus cuatro estilos | Jugar solos, como una `FuenteIntencion` más |
 | 0 | partida, vista, interfaz | `Medicion`, `Multitud`, `PanelMedicion` | Medir cuánto aguanta un celular. No va en la versión de la tienda |
-| 4 | mundo/barrio | `Edificio`, `PiezaEdificio` | Armar un edificio a partir de datos y piezas repetidas |
 | 5 | nucleo/historia | `DatosMision`, `DatosDialogo`, `EstadoHistoria` | Pasos, frases, y en cuál se está |
 | 5 | mundo/historia | `Historia` | Escuchar los hechos de la zona y avanzar la misión |
 | 5 | vista | `CamaraEscena` | Encuadrar a quien habla |

@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://mundo/barrio/pintado.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://mundo/campo/ruido.png" id="2"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/ruido = ExtResource("2")

@@ -38,6 +38,9 @@ func prueba_los_suenos_llegan_en_orden() -> void:
 
 func prueba_la_fama_alcanza_para_ver_el_final() -> void:
 	for vida: DatosVida in Catalogo.vidas.values():
+		# Tokio avanza con la historia, no con la fama.
+		if vida.suenos.is_empty():
+			continue
 		var progreso := Progreso.new()
 		for travesura in Catalogo.travesuras_de(vida):
 			progreso.cumplir(travesura)

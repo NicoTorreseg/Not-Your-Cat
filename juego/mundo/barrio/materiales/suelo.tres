@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://mundo/barrio/piso.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://mundo/barrio/piso.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://mundo/barrio/piso_luz.jpg" id="3"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/dibujo = ExtResource("2")
+shader_parameter/luz = ExtResource("3")

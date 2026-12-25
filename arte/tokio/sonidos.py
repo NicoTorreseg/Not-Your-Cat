@@ -19,4 +19,7 @@ guardar("motor", (sum(np.sin(2 * np.pi * 24 * k * tt + k) / k ** .8 for k in ran
 s = .55; f = curva(s, 0, 1, 1, 1); guardar("bocina", (np.sign(tono(f * 392)) + np.sign(tono(f * 494))) * .5 * curva(s, 0, 0, .04, 1, .9, 1, 1, 0) + .2 * tono(f * 784), .34, .03)
 s = .7; guardar("frenada", filtro(ruido(s), 900, 3200) * curva(s, 0, 0, .1, .8, .6, 1, 1, 0) * .5 + tono(curva(s, 0, 1480, 1, 980) * (1 + .02 * np.sin(2 * np.pi * 37 * t_(s)))) * curva(s, 0, 0, .2, .7, .8, .5, 1, 0), .4, .05)
 s = .5; guardar("vidrio", sum(np.sin(2 * np.pi * g * t_(s)) * np.exp(-t_(s) * d) for g, d in ((620, 26), (1370, 34), (2210, 48))) + .7 * filtro(ruido(s), 400, 2600) * np.exp(-t_(s) * 40), .6)
+# de fondo: rumor de ciudad, gente lejos, zumbido de los carteles y un tren que pasa cada tanto. Ocho segundos justos
+s = 8.0; tt = np.arange(int(R * s)) / R; x = en_bucle(s, 40, 400, 110) * .7 + en_bucle(s, 300, 1500, 600) * .16 * (.6 + .4 * np.sin(2 * np.pi * tt / s * 3)) + .035 * (np.sin(2 * np.pi * 100 * tt) + .5 * np.sin(2 * np.pi * 300 * tt))
+x += en_bucle(s, 60, 700, 180) * .5 * np.exp(-((tt - 4.2) / 1.3) ** 2) * (1 + .5 * np.sin(2 * np.pi * 3 * tt)); guardar("calle", x, .3, .0005)
 print("calle: lista")

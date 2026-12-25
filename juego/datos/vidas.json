@@ -117,5 +117,39 @@
       "campo"
     ],
     "despierta_en": ""
+  },
+  "tokio": {
+    "zona": "tokio",
+    "ambiente": "calle",
+    "pelaje": "luna",
+    "movimiento": "gato",
+    "vecinos": [
+      "kenji",
+      "aiko"
+    ],
+    "perros": {
+      "capitan": [
+        "Faroles2",
+        "Placita1",
+        "Faroles3"
+      ],
+      "tic": [
+        "Faroles1",
+        "Mercado1",
+        "Faroles2"
+      ],
+      "tac": [
+        "Mercado1",
+        "Faroles1",
+        "Faroles3"
+      ],
+      "bombo": [
+        "Placita2",
+        "Faroles4"
+      ]
+    },
+    "travesuras": [],
+    "suenos": [],
+    "despierta_en": ""
   }
 }

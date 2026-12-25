@@ -44,6 +44,7 @@ Los colores están en `juego/datos/pelajes.json`: agregar un gato es agregar un 
     python arte/perros/ladridos.py        # sus voces
     python arte/tokio/camioneta.py        # la camioneta gris
     python arte/tokio/sonidos.py          # motor, frenada, bocina
+    python arte/pueblo/tokio.py           # Kenji y la señora Aiko
     python arte/campo/valle.py       # la forma del valle: alturas, colores y qué crece en cada metro
     python arte/campo/modelos.py     # casas, molino, puente, muebles, plantas y objetos (se le puede pasar un nombre)
     python arte/campo/fondo.py       # las lomas, la sierra y el río
@@ -51,6 +52,23 @@ Los colores están en `juego/datos/pelajes.json`: agregar un gato es agregar un 
     python arte/campo/zona.py        # pone cada cosa en su lugar: escribe campina.tscn
 
 Para mover algo se cambia en `zona.py`, que pisa la escena entera, y después se recalculan los caminos (abajo).
+
+## Rehacer Tokio
+
+En este orden, porque cada uno usa lo que escribe el anterior:
+
+    python arte/tokio/carteles.py    # los carteles, con las marcas inventadas de marcas.json
+    python arte/tokio/barrio.py      # los edificios, con la luz ya calculada
+    python arte/tokio/piso.py        # el suelo pintado y la luz que le cae
+    python arte/tokio/ciudad.py      # la ciudad del fondo
+    python arte/tokio/zona.py        # escribe tokio.tscn
+
+Después se recalculan los caminos (abajo) y se pesa:
+
+    GODOT=/ruta/a/godot bash herramientas/pesar_zona.sh tokio carpeta_para_las_fotos
+
+Recorre todos los lugares marcados en calidad baja y media, y avisa si algo pesa de más o si el gato se
+pierde contra el fondo.
 
 ## Jugarlo
 

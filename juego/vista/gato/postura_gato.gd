@@ -52,7 +52,7 @@ func elegir(foto: FotoActor, delta: float) -> String:
 			return _en_pared(foto.velocidad)
 	if foto.movimiento == Tipos.Movimiento.AIRE and _en_el_aire > SEGUNDOS_ESCALON:
 		return "caer" if foto.velocidad.y < CAIDA_LARGA else "saltar"
-	return _en_suelo()
+	return "agazapado" if foto.estado == Tipos.Aspecto.AGAZAPADO else _en_suelo()
 
 
 ## Que parte de la caida ya paso, por si se empieza a mostrar tarde.

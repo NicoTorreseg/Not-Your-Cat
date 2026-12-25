@@ -32,6 +32,8 @@ func leer() -> Intencion:
 			botones |= BOTONES[nombre]
 	if Input.is_action_pressed(&"saltar"):
 		botones |= Tipos.Boton.SALTO_SOSTENIDO
+	if Input.is_action_pressed(&"usar"):
+		botones |= Tipos.Boton.AGARRARSE
 	if _a_la_guarida:
 		botones |= Tipos.Boton.GUARIDA
 		_a_la_guarida = false

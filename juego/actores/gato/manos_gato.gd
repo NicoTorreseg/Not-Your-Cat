@@ -14,11 +14,13 @@ const MAXIMO_COSAS := 8
 
 var _gato: CharacterBody3D
 var _carga: Agarrable
+var _punteria: PunteriaGato
 var _consulta := PhysicsShapeQueryParameters3D.new()
 
 
 func _init(gato: CharacterBody3D) -> void:
 	_gato = gato
+	_punteria = PunteriaGato.new(gato)
 	var esfera := SphereShape3D.new()
 	esfera.radius = RADIO
 	_consulta.shape = esfera
@@ -78,6 +80,16 @@ func soltar(envion := Vector3.ZERO) -> void:
 	var soltada := _carga
 	_carga = null
 	soltada.soltar(envion)
+
+
+## La lanza: si hay algo a lo que apuntarle, sale para ahi.
+func tirar(propia: Vector3) -> void:
+	if _carga == null:
+		return
+	var soltada := _carga
+	_carga = null
+	var boca := _gato.global_position + _gato.global_basis * BOCA
+	soltada.tirar(_punteria.envion(boca, propia))
 
 
 ## La carga acompana la boca en cada paso.

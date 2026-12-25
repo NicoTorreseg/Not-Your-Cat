@@ -10,6 +10,9 @@ const DE_HECHO: Dictionary[Hecho.Tipo, String] = {
 	Hecho.Tipo.SOLTADO: "toma",
 	Hecho.Tipo.ATRAPADO: "atrapado",
 	Hecho.Tipo.DURMIO: "ronroneo",
+	Hecho.Tipo.SUBIO: "aterriza",
+	Hecho.Tipo.ACERTO: "vidrio",
+	Hecho.Tipo.FRENO: "bocina",
 }
 const DE_COSA: Dictionary[String, String] = {
 	"taza": "rompe", "campana": "campana", "puerta": "rasguno"

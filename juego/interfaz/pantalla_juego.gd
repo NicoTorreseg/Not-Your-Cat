@@ -161,7 +161,7 @@ func _al_elegir_ropa(pelaje: String, accesorio: String) -> void:
 
 
 func _texto_situacion(cuadro: Cuadro, propia: FotoActor) -> String:
-	if propia.estado == 1:
+	if propia.estado == Tipos.Aspecto.ESCONDIDO:
 		return "juego.escondido"
 	for foto in cuadro.actores:
 		if foto.clase == Tipos.Clase.VECINO and foto.estado == Tipos.Animo.PERSIGUIENDO:

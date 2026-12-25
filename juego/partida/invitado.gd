@@ -76,7 +76,9 @@ func anunciar_ropa(pelaje: String, accesorio: String) -> void:
 
 ## Los vecinos y los perros los mueve el anfitrion, pero tienen que chocar tambien aca.
 func _ocupar_lugar(foto: FotoActor) -> void:
-	if foto.clase == Tipos.Clase.GATO:
+	if foto.clase == Tipos.Clase.VEHICULO:
+		zona.transito.reflejar(foto)
+	if foto.clase in [Tipos.Clase.GATO, Tipos.Clase.VEHICULO]:
 		return
 	if not _cuerpos.has(foto.actor):
 		var es_perro := foto.clase == Tipos.Clase.PERRO

@@ -7,6 +7,7 @@ extends RefCounted
 const PRIMER_VECINO := 10
 ## Y los perros desde aca, tambien en su orden.
 const PRIMER_PERRO := 50
+const PRIMER_VEHICULO := 80
 
 var paso := 0
 var actores: Array[FotoActor] = []

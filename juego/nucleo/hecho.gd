@@ -18,6 +18,10 @@ enum Tipo {
 	TRAVESURA,
 	PIDIO,
 	LADRO,
+	SUBIO,
+	CAYO,
+	ACERTO,
+	FRENO,
 }
 
 var tipo: Tipo

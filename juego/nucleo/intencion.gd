@@ -2,10 +2,10 @@ class_name Intencion
 extends RefCounted
 ## Que quiere hacer un actor en un instante, sin decir de donde salio el pedido.
 ##
-## Se guarda ya redondeada a 4 bytes: lo que se juega, lo que se graba y lo que viaja
+## Se guarda ya redondeada a 5 bytes: lo que se juega, lo que se graba y lo que viaja
 ## por la red es exactamente lo mismo.
 
-const BYTES := 4
+const BYTES := 5
 const VUELTA := 65536.0
 const TOPE_FUERZA := 255.0
 
@@ -34,7 +34,7 @@ static func desde_bytes(datos: PackedByteArray, desde := 0) -> Intencion:
 	var nueva := Intencion.new()
 	nueva._angulo = datos.decode_u16(desde)
 	nueva._fuerza = datos.decode_u8(desde + 2)
-	nueva._botones = datos.decode_u8(desde + 3)
+	nueva._botones = datos.decode_u16(desde + 3)
 	return nueva
 
 
@@ -43,7 +43,7 @@ func a_bytes() -> PackedByteArray:
 	datos.resize(BYTES)
 	datos.encode_u16(0, _angulo)
 	datos.encode_u8(2, _fuerza)
-	datos.encode_u8(3, _botones)
+	datos.encode_u16(3, _botones)
 	return datos
 
 
@@ -51,9 +51,9 @@ func pide(boton: Tipos.Boton) -> bool:
 	return _botones & boton != 0
 
 
-## Si aprieta algo que no conviene perder. Sostener el salto no cuenta.
+## Si aprieta algo que no conviene perder. Lo que se sostiene no cuenta.
 func tiene_toques() -> bool:
-	return _botones & ~Tipos.Boton.SALTO_SOSTENIDO != 0
+	return _botones & ~(Tipos.Boton.SALTO_SOSTENIDO | Tipos.Boton.AGARRARSE) != 0
 
 
 func _rumbo() -> float:

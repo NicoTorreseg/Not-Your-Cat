@@ -15,7 +15,7 @@ var movimiento := Tipos.Movimiento.SUELO
 var avance_movimiento := 0.0
 var accion := Tipos.Accion.NINGUNA
 var avance_accion := 0.0
-## Animo de un vecino, pose de un perro, o 1 si un gato esta escondido.
+## Animo de un vecino, pose de un perro o aspecto de un gato.
 var estado := 0
 ## Numero del objeto que lleva encima; 0 es nada.
 var carga := 0

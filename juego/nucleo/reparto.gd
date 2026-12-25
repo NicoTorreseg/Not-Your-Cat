@@ -17,6 +17,8 @@ func perro(numero: int) -> DatosPerro:
 
 ## La altura de su voz. La de los gatos no cambia.
 func tono(numero: int) -> float:
+	if numero >= Cuadro.PRIMER_VEHICULO:
+		return 1.0
 	if numero >= Cuadro.PRIMER_PERRO:
 		return perro(numero).tono_voz
 	return vecino(numero).tono_voz if numero >= Cuadro.PRIMER_VECINO else 1.0

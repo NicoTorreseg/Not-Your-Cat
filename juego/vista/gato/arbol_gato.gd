@@ -16,6 +16,7 @@ const POSTURAS: Array[String] = [
 	"colgado",
 	"brinco",
 	"resbalar",
+	"agazapado",
 	"sentarse",
 	"sentado",
 	"atrapado",

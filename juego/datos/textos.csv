@@ -1,0 +1,181 @@
+clave,en,es
+juego.titulo,Not Your Cat,Not Your Cat
+portada.seguir,Continue,Seguir jugando
+portada.nueva,New game,Partida nueva
+portada.elegir_vida,Choose a life,Elegir vida
+portada.con_alguien,Play with someone,Jugar con alguien
+portada.volver,Back,Volver
+portada.buscando,Looking for games on this Wi-Fi…,Buscando partidas en este wifi…
+portada.encontradas,Games on this Wi-Fi,Partidas en este wifi
+portada.buscar_de_nuevo,Search again,Buscar de nuevo
+portada.donde,Where do you want to wake up?,¿Dónde quieres despertar?
+portada.mismo_wifi,Both phones need to be on the same Wi-Fi,Los dos celulares tienen que estar en el mismo wifi
+portada.crear,Host a game,Crear partida
+portada.buscar,Find a game,Buscar partida
+portada.se_borra,This will erase your progress,Se borra todo lo que llevas hecho
+portada.de_cero,Start over,Empezar de cero
+idioma.boton,Language: English,Idioma: español
+control.agarrar,Grab,Agarrar
+control.soltar,Drop,Soltar
+control.dormir,Sleep,Dormir
+control.saltar,Jump,Saltar
+control.zarpazo,Swipe,Zarpazo
+control.maullido,Meow,Miau
+control.lengua,Blep,Lengua
+control.pedir,Beg,Pedir
+menu.informe,Something's wrong,Algo anda mal
+menu.opciones,Options,Opciones
+menu.calidad,Quality,Calidad
+menu.guarida,Back to your den,Volver a la guarida
+menu.salir,Exit to menu,Salir al menú
+menu.album,Album,Álbum
+menu.vestidor,Wardrobe,Vestidor
+menu.cerrar,Close,Cerrar
+album.titulo,Mischief album,Álbum de travesuras
+album.resumen,%d of %d   ·   Fame %d,%d de %d   ·   Fama %d
+album.recuerdos,What they remember about her,Lo que recuerdan de ella
+album.sabe_algo,%s knows something. Win them over.,%s sabe algo. Gánate su cariño.
+album.oculto,???,¿?
+vestidor.pelaje,Coat,Pelaje
+vestidor.accesorio,Accessory,Accesorio
+vestidor.nada,None,Nada
+vestidor.falta_fama,Fame %d,Fama %d
+juego.fama,Fame %d   ·   %d of %d,Fama %d   ·   %d de %d
+juego.escondido,Hidden,Escondido
+juego.corre,Run! Climb something or hide,¡Corre! Súbete a algo o escóndete
+juego.seguir_leyendo,Tap to continue,Toca para seguir
+juego.medidas,v%s  ·  %.0f fps (worst %.0f)  ·  %s\ngame %.0f ms  ·  drawing %.0f ms,v%s  ·  %.0f fps (peor %.0f)  ·  %s\njuego %.0f ms  ·  dibujo %.0f ms
+calidad.baja,low,baja
+calidad.media,medium,media
+calidad.alta,high,alta
+calidad.automatica,%s (auto),%s (auto)
+aviso.atrapado,Caught!,¡Te atraparon!
+aviso.atrapado.detalle,You wake up in your den,Despiertas en tu guarida
+aviso.fama,+%d fame,+%d de fama
+aviso.recuerda,%s remembers,%s recuerda
+aviso.premio,%s!,¡%s!
+aviso.premio.detalle,It's waiting in your wardrobe,Te espera en el vestidor
+aviso.sueno,You're getting sleepy,Te dio sueño
+aviso.sueno.detalle,Follow the moon: that's your den,Busca la luna: ahí está tu guarida
+aviso.dormiste,You slept well,Dormiste bien
+aviso.dormiste.detalle,Game saved,Partida guardada
+aviso.llego,Another cat has arrived,Llegó otro gato
+aviso.llego.detalle,Now there are two problems,Ahora son dos problemas
+aviso.abierta,Your game is open,Partida abierta
+aviso.abierta.detalle,They can find it from the other phone now,Ya pueden buscarla desde el otro celular
+aviso.informe,Report saved,Informe guardado
+aviso.informe.detalle,%s\nin %s,%s\nen %s
+aviso.informe.fallo,The report could not be saved,No se pudo guardar el informe
+red.no_abrio,The game could not be opened,No se pudo abrir la partida
+red.no_entro,Could not join the game,No se pudo entrar a la partida
+red.no_se_entiende,The other phone sent something we can't read,El otro celular mandó datos que no se entienden
+red.otra_version,Both phones need the same version of the game,Los dos celulares necesitan la misma versión del juego
+red.se_corto,The connection to the other game was lost,Se cortó la conexión con la otra partida
+pelaje.blanco_y_negro,Black and white,Blanco y negro
+pelaje.luna,Luna,Luna
+pelaje.naranja,Orange tabby,Naranja atigrado
+pelaje.negro,Black,Negro
+pelaje.tricolor,Japanese calico (mike),Tricolor japonesa (mike)
+pelaje.gris,Gray tabby,Gris atigrado
+accesorio.cascabel,Bell,Cascabel
+accesorio.panuelo,Red bandana,Pañuelo rojo
+accesorio.sombrero,Straw hat,Sombrero de paja
+vida.japon.nombre,Cat Island,La isla de los gatos
+vida.japon.comienzo,Run!,¡Corre!
+vida.japon.comienzo.detalle,The fish is yours. Now convince the fisherman,El pescado ya es tuyo. Falta convencer al pescador
+vida.francia.nombre,Bread Valley,El valle del pan
+vida.francia.comienzo,Run!,¡Corre!
+vida.francia.comienzo.detalle,The bread is yours. There's plenty of room to run: use it,El pan ya es tuyo. Aquí hay lugar para correr: úsalo
+vecino.pescador.nombre,The fisherman,El pescador
+vecino.pescador.recuerdo,A woman with a lantern used to come by. She bought one fish a day and never ate it herself.,Venía una mujer con un farol. Me compraba un pescado por día y nunca se lo comía ella.
+vecino.posadera.nombre,The innkeeper,La posadera
+vecino.posadera.recuerdo,The room at the back is hers. She paid for nine nights and asked us to leave the window open.,La habitación del fondo es suya. Pagó nueve noches y pidió que la ventana quedara abierta.
+vecino.monje.nombre,The monk,El monje
+vecino.monje.recuerdo,"She rang the bell nine times and left. I asked who she was calling. “Just one,” she said.",Tocó la campana nueve veces y se fue. Le pregunté a quién llamaba. Me dijo: «A uno solo».
+vecino.panadero.nombre,The baker,El panadero
+vecino.panadero.recuerdo,My mother saved yesterday's bread for a lady with a lantern. She'd break it in two: one half was for an orange cat.,Mi madre le guardaba el pan de ayer a una señora con un farol. Lo partía en dos: la mitad era para un gato naranja.
+vecino.granjera.nombre,The farmer,La granjera
+vecino.granjera.recuerdo,"A traveler slept in the mill once. She left the door unlatched, “in case he comes back.” I never had the heart to fix it.","En el molino durmió una viajera. Dejó la puerta sin trabar, «por si vuelve». Nunca me atreví a arreglarla."
+vecino.pintora.nombre,The painter,La pintora
+vecino.pintora.recuerdo,"I've painted this river for thirty years, and there's always a cat on the bank. A woman once asked me not to erase it.",Pinto este río desde hace treinta años y siempre me sale un gato en la orilla. Una mujer me pidió que no lo borrara.
+vecino.duena.nombre,The backpacker,La mochilera
+vecino.duena.recuerdo,My grandmother said you'd show up the day we stopped looking for you. …Hi.,Mi abuela decía que ibas a aparecer el día que dejáramos de buscarte. …Hola.
+vecino.dueno.nombre,Her friend,El mochilero
+vecino.dueno.recuerdo,"I swear I saw you in Japan. You were black and white, but I swear it was you.","Te juro que te vi en Japón. Eras blanco y negro, pero te juro que eras tú."
+travesura.balde.nombre,Bucket overboard!,"¡Al agua, balde!"
+travesura.balde.pista,"A bucket, very close to the edge of the pier.",Un balde muy cerca del borde del muelle.
+travesura.pescado.nombre,Catch of the day,Pesca del día
+travesura.pescado.pista,"The fisherman's crate smells far too good. Carry something far, far away.",El cajón del pescador huele demasiado bien. Llévate algo bien lejos.
+travesura.redes.nombre,All tangled up,Hecho un ovillo
+travesura.redes.pista,The nets on the pier look like one giant ball of yarn. Walk all over them.,Las redes del muelle parecen un ovillo gigante. Camina por encima.
+travesura.tazas.nombre,"One, two, three","Una, dos y tres"
+travesura.tazas.pista,Three cups on a shelf. You know what to do.,Tres tazas en una repisa. Ya sabes qué hacer.
+travesura.sabanas.nombre,Signed by the artist,Firma de autor
+travesura.sabanas.pista,"Clean sheets, begging for paw prints. Step on them.",Hay sábanas limpias que piden huellas. Písalas.
+travesura.puerta.nombre,Modern art,Arte moderno
+travesura.puerta.pista,The inn's paper door is way too intact.,La puerta de papel de la posada está demasiado entera.
+travesura.futon.nombre,Luxury nap,Siesta de lujo
+travesura.futon.pista,"The futon was just made. For you, obviously.","El futón está recién hecho. Es para ti, obvio."
+travesura.campana.nombre,Gong!,¡Gong!
+travesura.campana.pista,"The rope of the temple bell sways in the wind, all by itself.",La cuerda de la campana del templo se mueve sola con el viento.
+travesura.sandalia.nombre,Cinderella,Cenicienta
+travesura.sandalia.pista,The monk leaves his sandals by the door. He has one too many.,El monje deja las sandalias en la entrada. Le sobra una.
+travesura.arena.nombre,Abstract garden,Jardín abstracto
+travesura.arena.pista,"Raked sand, perfect. Too perfect.","Arena rastrillada, perfecta. Demasiado perfecta."
+travesura.pan.nombre,Stolen bread tastes better,"Pan robado, pan sabroso"
+travesura.pan.pista,"There's always one loaf too many on the baker's table. Carry it far, far away.",En la mesa del panadero siempre sobra uno. Llévatelo bien lejos.
+travesura.harina.nombre,Flour prints,Huellas de harina
+travesura.harina.pista,The kneading table is covered in flour. Walk all over it.,La mesa de amasar está llena de harina. Camina por encima.
+travesura.canasta.nombre,Fresh from the oven,Recién horneado
+travesura.canasta.pista,The bread basket is still warm. It's just your size.,La canasta del pan todavía está tibia. Es de tu medida.
+travesura.queso.nombre,Cheese overboard,Queso al agua
+travesura.queso.pista,There's a huge cheese on the edge of the washing pool. Right on the edge.,Hay un queso enorme al borde del lavadero. Muy al borde.
+travesura.lecheras.nombre,Three bells,Tres campanadas
+travesura.lecheras.pista,Empty milk cans make a beautiful noise when they fall.,Las lecheras vacías hacen un ruido hermoso cuando se caen.
+travesura.espantapajaros.nombre,Scares nobody,No asusta a nadie
+travesura.espantapajaros.pista,The scarecrow is giving you a dirty look. Answer back.,El espantapájaros te mira feo. Contéstale.
+travesura.tarros.nombre,Mixed media,Mezcla de colores
+travesura.tarros.pista,The painter lines up her jars along the edge of the table. She's doing it wrong.,La pintora ordena los tarros en el borde de la mesa. Los ordena mal.
+travesura.lienzo.nombre,Co-author,Coautor
+travesura.lienzo.pista,"That painting is missing something. Scratches, for example.","A ese cuadro le falta algo. Unos rasguños, por ejemplo."
+travesura.boina.nombre,Very French,Muy francés
+travesura.boina.pista,The beret is all alone on the bench.,La boina quedó sola en el banco.
+travesura.mapa.nombre,You are here,Usted está aquí
+travesura.mapa.pista,There's a map spread out at the camp. Stand on it and stroll around.,Hay un mapa abierto en el campamento. Párate encima y camina.
+sueno.camino.titulo,The traveler,La viajera
+sueno.camino.1,You always dream of the same woman.,Siempre sueñas con la misma mujer.
+sueno.camino.2,She walks with a lantern and knows every cat by name.,Camina con un farol y conoce a todos los gatos por su nombre.
+sueno.camino.3,"She had a name for you, too. You can't remember it anymore.",A ti te llamaba de una forma que ya no puedes recordar.
+sueno.bote.titulo,Nine plates,Nueve platos
+sueno.bote.1,She left a full plate in every port in the world.,Dejaba un plato lleno en cada puerto del mundo.
+sueno.bote.2,Nine ports. Nine plates. Nine cats.,Nueve puertos. Nueve platos. Nueve gatos.
+sueno.bote.3,It never crossed her mind that they were all the same one.,Nunca se le ocurrió que fueran el mismo.
+sueno.cuarto.titulo,Not your cat,No es tu gato
+sueno.cuarto.1,A little girl asks her which of the nine is hers.,Una niña le pregunta cuál de los nueve es el suyo.
+sueno.cuarto.2,She draws a cat and nine ports in a notebook. She takes her time to answer.,Ella dibuja un gato y nueve puertos en un cuaderno. No contesta enseguida.
+sueno.cuarto.3,"“None of them,” she says at last. “He's nobody's cat. But if you see him, leave the window open.”","«Ninguno —dice al fin—. No es de nadie. Pero si lo ves, déjale la ventana abierta.»"
+sueno.farol.titulo,The lantern,El farol
+sueno.farol.1,Tonight she didn't come.,Esta noche no vino.
+sueno.farol.2,"She left the lantern lit, and a paw print that isn't yours.",Dejó el farol encendido y una huella que no es tuya.
+sueno.farol.3,"Far away, someone has just woken up hungry.","Muy lejos, alguien acaba de despertarse con hambre."
+sueno.campo.titulo,"Another sun, another hunger","Otro sol, otra hambre"
+sueno.campo.1,"This body is orange, and its legs were made for the fields.",Este cuerpo es naranja y tiene piernas de campo.
+sueno.campo.2,There's no sea. There's grass all the way to the end of the world.,No hay mar. Hay pasto hasta donde se acaba el mundo.
+sueno.campo.3,And it smells like bread. It smells so much like bread.,Y huele a pan. Huele muchísimo a pan.
+sueno.ventana.titulo,Warm bread,Pan tibio
+sueno.ventana.1,The woman with the lantern breaks a loaf in two.,La mujer del farol corta un pan en dos.
+sueno.ventana.2,She keeps one half. She leaves the other on the windowsill and pretends not to look.,Una mitad la guarda. La otra la deja en la ventana y se hace la distraída.
+sueno.ventana.3,It's this window. It's this smell. You've been here before.,Es esta ventana. Es este olor. Ya estuviste aquí.
+sueno.nieta.titulo,The girl with the drawing,La niña del dibujo
+sueno.nieta.1,The little girl grew up. She carries a backpack and her grandmother's notebook.,La niña creció. Lleva una mochila y el cuaderno de su abuela.
+sueno.nieta.2,"She walks the nine ports, one by one, asking about a cat.","Recorre los nueve puertos, uno por uno, preguntando por un gato."
+sueno.nieta.3,In Japan they told her she was one day late.,En el de Japón le dijeron que llegó tarde por un día.
+sueno.dos_platos.titulo,Two plates,Dos platos
+sueno.dos_platos.1,"He goes with her, but he doesn't believe it. A cat can't be in two places.","Él la acompaña, pero no le cree. Un gato no puede estar en dos lados."
+sueno.dos_platos.2,Today he saw an orange one go by with bread in its mouth. He looked it in the eye and went quiet.,Hoy vio pasar uno naranja con un pan en la boca. Lo miró a los ojos y se quedó callado.
+sueno.dos_platos.3,"Tonight they set a plate out on the grass. After a while, he set out another.","Esta noche pusieron un plato en el pasto. Después de un rato, él puso otro."
+sueno.paris.titulo,"Another roof, another rain","Otro techo, otra lluvia"
+sueno.paris.1,"You fell asleep between the two of them, by the fire.","Te dormiste entre los dos, junto al fuego."
+sueno.paris.2,This body is gray and smells like butter. The roof tiles are cold.,Este cuerpo es gris y huele a mantequilla. Las tejas están frías.
+sueno.paris.3,"And in the window across the way, a lantern. This time, someone left it open.","Y en la ventana de enfrente, un farol. Esta vez, alguien la dejó abierta."
+sueno.paris.4,To be continued in Paris.,Continuará en París.

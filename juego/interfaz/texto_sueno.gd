@@ -17,7 +17,7 @@ var _ayuda := Estilo.texto_sobre_juego(18)
 func _init(titulo: String, lineas: PackedStringArray) -> void:
 	_lineas = lineas
 	_titulo.text = titulo
-	_ayuda.text = "Tocá para seguir"
+	_ayuda.text = "juego.seguir_leyendo"
 	var columna := VBoxContainer.new()
 	columna.mouse_filter = MOUSE_FILTER_IGNORE
 	columna.add_theme_constant_override("separation", 14)
@@ -62,7 +62,7 @@ func seguir() -> void:
 
 
 func _empezar_linea() -> void:
-	_texto.text = _lineas[_actual]
+	_texto.text = tr(_lineas[_actual])
 	_texto.visible_characters = 0
 	_letras = 0.0
 

@@ -24,7 +24,7 @@ func dormir(donde: StringName) -> void:
 	_cuaderno.guardar()
 	var sueno := _cuaderno.proximo_sueno()
 	if sueno == null:
-		_pantalla.avisar("Dormiste bien", "Partida guardada")
+		_pantalla.avisar("aviso.dormiste", "aviso.dormiste.detalle")
 		return
 	sonando = true
 	await _sonar(sueno)

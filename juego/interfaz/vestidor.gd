@@ -19,14 +19,14 @@ func _init() -> void:
 	columna.add_theme_constant_override("separation", 14)
 	add_child(columna)
 	var titulo := HBoxContainer.new()
-	var nombre := Estilo.texto("Vestidor", 32)
+	var nombre := Estilo.texto("menu.vestidor", 32)
 	nombre.size_flags_horizontal = SIZE_EXPAND_FILL
 	titulo.add_child(nombre)
-	titulo.add_child(Estilo.boton("Cerrar", cerrado.emit, 130))
+	titulo.add_child(Estilo.boton("menu.cerrar", cerrado.emit, 130))
 	columna.add_child(titulo)
-	columna.add_child(Estilo.texto("Pelaje", 22, Estilo.SUAVE))
+	columna.add_child(Estilo.texto("vestidor.pelaje", 22, Estilo.SUAVE))
 	columna.add_child(_pelajes)
-	columna.add_child(Estilo.texto("Accesorio", 22, Estilo.SUAVE))
+	columna.add_child(Estilo.texto("vestidor.accesorio", 22, Estilo.SUAVE))
 	columna.add_child(_accesorios)
 
 
@@ -44,11 +44,11 @@ func mostrar(
 	_vaciar()
 	for clave in pelajes:
 		_pelajes.add_child(_opcion(pelajes[clave].nombre, clave == _pelaje, _elegir_pelaje, clave))
-	_accesorios.add_child(_opcion("Nada", _accesorio.is_empty(), _elegir_accesorio, ""))
+	_accesorios.add_child(_opcion("vestidor.nada", _accesorio.is_empty(), _elegir_accesorio, ""))
 	for clave in accesorios:
 		var datos := accesorios[clave]
 		var falta := datos.fama - progreso.fama
-		var texto := datos.nombre if falta <= 0 else "Fama %d" % datos.fama
+		var texto := datos.nombre if falta <= 0 else tr("vestidor.falta_fama") % datos.fama
 		var boton := _opcion(texto, clave == _accesorio, _elegir_accesorio, clave)
 		boton.disabled = falta > 0
 		_accesorios.add_child(boton)

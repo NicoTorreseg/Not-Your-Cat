@@ -24,9 +24,9 @@ var tono_voz: float
 var recuerdo: String
 
 
-static func desde(lector: LectorDatos) -> DatosVecino:
+static func desde(clave: String, lector: LectorDatos) -> DatosVecino:
 	var datos := DatosVecino.new()
-	datos.nombre = lector.texto("nombre")
+	datos.nombre = "vecino.%s.nombre" % clave
 	datos.modelo = lector.texto("modelo")
 	datos.cuida = lector.textos("cuida")
 	datos.rutina = lector.textos("rutina")
@@ -39,6 +39,6 @@ static func desde(lector: LectorDatos) -> DatosVecino:
 	datos.recuperacion = lector.numero("recuperacion", 0.0, 1.0)
 	datos.regalo = lector.texto_opcional("regalo", "")
 	datos.compania = lector.numero("compania", 0.5, 20.0)
-	datos.recuerdo = lector.texto("recuerdo")
+	datos.recuerdo = "vecino.%s.recuerdo" % clave
 	datos.tono_voz = lector.numero("tono_voz", 0.4, 2.0)
 	return datos

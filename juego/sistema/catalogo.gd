@@ -16,6 +16,7 @@ var errores := PackedStringArray()
 
 
 func _init() -> void:
+	errores.append_array(Idioma.preparar())
 	_leer("movimiento.json", _agregar_movimiento)
 	_leer("acciones.json", _agregar_accion)
 	_leer("pelajes.json", _agregar_pelaje)
@@ -38,7 +39,7 @@ func _agregar_accion(nombre: String, lector: LectorDatos) -> void:
 
 
 func _agregar_pelaje(nombre: String, lector: LectorDatos) -> void:
-	pelajes[nombre] = Pelaje.desde(lector)
+	pelajes[nombre] = Pelaje.desde(nombre, lector)
 
 
 func _agregar_calidad(nombre: String, lector: LectorDatos) -> void:
@@ -46,11 +47,11 @@ func _agregar_calidad(nombre: String, lector: LectorDatos) -> void:
 
 
 func _agregar_vecino(nombre: String, lector: LectorDatos) -> void:
-	vecinos[nombre] = DatosVecino.desde(lector)
+	vecinos[nombre] = DatosVecino.desde(nombre, lector)
 
 
 func _agregar_accesorio(nombre: String, lector: LectorDatos) -> void:
-	accesorios[nombre] = DatosAccesorio.desde(lector)
+	accesorios[nombre] = DatosAccesorio.desde(nombre, lector)
 
 
 func _agregar_travesura(nombre: String, lector: LectorDatos) -> void:
@@ -58,7 +59,7 @@ func _agregar_travesura(nombre: String, lector: LectorDatos) -> void:
 
 
 func _agregar_sueno(nombre: String, lector: LectorDatos) -> void:
-	var sueno := DatosSueno.desde(lector)
+	var sueno := DatosSueno.desde(nombre, lector)
 	suenos[nombre] = sueno
 	if not pelajes.has(sueno.pelaje):
 		lector.errores.append("datos/suenos.json: no existe el pelaje '%s'" % sueno.pelaje)
@@ -86,7 +87,7 @@ func suenos_de(vida: DatosVida) -> Array[DatosSueno]:
 
 
 func _agregar_vida(nombre: String, lector: LectorDatos) -> void:
-	var vida := DatosVida.desde(lector)
+	var vida := DatosVida.desde(nombre, lector)
 	vidas[nombre] = vida
 	if not pelajes.has(vida.pelaje):
 		lector.errores.append("datos/vidas.json, '%s': no existe el pelaje" % nombre)

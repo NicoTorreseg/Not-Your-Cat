@@ -117,6 +117,8 @@ func prueba_avisa_premios_y_sueno() -> void:
 	for clave: String in ["balde", "pescado"]:
 		cuaderno.anotar(Hecho.crear(Hecho.Tipo.TRAVESURA, 1, StringName(clave), Vector3.ZERO), 1)
 	DirAccess.remove_absolute(RUTA)
-	verificar("Te dio sueño" in titulos, "avisa que hay sueno: %s" % [titulos])
-	verificar("¡Cascabel!" in titulos, "avisa el premio: %s" % [titulos])
+	verificar("aviso.sueno" in titulos, "avisa que hay sueno: %s" % [titulos])
+	verificar(
+		tr("aviso.premio") % tr("accesorio.cascabel") in titulos, "avisa el premio: %s" % [titulos]
+	)
 	verificar(cuaderno.tiene_sueno(), "marca la guarida")

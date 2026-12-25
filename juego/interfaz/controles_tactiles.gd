@@ -7,19 +7,21 @@ signal arrastre_camara(cuanto: Vector2)
 
 const MARGEN := 40.0
 const NOMBRES_USO: Dictionary[Tipos.Uso, String] = {
-	Tipos.Uso.TOMAR: "Agarrar", Tipos.Uso.SOLTAR: "Soltar", Tipos.Uso.DORMIR: "Dormir"
+	Tipos.Uso.TOMAR: "control.agarrar",
+	Tipos.Uso.SOLTAR: "control.soltar",
+	Tipos.Uso.DORMIR: "control.dormir",
 }
 
 var _camara := Control.new()
 var _joystick := VirtualJoystick.new()
-var _usar := BotonTactil.new(&"usar", "Agarrar", 128.0)
+var _usar := BotonTactil.new(&"usar", "control.agarrar", 128.0)
 ## Cada boton con su distancia a la esquina de abajo a la derecha.
 var _botones: Dictionary[BotonTactil, Vector2] = {
-	BotonTactil.new(&"saltar", "Saltar", 164.0): Vector2(164, 164),
-	BotonTactil.new(&"zarpazo", "Zarpazo", 124.0): Vector2(308, 124),
-	BotonTactil.new(&"maullido", "Miau", 104.0): Vector2(266, 246),
-	BotonTactil.new(&"lengua", "Lengua", 96.0): Vector2(134, 280),
-	BotonTactil.new(&"pedir", "Pedir", 96.0): Vector2(244, 358),
+	BotonTactil.new(&"saltar", "control.saltar", 164.0): Vector2(164, 164),
+	BotonTactil.new(&"zarpazo", "control.zarpazo", 124.0): Vector2(308, 124),
+	BotonTactil.new(&"maullido", "control.maullido", 104.0): Vector2(266, 246),
+	BotonTactil.new(&"lengua", "control.lengua", 96.0): Vector2(134, 280),
+	BotonTactil.new(&"pedir", "control.pedir", 96.0): Vector2(244, 358),
 	_usar: Vector2(456, 132),
 }
 

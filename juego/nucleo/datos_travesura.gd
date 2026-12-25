@@ -25,8 +25,8 @@ var fama: int
 static func desde(nueva_clave: String, lector: LectorDatos) -> DatosTravesura:
 	var datos := DatosTravesura.new()
 	datos.clave = nueva_clave
-	datos.nombre = lector.texto("nombre")
-	datos.pista = lector.texto("pista")
+	datos.nombre = "travesura.%s.nombre" % nueva_clave
+	datos.pista = "travesura.%s.pista" % nueva_clave
 	var tipo := lector.texto("hecho")
 	if TIPOS.has(tipo):
 		datos.hecho = TIPOS[tipo]

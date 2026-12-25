@@ -65,8 +65,11 @@ func actual() -> DatosCalidad:
 ## Renglon para mirar en pantalla mientras se prueba.
 func resumen() -> String:
 	var version: String = ProjectSettings.get_setting("application/config/version")
-	var valores := [version, cuadros.promedio(), cuadros.peor(), nombre(), _ms_juego(), _ms_placa()]
-	return "v%s  ·  %.0f fps (peor %.0f)  ·  %s\njuego %.0f ms  ·  dibujo %.0f ms" % valores
+	var calidad := tr("calidad." + NOMBRES[nivel])
+	if automatica:
+		calidad = tr("calidad.automatica") % calidad
+	var valores := [version, cuadros.promedio(), cuadros.peor(), calidad, _ms_juego(), _ms_placa()]
+	return tr("juego.medidas") % valores
 
 
 func medidas() -> Dictionary:

@@ -15,13 +15,14 @@ var rumbo := 0.0
 var pasea := false
 
 
-static func desde(lector: LectorDatos) -> DatosSueno:
+static func desde(clave: String, lector: LectorDatos) -> DatosSueno:
 	var datos := DatosSueno.new()
-	datos.titulo = lector.texto("titulo")
+	datos.titulo = "sueno.%s.titulo" % clave
 	datos.fama = roundi(lector.numero("fama", 0, 10000))
 	datos.escenario = lector.texto("escenario")
 	datos.pelaje = lector.texto("pelaje")
-	datos.lineas = lector.textos("lineas")
+	for i in roundi(lector.numero("lineas", 1, 12)):
+		datos.lineas.append("sueno.%s.%d" % [clave, i + 1])
 	datos.quien = lector.texto_opcional("quien", "")
 	if not datos.quien.is_empty():
 		datos.lugar.x = lector.numero("x", -5.0, 5.0)

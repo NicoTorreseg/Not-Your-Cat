@@ -52,7 +52,7 @@ func anotar(hecho: Hecho, numero_propio: int) -> void:
 		_escuchar(String(hecho.que))
 	elif hecho.tipo == Hecho.Tipo.ATRAPADO and hecho.quien == numero_propio:
 		progreso.atrapado += 1
-		aviso.emit("¡Te atraparon!", "Despertás en tu guarida")
+		aviso.emit("aviso.atrapado", "aviso.atrapado.detalle")
 
 
 func clave_vida() -> String:
@@ -96,14 +96,14 @@ func para_informe() -> Dictionary:
 
 func resumen() -> String:
 	var valores := [progreso.fama, progreso.distintas(), _travesuras.size()]
-	return "Fama %d   ·   %d de %d" % valores
+	return tr("juego.fama") % valores
 
 
 func _cumplir(travesura: DatosTravesura) -> void:
 	var antes := progreso.fama
 	var tenia_sueno := tiene_sueno()
 	var ganada := progreso.cumplir(travesura)
-	aviso.emit(travesura.nombre, "+%d de fama" % ganada)
+	aviso.emit(travesura.nombre, tr("aviso.fama") % ganada)
 	_premiar(antes, tenia_sueno)
 
 
@@ -112,14 +112,14 @@ func _escuchar(modelo: String) -> void:
 	var tenia_sueno := tiene_sueno()
 	for vecino in _vecinos:
 		if vecino.modelo == modelo and progreso.recordar(modelo):
-			aviso.emit("%s recuerda" % vecino.nombre, vecino.recuerdo)
+			aviso.emit(tr("aviso.recuerda") % tr(vecino.nombre), vecino.recuerdo)
 			_premiar(antes, tenia_sueno)
 
 
 func _premiar(antes: int, tenia_sueno: bool) -> void:
 	for accesorio in _accesorios:
 		if antes < accesorio.fama and progreso.fama >= accesorio.fama:
-			aviso.emit("¡%s!" % accesorio.nombre, "Te espera en el vestidor")
+			aviso.emit(tr("aviso.premio") % tr(accesorio.nombre), "aviso.premio.detalle")
 	if tiene_sueno() and not tenia_sueno:
-		aviso.emit("Te dio sueño", "Buscá la luna: ahí está tu guarida")
+		aviso.emit("aviso.sueno", "aviso.sueno.detalle")
 	guardar()

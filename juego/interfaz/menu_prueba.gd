@@ -8,25 +8,30 @@ signal otra_calidad
 const ANCHO := 210.0
 const AIRE := 8
 
-## Se abren hacia el costado: para abajo taparian los botones del gato.
-var _opciones := HBoxContainer.new()
+## Se abren hacia el costado y de a dos: en fila taparian la fama; para abajo, los botones.
+var _opciones := GridContainer.new()
 
 
 func _init() -> void:
 	add_theme_constant_override("separation", AIRE)
-	var informe := Estilo.boton("Algo anda mal", algo_anda_mal.emit, ANCHO)
+	var informe := Estilo.boton("menu.informe", algo_anda_mal.emit, ANCHO)
 	informe.size_flags_horizontal = SIZE_SHRINK_END
 	add_child(informe)
 	var fila := HBoxContainer.new()
 	fila.alignment = BoxContainer.ALIGNMENT_END
-	for caja: HBoxContainer in [fila, _opciones]:
-		caja.add_theme_constant_override("separation", AIRE)
-		caja.mouse_filter = MOUSE_FILTER_IGNORE
+	fila.add_theme_constant_override("separation", AIRE)
+	fila.mouse_filter = MOUSE_FILTER_IGNORE
+	_opciones.columns = 2
+	_opciones.add_theme_constant_override("h_separation", AIRE)
+	_opciones.add_theme_constant_override("v_separation", AIRE)
+	_opciones.mouse_filter = MOUSE_FILTER_IGNORE
 	mouse_filter = MOUSE_FILTER_IGNORE
-	_opciones.add_child(Estilo.boton("Calidad", otra_calidad.emit, ANCHO))
+	_opciones.add_child(Estilo.boton("menu.calidad", otra_calidad.emit, ANCHO))
 	_opciones.hide()
 	fila.add_child(_opciones)
-	fila.add_child(Estilo.boton("Opciones", _alternar_opciones, ANCHO))
+	var abrir := Estilo.boton("menu.opciones", _alternar_opciones, ANCHO)
+	abrir.size_flags_vertical = SIZE_SHRINK_BEGIN
+	fila.add_child(abrir)
 	add_child(fila)
 
 

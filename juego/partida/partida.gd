@@ -110,17 +110,17 @@ func _empezar_aca() -> void:
 	simulacion.cargar_vida(_vida)
 	_zona = simulacion.zona
 	_gato = simulacion.agregar_gato(_fuente)
-	_pantalla.menu.agregar("Volver a la guarida", _fuente.pedir_guarida)
+	_pantalla.menu.agregar("menu.guarida", _fuente.pedir_guarida)
 	if _transporte != null:
 		_cartel = CartelPartida.new(OS.get_model_name())
 		_anfitrion = Anfitrion.new(_transporte, simulacion, _cuaderno.clave_vida())
 		_anfitrion.llego_invitado.connect(
-			_pantalla.avisar.bind("Llegó otro gato", "Ahora son dos problemas")
+			_pantalla.avisar.bind("aviso.llego", "aviso.llego.detalle")
 		)
-		_pantalla.avisar("Partida abierta", "Ya pueden buscarla desde el otro celular")
+		_pantalla.avisar("aviso.abierta", "aviso.abierta.detalle")
 	elif _cuaderno.es_nuevo():
 		simulacion.empezar_escapando(_gato, _vida.persigue, _vida.robado)
-		_pantalla.avisar(_vida.comienzo[0], _vida.comienzo[1])
+		_pantalla.avisar(_vida.comienzo, _vida.comienzo + ".detalle")
 	else:
 		_gato.ir_a_la_guarida()
 
@@ -130,7 +130,7 @@ func _entrar_de_invitado() -> void:
 	_origen = invitado
 	add_child(invitado)
 	invitado.cargar(_vida, _bienvenida["numero"], _fuente)
-	invitado.se_corto.connect(salio.emit.bind("Se cortó la conexión con la otra partida"))
+	invitado.se_corto.connect(salio.emit.bind("red.se_corto"))
 	_zona = invitado.zona
 	_gato = invitado.gato
 
@@ -145,7 +145,8 @@ func _armar_pantalla() -> void:
 	_pantalla.eligio_ropa.connect(_elegir_ropa)
 	_pantalla.menu.algo_anda_mal.connect(_guardar_informe)
 	_pantalla.menu.otra_calidad.connect(CalidadGrafica.rotar)
-	_pantalla.menu.agregar("Salir al menú", salio.emit.bind(""))
+	_pantalla.menu.agregar("menu.salir", salio.emit.bind(""))
+	_pantalla.menu.agregar("idioma.boton", Idioma.rotar)
 
 
 ## Los que ya estaban, el propio, y desde ahi cada cambio.

@@ -31,7 +31,7 @@ func unirse(direccion: String, progreso: Progreso) -> void:
 	dejar()
 	_transporte = TransporteWifi.unirse(direccion)
 	if _transporte == null:
-		fallo.emit("No se pudo entrar a la partida")
+		fallo.emit("red.no_entro")
 		return
 	_encuentro = Encuentro.new(_transporte, progreso.pelaje, progreso.accesorio)
 	_encuentro.listo.connect(_al_entrar)
@@ -57,7 +57,7 @@ func _al_entrar(bienvenida: Dictionary) -> void:
 	_encuentro = null
 	var vida := str(bienvenida.get("vida", ""))
 	if not Catalogo.vidas.has(vida) or not bienvenida.get("numero") is int:
-		_al_fallar("La otra partida mandó datos que no se entienden")
+		_al_fallar("red.no_se_entiende")
 		return
 	var conectado := _transporte
 	# Desde aca lo cierra la partida que lo recibe.

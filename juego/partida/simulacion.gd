@@ -13,10 +13,9 @@ const ORILLA := 0.2
 const SALTO_DEL_AGUA := 3.2
 
 var zona: Zona
+var vecindario := Vecindario.new()
 var paso_actual := 0
 var _movimiento := "gato"
-var _gatos: Array[Gato] = []
-var _vecinos: Array[Vecino] = []
 var _registro := RegistroTravesuras.new([])
 var _hechos: Array[Hecho] = []
 ## Ultimo lugar seco y firme donde piso cada gato.
@@ -28,7 +27,8 @@ func cargar_vida(vida: DatosVida) -> void:
 	_movimiento = vida.movimiento
 	cargar_zona(vida.zona)
 	for clave in vida.vecinos:
-		_agregar_vecino(Catalogo.vecinos[clave])
+		var datos := Catalogo.vecinos[clave]
+		vecindario.agregar_vecino(datos, zona.lugares(datos.rutina))
 
 
 func cargar_zona(nombre: String) -> void:
@@ -39,6 +39,8 @@ func usar_zona(nueva: Zona) -> void:
 	zona = nueva
 	add_child(zona)
 	zona.bus.publicado.connect(_al_pasar)
+	vecindario.sucedio.connect(zona.bus.publicar)
+	add_child(vecindario)
 
 
 func agregar_gato(fuente: FuenteIntencion) -> Gato:
@@ -48,16 +50,14 @@ func agregar_gato(fuente: FuenteIntencion) -> Gato:
 	gato.guarida = zona.lugar_guarida()
 	gato.sucedio.connect(zona.bus.publicar)
 	add_child(gato)
-	_gatos.append(gato)
+	vecindario.presentes.entra_gato(gato)
 	llevar_al_inicio(gato)
 	return gato
 
 
 func quitar_gato(gato: Gato) -> void:
 	gato.manos.soltar()
-	_gatos.erase(gato)
-	for candidato in _vecinos:
-		candidato.olvidar(gato)
+	vecindario.olvidar(gato)
 	gato.queue_free()
 
 
@@ -87,10 +87,7 @@ func empezar_escapando(gato: Gato, clave_vecino: String, robado: StringName) -> 
 
 ## Pone vecinos y objetos como estaban en una grabacion.
 func restaurar_mundo(mundo: Cuadro, gato: Gato) -> void:
-	for candidato in _vecinos:
-		var foto := mundo.actor(candidato.numero)
-		if foto != null:
-			candidato.restaurar(foto, gato)
+	vecindario.restaurar(mundo, gato)
 	for foto in mundo.objetos:
 		zona.objeto_numero(foto.numero).global_transform = foto.lugar()
 	var propia := mundo.actor(gato.numero)
@@ -103,13 +100,11 @@ func paso(delta: float) -> Cuadro:
 	paso_actual += 1
 	var cuadro := Cuadro.new()
 	cuadro.paso = paso_actual
-	for gato in _gatos:
+	for gato in vecindario.presentes.gatos:
 		gato.paso(delta)
 		_cuidar_del_agua(gato)
 		cuadro.actores.append(gato.foto())
-	for vecino in _vecinos:
-		vecino.paso(delta)
-		cuadro.actores.append(vecino.foto())
+	cuadro.actores.append_array(vecindario.paso(delta))
 	zona.paso(delta)
 	for foto in cuadro.actores:
 		foto.paso = paso_actual
@@ -138,27 +133,12 @@ func _cuidar_del_agua(gato: Gato) -> void:
 
 
 func vecino(clave: String) -> Vecino:
-	for candidato in _vecinos:
-		if candidato.datos.modelo == clave:
-			return candidato
-	return null
-
-
-func _agregar_vecino(datos: DatosVecino) -> void:
-	var nuevo := Vecino.new(datos, _gatos, _vecinos)
-	nuevo.numero = Cuadro.PRIMER_VECINO + _vecinos.size()
-	nuevo.rutina = zona.lugares(datos.rutina)
-	nuevo.sucedio.connect(zona.bus.publicar)
-	add_child(nuevo)
-	_vecinos.append(nuevo)
-	if not nuevo.rutina.is_empty():
-		nuevo.global_position = nuevo.rutina[0].origin
+	return vecindario.vecino(clave)
 
 
 func _al_pasar(hecho: Hecho) -> void:
 	_hechos.append(hecho)
-	for candidato in _vecinos:
-		candidato.enterarse(hecho)
+	vecindario.enterarse(hecho)
 	for travesura in _registro.anotar(hecho):
 		var clave := StringName(travesura.clave)
 		zona.bus.publicar(Hecho.crear(Hecho.Tipo.TRAVESURA, hecho.quien, clave, hecho.donde))
@@ -166,6 +146,6 @@ func _al_pasar(hecho: Hecho) -> void:
 
 func _numero_libre() -> int:
 	var numero := 1
-	while _gatos.any(func(gato: Gato) -> bool: return gato.numero == numero):
+	while vecindario.presentes.gato_numero(numero) != null:
 		numero += 1
 	return numero

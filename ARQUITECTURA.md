@@ -305,6 +305,7 @@ Es el mapa previsto, no código que ya exista. Los números de etapa son los de 
 | 0 | datos | `textos.csv` | Clave, inglés y español de todo lo que se lee |
 | 0 | sistema | `Idioma` | Elegir el idioma: el guardado o el del celular. Fuera del español, inglés |
 | 0 | pruebas/bots | `Bot` y sus cuatro estilos | Jugar solos, como una `FuenteIntencion` más |
+| 0 | partida, vista, interfaz | `Medicion`, `Multitud`, `PanelMedicion` | Medir cuánto aguanta un celular. No va en la versión de la tienda |
 | 1 | nucleo | `DatosPerro`, `Rastro` | Cómo es cada perro; por dónde pasó el gato y hace cuánto |
 | 1 | actores/perros | `Perro`, `Olfato`, `Banda` | Uno; seguir un rastro; quién persigue y quién corta el paso |
 | 1 | vista/perros | `VistaPerro` | Modelo y animación de los cuatro cuerpos |

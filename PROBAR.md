@@ -1,21 +1,14 @@
-**Arreglos de lo que probaste:** las personas caminan bien, los cuerpos se chocan y el gato muerde de verdad.
+**Etapa 0: el juego en inglés y en español, y una prueba para medir tu celular.**
 
-Lo que más me sirve saber:
+Lo que más me sirve:
 
-1. **Las voces de los vecinos.** Son nuevas: tararean en vez de gruñir. ¿Siguen dando miedo? Yo no las puedo escuchar, así que acá mandan tus oídos.
-2. **Las pisadas del gato.** Suenan distinto en madera, piedra y pasto, y al correr van de a pares. ¿Muy fuertes, muy bajas?
-3. **Agarrar cosas.** Probá con un pan, un pescado, la sandalia y la boina: el gato baja la cabeza, abre la boca y se la lleva con la cola parada.
-4. **La orilla del río.** Ahora en lo muy empinado se resbala. ¿Se siente natural o molesta?
+1. **Medir el A32.** En la portada, abajo a la derecha, tocá **"Medir este celular"**. Dura menos de un minuto y no hay que tocar nada. Al final aparece una tabla: mandame una captura. Si podés, también del A34. Con eso ponemos los límites de verdad.
+2. **Los textos.** Se cambia de idioma arriba a la derecha en la portada, o en Opciones mientras jugás. ¿El español suena neutro? ¿El inglés suena natural?
+3. **Las personas.** Ahora pesan menos. ¿Notás alguna diferencia en las caras o en cómo pisan?
 
 También cambió:
 
-- Las personas ya no caminan para atrás, y se esquivan entre ellas y al gato.
-- El gato no atraviesa a la gente ni se mete adentro de los barriles.
-- Al maullar abre la boca.
-- "Opciones" se abre hacia el costado y no tapa "Pedir".
+- Los pies de las personas ya no se hunden en el piso al caminar y correr.
+- Cuando jugás de a dos, cambiarse la ropa ya no avisa que "llegó otro gato".
 
-Arriba a la izquierda hay un renglón nuevo: **"juego … ms · dibujo … ms"**. Si me mandás una captura del A32 donde se lea, sé qué conviene aliviar para que vaya más fluido.
-
-Si algo falla, tocá **"Algo anda mal"** enseguida y mandá el archivo con una línea de qué esperabas. El juego muestra dónde lo guardó.
-
-Si ya tenías una versión anterior, se instala encima.
+Si algo falla, tocá **"Algo anda mal"** enseguida y mandá el archivo con una línea de qué esperabas.

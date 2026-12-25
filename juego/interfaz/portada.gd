@@ -10,11 +10,14 @@ signal eligio_buscar
 signal eligio_partida(direccion: String)
 signal cancelo
 signal cambio_idioma
+signal eligio_medir
 
 const ANCHO := 340.0
 
 var _columna := VBoxContainer.new()
 var _idioma := Estilo.boton("idioma.boton", cambio_idioma.emit)
+## Para probar en celulares. No va a estar en la version de la tienda.
+var _medir := Estilo.boton("portada.medir", eligio_medir.emit)
 var _estado := Estilo.texto_sobre_juego(22)
 var _hay_guardada: bool
 var _vidas: Dictionary[String, String] = {}
@@ -35,6 +38,7 @@ func _init(hay_guardada: bool) -> void:
 	_estado.position = Vector2(80, 170)
 	add_child(_estado)
 	add_child(_idioma)
+	add_child(_medir)
 	mostrar_inicio()
 
 
@@ -42,6 +46,8 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	_idioma.set_anchors_and_offsets_preset(PRESET_TOP_RIGHT, PRESET_MODE_MINSIZE, 36)
 	_idioma.grow_horizontal = GROW_DIRECTION_BEGIN
+	_medir.set_anchors_and_offsets_preset(PRESET_BOTTOM_RIGHT, PRESET_MODE_MINSIZE, 36)
+	_medir.grow_horizontal = GROW_DIRECTION_BEGIN
 
 
 ## Clave y nombre de cada vida a la que se puede entrar.

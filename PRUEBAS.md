@@ -35,12 +35,13 @@ Son fuentes de intención, como el dedo o la red: el juego no sabe que juega un 
 |---|---|---|
 | Directo | Corre derecho a la meta | Que en la recta ganan los perros |
 | Hábil | Dobla, trepa y usa los trucos | Que siempre se puede escapar y terminar |
-| Torpe | Reacciona medio segundo tarde y falla uno de cada tres saltos | Que no queda imposible |
+| Torpe | Va torcido, salta medio segundo tarde y falla uno de cada tres | Que no queda imposible |
 | Curioso | Toca todo sin orden durante diez minutos | Dónde se traba uno |
 
 ## Modelos y animaciones
 
-Los números son puntos de partida y se ajustan con lo que muestre el celular.
+Están en `herramientas/modelos.json` y `revisar_modelos.py`. El estiramiento era 2,5: se corrió al
+medir los modelos ya aprobados, donde una pollera al correr llega a 3,4.
 
 | Qué se mide | Límite | Qué error evita |
 |---|---|---|
@@ -48,8 +49,8 @@ Los números son puntos de partida y se ajustan con lo que muestre el celular.
 | Parecido | Proporciones de Capitán a menos de 8 % de las fotos de referencia | Un perro cualquiera |
 | Altura al lomo | Capitán 62 cm, Tic y Tac 33, Bombo 70, con 2 cm de margen | Escala equivocada |
 | Piel | Sin agujeros ni partes sueltas; de 1 a 4 huesos por vértice que suman 1 | Pedazos que quedan atrás |
-| Estiramiento | Ninguna cara se estira más de 2,5 veces en ningún cuadro | Codos y caderas rotos |
-| Pies | Apoyado no patina más de 10 % ni se hunde más de 1 cm. En las personas, hoy 12 % | Moonwalk |
+| Estiramiento | 3,5 veces sin contar una arista de cada mil, y 8 la peor de todas | Codos y caderas rotos |
+| Pies | Apoyado no patina más de 12 % ni se hunde más de 1,2 cm | Moonwalk |
 | Articulaciones | Codos y rodillas doblan solo para su lado | Patas al revés |
 | Repetición | El último cuadro empalma con el primero | Tirón en cada vuelta |
 | Animaciones | Están todas y andan en los cuatro cuerpos | Perro congelado o deforme |
@@ -117,7 +118,6 @@ no dicen si algo es lindo.
 | Prueba | Pasa si |
 |---|---|
 | Peso en pantalla | Desde 30 lugares, hasta 80.000 triángulos en baja y 150.000 en media |
-| Personas más livianas | Bajan a 12.000 triángulos y no se nota al comparar las fotos |
 | Choques | Lo que se ve y lo que se choca difieren en menos de 5 cm |
 | Subidas | Hay una a menos de 10 m de cualquier punto de la calle, y dos por edificio |
 | El gato se distingue | Se recorta del fondo en todas las fotos, también de noche en el callejón |

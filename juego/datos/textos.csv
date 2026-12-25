@@ -52,6 +52,8 @@ calidad.alta,high,alta
 calidad.automatica,%s (auto),%s (auto)
 aviso.atrapado,Caught!,¡Te atraparon!
 aviso.atrapado.detalle,You wake up in your den,Despiertas en tu guarida
+aviso.atrapado.otra,"Shake it off. One more time!","Sacúdete. ¡Otra vez!"
+aviso.atrapado.techo,You wriggle free and climb back up,Te sueltas y vuelves al techo
 aviso.fama,+%d fame,+%d de fama
 aviso.recuerda,%s remembers,%s recuerda
 aviso.premio,%s!,¡%s!
@@ -87,7 +89,7 @@ vida.japon.comienzo.detalle,The fish is yours. Now convince the fisherman,El pes
 vida.francia.nombre,Bread Valley,El valle del pan
 vida.francia.comienzo,Run!,¡Corre!
 vida.francia.comienzo.detalle,The bread is yours. There's plenty of room to run: use it,El pan ya es tuyo. Aquí hay lugar para correr: úsalo
-vida.tokio.nombre,Tokyo (work in progress),Tokio (en obra)
+vida.tokio.nombre,Tokyo,Tokio
 vida.tokio.comienzo,A street at dusk,Una calle al atardecer
 vida.tokio.comienzo.detalle,The dogs rule the street. The rooftops are yours,Los perros mandan en la calle. Los techos son tuyos
 vida.practica.nombre,Practice ground,Zona de práctica

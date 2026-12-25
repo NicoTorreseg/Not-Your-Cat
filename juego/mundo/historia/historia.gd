@@ -64,16 +64,21 @@ func seguir() -> void:
 		_avanzar()
 
 
-## Adonde hay que ir ahora: el lugar que falta mas cercano. INF si no hay ninguno.
-func meta(desde: Vector3) -> Vector3:
-	var mejor := Vector3.INF
+## Adonde hay que ir ahora, lo mas cerca primero. Si hay que traer algo, primero donde esta eso.
+func metas(gato: FotoActor) -> Array[Vector3]:
+	var puntos: Array[Vector3] = []
 	if termino() or _esperando:
-		return mejor
-	for lugar in _faltan(paso_actual()):
-		var punto := _zona.lugar(lugar).origin
-		if mejor == Vector3.INF or desde.distance_to(punto) < desde.distance_to(mejor):
-			mejor = punto
-	return mejor
+		return puntos
+	var ahora := paso_actual()
+	if ahora.tipo == DatosPaso.Tipo.TRAER and not _lo_lleva(ahora, gato):
+		return [_zona.objeto(ahora.objeto).global_position]
+	for lugar in _faltan(ahora):
+		puntos.append(_zona.lugar(lugar).origin)
+	puntos.sort_custom(
+		func(a: Vector3, b: Vector3) -> bool:
+			return a.distance_to(gato.posicion) < b.distance_to(gato.posicion)
+	)
+	return puntos
 
 
 func _empezar() -> void:
@@ -106,12 +111,15 @@ func _cumplio(ahora: DatosPaso, gato: FotoActor) -> bool:
 			var pisa := gato.movimiento == Tipos.Movimiento.SUELO
 			return pisa and _cerca(ahora.lugares[0], gato.posicion, ahora.radio)
 		DatosPaso.Tipo.TRAER:
-			var cosa := _zona.objeto_numero(gato.carga)
-			var es_eso := cosa != null and cosa.nombre == ahora.objeto
-			return es_eso and _cerca(ahora.lugares[0], gato.posicion, ahora.radio)
+			return _lo_lleva(ahora, gato) and _cerca(ahora.lugares[0], gato.posicion, ahora.radio)
 		DatosPaso.Tipo.MARCAR:
 			return _marco_todo(ahora, gato)
 	return false
+
+
+func _lo_lleva(ahora: DatosPaso, gato: FotoActor) -> bool:
+	var cosa := _zona.objeto_numero(gato.carga)
+	return cosa != null and cosa.nombre == ahora.objeto
 
 
 func _marco_todo(ahora: DatosPaso, gato: FotoActor) -> bool:

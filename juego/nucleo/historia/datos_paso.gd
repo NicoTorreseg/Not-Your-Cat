@@ -23,6 +23,11 @@ var desde := ""
 var gana := ""
 
 
+## La clave de lo que se le dice al jugador cuando gana algo.
+static func aviso_de(cosa: String) -> String:
+	return "historia.gano." + cosa
+
+
 static func crear(mision: String, lector: LectorDatos) -> DatosPaso:
 	var paso := DatosPaso.new()
 	var tipo_escrito := lector.texto("tipo")

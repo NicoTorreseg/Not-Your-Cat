@@ -86,7 +86,7 @@ func prueba_lo_que_se_ve_es_lo_que_se_choca() -> void:
 		for i in 156:
 			for lado: float in [-1.0, 1.0]:
 				# Corrido un poco, para no apuntar justo a la union de dos edificios.
-				var desde := Vector3(-38.9 + i * 0.5, alto, 0.0)
+				var desde := Vector3(-38.883 + i * 0.5, alto, 0.0)
 				var hasta := desde + Vector3(0, 0, lado * LARGO)
 				rayos += 1
 				var diferencia := _comparar(mallas, desde, hasta)

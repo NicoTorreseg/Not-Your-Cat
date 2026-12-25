@@ -4,14 +4,21 @@ extends FuenteIntencion
 ## torcido, salta tarde y se olvida de saltos, igual que los otros bots.
 
 const TOQUE := 24
+const TOQUES_MAXIMOS := 8
+const ABAJO := 1.6
 ## Antes de bajar a la calle mira que no haya un perro a menos de esto de donde va a caer.
 const CALLE_LIBRE := 11.0
 const EN_LA_CALLE := 1.0
 const SE_MOVIO := 0.5
 const PACIENCIA_QUIETO := 60 * 5
 const MUY_ALTO := 3.1
+const PASOS_ATRAS := 75
 const PACIENCIA := 60 * 25
 
+## Donde estan los perros ahora. La prueba lo completa en cada paso.
+var perros: Array[Vector3] = []
+## Devuelve por donde volver a subir si se cayo de un techo.
+var desde_la_calle: Callable
 var _gato: Gato
 var _historia: Historia
 var _caminos: Dictionary[String, Array] = {}
@@ -25,16 +32,11 @@ var _empezo_a := 0.0
 var _tramo: Array[Vector3] = []
 var _estaba := Vector3.ZERO
 var _quieto := 0
-## Donde estan los perros ahora. La prueba lo completa en cada paso.
-var perros: Array[Vector3] = []
-## Devuelve por donde volver a subir si se cayo de un techo.
-var desde_la_calle: Callable
+var _toques := 0
 
 
 ## Cada camino es una lista de lugares; una cadena es un boton: "zarpazo" o "usar".
-func _init(
-	gato: Gato, historia: Historia, caminos: Dictionary[String, Array], torpe: bool
-) -> void:
+func _init(gato: Gato, historia: Historia, caminos: Dictionary[String, Array], torpe: bool) -> void:
 	_gato = gato
 	_historia = historia
 	_caminos = caminos
@@ -53,7 +55,11 @@ func leer() -> Intencion:
 	if _bot != null and _se_cayo():
 		volver_a_empezar(desde_la_calle.call())
 	if _bot != null and _se_trabo():
-		_intentar()
+		if _empezo_a - _gato.global_position.y > ABAJO:
+			# Quedo en una cornisa, y el principio del tramo esta mas arriba.
+			volver_a_empezar(desde_la_calle.call())
+		else:
+			_intentar()
 	if _bot != null:
 		var intencion := _bot.leer()
 		if _bot.llego():
@@ -86,7 +92,7 @@ func _seguir() -> Intencion:
 		return _apretar()
 	if _es_bajada(_gato.global_position.y) and _hay_perros(_restan[0]) and _espera < PACIENCIA:
 		_espera += 1
-		return Intencion.new()
+		return _esconderse()
 	_espera = 0
 	var tramo: Array[Vector3] = [_restan.pop_front()]
 	while not _restan.is_empty() and _restan[0] is Vector3 and not _es_bajada(tramo[-1].y):
@@ -94,6 +100,13 @@ func _seguir() -> Intencion:
 	_tramo = tramo
 	_intentar()
 	return Intencion.new()
+
+
+## Mientras espera se aleja del borde: si lo ven asomado, se quedan ladrando abajo.
+func _esconderse() -> Intencion:
+	var hacia: Vector3 = _gato.global_position - _restan[0]
+	hacia.y = 0.0
+	return Intencion.crear(hacia.normalized() if _espera < PASOS_ATRAS else Vector3.ZERO, 0)
 
 
 func _intentar() -> void:
@@ -131,5 +144,16 @@ func _apretar() -> Intencion:
 	var usar: bool = _restan[0] == "usar"
 	if _reloj % TOQUE != 0:
 		return Intencion.new()
-	_restan.pop_front()
-	return Intencion.crear(Vector3.ZERO, Tipos.Boton.USAR if usar else Tipos.Boton.ZARPAZO)
+	# Insiste hasta tener algo en la boca, como cualquiera que ve el boton.
+	_toques += 1
+	if not usar or _gato.foto().carga != 0 or _toques > TOQUES_MAXIMOS:
+		_toques = 0
+		_restan.pop_front()
+	return Intencion.crear(Vector3.ZERO, _boton(usar))
+
+
+## Con la boca ocupada, usar otra vez lo soltaria.
+func _boton(usar: bool) -> int:
+	if usar:
+		return 0 if _gato.foto().carga != 0 else Tipos.Boton.USAR
+	return Tipos.Boton.ZARPAZO

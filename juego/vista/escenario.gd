@@ -4,6 +4,7 @@ extends Node3D
 ## cuadro lo calculo este celular o llego de otro.
 
 const MARCA := preload("res://vista/pueblo/iconos/dormir.png")
+const META := preload("res://vista/pueblo/iconos/meta.png")
 const ALTURA_MARCA := 1.3
 const TAMANO_MARCA := 0.0007
 
@@ -32,8 +33,10 @@ func _init(reparto: Reparto, acciones: Array[DatosAccion], ambiente: String) -> 
 	add_child(_marca)
 
 
-## Una luna que se ve desde cualquier lado y marca donde ir.
-func senalar(lugar: Vector3, si: bool) -> void:
+## Se ve desde cualquier lado y marca donde ir: una luna si hay un sueno, una huella si es la
+## historia.
+func senalar(lugar: Vector3, si: bool, es_meta := false) -> void:
+	_marca.texture = META if es_meta else MARCA
 	_marca.position = lugar + Vector3.UP * ALTURA_MARCA
 	_marca.visible = si
 

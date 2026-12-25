@@ -53,7 +53,7 @@ def casa():
     for k in range(26): o.caja(.35 + k * .17, 1.3, .02, .05, 2.3, .06, "5e4531")      # celosia de la planta baja
     o.panel(.2, .15, 4.7, 2.5, .02, "2b2018"); P.puerta(o, 6.2, 1.5, 2.2, "6d4e36", CALIDA); o.trepa(PERSIANA, 9.6, 0, 3.6, 2.5, "8e9a94"); fila_ventanas((1.6, 4.5, 7.5, 10.4), 3.4, 1.4, 1.3, (0, 1, 0, 0), marco="4a3727", hojas=3); fila_ventanas((2.0, 9.4, 11), 6.1, 1.2, 1.2, (0, 0, 0), marco="4a3727")
     P.balcon(o, 5.15, 5.6, 4.1, 1.3, "6d4e36", "barrotes", (False, True)); o.caja(4.6 - .06, 6.65, .04, .1, 1.5, .12, "4a3727"); o.caja(6.46, 6.65, .04, .1, 1.5, .12, "4a3727"); o.caja(5.5, 7.4, .05, 2.0, .1, .14, "4a3727"); o.caja(5.5, 5.92, .05, 2.0, .08, .14, "4a3727")
-    o.panel(4.6, 5.95, 6.4, 7.35, -.02, tono(CALIDA, .8), LUZ, CALIDA); o.foco(5.5, 6.6, .6, 1., 5.); P.maceta(o, 6.8, .6, 5.6, copa=.35); P.farol(o, 4.2, 5.0, .5, "farol_blanco"); P.columna(o, 2.6, 1.7, 5.6, ENREDADERA, VERDE, 1.45, "7a5d44"); o.caja(2.6, 7.03, .475, 1.3, 2.86, .95, "7a5d44", solido="tapa"); o.trepa(ENREDADERA, 2.6, 5.6, 1.2, 2.86, VERDE, .95); o.marca("VentanaRefugio", 5.5, 5.62, .5, 180)
+    o.panel(4.6, 5.95, 6.4, 7.35, -.02, tono(CALIDA, .8), LUZ, CALIDA); o.foco(5.5, 6.6, .6, 1., 5.); P.farol(o, 4.2, 5.0, .5, "farol_blanco"); P.columna(o, 2.6, 1.7, 5.6, ENREDADERA, VERDE, 1.28, "7a5d44"); o.caja(2.6, 7.03, .475, 1.3, 2.86, .95, "7a5d44", solido="tapa"); o.trepa(ENREDADERA, 2.6, 5.6, 1.2, 2.86, VERDE, .95); o.marca("VentanaRefugio", 5.5, 5.62, .5, 180)
     # techo a dos aguas, con las tejas marcadas
     x0, x1, z0, z1 = LOTES["casa"]; o.frente(0, 0); zm = (z0 + z1) / 2; al, cu = 8.3, 10.2
     for s, zb in ((1, z1 + .55), (-1, z0 - .55)):
@@ -104,7 +104,7 @@ def escalera():
 def tienda():
     """Abierta las 24 horas: la luz blanca que siempre esta prendida."""
     volumen("tienda", 6.2, "d9dad3", "sur", bordes=("sur", "norte", "oeste"), huecos=[(.5, 9.5, 0, 2.6)], hondo=1.0, zocalo="8c918f"); cara("tienda", "sur"); P.cartel_h(o, 5, 3.15, 5.2, .95, "nyanmart"); [o.caja(5, v, .10, 9.8, .16, .2, c, LUZ) for v, c in ((2.72, "15a0a8"), (3.72, "f0863c"))]; P.vidriera(o, .5, 3.9, 2.6); P.vidriera(o, 6.1, 9.5, 2.6); P.vidriera(o, 3.9, 6.1, 2.6, "f2f8ff", 1.0, False, "c9ced0"); o.foco(5, 2.2, .8, 1.2, 7)
-    fila_ventanas((2, 5, 8), 4.3, 1.6, 1.2, (0, 0, 2), marco="8c918f"); P.maquina(o, 9.35, .4, "maquina_azul"); [o.cilindro((u, 0, .3), (u, .85, .3), .19, c, 10) or o.cilindro((u, .85, .3), (u, .92, .3), .2, NEGRO, 10) or o.choca(u, .46, .3, .33, .92, .33, "chico") for u, c in ((.35, "4d8a5a"), (.8, "3f6fa8"))]
+    fila_ventanas((2, 5, 8), 4.3, 1.6, 1.2, (0, 0, 2), marco="8c918f"); P.maquina(o, 9.35, .4, "maquina_azul"); [o.exacto(lambda: o.cilindro((u, 0, .3), (u, .85, .3), .19, c, 10) or o.cilindro((u, .85, .3), (u, .92, .3), .2, NEGRO, 10)) for u, c in ((.35, "4d8a5a"), (.8, "3f6fa8"))]
     cara("tienda", "oeste"); P.columna(o, 5.0, 1.3, 3.2, MADERA, "7b6a55"); o.trepa(TUBO, 5.0, 3.2, .14, 3.35, "7d858a"); P.aire(o, 8.0, 2.4); P.aire(o, 9.2, 2.4); P.puerta(o, 2.4, color="6d7378"); [P.cajon(o, 10.2, .3, i * .34, c) for i, c in enumerate(("c79a4e", "b3423a"))]; o.textura(6.4, .9, 7.1, 1.85, .012, "afiche_gato", PAPEL); o.textura(7.2, 1.0, 7.8, 1.8, .012, "afiche_fiesta", PAPEL)
     cara("tienda", "norte"); P.puerta(o, 2, color="6d7378", luz=FRIA); P.columna(o, 6.5, 1.3, 3.4, REJA, HIERRO); o.trepa(REJA, 6.5, 3.4, 1.2, 3.15, HIERRO); [P.aire(o, u, .02, .2) for u in (8, 8.95)]
     azotea("tienda", 6.2); [P.aire(o, u, .02, z) for u, z in ((-4, 2.6), (-3, 2.6), (3.6, 3))]; o.caja(2.5, .6, -3, 1.6, 1.2, 1.6, "a9ada8", solido="chico")
@@ -118,7 +118,7 @@ def tanque():
     cara("tanque", "este"); fila_ventanas((3, 8), 4.6, 1.3, 1.2, (0, 0)); P.columna(o, 5.5, 1.3, 4.8, MADERA, "8a6442"); o.trepa(TUBO, 5.5, 4.8, .14, 5.15, "7d858a")
     azotea("tanque", 9.6); r, y0, y1 = 1.45, 1.35, 3.3
     for i in range(4): a = math.tau * (i + .5) / 4; q = (math.cos(a) * 1.1, 0, math.sin(a) * 1.1 - 1); o.cilindro(q, (q[0], y0, q[2]), .07, HIERRO, 6); o.choca(q[0], y0 / 2, q[2], .14, y0, .14, "chico")
-    o.cilindro((0, y0, -1), (0, y1, -1), r, "8a6a50", 16); [o.cilindro((0, y, -1), (0, y + .07, -1), r + .025, HIERRO, 16, tapas=False) for y in (1.6, 2.2, 2.8)]; o.cilindro((0, y1, -1), (0, y1 + .10, -1), r + .1, "5d4838", 16); [o.choca(0, (y0 + y1 + .1) / 2, -1, a, y1 - y0 + .1, b, "tapa") for a, b in ((r * 1.85, r * 1.1), (r * 1.1, r * 1.85), (r * 1.5, r * 1.5))]
+    o.cilindro((0, y0, -1), (0, y1, -1), r, "8a6a50", 16); [o.cilindro((0, y, -1), (0, y + .07, -1), r + .025, HIERRO, 16, tapas=False) for y in (1.6, 2.2, 2.8)]; o.cilindro((0, y1, -1), (0, y1 + .10, -1), r + .1, "8d745c", 16); [o.choca(0, (y0 + y1 + .1) / 2, -1, a, y1 - y0 + .1, b, "tapa") for a, b in ((r * 1.85, r * 1.1), (r * 1.1, r * 1.85), (r * 1.5, r * 1.5))]
     o.caja(0, 1.7, .62, 1.0, 3.38, .1, "8a6a50", solido="chico"); o.trepa(REJA, 0, 0, 1.0, 3.38, HIERRO, .67); o.marca("Tanque", 0, 3.42, -1); P.aire(o, -3.6, .02, 2); o.caja(3.6, .9, -3.4, 2, 1.8, 2, "96735f", solido="tapa")
 
 
@@ -151,7 +151,7 @@ def placita():
     ax, az = -3.6, 4.2; o.caja(ax, .3, az, 2.2, .6, 1.8, "9b968b", solido="chico", atras=True); o.caja(ax, 1.05, az, 1.3, .9, 1.0, "7a4a34", solido="tapa", atras=True); o.panel(ax - .4, .72, ax + .4, 1.4, az + .51, "3a2418"); [o._cara(q, "3f4a4a", PARED) for q in ([(ax - .95, 1.5, az + .8), (ax + .95, 1.5, az + .8), (ax + .85, 2.05, az), (ax - .85, 2.05, az)], [(ax + .95, 1.5, az - .8), (ax - .95, 1.5, az - .8), (ax - .85, 2.05, az), (ax + .85, 2.05, az)])]; o._cara([(ax - .95, 1.5, az - .8), (ax + .95, 1.5, az - .8), (ax + .95, 1.5, az + .8), (ax - .95, 1.5, az + .8)], "2c3434", PARED); o.choca(ax, 1.75, az, 1.7, .5, .7, "chico")
     for d in (-.85, .85): o.cilindro((ax + d, 0, az + 2.3), (ax + d * .94, 2.0, az + 2.3), .08, "c2412f", 8); o.choca(ax + d, 1., az + 2.3, .16, 2., .16, "chico")
     o.caja(ax, 1.62, az + 2.3, 1.9, .12, .11, "c2412f", atras=True); o.caja(ax, 2.06, az + 2.3, 2.5, .14, .18, "c2412f", atras=True); o.caja(ax, 2.16, az + 2.3, 2.6, .06, .24, "2a2422", atras=True, solido="chico"); [P.farol(o, ax + d, 1.2, az + 1.15, "farol_blanco", .12, .3) for d in (-.75, .75)]
-    for bx, bz in ((-1, -5.6), (5.2, -4.8)): o.caja(bx, .42, bz, 1.7, .07, .45, "9a7048", atras=True, solido="chico"); [o.caja(bx + d, .2, bz, .08, .4, .4, HIERRO, atras=True) for d in (-.65, .65)]
+    for bx, bz in ((-1, -5.6), (5.2, -4.8)): o.caja(bx, .42, bz, 1.7, .07, .45, "9a7048", atras=True, solido="chico"); [o.caja(bx + d, .2, bz, .08, .4, .4, HIERRO, atras=True, solido="chico") for d in (-.65, .65)]
     for fx, fz in ((-1.6, 1.6), (.4, 6.0)): o.caja(fx, .5, fz, .2, 1.0, .2, "9b968b", atras=True); o.caja(fx, 1.15, fz, .42, .32, .42, CALIDA, LUZ, atras=True); o.caja(fx, 1.38, fz, .56, .12, .56, "8a857a", atras=True); o.caja(fx, .97, fz, .46, .06, .46, "8a857a", atras=True); o.foco(fx, 1.1, fz, .9, 4.); o.choca(fx, .72, fz, .44, 1.44, .44, "chico")
     [P.maceta(o, x, -7.0, 0, .2, .3, c, .35) for x, c in ((-6.6, "5b8a45"), (-3, "c25b7a"), (3.0, "d8a03a"), (6.6, "5b8a45"))]; o.marca("Flor", -3, .05, -6.3)
 

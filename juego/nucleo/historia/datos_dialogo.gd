@@ -7,6 +7,11 @@ var quienes: PackedStringArray
 var frases: PackedStringArray
 
 
+## La clave del nombre de quien habla.
+static func nombre_de(quien: String) -> String:
+	return "quien." + quien
+
+
 static func desde(clave: String, lector: LectorDatos) -> DatosDialogo:
 	var datos := DatosDialogo.new()
 	datos.quienes = lector.textos("quienes")

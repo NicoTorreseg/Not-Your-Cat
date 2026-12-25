@@ -52,7 +52,15 @@ func anotar(hecho: Hecho, numero_propio: int) -> void:
 		_escuchar(String(hecho.que))
 	elif hecho.tipo == Hecho.Tipo.ATRAPADO and hecho.quien == numero_propio:
 		progreso.atrapado += 1
-		aviso.emit("aviso.atrapado", "aviso.atrapado.detalle")
+		aviso.emit("aviso.atrapado", _despues_de_atrapado())
+
+
+## En el prologo no hay guarida todavia: se vuelve unos segundos atras. Despues, al techo.
+func _despues_de_atrapado() -> String:
+	var con_historia := not Catalogo.misiones_de(_clave_vida).is_empty()
+	if con_historia:
+		return "aviso.atrapado.otra" if progreso.historia.mision == 0 else "aviso.atrapado.techo"
+	return "aviso.atrapado.detalle"
 
 
 func clave_vida() -> String:

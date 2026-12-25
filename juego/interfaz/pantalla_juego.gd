@@ -28,6 +28,7 @@ var _fama := Estilo.texto_sobre_juego(24)
 var _situacion := Estilo.texto_sobre_juego(26)
 var _unas := MedidorUnas.new()
 var _telon := ColorRect.new()
+var _album_boton: Button
 var _izquierda := VBoxContainer.new()
 
 
@@ -98,6 +99,7 @@ func llenar(
 	accesorios: Dictionary[String, DatosAccesorio]
 ) -> void:
 	_travesuras = travesuras
+	_album_boton.visible = not travesuras.is_empty()
 	_pelajes = pelajes
 	_accesorios = accesorios
 
@@ -136,14 +138,20 @@ func contar_sueno(titulo: String, lineas: PackedStringArray) -> void:
 func _accesos() -> Control:
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 10)
-	fila.add_child(Estilo.boton("menu.album", _abrir_album, 120))
+	_album_boton = Estilo.boton("menu.album", _abrir_album, 120)
+	fila.add_child(_album_boton)
 	fila.add_child(Estilo.boton("menu.vestidor", _abrir_vestidor, 130))
 	return fila
 
 
 func _mostrar_juego(si: bool) -> void:
-	for pieza: Control in [_controles, menu, _izquierda, _situacion]:
+	for pieza: Control in [_controles, menu, _izquierda, _situacion, _unas]:
 		pieza.visible = si
+
+
+## Esconde los controles mientras se cuenta algo.
+func ocupar(si: bool) -> void:
+	_mostrar_juego(not si)
 
 
 func _abrir_album() -> void:

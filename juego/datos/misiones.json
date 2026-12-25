@@ -27,10 +27,10 @@
       {"clave": "regla", "tipo": "hablar", "dialogo": "regla", "desde": "TechoCasa", "gana": "mapa", "ordenes": []},
       {"clave": "marcar", "tipo": "marcar", "desde": "Refugio", "radio": 1.0,
         "lugares": ["PosteKenji", "PosteEscalera", "PosteTienda", "PosteMercado", "PostePescaderia"],
-        "ordenes": ["hana va AleroCasa Borde3 TechoAiko Borde2 TechoKenji"]},
+        "ordenes": ["gato recuerda", "hana va AleroCasa Borde3 TechoAiko Borde2 TechoKenji"]},
       {"clave": "alquiler", "tipo": "hablar", "dialogo": "alquiler", "ordenes": ["hana al_lado"]},
       {"clave": "pescado", "tipo": "traer", "objeto": "pescado", "lugares": ["Tanque"], "radio": 2.0, "desde": "Refugio",
-        "ordenes": ["hana en HanaTanque"]},
+        "ordenes": ["gato recuerda", "hana en HanaTanque"]},
       {"clave": "una_noche", "tipo": "hablar", "dialogo": "una_noche", "desde": "Tanque", "gana": "equilibrio",
         "ordenes": ["hana en HanaTanque"]}
     ]

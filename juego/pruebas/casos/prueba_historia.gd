@@ -40,7 +40,7 @@ func _revisar_orden(orden: PackedStringArray) -> void:
 		"cae":
 			verificar(_simulacion.zona.objeto(StringName(orden[1].to_lower())) != null, escrita)
 		"gato":
-			verificar(orden[1] in ["en", "vuelve_a"], escrita)
+			verificar(orden[1] in ["en", "vuelve_a", "recuerda"], escrita)
 		_:
 			var hay := orden[0] == "banda" or Catalogo.perros.has(orden[0])
 			verificar(hay and orden[1] in PRIMERAS_PALABRAS, escrita)
@@ -101,6 +101,63 @@ func prueba_si_te_atrapan_se_vuelve_a_jugar_enseguida() -> void:
 	verificar(falta < 0.5, "vuelve al principio de la carrera: a %.1f" % falta)
 	var capitan := _simulacion.vecindario.perro("capitan")
 	verificar(capitan.distancia(_gato.global_position) > 5.0, "y le dan ventaja")
+
+
+func prueba_el_jugador_mueve_al_gato_enseguida() -> void:
+	_empezar(EstadoHistoria.new())
+	_simulacion.historia.arrancar()
+	var antes := _gato.global_position
+	_gato.fuente = FuenteGuion.new().tramo(200, Vector3.FORWARD)
+	var segundos := 0.0
+	while _gato.global_position.distance_to(antes) < 0.5 and segundos < 5.0:
+		await _un_paso()
+		segundos += PASO
+	verificar(segundos < 3.0, "se mueve a los %.1f s" % segundos)
+
+
+## En cada conversacion, quien habla esta en cuadro y sin una pared adelante.
+func prueba_la_camara_muestra_al_que_habla() -> void:
+	var misiones := Catalogo.misiones_de(VIDA)
+	var camara := CamaraEscena.new()
+	add_child(camara)
+	for i in misiones.size():
+		for j in misiones[i].pasos.size():
+			if misiones[i].pasos[j].tipo == DatosPaso.Tipo.HABLAR:
+				var estado := EstadoHistoria.new()
+				estado.mision = i
+				estado.paso = j
+				_empezar(estado)
+				_simulacion.historia.arrancar()
+				for k in 40:
+					await _un_paso()
+				_revisar_encuadre(camara, Catalogo.dialogos[misiones[i].pasos[j].dialogo])
+	camara.free()
+
+
+func _revisar_encuadre(camara: CamaraEscena, dialogo: DatosDialogo) -> void:
+	for i in dialogo.quienes.size():
+		var ojos := _ojos_de(dialogo.quienes[i])
+		var otro := _gato.global_position + Vector3.UP * 0.3
+		camara.clear_current()
+		camara.encuadrar(ojos, otro, 1.5)
+		var punto := camara.unproject_position(ojos) / camara.get_viewport().get_visible_rect().size
+		var donde := "%s: %s en %s" % [dialogo.frases[i], dialogo.quienes[i], punto]
+		var en_cuadro := Rect2(0.2, 0.1, 0.6, 0.55).has_point(punto)
+		verificar(en_cuadro and not camara.is_position_behind(ojos), donde)
+		var rayo := PhysicsRayQueryParameters3D.create(
+			camara.global_position, ojos, Tipos.Capa.MUNDO
+		)
+		var tapa := _gato.get_world_3d().direct_space_state.intersect_ray(rayo)
+		verificar(tapa.is_empty(), "%s tapado" % donde)
+
+
+func _ojos_de(quien: String) -> Vector3:
+	var numero := _simulacion.director.numero_de(quien)
+	if numero == Cuadro.PRIMER_AMIGO:
+		return _simulacion.director.hana.global_position + Vector3.UP * 0.3
+	if numero == _gato.numero:
+		return _gato.global_position + Vector3.UP * 0.3
+	return _simulacion.vecindario.perro(quien).global_position + Vector3.UP * 0.62
 
 
 func prueba_marcar_en_cualquier_orden() -> void:

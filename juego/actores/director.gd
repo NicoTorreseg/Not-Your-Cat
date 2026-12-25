@@ -8,9 +8,13 @@ const HANA := "hana"
 const AL_LADO := 0.9
 const CAIDA := 3.5
 const ANGULOS := 8
+## Por encima de los toldos y los carteles; el balcon del refugio ya cuenta.
+const ALTO_DE_TECHO := 5.5
 
 ## Los gatos de la historia. No entran en Presentes: los perros no los persiguen.
 var hana: Gato
+## Si lo atrapan, vuelve al ultimo techo que piso: asi no hay que cruzar todo el barrio otra vez.
+var _recuerda_techos := false
 var _vecindario: Vecindario
 var _gato: Gato
 ## Convierte el nombre de una marca o de un objeto en algo de la zona.
@@ -26,6 +30,8 @@ func _init(vecindario: Vecindario, gato: Gato, lugar: Callable, cosa: Callable) 
 
 
 func paso(delta: float) -> Array[FotoActor]:
+	if _recuerda_techos and _esta_en_un_techo():
+		_gato.guarida = _gato.global_transform
 	if hana == null or not hana.visible:
 		return []
 	hana.paso(delta)
@@ -81,7 +87,15 @@ func _ordenar_perro(perro: Perro, orden: PackedStringArray) -> void:
 			perro.hacer(Tipos.Conducta.PATRULLA)
 
 
+func _esta_en_un_techo() -> bool:
+	var pisa := _gato.movimiento_actual() == Tipos.Movimiento.SUELO and _gato.is_on_floor()
+	return pisa and _gato.global_position.y > ALTO_DE_TECHO
+
+
 func _ordenar_gato(orden: PackedStringArray) -> void:
+	_recuerda_techos = orden[1] == "recuerda"
+	if _recuerda_techos:
+		return
 	var destino: Transform3D = _lugar.call(orden[2])
 	if orden[1] == "vuelve_a":
 		_gato.guarida = destino
@@ -125,7 +139,9 @@ func _al_lado() -> Transform3D:
 			punto, punto + Vector3.DOWN * 0.5, Tipos.Capa.MUNDO
 		)
 		if espacio.intersect_ray(tapa).is_empty() and not espacio.intersect_ray(piso).is_empty():
-			return Transform3D(Basis(Vector3.UP, atan2(-hacia.x, -hacia.z)), centro + hacia * AL_LADO)
+			return Transform3D(
+				Basis(Vector3.UP, atan2(-hacia.x, -hacia.z)), centro + hacia * AL_LADO
+			)
 	return _gato.global_transform
 
 

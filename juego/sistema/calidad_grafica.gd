@@ -90,6 +90,13 @@ func _ms_juego() -> float:
 	return (logica + fisica) * 1000.0
 
 
+## Lo que tarda el juego, lo que tarda en preparar el dibujo y lo que tarda la placa.
+func milisegundos() -> Array[float]:
+	var pantalla := get_viewport().get_viewport_rid()
+	var preparar := RenderingServer.viewport_get_measured_render_time_cpu(pantalla)
+	return [_ms_juego(), preparar + RenderingServer.get_frame_setup_time_cpu(), _ms_placa()]
+
+
 func _ms_placa() -> float:
 	return RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid())
 

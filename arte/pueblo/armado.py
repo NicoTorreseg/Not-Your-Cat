@@ -5,6 +5,7 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from humano import CUERPO, HUESOS_MH, NOMBRES, alisar, color, suave
+TOPE = 18000
 CARAS = {      # expresion: {gesto de MakeHuman: cuanto}
     "furia": {"eyebrows-left-down": 1., "eyebrows-right-down": 1., "nose-compression": .7, "mouth-open": .5, "mouth-upward-retraction": .3},
     "alegria": {"mouth-corner-puller": 1.05, "eye-left-slit": .55, "eye-right-slit": .55, "eyebrows-left-up": .45, "eyebrows-right-up": .45, "mouth-elevation": .25},
@@ -79,9 +80,7 @@ def terminar(p, nombre, pinta, manos="ultimo", detalle=.5):
     tela = BVHTree.FromPolygons(*_lista([q for q in p.partes if q["tela"]])) if any(q["tela"] for q in p.partes) else None
     v, f, _ = p.sacar(("body",)); v[:, 0] *= 1 - .16 * p.adentro(v); n = p._normales(v, f); tapa = np.array([tela is not None and tela.ray_cast(Vector(a - m * .002), Vector(m), .09)[0] is not None for a, m in zip(v, n)])
     zn = p.j["joint-neck"][2]; tapa = _encoger(tapa, f); tapa &= ~((v[:, 2] > zn - .05) & (np.hypot(v[:, 0], v[:, 1] - p.j["joint-neck"][1]) < .085)); _capas(p); tapa |= (np.abs(v[:, 0]) < p.j["joint-l-shoulder"][0]) & (v[:, 2] < zn - .06); f = [c for c in f if not tapa[c].all()]; v, f = _limpia(v, f); v, f = _reducir(v, f, detalle, p); piezas = [dict(v=v, f=f, tono=pinta, w=None, tela=False, cara=True, ao=1.)]
-    for q in p.partes:
-        if len(q["f"]) > 1500 and not q["cara"]: q = dict(q); a, b = _reducir(q["v"], q["f"], .62); q.update(v=a, f=b, w=None if q["w"] is None else _cercano(q["v"], q["w"], a))
-        piezas.append(q)
+    piezas = _aligerar(piezas + p.partes, p)
     fuente = {k: _fuente(p, g) for k, g in ((True, ("helper-tights",)), (False, ("body",)))}; deltas = {k: _gesto(p, e) for k, e in CARAS.items()}
     V, F, C, W, D, A = [], [], [], [], {k: [] for k in CARAS}, []; b = 0
     for q in piezas:
@@ -104,6 +103,21 @@ def terminar(p, nombre, pinta, manos="ultimo", detalle=.5):
     o.shape_key_add(name="Basis")
     for k, d in D.items(): s = o.shape_key_add(name=k); s.data.foreach_set("co", (V + d).astype("f").ravel()); s.value = 0
     return o
+
+
+def _triangulos(f): return sum(len(c) - 2 for c in f)
+def _aligerar(piezas, p):
+    """Baja la ropa y el cuerpo hasta TOPE. Los ojos, las cejas y las pestanas no se tocan, y del cuerpo se cuida la cara:
+    ahi es donde se nota. El tope sale de PLAN.md: una persona, de 16.000 a 20.000 triangulos."""
+    baja = [q is piezas[0] or (_triangulos(q["f"]) > 700 and not q["cara"]) for q in piezas]; fijo = sum(_triangulos(q["f"]) for q, b in zip(piezas, baja) if not b)
+    k = min(1, (TOPE - fijo) / sum(_triangulos(q["f"]) for q, b in zip(piezas, baja) if b)); listas = []
+    for q, b in zip(piezas, baja):
+        if b and k < 1:
+            a, f = _reducir(q["v"], q["f"], k, *((p, (.095, .13)) if q is piezas[0] else ())); tono = q["tono"]
+            if len(tono(a)) != len(a): c = _cercano(q["v"], tono(q["v"]), a); tono = lambda _, c=c: c      # el pelo trae su color vertice por vertice
+            q = dict(q, v=a, f=f, tono=tono, w=None if q["w"] is None else _cercano(q["v"], q["w"], a))
+        listas.append(q)
+    return listas
 
 
 def _gesto(p, e): return sum(k * np.stack([d[:, 0], -d[:, 2], d[:, 1]], 1) for k, d in ((k, p.blanco(p.gestos + g)) for g, k in e.items())) * .1 * p.escala * p.cabeza
@@ -130,12 +144,12 @@ def _lista(ps):
     return v, f
 def _limpia(v, f): i = np.unique(np.concatenate(f)); m = {k: q for q, k in enumerate(i)}; return v[i], [[m[k] for k in c] for c in f]
 def _cercano(a, w, b): from scipy.spatial import cKDTree; return w[cKDTree(a).query(b)[1]]
-def _reducir(v, f, k, p=None):
-    """Con `p` cuida ojos, nariz y boca, que son los que se mueven."""
+def _reducir(v, f, k, p=None, cerca=(.045, .085)):
+    """Con `p` cuida ojos, nariz y boca, que son los que se mueven. cerca: hasta donde, en metros desde el medio de la cara."""
     me = bpy.data.meshes.new("t"); me.from_pydata(np.asarray(v).tolist(), [], f); o = bpy.data.objects.new("t", me); bpy.context.scene.collection.objects.link(o); m = o.modifiers.new("d", "DECIMATE"); m.ratio = k
     if p is not None:
         q = np.asarray(v); g = o.vertex_groups.new(name="g"); c = p.ojo["D"][0]; z = (c[2] + p.boca_z) / 2; d = np.sqrt((q[:, 0] / 1.15) ** 2 + ((q[:, 2] - z) / 1.1) ** 2 + ((q[:, 1] - c[1]) / 1.1) ** 2)
-        for i, x in enumerate(d): g.add([i], float(suave(.045, .085, x)) * .97 + .03, "REPLACE")
+        for i, x in enumerate(d): g.add([i], float(suave(*cerca, x)) * .97 + .03, "REPLACE")
         m.vertex_group = "g"
     e = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
     a = np.array([q.co for q in e.vertices]); b = [list(q.vertices) for q in e.polygons]; bpy.data.objects.remove(o); return a, b

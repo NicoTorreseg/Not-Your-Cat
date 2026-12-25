@@ -179,3 +179,20 @@ sueno.paris.1,"You fell asleep between the two of them, by the fire.","Te dormis
 sueno.paris.2,This body is gray and smells like butter. The roof tiles are cold.,Este cuerpo es gris y huele a mantequilla. Las tejas están frías.
 sueno.paris.3,"And in the window across the way, a lantern. This time, someone left it open.","Y en la ventana de enfrente, un farol. Esta vez, alguien la dejó abierta."
 sueno.paris.4,To be continued in Paris.,Continuará en París.
+portada.medir,Test this phone,Medir este celular
+medir.avance,Testing %d of %d: %s. Don't touch the phone,Midiendo %d de %d: %s. No toques el celular
+medir.listo,"Done, %s. Take a screenshot of this table","Listo, %s. Haz una captura de esta tabla"
+medir.paso,Test,Prueba
+medir.fps,fps,fps
+medir.juego,game ms,juego ms
+medir.dibujo,draw ms,dibujo ms
+medir.placa,GPU ms,placa ms
+medir.vacio,"Village, low","Pueblo, baja"
+medir.cinco_pesadas,"5 people of 27,000",5 personas de 27.000
+medir.cinco_actuales,"5 people of 18,000",5 personas de 18.000
+medir.cinco_livianas,"5 people of 9,000",5 personas de 9.000
+medir.diez_actuales,"10 people of 18,000",10 personas de 18.000
+medir.relleno_100,"100,000 more triangles",100.000 triángulos más
+medir.relleno_300,"300,000 more triangles",300.000 triángulos más
+medir.vacio_media,"Village, medium","Pueblo, media"
+medir.vacio_alta,"Village, high","Pueblo, alta"

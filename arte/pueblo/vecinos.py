@@ -7,7 +7,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 from taller import limpiar
 from humano import Persona, alisar, color, suave
 from armado import CARAS, cejas, esqueleto, ojos, piel, terminar
-from marcha import Marcha, piernas
+from marcha import Marcha, calzar, piernas, plantado
 SALIDA = os.path.join(AQUI, "..", "..", "juego", "personajes", "vecinos"); cos, sin, pi = math.cos, math.sin, math.pi
 
 
@@ -204,7 +204,7 @@ def quieto(t): return {"torso": (1.5*S(t), 0, 0), "cabeza": (0, 0, 9*S(t)), "bra
 PASO = 1.0      # las tunicas dan pasos cortos: si no, las piernas las atraviesan
 def marchas():
     """A que rapidez va cada una sin patinar: son las mismas PASO_CAMINAR y PASO_CORRER de vista_vecino.gd."""
-    k = .4 + .6 * PASO; return {"caminar": Marcha(1.0, 1.0 * k, .60, .045, 17, 38, .036, .012, .05), "correr": Marcha(2.6, .57 * k, .36, .17, 6, 48, .055, .028, .18)}
+    k = .4 + .6 * PASO; return {"caminar": Marcha(1.0, 1.0 * k, .60, .045, 17, 32, .036, .012, .05), "correr": Marcha(2.6, .57 * k, .36, .17, 6, 40, .055, .028, .18)}
 def caminar(t, a=20, codo=-24, incl=3):
     """Solo de la cintura para arriba: en t=0 llega al piso el talon derecho. Las piernas las pone la marcha."""
     c = C(t); return {"torso": (incl, 1.5*S(t), 6*c), "cabeza": (-incl*.6, -1*S(t), -5*c), "brazo_D": (a*c - 3, 0, 0), "brazo_I": (-a*c - 3, 0, 0), "antebrazo_D": (-codo - a*.6*(1 - c), 0, 0), "antebrazo_I": (-codo - a*.6*(1 + c), 0, 0)}
@@ -236,13 +236,14 @@ def pose_de(nombre, fn, t):
 
 def animar(e, o, piso, sin_torcer=()):
     for b in e.pose.bones: b.rotation_mode = "QUATERNION"
-    llaves = o.data.shape_keys; pasos = marchas()
+    llaves = o.data.shape_keys; pasos = calzar(marchas(), o, e)
     for nombre, n, fn in ACC:
         va = pasos.get(nombre); n = va.cuadros() if va else n
         ac = bpy.data.actions.new(nombre); ac.use_fake_user = True; e.animation_data_create(); e.animation_data.action = ac
         for k in range(0, n + 1):
             if k % 2 and k != n and not va: continue
             t = (k % n) / n; po = pose_de(nombre, fn, t)
+            if not va and po.get("raiz_z", 0) < 0: po.update(plantado(e.data.bones, po["raiz_z"]))
             if va: po["raiz_z"] = va.altura(t); po.update(piernas(e.data.bones, va, t, po["raiz_z"]))
             for b in e.pose.bones:
                 R = b.bone.matrix_local.to_3x3(); x, y, z = po.get(b.name, (0, 0, 0)); giro = Euler((G(x), G(y), G(z))).to_matrix()

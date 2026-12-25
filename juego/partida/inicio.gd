@@ -48,6 +48,7 @@ func _mostrar_portada() -> void:
 	_portada.eligio_partida.connect(_unirse)
 	_portada.cancelo.connect(_busqueda.dejar)
 	_portada.cambio_idioma.connect(Idioma.rotar)
+	_portada.eligio_medir.connect(_medir)
 	var capa := CanvasLayer.new()
 	_fondo.add_child(capa)
 	capa.add_child(_portada)
@@ -128,14 +129,27 @@ func _entrar(bienvenida: Dictionary, transporte: Transporte) -> void:
 
 
 func _abrir(partida: Partida) -> void:
-	_busqueda.dejar()
-	if _fondo != null:
-		_fondo.queue_free()
-		_fondo = null
+	_dejar_portada()
 	_partida = partida
 	_partida.salio.connect(_volver)
 	_partida.desperto_en.connect(_despertar_en)
 	add_child(_partida)
+
+
+func _medir() -> void:
+	_dejar_portada()
+	var medicion := Medicion.new()
+	add_child(medicion)
+	await medicion.salio
+	medicion.queue_free()
+	_mostrar_portada()
+
+
+func _dejar_portada() -> void:
+	_busqueda.dejar()
+	if _fondo != null:
+		_fondo.queue_free()
+		_fondo = null
 
 
 ## El ultimo sueno de una vida es el comienzo de la siguiente.

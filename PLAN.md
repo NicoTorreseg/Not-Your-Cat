@@ -67,7 +67,7 @@ La sección 4 de `ARQUITECTURA.md` usa los números de etapa de esa primera part
 Cada una termina con un APK y tres preguntas para Nicolás. Se cierra cuando pasa sus pruebas y las
 de todas las anteriores, no por fecha.
 
-- [ ] **0. Idiomas y banco de pruebas.** Todos los textos en `datos/textos.csv`, en inglés y español;
+- [x] **0. Idiomas y banco de pruebas.** Todos los textos en `datos/textos.csv`, en inglés y español;
       idioma en Opciones; revisor de textos, revisor de modelos y los cuatro bots.
       *¿Los textos suenan bien?*
 - [ ] **1. Capitán y la persecución.** Un modelo con cuatro cuerpos, caminata y galope de los videos,
@@ -80,7 +80,7 @@ de todas las anteriores, no por fecha.
       bloques. En el pueblo pesquero.
       *¿Emociona aunque sean bloques?*
 - [ ] **4. Un pedazo de Tokio terminado.** Cuarenta metros de calle, callejón, escalera y techo con
-      la luz y los carteles finales. Antes, aligerar a las personas.
+      la luz y los carteles finales.
       *¿Se parece a las imágenes? ¿Cuántos fps da el A32?*
 - [ ] **5. El acto 1 completo.** Misiones y diálogos como datos, cámara de escena, Hana y la casa.
       *¿Alguien que no conoce el juego quiere seguir?*
@@ -127,14 +127,16 @@ Son puntos de partida; se ajustan midiendo en el celular.
 |---|---|---|
 | Triángulos en pantalla | 150.000 en el A34, 80.000 en el A32 | El valle, lo más cargado: 120.000 en media y 67.000 en baja |
 | Gato protagonista | 21.000 en el archivo | 20.240; a 2 m dibuja 5.700 en media. El límite era 20.000 y se corrió por la boca: lo que cuesta es lo que dibuja, no el archivo |
-| Persona | 12.000 en el archivo | **No cumple:** de 20.000 a 27.000; a 4 m dibuja de 11.000 a 13.000 en media |
+| Persona | De 16.000 a 20.000 en el archivo | 18.000. Eran de 20.000 a 27.000 hasta la 0.4.26 |
 | Perro | 12.000 Capitán, 8.000 los demás | Sin hacer |
 | Personajes animados a la vista | 5 personas, 4 perros y 2 gatos | 6 |
 | Luces en tiempo real con sombra | 1, el sol. El resto va pintado | 1 |
 | Texturas del gato | 2048 en calidad alta, 1024 en media, 512 en baja | Cumple |
 
-Godot simplifica las mallas con la distancia. Por eso el peso de las personas no se notó hasta
-ahora, y por eso importa en Tokio, donde van a estar cerca y junto a los perros.
+El peso del archivo importa por dos motivos distintos. Los triángulos que se **dibujan** bajan con
+la distancia, porque Godot simplifica solo. Los puntos que se **animan** no: en cada cuadro se
+mueven todos los del archivo, esté cerca o lejos. "Medir este celular", en la portada, separa las
+dos cosas. Los límites en pantalla son estimados hasta tener esa tabla del A32.
 
 ## Riesgos
 

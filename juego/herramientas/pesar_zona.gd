@@ -104,10 +104,11 @@ func _triangulos() -> int:
 func _revisar_gato(nombre: String, carpeta: String) -> void:
 	var con := get_viewport().get_texture().get_image()
 	var vista: Node3D = _escenario.vista(_gato.numero)
-	vista.visible = false
+	# Su sombra queda en las dos fotos: se compara solo al gato.
+	_solo_sombra(vista, true)
 	await _triangulos()
 	var sin := get_viewport().get_texture().get_image()
-	vista.visible = true
+	_solo_sombra(vista, false)
 	var cambios := PackedFloat32Array()
 	for y in range(0, con.get_height(), 2):
 		for x in range(0, con.get_width(), 2):
@@ -121,6 +122,15 @@ func _revisar_gato(nombre: String, carpeta: String) -> void:
 	_avisar(contraste >= SE_DISTINGUE, "%s: el gato se distingue %.2f" % [nombre, contraste])
 	if carpeta != "":
 		con.save_jpg("%s/%s.jpg" % [carpeta, nombre], 0.9)
+
+
+func _solo_sombra(vista: Node3D, si: bool) -> void:
+	for malla: MeshInstance3D in vista.find_children("*", "MeshInstance3D", true, false):
+		malla.cast_shadow = (
+			GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+			if si
+			else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		)
 
 
 func _distancia(a: Color, b: Color) -> float:

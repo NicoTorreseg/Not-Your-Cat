@@ -14,6 +14,9 @@ const SALTO_DEL_AGUA := 3.2
 
 var zona: Zona
 var vecindario := Vecindario.new()
+## Solo cuando se juega la historia; en el online no hay.
+var historia: Historia
+var director: Director
 var paso_actual := 0
 var _movimiento := "gato"
 var _registro := RegistroTravesuras.new([])
@@ -47,15 +50,19 @@ func usar_zona(nueva: Zona) -> void:
 
 
 func agregar_gato(fuente: FuenteIntencion) -> Gato:
-	var gato := Gato.new(Catalogo.movimientos[_movimiento], Catalogo.acciones)
-	gato.numero = _numero_libre()
-	gato.fuente = fuente
-	gato.guarida = zona.lugar_guarida()
-	gato.sucedio.connect(zona.bus.publicar)
-	add_child(gato)
+	var gato := _nuevo_gato(_numero_libre(), fuente)
 	vecindario.presentes.entra_gato(gato)
 	llevar_al_inicio(gato)
 	return gato
+
+
+## Suma la historia: quien la lleva, quien la actua y Hana.
+func contar(guardado: EstadoHistoria, misiones: Array[DatosMision], gato: Gato) -> void:
+	historia = Historia.new(misiones, zona, guardado)
+	director = Director.new(vecindario, gato, zona.lugar, zona.objeto)
+	director.hana = _nuevo_gato(Cuadro.PRIMER_AMIGO, GuiaGato.new())
+	director.hana.hide()
+	historia.ordeno.connect(director.cumplir)
 
 
 func quitar_gato(gato: Gato) -> void:
@@ -112,6 +119,8 @@ func paso(delta: float) -> Cuadro:
 		cuadro.actores.append(gato.foto())
 	cuadro.actores.append_array(vecindario.paso(delta))
 	cuadro.actores.append_array(zona.transito.fotos())
+	if director != null:
+		cuadro.actores.append_array(director.paso(delta))
 	zona.paso(delta)
 	for foto in cuadro.actores:
 		foto.paso = paso_actual
@@ -119,6 +128,16 @@ func paso(delta: float) -> Cuadro:
 	cuadro.hechos = _hechos
 	_hechos = []
 	return cuadro
+
+
+func _nuevo_gato(numero: int, fuente: FuenteIntencion) -> Gato:
+	var gato := Gato.new(Catalogo.movimientos[_movimiento], Catalogo.acciones)
+	gato.numero = numero
+	gato.fuente = fuente
+	gato.guarida = zona.lugar_guarida()
+	gato.sucedio.connect(zona.bus.publicar)
+	add_child(gato)
+	return gato
 
 
 func _cuidar_del_agua(gato: Gato) -> void:

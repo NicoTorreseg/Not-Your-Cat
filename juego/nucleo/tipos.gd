@@ -21,7 +21,7 @@ enum Boton {
 }
 enum Animo { TRANQUILO, CURIOSO, ENOJADO, PERSIGUIENDO, CANSADO, ENCARINADO }
 ## Que esta haciendo un perro, y como se lo ve cuando no corre.
-enum Conducta { PATRULLA, RASTREA, PERSIGUE, ESPERA, CANSADO }
+enum Conducta { PATRULLA, RASTREA, PERSIGUE, ESPERA, CANSADO, ACTUA }
 enum Pose {
 	NADA,
 	OLFATEA,

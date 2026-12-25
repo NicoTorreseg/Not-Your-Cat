@@ -5,6 +5,8 @@ extends RefCounted
 
 ## Los gatos usan los numeros de abajo; los vecinos, desde este, en el orden de la vida.
 const PRIMER_VECINO := 10
+## Los gatos que maneja la historia.
+const PRIMER_AMIGO := 40
 ## Y los perros desde aca, tambien en su orden.
 const PRIMER_PERRO := 50
 const PRIMER_VEHICULO := 80

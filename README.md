@@ -86,6 +86,7 @@ Con pantalla, para mirar en vez de medir (el último argumento es la carpeta de 
 
     godot --path juego res://pruebas/jugar_con_dedos.tscn -- capturas
     godot --path juego res://pruebas/mirar_de_costado.tscn -- capturas
+    godot --path juego res://pruebas/jugar_historia.tscn -- capturas 1.3 es   # misión 1, paso 3, en español
 
 De a dos, en dos terminales a la vez (`anfitrion` primero):
 

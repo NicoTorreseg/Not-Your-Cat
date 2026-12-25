@@ -13,6 +13,11 @@ func _init(datos: Dictionary, origen: String) -> void:
 	_origen = origen
 
 
+## Un error que encontro otro, con el archivo y el bloque de este.
+func anotar(motivo: String) -> void:
+	errores.append("%s: %s" % [_origen, motivo])
+
+
 func numero(clave: String, minimo: float, maximo: float) -> float:
 	var valor: Variant = _datos.get(clave)
 	if not (valor is float or valor is int):
@@ -48,6 +53,20 @@ func color(clave: String) -> Color:
 func textos(clave: String) -> PackedStringArray:
 	var valor: Variant = _datos.get(clave)
 	return PackedStringArray(valor) if valor is Array else _falla(clave, "no es una lista", [])
+
+
+## Una lista de bloques, cada uno con su propio lector.
+func bloques(clave: String) -> Array[LectorDatos]:
+	var lista: Array[LectorDatos] = []
+	var valor: Variant = _datos.get(clave)
+	if not valor is Array or valor.is_empty():
+		return _falla(clave, "falta o no es una lista de bloques", lista)
+	var crudos: Array = valor
+	for i in crudos.size():
+		if not crudos[i] is Dictionary:
+			return _falla(clave, "el %d no es un bloque" % i, lista)
+		lista.append(LectorDatos.new(crudos[i], "%s, %s %d" % [_origen, clave, i]))
+	return lista
 
 
 ## Varias listas con nombre. Si el campo no esta, ninguna.

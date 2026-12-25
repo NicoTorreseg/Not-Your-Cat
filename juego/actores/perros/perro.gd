@@ -34,6 +34,7 @@ func _init(nuevos_datos: DatosPerro, nueva_banda: Banda) -> void:
 	_conducta.agregar(Tipos.Conducta.PERSIGUE, PerroPersigue.new(self))
 	_conducta.agregar(Tipos.Conducta.ESPERA, PerroEspera.new(self))
 	_conducta.agregar(Tipos.Conducta.CANSADO, PerroCansado.new(self))
+	_conducta.agregar(Tipos.Conducta.ACTUA, PerroActua.new(self))
 
 
 func _ready() -> void:
@@ -68,6 +69,20 @@ func hacer(nueva: Tipos.Conducta) -> void:
 func perseguir(gato: Gato) -> void:
 	presa = gato
 	hacer(Tipos.Conducta.PERSIGUE)
+
+
+## Se queda quieto mirando a alguien: lo usa la historia.
+func plantarse(gato: Gato) -> void:
+	presa = gato
+	hacer(Tipos.Conducta.ACTUA)
+
+
+## Aparece ahi, quieto.
+func ponerse(lugar: Transform3D) -> void:
+	global_position = lugar.origin
+	rotation.y = lugar.basis.get_euler().y
+	velocity = Vector3.ZERO
+	caminata.olvidar()
 
 
 func olvidar(gato: Gato) -> void:

@@ -83,7 +83,8 @@ de todas las anteriores, no por fecha.
       placita y techos, con la luz y los carteles finales. En calidad baja, el peor lugar dibuja
       53.000 triángulos de los 80.000 permitidos.
       *¿Se parece a las imágenes? ¿Cuántos fps da el A32?*
-- [ ] **5. El acto 1 completo.** Misiones y diálogos como datos, cámara de escena, Hana y la casa.
+- [x] **5. El acto 1 completo.** Dos misiones como datos, cámara de escena, Hana, mapa y la casa. El bot
+      hábil lo termina en 9 minutos y el torpe también llega.
       *¿Alguien que no conoce el juego quiere seguir?*
 - [ ] **6. El barrio entero y el acto 2.** Tres historias en cualquier orden y las noches con Hana.
       *¿Qué misión aburre?*

@@ -62,7 +62,7 @@ func _jugar_y_grabar(pasos: int) -> Grabacion:
 	var simulacion := Simulacion.new()
 	add_child(simulacion)
 	simulacion.cargar_vida(Catalogo.vidas["japon"])
-	var piloto := FuentePiloto.new()
+	var piloto := GuiaGato.new()
 	var gato := simulacion.agregar_gato(piloto)
 	var camino: Array[Vector3] = [
 		Vector3(-2.6, 0, 4),

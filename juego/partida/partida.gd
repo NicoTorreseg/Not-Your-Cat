@@ -23,8 +23,10 @@ var _camara := CamaraSeguimiento.new()
 var _pantalla := PantallaJuego.new()
 var _foto := FotoActor.new()
 var _desde_medidas := 0.0
+## Adonde manda la historia, lo mas cerca primero.
+var _metas: Array[Vector3] = []
 var _vestuario: Vestuario
-var _siesta: Siesta
+var _relator: Relator
 
 
 ## Sin transporte se juega solo. Con bienvenida se entra a la partida de otro.
@@ -49,19 +51,20 @@ func _ready() -> void:
 	add_child(_camara)
 	_armar_pantalla()
 	_vestirse()
-	_siesta = Siesta.new(_cuaderno, _pantalla)
-	_siesta.desperto.connect(_camara.activar)
-	_siesta.desperto_en_otra.connect(desperto_en.emit)
-	add_child(_siesta)
+	_relator = Relator.new(_cuaderno, _pantalla)
+	_relator.desperto.connect(_camara.activar)
+	_relator.desperto_en_otra.connect(desperto_en.emit)
+	add_child(_relator)
 	CalidadGrafica.cambio.connect(_zona.aplicar_calidad)
 	_zona.aplicar_calidad(CalidadGrafica.actual())
 	_foto = _gato.foto()
 	_camara.ubicar(_foto.posicion, _foto.rumbo)
+	_empezar_historia()
 
 
 func _physics_process(delta: float) -> void:
 	# Con invitados no se puede frenar el mundo mientras uno suena.
-	if _siesta.sonando and _transporte == null:
+	if _relator.sonando and _transporte == null:
 		return
 	_fuente.rumbo_camara = _camara.rumbo()
 	if _anfitrion != null:
@@ -78,13 +81,14 @@ func _physics_process(delta: float) -> void:
 	for hecho in cuadro.hechos:
 		_cuaderno.anotar(hecho, _gato.numero)
 		if hecho.tipo == Hecho.Tipo.DURMIO and hecho.quien == _gato.numero:
-			_siesta.dormir(hecho.que)
+			_relator.dormir(hecho.que)
 	_pantalla.mostrar_situacion(cuadro, _foto, _gato.uso_posible())
+	_metas = _relator.paso(cuadro, _foto)
 
 
 func _process(delta: float) -> void:
 	var vista := _escenario.vista(_gato.numero)
-	if vista != null and not _siesta.sonando:
+	if vista != null and not _relator.sonando:
 		var lugar := vista.get_global_transform_interpolated().origin
 		_camara.seguir(lugar, _foto, delta)
 	_desde_medidas += delta
@@ -93,6 +97,8 @@ func _process(delta: float) -> void:
 		_pantalla.mostrar_medidas(CalidadGrafica.resumen())
 		_pantalla.mostrar_fama(_cuaderno.resumen())
 		_escenario.senalar(_zona.lugar_guarida().origin, _cuaderno.tiene_sueno())
+		if not _metas.is_empty():
+			_escenario.senalar(_metas[0], true, true)
 
 
 ## Al pasar la app a segundo plano se guarda: en un celular puede no volver.
@@ -118,12 +124,24 @@ func _empezar_aca() -> void:
 			_pantalla.avisar.bind("aviso.llego", "aviso.llego.detalle")
 		)
 		_pantalla.avisar("aviso.abierta", "aviso.abierta.detalle")
+	elif not Catalogo.misiones_de(_cuaderno.clave_vida()).is_empty():
+		# La historia pone al gato donde corresponde.
+		pass
 	elif _cuaderno.es_nuevo():
 		if not _vida.persigue.is_empty():
 			simulacion.empezar_escapando(_gato, _vida.persigue, _vida.robado)
 		_pantalla.avisar(_vida.comienzo, _vida.comienzo + ".detalle")
 	else:
 		_gato.ir_a_la_guarida()
+
+
+## La historia es para uno solo: en el online se juega en el mismo barrio, sin ella.
+func _empezar_historia() -> void:
+	var misiones := Catalogo.misiones_de(_cuaderno.clave_vida())
+	if misiones.is_empty() or _transporte != null:
+		return
+	_relator.contar(_origen as Simulacion, _gato, misiones)
+	_escenario.vestir(Cuadro.PRIMER_AMIGO, Catalogo.pelajes["tricolor"], null)
 
 
 func _entrar_de_invitado() -> void:
@@ -153,17 +171,14 @@ func _armar_pantalla() -> void:
 ## Los que ya estaban, el propio, y desde ahi cada cambio.
 func _vestirse() -> void:
 	_vestuario = Vestuario.new(_escenario, _cuaderno, _gato.numero)
-	var ropa: Dictionary = _bienvenida.get("ropa", {})
-	for numero: int in ropa:
-		_vestuario.vestir_a_otro(numero, ropa[numero][0], ropa[numero][1])
+	_vestuario.vestir_a_los_que_estan(_bienvenida.get("ropa", {}))
 	if _anfitrion != null:
-		_anfitrion.ropa_de.connect(_vestuario.vestir_a_otro)
-		_vestuario.anunciar = _anfitrion.anunciar_ropa.bind(_gato.numero)
+		_vestuario.anunciar_por(_anfitrion.ropa_de, _anfitrion.anunciar_ropa.bind(_gato.numero))
 	_vestuario.vestir_propio()
 	if _origen is Invitado:
 		# Al saludar ya dijo que tenia puesto: solo hace falta avisar los cambios.
-		(_origen as Invitado).ropa_de.connect(_vestuario.vestir_a_otro)
-		_vestuario.anunciar = (_origen as Invitado).anunciar_ropa
+		var invitado := _origen as Invitado
+		_vestuario.anunciar_por(invitado.ropa_de, invitado.anunciar_ropa)
 
 
 func _elegir_ropa(pelaje: String, accesorio: String) -> void:

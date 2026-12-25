@@ -3,7 +3,7 @@ extends Node
 ## Lo primero que se abre: la portada con el pueblo vivo de fondo. Arma la partida elegida y
 ## vuelve aca cuando se sale.
 
-const PRIMERA_VIDA := "japon"
+const PRIMERA_VIDA := "tokio"
 ## Mientras probamos se puede entrar a todas. Para la tienda: solo a las que ya desperto.
 const TODAS_ABIERTAS := true
 const VUELTA := 0.05
@@ -70,6 +70,7 @@ func _armar_fondo() -> void:
 	# De frente a la camara.
 	var pose := gato.foto()
 	pose.rumbo = PI
+	pose.posicion = _simulacion.zona.lugar_portada()
 	gato.restaurar(pose)
 	var pelaje := Guardado.cargar(_vida).pelaje
 	_escenario.vestir(

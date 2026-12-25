@@ -202,7 +202,7 @@ func _recorrer(camino: Array[Vector3]) -> void:
 		# Con altura cero va sobre el terreno.
 		completo.append(lugar if lugar.y != 0.0 else Vector3(lugar.x, _piso(lugar), lugar.z))
 	_poner(completo[0] + Vector3.UP * 0.05, completo[1])
-	var piloto := FuentePiloto.new()
+	var piloto := GuiaGato.new()
 	piloto.conducir(_gato, completo)
 	for i in PASOS_MAXIMOS:
 		await _paso()

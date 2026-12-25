@@ -1,18 +1,18 @@
-**Etapa 4: la calle de Tokio.**
+**Etapa 5: empieza la historia.**
 
-En la portada: **Elegir vida → Tokio (en obra)**. Empezás en el balcón de una casa vieja, con Luna. Todavía no hay historia: es para recorrer, trepar y escaparte.
+En la portada: **Partida nueva**. Son dos misiones, unos diez minutos. Se guarda sola en cada paso.
 
-Para probar:
+1. **¡Corre!** Despertás en un callejón, un perro enorme te reconoce y hay que escapar hasta una ventana con luz.
+2. **Los techos.** Hana te pone nombre, te explica las reglas y te cobra el alquiler.
 
-1. **Bajar y pasear:** el puesto de fideos de Kenji, el mercado, la placita, el callejón con la escalera de hierro.
-2. **Subir:** se trepa por la enredadera, la madera, las rejas y los caños. También saltando: máquina de bebidas, toldo y aires acondicionados hasta el techo de Kenji.
-3. **Los perros:** Capitán y su banda hacen ronda por la calle. Arriba no te alcanzan.
-4. **La camioneta** da vueltas a la manzana.
+La huella amarilla marca adónde ir. En los diálogos, un toque apura el texto y arriba a la derecha se saltean. El juego está en inglés y en español: se cambia en **Opciones**.
 
 Tres preguntas:
 
-1. **¿Se parece a las imágenes que mandaste?**
-2. **¿Cuántos fps da en el A32?** Está arriba a la izquierda. Una captura en el medio de la calle alcanza.
-3. **¿Hay algún lugar donde te trabás o no se entiende por dónde subir?**
+1. **¿Dan ganas de saber qué pasó entre Luna y Capitán?**
+2. **¿La primera corrida es justa?** ¿Te atraparon? ¿Cuántas veces?
+3. **¿Hay algún momento donde no supiste qué hacer?** Decime en qué objetivo.
+
+Y si todavía no la mandaste: una captura en el medio de la calle con el A32, para ver los fps.
 
 Si algo falla, tocá **"Algo anda mal"** enseguida y mandá el archivo con una línea de qué esperabas.

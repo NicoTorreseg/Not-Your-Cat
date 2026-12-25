@@ -368,6 +368,28 @@ cada pared y al A32 no le cuestan nada. Quién hace qué:
 Dos valores globales de los sombreadores: `faroles` (cuánto alumbran, de 0 a 1) y `contraluz` (el
 borde de luz del gato, que pone cada `Zona`).
 
+### La historia (etapa 5)
+
+| Carpeta | Clase | Única responsabilidad |
+|---|---|---|
+| nucleo/historia | `DatosMision`, `DatosPaso`, `DatosDialogo` | Qué hay que hacer, en qué orden y quién dice cada frase. Salen de `misiones.json` y `dialogos.json` |
+| nucleo/historia | `EstadoHistoria` | Por dónde va: es lo único que se guarda |
+| mundo/historia | `Historia` | Mirar al gato y pasar de paso. Avisa; no manda |
+| actores | `Director` | Cumplir lo que piden los datos: `"capitan en Encuentro"`, `"banda corre 0.88"`, `"hana va TechoKenji"` |
+| actores/perros | `PerroActua` | Quieto y mirando, hasta que la historia diga otra cosa |
+| actores/gato | `GuiaGato` | Llevar a un gato por una lista de lugares. Lo usan Hana y los bots |
+| vista | `CamaraEscena` | Encuadrar al que habla sin nada adelante |
+| interfaz | `PantallaHistoria`, `CuadroDialogo`, `Minimapa` | Lo que la historia dibuja encima |
+| partida | `Relator` | Lo que interrumpe el juego: sueños y conversaciones. Antes era `Siesta` |
+
+Una misión nueva se escribe en `misiones.json`. Hay cuatro clases de paso: `llegar`, `hablar`, `marcar`
+(varios lugares con las uñas, en cualquier orden) y `traer`. Los lugares son marcas de la zona. Un paso
+con `desde` se puede retomar ahí, y ahí se vuelve si lo atrapan; con la orden `"gato recuerda"` se
+vuelve al último techo que pisó.
+
+Hana es un `Gato` común con otra fuente de intención. No entra en `Presentes`, así que los perros no la
+persiguen.
+
 ### Lo que falta
 
 | Etapa | Carpeta | Clase o archivo | Única responsabilidad |
@@ -376,10 +398,6 @@ borde de luz del gato, que pone cada `Zona`).
 | 0 | sistema | `Idioma` | Elegir el idioma: el guardado o el del celular. Fuera del español, inglés |
 | 0 | pruebas/bots | `Bot` y sus cuatro estilos | Jugar solos, como una `FuenteIntencion` más |
 | 0 | partida, vista, interfaz | `Medicion`, `Multitud`, `PanelMedicion` | Medir cuánto aguanta un celular. No va en la versión de la tienda |
-| 5 | nucleo/historia | `DatosMision`, `DatosDialogo`, `EstadoHistoria` | Pasos, frases, y en cuál se está |
-| 5 | mundo/historia | `Historia` | Escuchar los hechos de la zona y avanzar la misión |
-| 5 | vista | `CamaraEscena` | Encuadrar a quien habla |
-| 5 | interfaz | `CuadroDialogo`, `Minimapa` | Lo que se dibuja encima |
 
 Cinco decisiones que ordenan todo lo demás:
 

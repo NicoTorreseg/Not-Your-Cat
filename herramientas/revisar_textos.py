@@ -52,6 +52,11 @@ def claves_de_datos() -> set:
     claves |= {f"vida.{c}.{parte}" for c in leer("vidas.json") for parte in ("nombre", "comienzo", "comienzo.detalle")}
     for clave, sueno in leer("suenos.json").items():
         claves |= {f"sueno.{clave}.titulo"} | {f"sueno.{clave}.{i + 1}" for i in range(int(sueno["lineas"]))}
+    for clave, dialogo in leer("dialogos.json").items():
+        claves |= {f"dialogo.{clave}.{i + 1}" for i in range(len(dialogo["quienes"]))} | {f"quien.{q}" for q in dialogo["quienes"]}
+    for clave, mision in leer("misiones.json").items():
+        claves |= {f"mision.{clave}"} | {f"mision.{clave}.{p['clave']}" for p in mision["pasos"] if p["tipo"] != "hablar"}
+        claves |= {f"historia.gano.{p['gana']}{fin}" for p in mision["pasos"] if "gana" in p for fin in ("", ".detalle")}
     return claves
 
 

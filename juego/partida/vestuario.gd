@@ -15,6 +15,17 @@ func _init(escenario: Escenario, cuaderno: Cuaderno, propio: int) -> void:
 	_propio = propio
 
 
+## Avisa los cambios propios con `contar` y se entera de los ajenos con `ropa_de`.
+func anunciar_por(ropa_de: Signal, contar: Callable) -> void:
+	ropa_de.connect(vestir_a_otro)
+	anunciar = contar
+
+
+func vestir_a_los_que_estan(ropa: Dictionary) -> void:
+	for numero: int in ropa:
+		vestir_a_otro(numero, ropa[numero][0], ropa[numero][1])
+
+
 ## Lo que el jugador tenia puesto la ultima vez.
 func vestir_propio() -> void:
 	elegir(_cuaderno.progreso.pelaje, _cuaderno.progreso.accesorio)

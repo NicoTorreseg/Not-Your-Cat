@@ -15,6 +15,7 @@ var suenos := 0
 ## Vecinos que ya le contaron su recuerdo.
 var recuerdos: Array[String] = []
 var atrapado := 0
+var historia := EstadoHistoria.new()
 
 
 static func desde(datos: Dictionary) -> Progreso:
@@ -24,6 +25,7 @@ static func desde(datos: Dictionary) -> Progreso:
 	nuevo.accesorio = str(datos.get("accesorio", ""))
 	nuevo.suenos = int(datos.get("suenos", 0))
 	nuevo.atrapado = int(datos.get("atrapado", 0))
+	nuevo.historia = EstadoHistoria.desde(datos.get("historia", {}))
 	for clave: String in datos.get("recuerdos", []):
 		nuevo.recuerdos.append(clave)
 	var hechas: Dictionary = datos.get("travesuras", {})
@@ -41,6 +43,7 @@ func a_datos() -> Dictionary:
 		"suenos": suenos,
 		"recuerdos": recuerdos,
 		"atrapado": atrapado,
+		"historia": historia.a_datos(),
 	}
 
 

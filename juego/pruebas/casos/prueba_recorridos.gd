@@ -126,7 +126,7 @@ func _ready() -> void:
 
 
 func _ir(camino: Array[Vector3]) -> void:
-	var piloto := FuentePiloto.new()
+	var piloto := GuiaGato.new()
 	piloto.conducir(_gato, camino)
 	for i in PASOS_MAXIMOS:
 		await _paso()

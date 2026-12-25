@@ -1,0 +1,38 @@
+{
+  "corre": {
+    "vida": "tokio",
+    "pasos": [
+      {"clave": "despertar", "tipo": "llegar", "lugares": ["SalidaPasaje"], "radio": 1.8, "desde": "Caja",
+        "ordenes": ["capitan en Encuentro", "tic en EncuentroTic", "tac en EncuentroTac", "banda mira"]},
+      {"clave": "encuentro", "tipo": "hablar", "dialogo": "encuentro", "desde": "SalidaPasaje", "ordenes": []},
+      {"clave": "huir", "tipo": "llegar", "lugares": ["Callejon2"], "radio": 2.6, "desde": "Carrera",
+        "ordenes": ["capitan en Encuentro", "tic en EncuentroTic", "tac en EncuentroTac", "banda corre 0.88"]},
+      {"clave": "sube", "tipo": "hablar", "dialogo": "sube", "desde": "Callejon2",
+        "ordenes": ["capitan en Corte1", "tic en Corte2", "tac en Corte3", "banda mira", "hana en HanaEscalera", "cae Balde Corte2"]},
+      {"clave": "trepar", "tipo": "llegar", "lugares": ["TechoEscalera"], "radio": 3.0, "desde": "Callejon2",
+        "ordenes": ["hana va TechoEscalera"]},
+      {"clave": "techos", "tipo": "llegar", "lugares": ["Refugio"], "radio": 1.7, "desde": "TechoEscalera",
+        "ordenes": ["banda suelta", "hana va Borde1 TechoKenji Borde2 TechoAiko Borde3 AleroCasa Parra HanaBalcon"]},
+      {"clave": "ventana", "tipo": "hablar", "dialogo": "ventana", "desde": "Refugio", "gana": "refugio",
+        "ordenes": ["hana en HanaBalcon"]}
+    ]
+  },
+  "techos": {
+    "vida": "tokio",
+    "pasos": [
+      {"clave": "manana", "tipo": "hablar", "dialogo": "manana", "desde": "Refugio",
+        "ordenes": ["banda suelta", "hana en HanaBalcon"]},
+      {"clave": "subir", "tipo": "llegar", "lugares": ["TechoCasa"], "radio": 2.6, "desde": "Refugio",
+        "ordenes": ["hana en TechoCasa"]},
+      {"clave": "regla", "tipo": "hablar", "dialogo": "regla", "desde": "TechoCasa", "gana": "mapa", "ordenes": []},
+      {"clave": "marcar", "tipo": "marcar", "desde": "Refugio", "radio": 1.0,
+        "lugares": ["PosteKenji", "PosteEscalera", "PosteTienda", "PosteMercado", "PostePescaderia"],
+        "ordenes": ["gato recuerda", "hana va AleroCasa Borde3 TechoAiko Borde2 TechoKenji"]},
+      {"clave": "alquiler", "tipo": "hablar", "dialogo": "alquiler", "ordenes": ["hana al_lado"]},
+      {"clave": "pescado", "tipo": "traer", "objeto": "pescado", "lugares": ["Tanque"], "radio": 2.0, "desde": "Refugio",
+        "ordenes": ["gato recuerda", "hana en HanaTanque"]},
+      {"clave": "una_noche", "tipo": "hablar", "dialogo": "una_noche", "desde": "Tanque", "gana": "equilibrio",
+        "ordenes": ["hana en HanaTanque"]}
+    ]
+  }
+}

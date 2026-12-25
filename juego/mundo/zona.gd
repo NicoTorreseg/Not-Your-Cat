@@ -10,8 +10,12 @@ extends Node3D
 @export var vuelve_a_la_orilla := false
 @export var inicio: Marker3D
 @export var guarida: Marker3D
+## Donde posa el gato en la portada; si falta, en el inicio.
+@export var portada: Marker3D
 @export var sol: DirectionalLight3D
 ## Borde de luz sobre el lomo del gato, para que no se pierda en los lugares oscuros.
+## Los edificios vistos desde arriba, para el mapa: de a cuatro, x y z de dos esquinas.
+@export var plano := PackedFloat32Array()
 @export var contraluz := Color.BLACK
 ## Donde arranca la historia, en plena persecucion.
 @export var escape: Marker3D
@@ -95,6 +99,15 @@ func punto_inicial() -> Transform3D:
 
 func lugar_guarida() -> Transform3D:
 	return guarida.global_transform if guarida != null else punto_inicial()
+
+
+func lugar(nombre: String) -> Transform3D:
+	var uno := lugares([nombre])
+	return punto_inicial() if uno.is_empty() else uno[0]
+
+
+func lugar_portada() -> Vector3:
+	return portada.global_position if portada != null else punto_inicial().origin
 
 
 ## Convierte los nombres de una rutina en lugares: las marcas que cuelgan de Lugares. Un

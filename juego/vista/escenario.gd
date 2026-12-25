@@ -91,4 +91,6 @@ func _nueva_vista(foto: FotoActor) -> Node3D:
 			return VistaVecino.new(_reparto.vecino(foto.actor).modelo)
 		Tipos.Clase.PERRO:
 			return VistaPerro.new(_reparto.perro(foto.actor))
+		Tipos.Clase.VEHICULO:
+			return VistaVehiculo.new("camioneta")
 	return VistaGato.new(_acciones)

@@ -3,6 +3,13 @@
 [ext_resource type="PackedScene" path="res://mundo/zonas/plaza.tscn" id="plaza"]
 [ext_resource type="Script" path="res://mundo/bloque.gd" id="bloque"]
 [ext_resource type="Script" path="res://mundo/barrio/superficie.gd" id="superficie"]
+[ext_resource type="Script" path="res://mundo/vehiculos/trayecto.gd" id="trayecto"]
+[ext_resource type="Script" path="res://mundo/vehiculos/vehiculo.gd" id="vehiculo"]
+[ext_resource type="Script" path="res://mundo/vehiculos/conductor.gd" id="conductor"]
+[ext_resource type="Script" path="res://mundo/vehiculos/techo_cargado.gd" id="techo"]
+[ext_resource type="Script" path="res://mundo/objetos/objeto.gd" id="objeto"]
+[ext_resource type="PackedScene" path="res://mundo/objetos/modelos/pescado.glb" id="m_pescado"]
+[ext_resource type="PackedScene" path="res://mundo/objetos/modelos/sandalia.glb" id="m_sandalia"]
 [ext_resource type="NavigationMesh" path="res://mundo/zonas/practica_navegacion.res" id="nav"]
 
 [node name="Practica" instance=ExtResource("plaza")]
@@ -105,3 +112,275 @@ tipo = 0
 ancho = 2.4
 alto = 1.75
 color = Color(0.62, 0.46, 0.30, 1)
+
+[node name="Toldo1" type="StaticBody3D" parent="Bloques" groups=["blando"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.6, 2.6, 3.3)
+script = ExtResource("bloque")
+medida = Vector3(1.5, 0.1, 2.0)
+color = Color(0.80, 0.33, 0.27, 1)
+
+[node name="Toldo1Pata0" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.93, 1.275, 2.38)
+script = ExtResource("bloque")
+medida = Vector3(0.07, 2.55, 0.07)
+color = Color(0.33, 0.36, 0.38, 1)
+
+[node name="Toldo1Pata1" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.93, 1.275, 4.22)
+script = ExtResource("bloque")
+medida = Vector3(0.07, 2.55, 0.07)
+color = Color(0.33, 0.36, 0.38, 1)
+
+[node name="Toldo1Pata2" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.27, 1.275, 2.38)
+script = ExtResource("bloque")
+medida = Vector3(0.07, 2.55, 0.07)
+color = Color(0.33, 0.36, 0.38, 1)
+
+[node name="Toldo1Pata3" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.27, 1.275, 4.22)
+script = ExtResource("bloque")
+medida = Vector3(0.07, 2.55, 0.07)
+color = Color(0.33, 0.36, 0.38, 1)
+
+[node name="Caseta1" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0, 1.3, 1.75)
+script = ExtResource("bloque")
+medida = Vector3(1.0, 2.6, 0.9)
+color = Color(0.80, 0.78, 0.74, 1)
+
+[node name="CasetaMadera1" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 20.5, 0, 1.75)
+script = ExtResource("superficie")
+tipo = 0
+ancho = 0.85
+alto = 2.6
+color = Color(0.62, 0.46, 0.30, 1)
+
+[node name="Apoyo1" type="Marker3D" parent="Lugares"]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 20.6, 2.7, 3.3)
+
+[node name="Toldo2" type="StaticBody3D" parent="Bloques" groups=["blando"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.0, 2.6, 8.1)
+script = ExtResource("bloque")
+medida = Vector3(2.0, 0.1, 1.6)
+color = Color(0.80, 0.33, 0.27, 1)
+
+[node name="Toldo2Pata0" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.08, 1.275, 7.38)
+script = ExtResource("bloque")
+medida = Vector3(0.07, 2.55, 0.07)
+color = Color(0.33, 0.36, 0.38, 1)
+
+[node name="Toldo2Pata1" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.08, 1.275, 8.82)
+script = ExtResource("bloque")
+medida = Vector3(0.07, 2.55, 0.07)
+color = Color(0.33, 0.36, 0.38, 1)
+
+[node name="Toldo2Pata2" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.92, 1.275, 7.38)
+script = ExtResource("bloque")
+medida = Vector3(0.07, 2.55, 0.07)
+color = Color(0.33, 0.36, 0.38, 1)
+
+[node name="Toldo2Pata3" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.92, 1.275, 8.82)
+script = ExtResource("bloque")
+medida = Vector3(0.07, 2.55, 0.07)
+color = Color(0.33, 0.36, 0.38, 1)
+
+[node name="Caseta2" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.45, 1.3, 8.1)
+script = ExtResource("bloque")
+medida = Vector3(0.9, 2.6, 1.0)
+color = Color(0.80, 0.78, 0.74, 1)
+
+[node name="CasetaMadera2" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 28.45, 0, 8.6)
+script = ExtResource("superficie")
+tipo = 0
+ancho = 0.85
+alto = 2.6
+color = Color(0.62, 0.46, 0.30, 1)
+
+[node name="Apoyo2" type="Marker3D" parent="Lugares"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 30.0, 2.7, 8.1)
+
+[node name="Toldo3" type="StaticBody3D" parent="Bloques" groups=["blando"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.4, 2.6, 2.2)
+script = ExtResource("bloque")
+medida = Vector3(1.5, 0.1, 2.0)
+color = Color(0.80, 0.33, 0.27, 1)
+
+[node name="Toldo3Pata0" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.73, 1.275, 1.28)
+script = ExtResource("bloque")
+medida = Vector3(0.07, 2.55, 0.07)
+color = Color(0.33, 0.36, 0.38, 1)
+
+[node name="Toldo3Pata1" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.73, 1.275, 3.12)
+script = ExtResource("bloque")
+medida = Vector3(0.07, 2.55, 0.07)
+color = Color(0.33, 0.36, 0.38, 1)
+
+[node name="Toldo3Pata2" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.07, 1.275, 1.28)
+script = ExtResource("bloque")
+medida = Vector3(0.07, 2.55, 0.07)
+color = Color(0.33, 0.36, 0.38, 1)
+
+[node name="Toldo3Pata3" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.07, 1.275, 3.12)
+script = ExtResource("bloque")
+medida = Vector3(0.07, 2.55, 0.07)
+color = Color(0.33, 0.36, 0.38, 1)
+
+[node name="Caseta3" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.1, 1.3, 3.75)
+script = ExtResource("bloque")
+medida = Vector3(1.0, 2.6, 0.9)
+color = Color(0.80, 0.78, 0.74, 1)
+
+[node name="CasetaMadera3" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, 33.6, 0, 3.75)
+script = ExtResource("superficie")
+tipo = 0
+ancho = 0.85
+alto = 2.6
+color = Color(0.62, 0.46, 0.30, 1)
+
+[node name="Apoyo3" type="Marker3D" parent="Lugares"]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, 33.4, 2.7, 2.2)
+
+[node name="Toldo4" type="StaticBody3D" parent="Bloques" groups=["blando"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 2.6, -7.9)
+script = ExtResource("bloque")
+medida = Vector3(2.0, 0.1, 1.7)
+color = Color(0.80, 0.33, 0.27, 1)
+
+[node name="Toldo4Pata0" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.08, 1.275, -8.67)
+script = ExtResource("bloque")
+medida = Vector3(0.07, 2.55, 0.07)
+color = Color(0.33, 0.36, 0.38, 1)
+
+[node name="Toldo4Pata1" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.08, 1.275, -7.13)
+script = ExtResource("bloque")
+medida = Vector3(0.07, 2.55, 0.07)
+color = Color(0.33, 0.36, 0.38, 1)
+
+[node name="Toldo4Pata2" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.92, 1.275, -8.67)
+script = ExtResource("bloque")
+medida = Vector3(0.07, 2.55, 0.07)
+color = Color(0.33, 0.36, 0.38, 1)
+
+[node name="Toldo4Pata3" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.92, 1.275, -7.13)
+script = ExtResource("bloque")
+medida = Vector3(0.07, 2.55, 0.07)
+color = Color(0.33, 0.36, 0.38, 1)
+
+[node name="Caseta4" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.45, 1.3, -7.6)
+script = ExtResource("bloque")
+medida = Vector3(0.9, 2.6, 1.0)
+color = Color(0.80, 0.78, 0.74, 1)
+
+[node name="CasetaMadera4" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 25.45, 0, -7.1)
+script = ExtResource("superficie")
+tipo = 0
+ancho = 0.85
+alto = 2.6
+color = Color(0.62, 0.46, 0.30, 1)
+
+[node name="Apoyo4" type="Marker3D" parent="Lugares"]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, 27, 2.7, -7.9)
+
+[node name="Cartel" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 2.36, 10)
+script = ExtResource("bloque")
+medida = Vector3(0.12, 0.46, 3.4)
+color = Color(0.25, 0.45, 0.62, 1)
+
+[node name="CartelPata1" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1.3, 8.35)
+script = ExtResource("bloque")
+medida = Vector3(0.1, 2.6, 0.1)
+color = Color(0.33, 0.36, 0.38, 1)
+
+[node name="CartelPata2" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1.3, 11.65)
+script = ExtResource("bloque")
+medida = Vector3(0.1, 2.6, 0.1)
+color = Color(0.33, 0.36, 0.38, 1)
+
+[node name="Arena" type="StaticBody3D" parent="Bloques" groups=["blando"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.2, 0.12, -11.4)
+script = ExtResource("bloque")
+medida = Vector3(3.2, 0.3, 0.9)
+color = Color(0.85, 0.74, 0.52, 1)
+
+[node name="Vuelta" type="Node3D" parent="."]
+script = ExtResource("trayecto")
+esquinas = PackedVector3Array(18.7, 0.015, -10, 18.7, 0.015, 10, 35.3, 0.015, 10, 35.3, 0.015, -10)
+
+[node name="Camioneta" type="AnimatableBody3D" parent="." node_paths=PackedStringArray("trayecto")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.7, 0.015, -5)
+script = ExtResource("vehiculo")
+trayecto = NodePath("../Vuelta")
+
+[node name="Conductor" type="Node" parent="." node_paths=PackedStringArray("vehiculo")]
+script = ExtResource("conductor")
+vehiculo = NodePath("../Camioneta")
+parada = 52.0
+descanso = 10.0
+
+[node name="Tirar1" type="RigidBody3D" parent="Objetos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 1.96, -5.2)
+mass = 0.3
+script = ExtResource("objeto")
+nombre = &"pescado"
+medida = Vector3(0.2, 0.09, 0.09)
+modelo = ExtResource("m_pescado")
+se_agarra = true
+agarre = Transform3D(1, 0, 0, 0, 0.9135, -0.4067, 0, 0.4067, 0.9135, 0, -0.0138, 0.0311)
+
+[node name="Tirar2" type="RigidBody3D" parent="Objetos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.05, 1.96, -5.3)
+mass = 0.3
+script = ExtResource("objeto")
+nombre = &"sandalia"
+medida = Vector3(0.12, 0.06, 0.26)
+modelo = ExtResource("m_sandalia")
+se_agarra = true
+agarre = Transform3D(0, 0, 1, -0.342, -0.9397, 0, 0.9397, -0.342, 0, -0.02, -0.0103, 0.0282)
+
+[node name="Tirar3" type="RigidBody3D" parent="Objetos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.9, 1.96, -6.0)
+mass = 0.3
+script = ExtResource("objeto")
+nombre = &"pescado"
+medida = Vector3(0.2, 0.09, 0.09)
+modelo = ExtResource("m_pescado")
+se_agarra = true
+agarre = Transform3D(1, 0, 0, 0, 0.9135, -0.4067, 0, 0.4067, 0.9135, 0, -0.0138, 0.0311)
+
+[node name="Tirar4" type="RigidBody3D" parent="Objetos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 1.96, -6.1)
+mass = 0.3
+script = ExtResource("objeto")
+nombre = &"sandalia"
+medida = Vector3(0.12, 0.06, 0.26)
+modelo = ExtResource("m_sandalia")
+se_agarra = true
+agarre = Transform3D(0, 0, 1, -0.342, -0.9397, 0, 0.9397, -0.342, 0, -0.02, -0.0103, 0.0282)
+
+[node name="TechoCargado" type="Node" parent="." node_paths=PackedStringArray("vehiculo", "cosas")]
+script = ExtResource("techo")
+vehiculo = NodePath("../Camioneta")
+cosas = [NodePath("../Objetos/Tirar1"), NodePath("../Objetos/Tirar2"), NodePath("../Objetos/Tirar3"), NodePath("../Objetos/Tirar4")]

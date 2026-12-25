@@ -11,6 +11,9 @@ var numero := 0
 var nombre := &""
 ## 0 si nadie lo tiene.
 var portador := 0
+## Quien lo tuvo por ultima vez, y si va por el aire porque lo tiro.
+var ultimo := 0
+var en_vuelo := false
 
 
 static func de(cosa: Node) -> Agarrable:
@@ -26,6 +29,8 @@ func libre() -> bool:
 
 func tomar(quien: int) -> void:
 	portador = quien
+	ultimo = quien
+	en_vuelo = false
 	tomado.emit(quien)
 
 
@@ -36,3 +41,8 @@ func llevar(lugar: Transform3D) -> void:
 func soltar(envion: Vector3) -> void:
 	soltado.emit(envion)
 	portador = 0
+
+
+func tirar(envion: Vector3) -> void:
+	soltar(envion)
+	en_vuelo = true

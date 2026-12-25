@@ -40,5 +40,13 @@ func insiste(hacia: Vector3, delta: float) -> bool:
 	return _empujando > EMPUJANDO
 
 
+## Quieto arriba de algo que se mueve. Tambien cansa.
+func aferrarse(quiere: bool, delta: float) -> bool:
+	if not quiere or not fuerza.quedan():
+		return false
+	fuerza.aguantar(delta, 1.0)
+	return true
+
+
 func soltar() -> void:
 	_espera = SIN_AGARRAR

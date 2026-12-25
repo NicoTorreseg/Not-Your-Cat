@@ -297,7 +297,7 @@ configuración de GitHub y Google Play.
 
 ## 10. Lo que se suma para Tokio
 
-Los números de etapa son los de `PLAN.md`. La 0, la 1 y la 2 ya existen; lo demás es el mapa previsto.
+Los números de etapa son los de `PLAN.md`. De la 0 a la 3 ya existen; lo demás es el mapa previsto.
 
 ### Los perros y lo que comparten con las personas (etapa 1)
 
@@ -330,6 +330,22 @@ Lo que no tiene un `Trepable` no se trepa: no hay lista de excepciones. En la fo
 es lo que queda de uñas mientras el movimiento es `PARED`. La zona `practica` es la plaza con un baldío
 al lado; la escribe `arte/pueblo/practica.py`.
 
+### La camioneta y tirar cosas (etapa 3)
+
+| Carpeta | Clase | Única responsabilidad |
+|---|---|---|
+| contratos | `Montable`, `Blanco` | Algo que se mueve con un gato arriba; un lugar al que se le puede acertar |
+| mundo/vehiculos | `Trayecto`, `Vehiculo`, `Conductor` | Por dónde va; moverse y frenar ante alguien; qué tan rápido, y rendirse a la tercera |
+| mundo/vehiculos | `TechoCargado`, `Transito` | Lo que viaja arriba; ordenar todo lo que anda sobre ruedas en una zona |
+| actores | `Relanzador` | Dejar al que se cayó donde puede volver a intentar |
+| actores/gato | `MonturaGato`, `PunteriaGato`, `FormaGato` | Viajar arriba y patinar; con qué envión sale lo que tira; cuánto ocupa |
+| mundo/objetos | `ReflejoObjeto` | Cómo sigue un objeto al anfitrión. Salió de `Objeto` |
+| vista/vehiculos | `VistaVehiculo` | Modelo, ruedas, balanceo y motor |
+
+El gato no usa las plataformas móviles de Godot: guarda su lugar sobre el vehículo y en cada paso va
+con él. Por eso no se corre ni 2 cm en un minuto. La velocidad de su foto es la que tiene **respecto
+de lo que pisa**, así la vista lo muestra quieto aunque el techo vaya a 4 m/s.
+
 ### Lo que falta
 
 | Etapa | Carpeta | Clase o archivo | Única responsabilidad |
@@ -338,8 +354,6 @@ al lado; la escribe `arte/pueblo/practica.py`.
 | 0 | sistema | `Idioma` | Elegir el idioma: el guardado o el del celular. Fuera del español, inglés |
 | 0 | pruebas/bots | `Bot` y sus cuatro estilos | Jugar solos, como una `FuenteIntencion` más |
 | 0 | partida, vista, interfaz | `Medicion`, `Multitud`, `PanelMedicion` | Medir cuánto aguanta un celular. No va en la versión de la tienda |
-| 3 | contratos | `Montable` | Algo que se mueve con el gato arriba |
-| 3 | mundo/vehiculos | `Vehiculo`, `Trayecto` | Moverse y frenar; por dónde |
 | 4 | mundo/barrio | `Edificio`, `PiezaEdificio` | Armar un edificio a partir de datos y piezas repetidas |
 | 5 | nucleo/historia | `DatosMision`, `DatosDialogo`, `EstadoHistoria` | Pasos, frases, y en cuál se está |
 | 5 | mundo/historia | `Historia` | Escuchar los hechos de la zona y avanzar la misión |

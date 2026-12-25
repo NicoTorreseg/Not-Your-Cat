@@ -5,10 +5,6 @@ extends CharacterBody3D
 
 signal sucedio(hecho: Hecho)
 
-const RADIO := 0.1
-const ALTO := 0.27
-const CABEZA := Vector3(0.0, 0.2, 0.12)
-const RADIO_CABEZA := 0.07
 const HECHO_DE_ACCION: Dictionary[Tipos.Accion, Hecho.Tipo] = {
 	Tipos.Accion.LENGUA: Hecho.Tipo.LENGUA,
 	Tipos.Accion.MAULLIDO: Hecho.Tipo.MAULLIDO,
@@ -30,6 +26,8 @@ var manos: ManosGato
 var entorno: EntornoGato
 var suelo: SueloGato
 var unas: UnasGato
+var montura: MonturaGato
+var forma: FormaGato
 var _movimiento := MaquinaEstados.new()
 var _accion := MaquinaEstados.new()
 
@@ -38,13 +36,16 @@ func _init(nuevos_ajustes: AjustesMovimiento, acciones: Array[DatosAccion]) -> v
 	ajustes = nuevos_ajustes
 	memoria_salto = MemoriaSalto.new(ajustes)
 	collision_layer = Tipos.Capa.ACTORES
-	collision_mask = Tipos.Capa.MUNDO | Tipos.Capa.OBJETOS | Tipos.Capa.VECINOS
+	collision_mask = Tipos.Capa.MUNDO | Tipos.Capa.OBJETOS
+	collision_mask |= Tipos.Capa.VECINOS | Tipos.Capa.VEHICULOS
 	platform_floor_layers = Tipos.Capa.MUNDO
 	floor_snap_length = 0.08
 	floor_max_angle = deg_to_rad(50.0)
 	sensor = SensorTrepar.new(self)
 	suelo = SueloGato.new(self)
 	unas = UnasGato.new(self, ajustes.metros_unas)
+	montura = MonturaGato.new(self)
+	forma = FormaGato.new(self)
 	manos = ManosGato.new(self)
 	entorno = EntornoGato.new(self)
 	_movimiento.agregar(Tipos.Movimiento.SUELO, MovimientoSuelo.new(self))
@@ -59,23 +60,16 @@ func _init(nuevos_ajustes: AjustesMovimiento, acciones: Array[DatosAccion]) -> v
 	_accion.ir_a(Tipos.Accion.NINGUNA)
 
 
-func _ready() -> void:
-	var cuerpo := CapsuleShape3D.new()
-	cuerpo.radius = RADIO
-	cuerpo.height = ALTO
-	_agregar_forma(cuerpo, Vector3.UP * ALTO * 0.5)
-	# La cabeza sobresale del cuerpo: sin esto atravesaria las paredes.
-	var cabeza := SphereShape3D.new()
-	cabeza.radius = RADIO_CABEZA
-	_agregar_forma(cabeza, CABEZA)
-
-
 func paso(delta: float) -> void:
 	intencion = fuente.leer()
 	if intencion.pide(Tipos.Boton.GUARIDA):
 		ir_a_la_guarida()
-	unas.pasar_tiempo(delta, movimiento_actual() == Tipos.Movimiento.SUELO)
+	rumbo += montura.acompanar(delta)
+	unas.pasar_tiempo(delta, _pisa() and not montura.agarrado)
 	_movimiento.paso(intencion, delta)
+	var viaje := montura.revisar(_pisa())
+	if viaje != MonturaGato.SIN_CAMBIO:
+		_avisar(viaje as Hecho.Tipo, &"")
 	_accion.paso(intencion, delta)
 	manos.empujar(numero)
 	manos.llevar()
@@ -95,7 +89,11 @@ func foto() -> FotoActor:
 	nueva.accion = _accion.actual as Tipos.Accion
 	nueva.avance_accion = _accion.avance()
 	nueva.carga = manos.carga()
-	nueva.estado = int(entorno.escondido)
+	if montura.agarrado:
+		nueva.estado = Tipos.Aspecto.AGAZAPADO
+		nueva.avance_movimiento = unas.fuerza.parte()
+	elif entorno.escondido:
+		nueva.estado = Tipos.Aspecto.ESCONDIDO
 	return nueva
 
 
@@ -106,6 +104,7 @@ func restaurar(anterior: FotoActor) -> void:
 	rumbo = anterior.rumbo
 	rotation.y = rumbo
 	memoria_salto.gastar()
+	montura.olvidar()
 	var en_suelo := anterior.movimiento == Tipos.Movimiento.SUELO
 	_movimiento.ir_a(Tipos.Movimiento.SUELO if en_suelo else Tipos.Movimiento.AIRE)
 	_accion.ir_a(Tipos.Accion.NINGUNA)
@@ -123,6 +122,7 @@ func atrapar() -> void:
 	if movimiento_actual() == Tipos.Movimiento.ATRAPADO:
 		return
 	_accion.ir_a(Tipos.Accion.NINGUNA)
+	montura.olvidar()
 	_movimiento.ir_a(Tipos.Movimiento.ATRAPADO)
 
 
@@ -139,6 +139,8 @@ func puede(accion: Tipos.Accion) -> bool:
 
 
 func uso_posible() -> Tipos.Uso:
+	if montura.montado() and not (manos.carga() == 0 and manos.hay_que_tomar()):
+		return Tipos.Uso.AGARRARSE
 	if manos.carga() != 0:
 		return Tipos.Uso.SOLTAR
 	if manos.hay_que_tomar():
@@ -149,7 +151,10 @@ func uso_posible() -> Tipos.Uso:
 ## Lo que un gesto provoca, en el instante que marcan sus datos.
 func hacer_efecto(accion: Tipos.Accion) -> void:
 	if accion == Tipos.Accion.ZARPAZO:
-		manos.pegar(numero)
+		if manos.carga() == 0:
+			manos.pegar(numero)
+		else:
+			manos.tirar(montura.velocidad())
 		return
 	var donde_duerme := entorno.cama.nombre if entorno.cama != null else &""
 	_avisar(HECHO_DE_ACCION[accion], donde_duerme if accion == Tipos.Accion.DORMIR else &"")
@@ -160,6 +165,7 @@ func desplazar(hacia: Vector3, giro: float, cambio: float) -> void:
 	rumbo = CalculoMovimiento.girar(rumbo, hacia, giro)
 	rotation.y = rumbo
 	var pedida := CalculoMovimiento.velocidad_pedida(hacia, ajustes) + suelo.resbalon()
+	pedida += montura.patina() + montura.arrastre
 	velocity = CalculoMovimiento.acercar(velocity, pedida, cambio)
 	move_and_slide()
 
@@ -169,12 +175,9 @@ func impulsar_salto() -> void:
 	velocity.y = CalculoMovimiento.impulso_salto(ajustes.altura_salto, ajustes.gravedad)
 
 
+func _pisa() -> bool:
+	return movimiento_actual() == Tipos.Movimiento.SUELO
+
+
 func _avisar(tipo: Hecho.Tipo, que: StringName) -> void:
 	sucedio.emit(Hecho.crear(tipo, numero, que, global_position))
-
-
-func _agregar_forma(forma: Shape3D, lugar: Vector3) -> void:
-	var nodo := CollisionShape3D.new()
-	nodo.shape = forma
-	nodo.position = lugar
-	add_child(nodo)

@@ -42,6 +42,8 @@ Los colores están en `juego/datos/pelajes.json`: agregar un gato es agregar un 
     python arte/perros/perro.py capitan   # un perro entero: molde, pelaje, esqueleto y animaciones
     python arte/perros/perro.py capitan --solo-mover   # solo las animaciones, sobre el molde ya hecho
     python arte/perros/ladridos.py        # sus voces
+    python arte/tokio/camioneta.py        # la camioneta gris
+    python arte/tokio/sonidos.py          # motor, frenada, bocina
     python arte/campo/valle.py       # la forma del valle: alturas, colores y qué crece en cada metro
     python arte/campo/modelos.py     # casas, molino, puente, muebles, plantas y objetos (se le puede pasar un nombre)
     python arte/campo/fondo.py       # las lomas, la sierra y el río

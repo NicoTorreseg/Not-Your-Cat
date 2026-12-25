@@ -18,6 +18,7 @@ var paso_actual := 0
 var _movimiento := "gato"
 var _registro := RegistroTravesuras.new([])
 var _hechos: Array[Hecho] = []
+var _relanzador := Relanzador.new()
 ## Ultimo lugar seco y firme donde piso cada gato.
 var _orillas: Dictionary[int, Vector3] = {}
 
@@ -60,6 +61,7 @@ func agregar_gato(fuente: FuenteIntencion) -> Gato:
 func quitar_gato(gato: Gato) -> void:
 	gato.manos.soltar()
 	vecindario.olvidar(gato)
+	_relanzador.olvidar(gato)
 	gato.queue_free()
 
 
@@ -102,11 +104,14 @@ func paso(delta: float) -> Cuadro:
 	paso_actual += 1
 	var cuadro := Cuadro.new()
 	cuadro.paso = paso_actual
+	zona.transito.paso(delta)
+	_relanzador.paso(delta, zona.transito.proximo_apoyo)
 	for gato in vecindario.presentes.gatos:
 		gato.paso(delta)
 		_cuidar_del_agua(gato)
 		cuadro.actores.append(gato.foto())
 	cuadro.actores.append_array(vecindario.paso(delta))
+	cuadro.actores.append_array(zona.transito.fotos())
 	zona.paso(delta)
 	for foto in cuadro.actores:
 		foto.paso = paso_actual
@@ -141,6 +146,8 @@ func vecino(clave: String) -> Vecino:
 func _al_pasar(hecho: Hecho) -> void:
 	_hechos.append(hecho)
 	vecindario.enterarse(hecho)
+	if hecho.tipo == Hecho.Tipo.CAYO and zona.transito.hay_que_volver_a_subir():
+		_relanzador.cayo(vecindario.presentes.gato_numero(hecho.quien))
 	for travesura in _registro.anotar(hecho):
 		var clave := StringName(travesura.clave)
 		zona.bus.publicar(Hecho.crear(Hecho.Tipo.TRAVESURA, hecho.quien, clave, hecho.donde))

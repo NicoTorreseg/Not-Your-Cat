@@ -181,6 +181,13 @@ def _echado(po, g_):
     po.pliegue = 1 - .50*g_; po.t[:] = (0, 0, -.25 - 10.4*g_)
     for s_ in "DI": apoya(po, s_, True, 3.0*g_); apoya(po, s_, False, 5.5*g_, 0, TALON_AL_PISO*g_)
 
+def agazapado(t):
+    """Bajito, con las unas clavadas y las orejas atras: aguanta la curva arriba de la camioneta."""
+    po = Pose(); r = math.sin(TAU*t); po.pliegue = .62; po.t[:] = (.25*r, 0, -8.2 + .15*math.sin(TAU*2*t)); po.rot("raiz", -3); po.rot("pecho", 2); po.rot("cuello", -30); po.mundo("cabeza", -4, 0, 3*r, .92)
+    for s_ in "DI":
+        x = 1 if s_ == "D" else -1; po.rot(f"escapula_{s_}", 12); apoya(po, s_, True, 3.6 + .6*x); apoya(po, s_, False, 1.6 - .8*x, 0, TALON_AL_PISO*.4); po.rot(f"oreja_{s_}", -24, 16*x); po.parpado(s_, .28)
+    cola_al_piso(po, [6*math.sin(TAU*2*t - i*.8)*(.4 + i*.2) for i in range(6)], punta=.35); return po
+
 def maullar(t):
     """Estira el cuello y levanta la cara para pedir algo."""
     po = Pose(); g_ = curva(t, 0,0, .25,1, .65,.9, 1,0); po.t[2] = -.25
@@ -285,7 +292,7 @@ def dormir_sentado(t): return mezcla(sentado(0), dormir(t), curva(t, 0,0, .14,1,
 ACCIONES = [      # nombre, cuadros, funcion, si va en bucle
     ("quieto", 90, quieto, True), ("caminar", 21, caminar, True), ("correr", 13, correr, True),
     ("saltar", 24, saltar, False), ("caer", 24, caer, True), ("aterrizar", 15, aterrizar, False), ("trepar", 15, trepar, False),
-    ("escalar", 14, escalar, True), ("colgado", 75, colgado, True), ("brinco", 14, brinco, False), ("resbalar", 24, resbalar, True),
+    ("escalar", 14, escalar, True), ("colgado", 75, colgado, True), ("brinco", 14, brinco, False), ("resbalar", 24, resbalar, True), ("agazapado", 40, agazapado, True),
     ("sentarse", 27, sentarse, False), ("sentado", 120, sentado, True), ("atrapado", 30, atrapado, True),
     ("zarpazo", 21, zarpazo, False), ("lengua", 78, lengua, False), ("maullar", 24, maullar, False), ("tomar", 13, tomar, False), ("llevar", 2, llevar, True), ("dormir", 180, dormir, False), ("pedir", 108, pedir, False),
     ("zarpazo_sentado", 21, zarpazo_sentado, False), ("lengua_sentado", 78, _sentado_con(lengua), False), ("maullar_sentado", 24, _sentado_con(maullar), False), ("tomar_sentado", 13, _sentado_con(tomar), False),

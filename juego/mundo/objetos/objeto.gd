@@ -9,8 +9,6 @@ signal sucedio(hecho: Hecho)
 const CAIDA := 0.35
 const SEGUNDOS_PARA_VOLVER := 25.0
 const QUIETO := 0.02
-const REFLEJO_LEJOS := 1.5
-const REFLEJO_POR_PASO := 0.3
 const SEGUNDOS_ENTRE_GOLPES := 0.25
 
 @export var nombre := &""
@@ -31,8 +29,9 @@ var _fuera_de_lugar := 0.0
 var _desde_golpe := INF
 var _ultima := Transform3D.IDENTITY
 var _agarrable: Agarrable
-## Solo en el celular invitado: hacia donde va, segun el anfitrion.
-var _destino: FotoObjeto
+var _reflejo := ReflejoObjeto.new(self)
+## Va arriba de algo que se mueve: no tiene un lugar propio adonde volver.
+var _viaja := false
 
 
 func _ready() -> void:
@@ -43,7 +42,7 @@ func _ready() -> void:
 	_casa = global_transform
 	_ultima = _casa
 	collision_layer = Tipos.Capa.OBJETOS
-	collision_mask = Tipos.Capa.MUNDO | Tipos.Capa.OBJETOS
+	collision_mask = Tipos.Capa.MUNDO | Tipos.Capa.OBJETOS | Tipos.Capa.VEHICULOS
 	var choque := CollisionShape3D.new()
 	var caja := BoxShape3D.new()
 	caja.size = medida
@@ -72,7 +71,8 @@ func paso(delta: float, altura_agua: float) -> void:
 			_marcar_tirado(Hecho.Tipo.TIRADO)
 	_flotar(delta, altura_agua)
 	_vigilar_robo()
-	_ordenar(delta)
+	if not _viaja:
+		_ordenar(delta)
 
 
 func foto_si_cambio() -> FotoObjeto:
@@ -86,22 +86,21 @@ func foto() -> FotoObjeto:
 	return FotoObjeto.crear(numero, global_transform)
 
 
-## Para el celular invitado: el objeto no decide nada, solo va donde le dicen.
+## Para el celular invitado: solo va donde le dicen.
 func reflejar(nueva: FotoObjeto) -> void:
-	freeze = true
-	_destino = nueva
+	_reflejo.ir_a(nueva)
 
 
-## Llegan 20 lugares por segundo y se ven 60 cuadros: se acerca de a poco para no ir a saltos.
 func acercarse_al_reflejo() -> void:
-	if _destino == null or _llevado():
-		return
-	var lugar := _destino.lugar()
-	if global_position.distance_to(lugar.origin) > REFLEJO_LEJOS:
-		global_transform = lugar
-		reset_physics_interpolation()
-	else:
-		global_transform = global_transform.interpolate_with(lugar, REFLEJO_POR_PASO)
+	if not _llevado():
+		_reflejo.acercarse()
+
+
+## La acomoda quien la lleva encima, no la fisica.
+func viajar_en(lugar: Transform3D) -> void:
+	_viaja = true
+	freeze = true
+	global_transform = lugar
 
 
 ## Algo igual a esto, para mostrarlo en la boca de un gato en lugar del original.

@@ -4,13 +4,31 @@ extends AnimationTree
 ## movimiento y, por encima, va el gesto: por eso puede correr y tirar un zarpazo a la vez.
 
 const EN_BUCLE: Array[String] = [
-	"quieto", "caminar", "correr", "caer", "sentado", "atrapado", "escalar", "colgado", "resbalar"
+	"quieto",
+	"caminar",
+	"correr",
+	"caer",
+	"sentado",
+	"atrapado",
+	"escalar",
+	"colgado",
+	"resbalar",
+	"agazapado"
 ]
 const SENTADAS: Array[String] = ["sentarse", "sentado"]
 const EN_EL_AIRE: Array[String] = ["saltar", "caer"]
 ## En estas las patas estan ocupadas: el gesto mueve solo la parte de adelante.
 const OCUPADAS: Array[String] = [
-	"caminar", "correr", "saltar", "caer", "trepar", "escalar", "colgado", "brinco", "resbalar"
+	"caminar",
+	"correr",
+	"saltar",
+	"caer",
+	"trepar",
+	"escalar",
+	"colgado",
+	"brinco",
+	"resbalar",
+	"agazapado"
 ]
 ## Un gesto que tiene otra version con este final la usa cuando el gato esta sentado.
 const VARIANTE_SENTADO := "_sentado"

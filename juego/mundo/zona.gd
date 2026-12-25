@@ -15,6 +15,7 @@ extends Node3D
 @export var escape: Marker3D
 
 var bus := BusHechos.new()
+var transito := Transito.new()
 var _objetos: Array[Objeto] = []
 
 
@@ -25,6 +26,9 @@ func _ready() -> void:
 		objeto.sucedio.connect(bus.publicar)
 	for fijo: FijoGolpeable in find_children("*", "FijoGolpeable", true, false):
 		fijo.sucedio.connect(bus.publicar)
+	transito.conocer(self)
+	transito.sucedio.connect(bus.publicar)
+	add_child(transito)
 
 
 func paso(delta: float) -> void:

@@ -20,7 +20,7 @@ func _init() -> void:
 
 
 func mostrar(foto: FotoActor) -> void:
-	visible = foto.movimiento == Tipos.Movimiento.PARED
+	visible = foto.movimiento == Tipos.Movimiento.PARED or foto.estado == Tipos.Aspecto.AGAZAPADO
 	if visible and not is_equal_approx(_parte, foto.avance_movimiento):
 		_parte = foto.avance_movimiento
 		queue_redraw()

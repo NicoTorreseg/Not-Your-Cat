@@ -12,9 +12,17 @@ func _init(gato: Gato) -> void:
 	_gato = gato
 
 
+func salir() -> void:
+	_gato.forma.agazapar(false)
+
+
 func paso(intencion: Intencion, delta: float) -> int:
 	var hacia := intencion.direccion
 	var ajustes := _gato.ajustes
+	var aferrado := _gato.unas.aferrarse(intencion.pide(Tipos.Boton.AGARRARSE), delta)
+	if _gato.montura.clavar_unas(aferrado):
+		hacia = Vector3.ZERO
+	_gato.forma.agazapar(_gato.montura.agarrado)
 	_gato.memoria_salto.anotar(intencion.pide(Tipos.Boton.SALTAR), true, delta)
 	if _gato.memoria_salto.debe_saltar():
 		_gato.impulsar_salto()

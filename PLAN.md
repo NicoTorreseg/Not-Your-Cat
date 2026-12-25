@@ -76,7 +76,7 @@ de todas las anteriores, no por fecha.
 - [x] **2. Trepar y saltar entre techos.** Agarrarse, subir, colgarse, impulsarse y resbalar, con una
       pared de práctica. En el pueblo pesquero.
       *¿Se entiende qué se puede trepar?*
-- [ ] **3. La camioneta, en gris.** Subirse a un vehículo en marcha, no caerse y tirarle cosas, con
+- [x] **3. La camioneta, en gris.** Subirse a un vehículo en marcha, no caerse y tirarle cosas, con
       bloques. En el pueblo pesquero.
       *¿Emociona aunque sean bloques?*
 - [ ] **4. Un pedazo de Tokio terminado.** Cuarenta metros de calle, callejón, escalera y techo con

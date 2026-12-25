@@ -10,6 +10,7 @@ const NOMBRES_USO: Dictionary[Tipos.Uso, String] = {
 	Tipos.Uso.TOMAR: "control.agarrar",
 	Tipos.Uso.SOLTAR: "control.soltar",
 	Tipos.Uso.DORMIR: "control.dormir",
+	Tipos.Uso.AGARRARSE: "control.aferrarse",
 }
 
 var _camara := Control.new()

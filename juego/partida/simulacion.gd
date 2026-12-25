@@ -122,7 +122,7 @@ func paso(delta: float) -> Cuadro:
 func _cuidar_del_agua(gato: Gato) -> void:
 	var lugar := gato.global_position
 	if not zona.esta_en_el_agua(lugar):
-		var firme := gato.is_on_floor() and gato.resbalon().is_zero_approx()
+		var firme := gato.is_on_floor() and gato.suelo.resbalon().is_zero_approx()
 		if firme and lugar.y > zona.altura_agua + ORILLA:
 			_orillas[gato.numero] = lugar
 		return

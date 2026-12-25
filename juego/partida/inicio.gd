@@ -17,21 +17,20 @@ var _eje: Node3D
 var _simulacion: Simulacion
 var _escenario: Escenario
 var _partida: Partida
-var _buscador: BuscadorPartidas
-var _encuentro: Encuentro
-var _transporte: Transporte
-var _encontradas: Dictionary[String, String] = {}
+var _busqueda := Busqueda.new()
 
 
 func _ready() -> void:
+	_busqueda.encontradas.connect(
+		func(cuales: Dictionary[String, String]) -> void: _portada.mostrar_encontradas(cuales)
+	)
+	_busqueda.listo.connect(_entrar)
+	_busqueda.fallo.connect(func(motivo: String) -> void: _portada.mostrar_error(motivo))
 	_mostrar_portada()
 
 
 func _physics_process(delta: float) -> void:
-	if _buscador != null:
-		_buscador.actualizar()
-	if _encuentro != null:
-		_encuentro.actualizar(delta)
+	_busqueda.actualizar(delta)
 	if _fondo != null:
 		_escenario.mostrar(_simulacion.paso(delta), delta)
 		_eje.rotation.y += VUELTA * delta
@@ -47,7 +46,7 @@ func _mostrar_portada() -> void:
 	_portada.eligio_crear.connect(_crear)
 	_portada.eligio_buscar.connect(_buscar)
 	_portada.eligio_partida.connect(_unirse)
-	_portada.cancelo.connect(_dejar_de_buscar)
+	_portada.cancelo.connect(_busqueda.dejar)
 	var capa := CanvasLayer.new()
 	_fondo.add_child(capa)
 	capa.add_child(_portada)
@@ -113,61 +112,22 @@ func _crear() -> void:
 
 
 func _buscar() -> void:
-	_dejar_de_buscar()
-	_encontradas.clear()
-	_buscador = BuscadorPartidas.new()
-	_buscador.encontro.connect(_al_encontrar)
-	_buscador.empezar()
+	_busqueda.buscar()
 	_portada.mostrar_buscando()
-
-
-func _al_encontrar(direccion: String, nombre: String) -> void:
-	_encontradas[direccion] = nombre
-	_portada.mostrar_encontradas(_encontradas)
 
 
 func _unirse(direccion: String) -> void:
-	_dejar_de_buscar()
-	_transporte = TransporteWifi.unirse(direccion)
-	if _transporte == null:
-		_portada.mostrar_error("No se pudo entrar a la partida")
-		return
-	var progreso := Guardado.cargar(_vida)
-	_encuentro = Encuentro.new(_transporte, progreso.pelaje, progreso.accesorio)
-	_encuentro.listo.connect(_entrar)
-	_encuentro.fallo.connect(_no_entrar)
 	_portada.mostrar_buscando()
+	_busqueda.unirse(direccion, Guardado.cargar(_vida))
 
 
-func _entrar(bienvenida: Dictionary) -> void:
-	_encuentro = null
-	var vida := str(bienvenida.get("vida", ""))
-	if not Catalogo.vidas.has(vida) or not bienvenida.get("numero") is int:
-		_no_entrar("La otra partida mandó datos que no se entienden")
-		return
-	_abrir(Partida.new(vida, Guardado.cargar(vida), _transporte, bienvenida))
-
-
-func _no_entrar(motivo: String) -> void:
-	_dejar_de_buscar()
-	_portada.mostrar_error(motivo)
-
-
-func _dejar_de_buscar() -> void:
-	if _buscador != null:
-		_buscador.cerrar()
-		_buscador = null
-	if _transporte != null:
-		_transporte.cerrar()
-	_transporte = null
-	_encuentro = null
+func _entrar(bienvenida: Dictionary, transporte: Transporte) -> void:
+	var vida: String = bienvenida["vida"]
+	_abrir(Partida.new(vida, Guardado.cargar(vida), transporte, bienvenida))
 
 
 func _abrir(partida: Partida) -> void:
-	_transporte = null
-	if _buscador != null:
-		_buscador.cerrar()
-		_buscador = null
+	_busqueda.dejar()
 	if _fondo != null:
 		_fondo.queue_free()
 		_fondo = null

@@ -64,8 +64,9 @@ juego/
 | `mundo` | `nucleo`, `contratos` |
 | `partida` | todo |
 
-`partida` es el único lugar con permiso total, así que tiene límite propio: **como máximo cinco
-clases y ninguna regla del juego**. Lo de cada lugar vive en su `Zona`.
+`partida` es el único lugar con permiso total, así que tiene límite propio: **como máximo ocho
+clases y ninguna regla del juego**. Lo de cada lugar vive en su `Zona`. Eran cinco hasta la 0.4.26:
+con ese tope, `Partida` pasó seis versiones entre 195 y 200 líneas porque no había dónde separar.
 
 Tres dudas que esta tabla resuelve:
 
@@ -144,6 +145,15 @@ Tres dudas que esta tabla resuelve:
 | sistema/red | `Transporte`, `TransporteWifi` | Cómo viajan los mensajes. Internet será otra clase con el mismo contrato |
 | sistema/red | `BuscadorPartidas`, `CartelPartida`, `Encuentro` | Encontrarse y saludarse |
 | partida | `Anfitrion`, `Invitado` | El que decide y el que muestra |
+| sistema/red | `Busqueda` | Buscar una partida y entrar, hasta que la otra contesta |
+
+### Separaciones del 25/12/2026
+
+| Carpeta | Clase | Salió de | Única responsabilidad |
+|---|---|---|---|
+| partida | `Vestuario` | `Partida` | Quién tiene puesto qué, y contárselo a los demás |
+| partida | `Siesta` | `Partida` | Dormir, soñar y despertar |
+| actores/gato | `SueloGato` | `Gato` | Qué pisa y hacia dónde lo lleva |
 
 ### Cuerpos, boca y sonidos (0.4.26)
 
@@ -240,7 +250,8 @@ Lo de internet no está hecho: necesita una cuenta de Epic o un servidor chico, 
 ## 7. Reglas
 
 1. **Una clase, un archivo, una responsabilidad.**
-2. **Límites:** 200 líneas por archivo (salvo pruebas), 30 por función, 4 parámetros.
+2. **Límites:** 200 líneas por archivo (salvo pruebas), 30 por función, 4 parámetros. Desde las 180
+   el revisor avisa: ahí se separa una responsabilidad, no se aprietan renglones.
 3. **Todo con tipo.** Sin tipo, no compila.
 4. **Señales hacia arriba, llamadas hacia abajo.** Nadie busca a su padre.
 5. **Componer antes que heredar.** Un nivel, y solo para cumplir un contrato.
@@ -319,4 +330,4 @@ Cinco decisiones que ordenan todo lo demás:
 - **Una misión nueva son datos,** igual que hoy una travesura.
 - **El barrio no depende de la historia.** El modo online usa la misma zona sin `Historia`.
 
-`partida/` ya tiene sus cinco clases, así que nada de esto va ahí.
+Nada de esto va en `partida/`, que solo conecta.

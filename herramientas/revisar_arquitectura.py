@@ -22,7 +22,9 @@ PUEDE_USAR = {
     "herramientas": TODAS - {"pruebas"},
 }
 GLOBALES = {"Catalogo": "sistema", "CalidadGrafica": "sistema"}
-MAX_LINEAS, MAX_FUNCION, MAX_PARAMETROS, MAX_CLASES_PARTIDA = 200, 30, 4, 5
+MAX_LINEAS, MAX_FUNCION, MAX_PARAMETROS, MAX_CLASES_PARTIDA = 200, 30, 4, 8
+# Desde aca conviene separar una responsabilidad, antes de tener que apretar renglones.
+AVISO_LINEAS = 180
 
 
 def sin_textos_ni_comentarios(codigo: str) -> str:
@@ -82,6 +84,10 @@ def main() -> int:
     for archivo in archivos:
         if carpeta(archivo) in PUEDE_USAR:
             fallas += revisar(archivo, clases)
+    for archivo in archivos:
+        lineas = archivo.read_text(encoding="utf-8").count("\n")
+        if AVISO_LINEAS <= lineas <= MAX_LINEAS and carpeta(archivo) != "pruebas":
+            print(f"cerca del limite: {archivo.relative_to(JUEGO)}, {lineas} lineas")
     en_partida = sum(1 for c in clases.values() if c == "partida")
     if en_partida > MAX_CLASES_PARTIDA:
         fallas.append(f"partida/ tiene {en_partida} clases (maximo {MAX_CLASES_PARTIDA})")

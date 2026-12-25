@@ -24,6 +24,8 @@ const SEGUNDOS_PARA_RODEAR := 0.1
 const EN_LA_ESQUINA := 0.01
 
 var esquive: Esquive
+## Con que rapidez cambia de velocidad. Quien tiene poca se pasa de largo en las curvas.
+var agarre := ACELERACION
 var _cuerpo: CharacterBody3D
 var _camino := PackedVector3Array()
 var _destino := Vector3.INF
@@ -125,10 +127,11 @@ func _plano(lugar: Vector3) -> Vector3:
 
 func _mover(pedida: Vector3, delta: float) -> void:
 	var antes := _cuerpo.global_position
-	var velocidad := CalculoMovimiento.acercar(_cuerpo.velocity, pedida, ACELERACION * delta)
-	if velocidad.is_zero_approx() and _cuerpo.velocity.is_zero_approx():
-		return
+	var velocidad := CalculoMovimiento.acercar(_cuerpo.velocity, pedida, agarre * delta)
 	var lugar := antes + Vector3(velocidad.x, 0.0, velocidad.z) * delta
+	lugar += esquive.separar(lugar)
+	if lugar.is_equal_approx(antes) and _cuerpo.velocity.is_zero_approx():
+		return
 	var afuera := _fuera_del_mapa(lugar)
 	if afuera.length() < FUERA_DEL_MAPA:
 		lugar -= afuera

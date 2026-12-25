@@ -3,7 +3,7 @@ extends RefCounted
 ## Nombres que comparten todas las capas. El orden de cada lista viaja en grabaciones y red:
 ## agregar siempre al final.
 
-enum Clase { GATO, VECINO }
+enum Clase { GATO, VECINO, PERRO }
 enum Movimiento { SUELO, AIRE, TREPAR, ATRAPADO }
 enum Accion { NINGUNA, ZARPAZO, LENGUA, MAULLIDO, DORMIR, PEDIR }
 enum Boton {
@@ -17,6 +17,22 @@ enum Boton {
 	PEDIR = 128,
 }
 enum Animo { TRANQUILO, CURIOSO, ENOJADO, PERSIGUIENDO, CANSADO, ENCARINADO }
+## Que esta haciendo un perro, y como se lo ve cuando no corre.
+enum Conducta { PATRULLA, RASTREA, PERSIGUE, ESPERA, CANSADO }
+enum Pose {
+	NADA,
+	OLFATEA,
+	LADRA,
+	GRUNE,
+	PARED,
+	JADEA,
+	FELIZ,
+	SENTADO,
+	ECHADO,
+	DORMIDO,
+	RENDIDO,
+	SACUDE,
+}
 ## Que haria ahora el boton de usar.
 enum Uso { NADA, TOMAR, SOLTAR, DORMIR }
 enum Calidad { BAJA, MEDIA, ALTA }

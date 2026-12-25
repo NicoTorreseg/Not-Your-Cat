@@ -1,17 +1,66 @@
 {
   "gato": {
-    "archivo": "gato/gato.glb", "triangulos": 21000, "alto": [0.33, 0.37],
+    "archivo": "gato/gato.glb",
+    "triangulos": 21000,
+    "alto": [0.33, 0.37],
     "animaciones": ["quieto", "caminar", "correr", "saltar", "caer", "aterrizar", "trepar", "atrapado", "llevar", "sentado", "sentarse", "zarpazo", "lengua", "maullar", "tomar", "pedir", "dormir"],
     "ciclos": ["quieto", "caminar", "correr", "sentado", "llevar", "atrapado", "caer"],
     "en_el_piso": ["quieto", "caminar", "correr", "sentado", "zarpazo", "lengua", "maullar", "tomar", "pedir", "dormir"],
     "dobla": {}
   },
   "personas": {
-    "archivo": "vecinos/*.glb", "triangulos": 20000, "alto": [1.5, 1.85],
+    "archivo": "vecinos/*.glb",
+    "triangulos": 20000,
+    "alto": [1.5, 1.85],
     "animaciones": ["quieto", "caminar", "correr", "trabajar", "enojo", "cansado", "carino"],
     "ciclos": ["quieto", "caminar", "correr", "trabajar", "enojo", "cansado", "carino"],
     "en_el_piso": ["quieto", "caminar", "correr", "trabajar", "enojo", "cansado", "carino"],
     "dobla": {"pierna_D": [1, 0, 0], "pierna_I": [1, 0, 0], "antebrazo_D": null, "antebrazo_I": null},
-    "marchas": {"caminar": 1.0, "correr": 2.6}, "pies": ["pie_D", "pie_I"]
+    "marchas": {"caminar": 1.0, "correr": 2.6},
+    "pies": ["pie_D", "pie_I"]
+  },
+  "capitan": {
+    "archivo": "perros/capitan.glb", "estiramiento": 5.2,
+    "triangulos": 12000,
+    "alto": [0.8, 0.88],
+    "animaciones": ["quieto", "caminar", "correr", "olfatear", "ladrar", "grunir", "derrapar", "pared", "sacudir", "jadear", "feliz", "sentado", "echado", "dormir", "rendirse"],
+    "ciclos": ["quieto", "caminar", "correr", "olfatear", "ladrar", "grunir", "derrapar", "pared", "sacudir", "jadear", "feliz", "sentado", "echado", "dormir", "rendirse"],
+    "en_el_piso": ["quieto", "caminar", "correr", "olfatear", "ladrar", "grunir", "derrapar", "sacudir", "jadear", "feliz", "sentado", "echado", "dormir", "rendirse"],
+    "dobla": {"antebrazo_D": [-1, 0, 0], "antebrazo_I": [-1, 0, 0], "pierna_D": [1, 0, 0], "pierna_I": [1, 0, 0], "metatarso_D": [-1, 0, 0], "metatarso_I": [-1, 0, 0]},
+    "marchas": {"caminar": 0.75, "correr": 3.3},
+    "pies": ["mano_D", "mano_I", "pie_D", "pie_I"]
+  },
+  "tic": {
+    "archivo": "perros/tic.glb", "estiramiento": 5.2,
+    "triangulos": 8000,
+    "alto": [0.44, 0.56],
+    "animaciones": ["quieto", "caminar", "correr", "olfatear", "ladrar", "grunir", "derrapar", "pared", "sacudir", "jadear", "feliz", "sentado", "echado", "dormir", "rendirse"],
+    "ciclos": ["quieto", "caminar", "correr", "olfatear", "ladrar", "grunir", "derrapar", "pared", "sacudir", "jadear", "feliz", "sentado", "echado", "dormir", "rendirse"],
+    "en_el_piso": ["quieto", "caminar", "correr", "olfatear", "ladrar", "grunir", "derrapar", "sacudir", "jadear", "feliz", "sentado", "echado", "dormir", "rendirse"],
+    "dobla": {"antebrazo_D": [-1, 0, 0], "antebrazo_I": [-1, 0, 0], "pierna_D": [1, 0, 0], "pierna_I": [1, 0, 0], "metatarso_D": [-1, 0, 0], "metatarso_I": [-1, 0, 0]},
+    "marchas": {"caminar": 0.6, "correr": 3.4},
+    "pies": ["mano_D", "mano_I", "pie_D", "pie_I"]
+  },
+  "tac": {
+    "archivo": "perros/tac.glb", "estiramiento": 5.2,
+    "triangulos": 8000,
+    "alto": [0.44, 0.56],
+    "animaciones": ["quieto", "caminar", "correr", "olfatear", "ladrar", "grunir", "derrapar", "pared", "sacudir", "jadear", "feliz", "sentado", "echado", "dormir", "rendirse"],
+    "ciclos": ["quieto", "caminar", "correr", "olfatear", "ladrar", "grunir", "derrapar", "pared", "sacudir", "jadear", "feliz", "sentado", "echado", "dormir", "rendirse"],
+    "en_el_piso": ["quieto", "caminar", "correr", "olfatear", "ladrar", "grunir", "derrapar", "sacudir", "jadear", "feliz", "sentado", "echado", "dormir", "rendirse"],
+    "dobla": {"antebrazo_D": [-1, 0, 0], "antebrazo_I": [-1, 0, 0], "pierna_D": [1, 0, 0], "pierna_I": [1, 0, 0], "metatarso_D": [-1, 0, 0], "metatarso_I": [-1, 0, 0]},
+    "marchas": {"caminar": 0.6, "correr": 3.4},
+    "pies": ["mano_D", "mano_I", "pie_D", "pie_I"]
+  },
+  "bombo": {
+    "archivo": "perros/bombo.glb", "estiramiento": 5.2,
+    "triangulos": 8000,
+    "alto": [0.8, 0.98],
+    "animaciones": ["quieto", "caminar", "correr", "olfatear", "ladrar", "grunir", "derrapar", "pared", "sacudir", "jadear", "feliz", "sentado", "echado", "dormir", "rendirse"],
+    "ciclos": ["quieto", "caminar", "correr", "olfatear", "ladrar", "grunir", "derrapar", "pared", "sacudir", "jadear", "feliz", "sentado", "echado", "dormir", "rendirse"],
+    "en_el_piso": ["quieto", "caminar", "correr", "olfatear", "ladrar", "grunir", "derrapar", "sacudir", "jadear", "feliz", "sentado", "echado", "dormir", "rendirse"],
+    "dobla": {"antebrazo_D": [-1, 0, 0], "antebrazo_I": [-1, 0, 0], "pierna_D": [1, 0, 0], "pierna_I": [1, 0, 0], "metatarso_D": [-1, 0, 0], "metatarso_I": [-1, 0, 0]},
+    "marchas": {"caminar": 0.7, "correr": 3.0},
+    "pies": ["mano_D", "mano_I", "pie_D", "pie_I"]
   }
 }

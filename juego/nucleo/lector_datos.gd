@@ -50,6 +50,19 @@ func textos(clave: String) -> PackedStringArray:
 	return PackedStringArray(valor) if valor is Array else _falla(clave, "no es una lista", [])
 
 
+## Varias listas con nombre. Si el campo no esta, ninguna.
+func grupos_opcional(clave: String) -> Dictionary[String, PackedStringArray]:
+	var grupos: Dictionary[String, PackedStringArray] = {}
+	var valor: Variant = _datos.get(clave, {})
+	if not valor is Dictionary:
+		return _falla(clave, "no es un grupo de listas", grupos)
+	for nombre: String in valor:
+		if not valor[nombre] is Array:
+			return _falla(clave, "'%s' no es una lista" % nombre, grupos)
+		grupos[nombre] = PackedStringArray(valor[nombre])
+	return grupos
+
+
 func _falla(clave: String, motivo: String, reemplazo: Variant) -> Variant:
 	errores.append("%s, campo '%s': %s" % [_origen, clave, motivo])
 	return reemplazo

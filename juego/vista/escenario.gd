@@ -9,7 +9,7 @@ const TAMANO_MARCA := 0.0007
 
 ## Busca como se ve y como se muerde la cosa con ese numero. La da la zona.
 var buscar_cosa := Callable()
-var _vecinos: Array[DatosVecino]
+var _reparto: Reparto
 var _acciones: Array[DatosAccion]
 var _vistas: Dictionary[int, Node3D] = {}
 ## Pelaje y accesorio de cada gato.
@@ -18,8 +18,8 @@ var _sonidos := SonidosPueblo.new()
 var _marca := Sprite3D.new()
 
 
-func _init(vecinos: Array[DatosVecino], acciones: Array[DatosAccion], ambiente: String) -> void:
-	_vecinos = vecinos
+func _init(reparto: Reparto, acciones: Array[DatosAccion], ambiente: String) -> void:
+	_reparto = reparto
 	_acciones = acciones
 	add_child(_sonidos)
 	_sonidos.ambientar(ambiente)
@@ -44,8 +44,12 @@ func mostrar(cuadro: Cuadro, delta: float) -> void:
 		if foto.clase == Tipos.Clase.GATO:
 			(vista(foto.actor) as VistaGato).llevar(foto.carga, buscar_cosa)
 			_sonidos.oir_gato(foto)
+		elif foto.clase == Tipos.Clase.PERRO:
+			_sonidos.oir_perro(foto)
 	for hecho in cuadro.hechos:
-		_sonidos.oir_hecho(hecho, _tono_de(hecho.quien))
+		_sonidos.oir_hecho(hecho, _reparto.tono(hecho.quien))
+		if hecho.tipo == Hecho.Tipo.LADRO and vista(hecho.quien) is VistaPerro:
+			(vista(hecho.quien) as VistaPerro).ladrar()
 	_quitar_ausentes(cuadro)
 
 
@@ -66,11 +70,7 @@ func vestir(numero: int, pelaje: Pelaje, accesorio: DatosAccesorio) -> void:
 func _vista_para(foto: FotoActor) -> Node3D:
 	if _vistas.has(foto.actor):
 		return _vistas[foto.actor]
-	var nueva: Node3D
-	if foto.clase == Tipos.Clase.VECINO:
-		nueva = VistaVecino.new(_datos_vecino(foto.actor).modelo)
-	else:
-		nueva = VistaGato.new(_acciones)
+	var nueva := _nueva_vista(foto)
 	_vistas[foto.actor] = nueva
 	add_child(nueva)
 	if _ropa.has(foto.actor):
@@ -85,9 +85,10 @@ func _quitar_ausentes(cuadro: Cuadro) -> void:
 			_vistas.erase(numero)
 
 
-func _tono_de(numero: int) -> float:
-	return _datos_vecino(numero).tono_voz if numero >= Cuadro.PRIMER_VECINO else 1.0
-
-
-func _datos_vecino(numero: int) -> DatosVecino:
-	return _vecinos[numero - Cuadro.PRIMER_VECINO]
+func _nueva_vista(foto: FotoActor) -> Node3D:
+	match foto.clase:
+		Tipos.Clase.VECINO:
+			return VistaVecino.new(_reparto.vecino(foto.actor).modelo)
+		Tipos.Clase.PERRO:
+			return VistaPerro.new(_reparto.perro(foto.actor))
+	return VistaGato.new(_acciones)

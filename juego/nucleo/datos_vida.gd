@@ -11,9 +11,11 @@ var pelaje: String
 ## Como se mueve su gato: un bloque de datos/movimiento.json.
 var movimiento := "gato"
 var vecinos: PackedStringArray
+## Que perros hay y por donde pasea cada uno.
+var rondas: Dictionary[String, PackedStringArray] = {}
 var travesuras: PackedStringArray
 var suenos: PackedStringArray
-## Como empieza: que vecino lo corre, que se robo y que dice el cartel.
+## Como empieza: que vecino lo corre (vacio si ninguno), que se robo y que dice el cartel.
 var persigue: String
 var robado: StringName
 var comienzo: String
@@ -28,11 +30,12 @@ static func desde(clave: String, lector: LectorDatos) -> DatosVida:
 	vida.ambiente = lector.texto("ambiente")
 	vida.pelaje = lector.texto("pelaje")
 	vida.vecinos = lector.textos("vecinos")
+	vida.rondas = lector.grupos_opcional("perros")
 	vida.travesuras = lector.textos("travesuras")
 	vida.movimiento = lector.texto("movimiento")
 	vida.suenos = lector.textos("suenos")
-	vida.persigue = lector.texto("persigue")
-	vida.robado = StringName(lector.texto("robado"))
+	vida.persigue = lector.texto_opcional("persigue", "")
+	vida.robado = StringName(lector.texto_opcional("robado", ""))
 	vida.comienzo = "vida.%s.comienzo" % clave
 	vida.despierta_en = lector.texto_opcional("despierta_en", "")
 	return vida

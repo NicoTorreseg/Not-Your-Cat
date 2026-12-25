@@ -36,7 +36,7 @@ func _init(
 	_bienvenida = bienvenida
 	_cuaderno = Cuaderno.de_vida(clave_vida, progreso)
 	_cuaderno.aviso.connect(_pantalla.avisar)
-	_escenario = Escenario.new(Catalogo.vecinos_de(_vida), Catalogo.acciones, _vida.ambiente)
+	_escenario = Escenario.new(Catalogo.reparto_de(_vida), Catalogo.acciones, _vida.ambiente)
 
 
 func _ready() -> void:
@@ -119,7 +119,8 @@ func _empezar_aca() -> void:
 		)
 		_pantalla.avisar("aviso.abierta", "aviso.abierta.detalle")
 	elif _cuaderno.es_nuevo():
-		simulacion.empezar_escapando(_gato, _vida.persigue, _vida.robado)
+		if not _vida.persigue.is_empty():
+			simulacion.empezar_escapando(_gato, _vida.persigue, _vida.robado)
 		_pantalla.avisar(_vida.comienzo, _vida.comienzo + ".detalle")
 	else:
 		_gato.ir_a_la_guarida()

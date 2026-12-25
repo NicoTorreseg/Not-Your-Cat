@@ -1,0 +1,6 @@
+{
+  "capitan": {"modelo": "capitan", "velocidad": 0.75, "velocidad_correr": 3.3, "agarre": 7.0, "aguante": 26.0, "vista": 12.0, "oido": 10.0, "alto": 0.62, "largo": 0.8, "ancho": 0.26, "alcance_alto": 0.95, "tono_voz": 0.92, "ladrido": "ladrido_grande", "paso_caminar": 0.75, "paso_correr": 3.3},
+  "tic": {"modelo": "tic", "velocidad": 0.6, "velocidad_correr": 3.4, "agarre": 6.0, "aguante": 18.0, "vista": 9.0, "oido": 12.0, "alto": 0.35, "largo": 0.42, "ancho": 0.14, "alcance_alto": 0.5, "tono_voz": 1.08, "ladrido": "ladrido_chico", "paso_caminar": 0.6, "paso_correr": 3.4},
+  "tac": {"modelo": "tac", "velocidad": 0.6, "velocidad_correr": 3.4, "agarre": 6.0, "aguante": 18.0, "vista": 9.0, "oido": 12.0, "alto": 0.35, "largo": 0.42, "ancho": 0.14, "alcance_alto": 0.5, "tono_voz": 0.95, "ladrido": "ladrido_chico", "paso_caminar": 0.6, "paso_correr": 3.4},
+  "bombo": {"modelo": "bombo", "velocidad": 0.7, "velocidad_correr": 3.0, "agarre": 4.5, "aguante": 12.0, "vista": 10.0, "oido": 8.0, "alto": 0.7, "largo": 0.95, "ancho": 0.34, "alcance_alto": 1.05, "tono_voz": 0.7, "ladrido": "ladrido_grande", "paso_caminar": 0.7, "paso_correr": 3.0}
+}

@@ -64,7 +64,7 @@ func _armar_fondo() -> void:
 	_simulacion = Simulacion.new()
 	_fondo.add_child(_simulacion)
 	_simulacion.cargar_vida(vida)
-	_escenario = Escenario.new(Catalogo.vecinos_de(vida), Catalogo.acciones, vida.ambiente)
+	_escenario = Escenario.new(Catalogo.reparto_de(vida), Catalogo.acciones, vida.ambiente)
 	_fondo.add_child(_escenario)
 	var gato := _simulacion.agregar_gato(FuenteIntencion.new())
 	# De frente a la camara.

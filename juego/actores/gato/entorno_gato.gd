@@ -8,6 +8,8 @@ const MAXIMO := 4
 ## Rincon donde se puede dormir, o null.
 var cama: Rincon
 var escondido := false
+## Pisa agua: los perros le pierden el rastro.
+var mojado := false
 var _gato: CharacterBody3D
 var _andado: Dictionary[Rincon, float] = {}
 var _ultimo_lugar := Vector3.INF
@@ -28,6 +30,7 @@ func revisar() -> Rincon:
 	_ultimo_lugar = lugar
 	cama = null
 	escondido = false
+	mojado = false
 	var actuales := _rincones(lugar)
 	for viejo: Rincon in _andado.keys():
 		if viejo not in actuales:
@@ -37,6 +40,8 @@ func revisar() -> Rincon:
 			cama = rincon
 		elif rincon.tipo == Rincon.Tipo.ESCONDITE:
 			escondido = true
+		elif rincon.tipo == Rincon.Tipo.CHARCO:
+			mojado = true
 		elif _termino(rincon, paso):
 			return rincon
 	return null

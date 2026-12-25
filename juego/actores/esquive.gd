@@ -1,50 +1,63 @@
 class_name Esquive
 extends RefCounted
-## Corrige el paso de un vecino para que no se lleve puesto a un gato ni a otro vecino. Los
-## dos que se cruzan se corren a su derecha, como en cualquier vereda.
+## Corrige el paso de una persona o un perro para que no se lleve puesto a nadie. Los dos que
+## se cruzan se corren a su derecha, como en cualquier vereda.
 
 ## Desde cuanto antes se empieza a correr, en metros.
 const MIRA := 0.8
-const RADIO_GATO := 0.16
 const OTRO_PISO := 1.2
 ## En un lugar angosto no hay para donde correrse: pasado este rato, pasan apretados.
 const SEGUNDOS_ESPERANDO := 0.35
 const PARTE_QUE_ES_AVANZAR := 0.3
 
+## Con esto se corre si igual quedo encima de alguien.
+var se_aparta := false
 ## Al que esta persiguiendo no lo esquiva.
 var menos_a: Node3D
-var _cuerpo: CuerpoVecino
-var _gatos: Array[Gato]
-var _vecinos: Array[Vecino]
+var _cuerpo: CharacterBody3D
+var _presentes: Presentes
 var _esperando := 0.0
 
 
-func _init(cuerpo: CuerpoVecino, gatos: Array[Gato], vecinos: Array[Vecino]) -> void:
+func _init(cuerpo: CharacterBody3D, presentes: Presentes) -> void:
 	_cuerpo = cuerpo
-	_gatos = gatos
-	_vecinos = vecinos
+	_presentes = presentes
 
 
 func corregir(pedida: Vector3, destino: Vector3, delta: float) -> Vector3:
 	if pedida.is_zero_approx():
 		return pedida
 	var paso := pedida
-	for gato in _gatos:
-		paso = _al_costado(paso, gato, RADIO_GATO, destino)
-	for vecino in _vecinos:
-		paso = _al_costado(paso, vecino, CuerpoVecino.RADIO, destino)
+	for otro in _presentes.cuerpos():
+		paso = _al_costado(paso, otro, destino)
 	# Lo que cuenta es lo que avanzo de verdad: una pared tambien le saca lugar.
 	var avanza := _cuerpo.velocity.length() > pedida.length() * PARTE_QUE_ES_AVANZAR
 	_esperando = maxf(_esperando - delta, 0.0) if avanza else _esperando + delta
 	return paso if _esperando < SEGUNDOS_ESPERANDO else pedida
 
 
-func _al_costado(pedida: Vector3, otro: Node3D, radio: float, destino: Vector3) -> Vector3:
+## Cuanto hay que correr ese lugar para no quedar metido adentro de otro.
+func separar(lugar: Vector3) -> Vector3:
+	var correr := Vector3.ZERO
+	if not se_aparta:
+		return correr
+	for otro in _presentes.cuerpos():
+		var falta := lugar + correr - otro.global_position
+		if otro == _cuerpo or otro == menos_a or absf(falta.y) > OTRO_PISO:
+			continue
+		falta.y = 0.0
+		var hueco := _presentes.radio(_cuerpo) + _presentes.radio(otro)
+		if falta.length() < hueco:
+			correr += falta.normalized() * (hueco - falta.length())
+	return correr
+
+
+func _al_costado(pedida: Vector3, otro: CharacterBody3D, destino: Vector3) -> Vector3:
 	var falta := otro.global_position - _cuerpo.global_position
 	if otro == _cuerpo or otro == menos_a or absf(falta.y) > OTRO_PISO:
 		return pedida
 	falta.y = 0.0
-	var hueco := CuerpoVecino.RADIO + radio
+	var hueco := _presentes.radio(_cuerpo) + _presentes.radio(otro)
 	var hacia := falta.normalized()
 	var acerca := pedida.dot(hacia)
 	if acerca <= 0.0 or falta.length() > hueco + MIRA:

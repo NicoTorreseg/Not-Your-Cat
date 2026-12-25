@@ -13,7 +13,7 @@ const DISTANCIA_ATRAPAR := 0.52
 var numero := 0
 var datos: DatosVecino
 var paciencia: Paciencia
-var sentidos: SentidosVecino
+var sentidos: Sentidos
 var caminata: Caminata
 ## Lugares de su rutina. La flecha azul de cada marca dice para donde mira al trabajar.
 var rutina: Array[Transform3D] = []
@@ -21,17 +21,17 @@ var rutina: Array[Transform3D] = []
 var culpable: Gato
 var sospecha := Vector3.ZERO
 var _animo := MaquinaEstados.new()
-var _gatos: Array[Gato] = []
+var _presentes: Presentes
 var _companeros: Dictionary[Gato, float] = {}
 
 
-func _init(nuevos_datos: DatosVecino, gatos: Array[Gato], vecinos: Array[Vecino]) -> void:
+func _init(nuevos_datos: DatosVecino, presentes: Presentes) -> void:
 	super()
 	datos = nuevos_datos
-	_gatos = gatos
+	_presentes = presentes
 	paciencia = Paciencia.new(datos.recuperacion)
-	sentidos = SentidosVecino.new(self, datos)
-	caminata = Caminata.new(self, Esquive.new(self, gatos, vecinos))
+	sentidos = Sentidos.new(self, datos.vista, datos.oido)
+	caminata = Caminata.new(self, Esquive.new(self, presentes))
 	_animo.agregar(Tipos.Animo.TRANQUILO, AnimoTranquilo.new(self))
 	_animo.agregar(Tipos.Animo.CURIOSO, AnimoCurioso.new(self))
 	_animo.agregar(Tipos.Animo.ENOJADO, AnimoEnojado.new(self))
@@ -81,7 +81,7 @@ func restaurar(anterior: FotoActor, gato: Gato) -> void:
 
 ## Se entera de algo que paso, si lo vio o lo oyo.
 func enterarse(hecho: Hecho) -> void:
-	var gato := _gato_numero(hecho.quien)
+	var gato := _presentes.gato_numero(hecho.quien)
 	if gato == null or animo() in [Tipos.Animo.PERSIGUIENDO, Tipos.Animo.ENOJADO]:
 		return
 	# Lo que se le cae a un gato al atraparlo no es otra travesura.
@@ -131,7 +131,7 @@ func atrapar(gato: Gato) -> void:
 
 ## Un gato quieto a sus pies termina ablandando a cualquiera.
 func _contar_compania(delta: float) -> void:
-	for gato in _gatos:
+	for gato in _presentes.gatos:
 		var cerca := global_position.distance_to(gato.global_position) < CERCA
 		if not cerca or gato.rapidez() > ReglasAccion.RAPIDEZ_QUIETO:
 			_companeros[gato] = 0.0
@@ -159,13 +159,6 @@ func _cambiar(nuevo: Tipos.Animo, gato: Gato, donde: Vector3) -> void:
 func _avisar_animo() -> void:
 	var hecho := Hecho.crear(Hecho.Tipo.ANIMO, numero, _nombre(), global_position)
 	sucedio.emit(hecho.con_valor(animo()))
-
-
-func _gato_numero(cual: int) -> Gato:
-	for gato in _gatos:
-		if gato.numero == cual:
-			return gato
-	return null
 
 
 func _nombre() -> StringName:

@@ -65,5 +65,57 @@
     "persigue": "panadero",
     "robado": "pan",
     "despierta_en": ""
+  },
+  "practica": {
+    "zona": "plaza",
+    "ambiente": "mar",
+    "pelaje": "luna",
+    "movimiento": "gato",
+    "vecinos": [
+      "pescador",
+      "posadera",
+      "monje"
+    ],
+    "perros": {
+      "capitan": [
+        "Tender",
+        "Cajon",
+        "Arena"
+      ],
+      "tic": [
+        "Cajon",
+        "Posada2",
+        "Tender"
+      ],
+      "tac": [
+        "Posada2",
+        "Cajon",
+        "Arena"
+      ],
+      "bombo": [
+        "Posada1",
+        "Posada2"
+      ]
+    },
+    "travesuras": [
+      "balde",
+      "pescado",
+      "redes",
+      "tazas",
+      "sabanas",
+      "puerta",
+      "futon",
+      "campana",
+      "sandalia",
+      "arena"
+    ],
+    "suenos": [
+      "camino",
+      "bote",
+      "cuarto",
+      "farol",
+      "campo"
+    ],
+    "despierta_en": ""
   }
 }

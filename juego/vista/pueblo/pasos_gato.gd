@@ -1,7 +1,7 @@
 class_name PasosGato
 extends RefCounted
-## Las pisadas de un gato: cada cuanto suenan, segun camine o galope, y contra que pisa. Lo que
-## no es piedra lo dice el piso con su grupo.
+## Las pisadas de un gato, o de un perro con otro tono: cada cuanto suenan, segun camine o
+## galope, y contra que pisa. Lo que no es piedra lo dice el piso con su grupo.
 
 const SUELOS: Array[StringName] = [&"madera", &"blando"]
 const COMUN := &"piedra"
@@ -15,13 +15,15 @@ const ALTO := 0.12
 const HONDO := 0.2
 
 var _parlantes: Parlantes
+var _tono: float
 var _andado := 0.0
 var _cual := 0
 var _rayo := PhysicsRayQueryParameters3D.new()
 
 
-func _init(parlantes: Parlantes) -> void:
+func _init(parlantes: Parlantes, tono := 1.0) -> void:
 	_parlantes = parlantes
+	_tono = tono
 	_rayo.collision_mask = Tipos.Capa.MUNDO
 
 
@@ -37,7 +39,7 @@ func seguir(foto: FotoActor, antes: FotoActor) -> bool:
 	_andado = 0.0
 	_cual += 1
 	var volumen := VOLUMEN_GALOPE if galopa else VOLUMEN_CAMINANDO
-	_parlantes.sonar("paso_%s" % suelo(foto.posicion), foto.posicion, 1.0, volumen)
+	_parlantes.sonar("paso_%s" % suelo(foto.posicion), foto.posicion, _tono, volumen)
 	return true
 
 

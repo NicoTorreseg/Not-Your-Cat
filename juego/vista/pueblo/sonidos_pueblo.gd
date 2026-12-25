@@ -20,6 +20,11 @@ const DE_ANIMO: Dictionary[Tipos.Animo, String] = {
 	Tipos.Animo.CANSADO: "queja_cansado",
 	Tipos.Animo.ENCARINADO: "queja_carino",
 }
+## Lo que puede decir un perro. Se revisa porque el nombre puede llegar por la red.
+const DE_PERRO: Array[StringName] = [&"ladrido_grande", &"ladrido_chico", &"grunido", &"gemido"]
+const VOLUMEN_PERROS := -2.0
+const VOLUMEN_JADEO := -9.0
+const TONO_PISADA := 0.8
 const VOLUMEN_AMBIENTE := -20.0
 const VOLUMEN_PREMIO := -6.0
 const VOLUMEN_VOCES := -3.0
@@ -56,6 +61,9 @@ func oir_hecho(hecho: Hecho, tono_voz: float) -> void:
 		var animo := hecho.valor as Tipos.Animo
 		if DE_ANIMO.has(animo):
 			_parlantes.sonar(DE_ANIMO[animo], hecho.donde, tono_voz, VOLUMEN_VOCES)
+	elif hecho.tipo == Hecho.Tipo.LADRO:
+		if hecho.que in DE_PERRO:
+			_parlantes.sonar(String(hecho.que), hecho.donde, tono_voz, VOLUMEN_PERROS)
 	elif hecho.tipo == Hecho.Tipo.TRAVESURA:
 		_premio.play()
 	elif DE_HECHO.has(hecho.tipo):
@@ -78,6 +86,21 @@ func oir_gato(foto: FotoActor) -> void:
 	elif antes.movimiento == Tipos.Movimiento.AIRE and foto.movimiento != antes.movimiento:
 		if antes.velocidad.y < -2.0:
 			_parlantes.sonar("aterriza", foto.posicion, 1.0, -6.0)
+	_pisar(foto, antes, 1.0)
+
+
+## Las patas se oyen venir de atras, y cansado se lo oye jadear.
+func oir_perro(foto: FotoActor) -> void:
+	var antes: FotoActor = _antes.get(foto.actor)
+	_antes[foto.actor] = foto
+	if antes == null:
+		return
+	if foto.estado != antes.estado and foto.estado == Tipos.Pose.JADEA:
+		_parlantes.sonar("jadeo", foto.posicion, 1.0, VOLUMEN_JADEO)
+	_pisar(foto, antes, TONO_PISADA)
+
+
+func _pisar(foto: FotoActor, antes: FotoActor, tono: float) -> void:
 	if not _pasos.has(foto.actor):
-		_pasos[foto.actor] = PasosGato.new(_parlantes)
+		_pasos[foto.actor] = PasosGato.new(_parlantes, tono)
 	_pasos[foto.actor].seguir(foto, antes)

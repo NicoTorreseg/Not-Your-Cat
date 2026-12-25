@@ -145,7 +145,7 @@ Tres dudas que esta tabla resuelve:
 | sistema/red | `BuscadorPartidas`, `CartelPartida`, `Encuentro` | Encontrarse y saludarse |
 | partida | `Anfitrion`, `Invitado` | El que decide y el que muestra |
 
-### Cuerpos, boca y sonidos (0.4.25)
+### Cuerpos, boca y sonidos (0.4.26)
 
 | Carpeta | Clase | Única responsabilidad |
 |---|---|---|
@@ -284,3 +284,39 @@ así que una persecución se repite muy parecida, no idéntica.
 
 Queda en manos de Nicolás: decidir si es divertido y lindo, medir en los celulares, y la
 configuración de GitHub y Google Play.
+
+## 10. Lo que se suma para Tokio
+
+Es el mapa previsto, no código que ya exista. Los números de etapa son los de `PLAN.md`.
+
+| Etapa | Carpeta | Clase o archivo | Única responsabilidad |
+|---|---|---|---|
+| 0 | datos | `textos.csv` | Clave, inglés y español de todo lo que se lee |
+| 0 | sistema | `Idioma` | Elegir el idioma: el guardado o el del celular. Fuera del español, inglés |
+| 0 | pruebas/bots | `Bot` y sus cuatro estilos | Jugar solos, como una `FuenteIntencion` más |
+| 1 | nucleo | `DatosPerro`, `Rastro` | Cómo es cada perro; por dónde pasó el gato y hace cuánto |
+| 1 | actores/perros | `Perro`, `Olfato`, `Banda` | Uno; seguir un rastro; quién persigue y quién corta el paso |
+| 1 | vista/perros | `VistaPerro` | Modelo y animación de los cuatro cuerpos |
+| 2 | contratos | `Trepable` | Que una superficie se puede trepar |
+| 2 | nucleo | `FuerzaUnas` | Cuánto aguantan las uñas |
+| 2 | actores/gato | `MovimientoPared`, `SensorPared` | Subir, colgarse e impulsarse; dónde hay pared |
+| 3 | contratos | `Montable` | Algo que se mueve con el gato arriba |
+| 3 | mundo/vehiculos | `Vehiculo`, `Trayecto` | Moverse y frenar; por dónde |
+| 4 | mundo/barrio | `Edificio`, `PiezaEdificio` | Armar un edificio a partir de datos y piezas repetidas |
+| 5 | nucleo/historia | `DatosMision`, `DatosDialogo`, `EstadoHistoria` | Pasos, frases, y en cuál se está |
+| 5 | mundo/historia | `Historia` | Escuchar los hechos de la zona y avanzar la misión |
+| 5 | vista | `CamaraEscena` | Encuadrar a quien habla |
+| 5 | interfaz | `CuadroDialogo`, `Minimapa` | Lo que se dibuja encima |
+
+Cinco decisiones que ordenan todo lo demás:
+
+- **Los datos y la red llevan claves, no frases.** Solo `interfaz` y los sueños traducen. Así dos
+  celulares en idiomas distintos juegan juntos y una partida guardada sirve en los dos.
+- **Un perro no hereda de un vecino.** Comparten por composición lo que ya existe: `SentidosVecino`,
+  `Caminata` y `Esquive`.
+- **La historia escucha, no manda.** `Historia` mira el bus de hechos. Ninguna clase del gato, de los
+  perros o de los objetos sabe que existe una misión.
+- **Una misión nueva son datos,** igual que hoy una travesura.
+- **El barrio no depende de la historia.** El modo online usa la misma zona sin `Historia`.
+
+`partida/` ya tiene sus cinco clases, así que nada de esto va ahí.

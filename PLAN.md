@@ -2,24 +2,31 @@
 
 ## La idea en tres líneas
 
-Un gato libre en un pueblo vivo: hacés travesuras y los vecinos reaccionan, se
-enojan, te persiguen o se encariñan. Al dormirte despertás en otra vida, con otro
-gato, otro lugar y otra habilidad. Un misterio une todas: la viajera que los cuidó
-y dejó de aparecer en sus sueños.
+Un gato despierta en Tokio sin saber quién es. Los perros mandan en la calle y los gatos en los
+techos. Se gana un lugar en el barrio, y al dormirse despierta en otra vida, con otro gato y otro
+lugar. Un misterio une todas: la viajera que los cuidó y dejó de aparecer en sus sueños.
+
+Este archivo dice qué sigue. [PRUEBAS.md](PRUEBAS.md) dice cuándo una etapa está terminada y
+[ARQUITECTURA.md](ARQUITECTURA.md) cómo se programa.
 
 ## Decidido
 
 | Tema | Decisión |
 |---|---|
-| Motor | Godot 4.8, GDScript, renderer Mobile |
-| Primer gato | Blanco y negro, como la lámina de referencia |
+| Motor | Godot 4.8, GDScript, renderer Mobile. Unity se evalúa al terminar el MVP, no antes |
+| Dos modos | Historia para uno, y el caos online en los mismos lugares, después del MVP |
+| Primera vida | Tokio: un barrio de 80 × 40 m en cuatro alturas, con Luna por defecto |
+| Segunda vida | El valle del pan, en Francia, con el gato naranja |
+| Pueblo pesquero | Lugar de pruebas de personajes, animaciones y mecánicas |
+| Enemigos | Una banda de cuatro perros. El jefe es Capitán |
+| Idiomas | Inglés y español latino neutro, los dos desde el principio. Fuera del español, inglés |
 | Estilo | Cuerpo creíble, cara de dibujo animado |
-| Primera vida | Pueblo pesquero en una isla de gatos, Japón |
-| Segunda vida | Campo abierto en Francia, con el gato naranja |
+| Muerte | No hay, ni sangre. Si te atrapan, se retoma cerca |
+| Datos en pantalla | Minimapa, misión y uñas. Sin nivel, poder ni gemas |
 | Meta técnica | 30 fps estables en el A34 y jugable en el A32. Android 10 o más, 4 GB de RAM |
-| Muerte | No hay. Si te atrapan, despertás en tu guarida |
-| Online | Después del MVP, pero el código se ordena desde ahora para eso |
-| Unity | Puerta abierta. Se decide al terminar el MVP, no antes |
+
+La trama completa, con diálogos y premios, está en el documento del plan que tiene Nicolás. No se
+copia acá porque este repositorio es público.
 
 ## Luna
 
@@ -32,134 +39,65 @@ modifica al retocar el blanco y negro general: tiene su propio dibujo,
 - Patas traseras: blanco solo en la punta de los dedos.
 - Panza blanca que sube un poco por el costado.
 
-## Por decidir
-
-- **Papel de la dueña y el dueño:** los modelos están listos (`juego/personajes/vecinos/duena.glb` y
-  `dueno.glb`), pero todavía no aparecen en la partida. Falta decidir si se elige uno, si están los
-  dos y qué pasa con la viajera.
-- Qué lugar ocupa Luna: pelaje inicial, pelaje secreto o el gato con el que empieza la historia.
-- Tono de la historia: misterio emotivo o más cómico.
-- El gato de corteza y mimbre de las referencias. Propuesta: que sea la **novena
-  vida**, la que se desbloquea al final. Es la imagen más propia que tiene el juego.
-
 ## Cómo se juega
 
-Un ciclo de unos cinco minutos que se repite y crece:
+1. **Techo:** se mira el barrio desde arriba y se elige por dónde bajar.
+2. **Calle:** se hace lo que se fue a hacer, sin que los perros vean ni huelan al gato.
+3. **Fuga:** algo sale mal, los perros persiguen y hay que encontrar por dónde trepar.
+4. **Refugio:** se deja lo ganado, se duerme y sigue la historia.
 
-1. **Explorás** el pueblo caminando, corriendo y trepando techos.
-2. **Hacés una travesura** con algo del lugar o con un vecino.
-3. **El vecino reacciona:** se sorprende, se enoja y te persigue, o le causás ternura.
-4. **Escapás o te hacés querer:** te escondés, subís a un techo o sacás la lengua.
-5. **Ganás fama** en esa zona. Se abren lugares, accesorios y travesuras nuevas.
-6. **Dormís en tu guarida:** se guarda la partida y avanza la historia en el sueño.
+Las travesuras de las dos primeras vidas quedan como misiones secundarias.
 
-Si te atrapan no perdés nada: despertás en la guarida y el vecino queda de mal humor.
+## Hecho hasta la v0.4.26
 
-### Vecinos del MVP
+| Parte | Qué hay |
+|---|---|
+| Gato | Modelo, seis pelajes, tres accesorios, y sus animaciones de moverse, gestos y llevar en la boca |
+| Movimiento | Caminar, correr, saltar, trepar bordes, resbalar en barrancas |
+| Pueblo pesquero | Tres vecinos con vista, oído y paciencia, y diez travesuras |
+| Valle del pan | Zona abierta, cinco vecinos y diez travesuras |
+| Progreso | Fama, álbum, vestidor, nueve sueños y guardado |
+| Dos celulares | En el mismo wifi, sin servidor. Falta probarlo con dos celulares de verdad |
+| Herramientas | Revisión en GitHub, APK automático e informe "Algo anda mal" |
 
-| Vecino | Dónde | Cómo es | Cómo se lo calma |
-|---|---|---|---|
-| Pescador | Muelle | Gruñón. Corre rápido, se cansa pronto | Le devolvés un pescado |
-| Dueña de la posada | Posada y calle | Oye todo. Te corre con la escoba, pero tiene debilidad por vos | Ronroneás a sus pies |
-| Monje | Templo | Nunca corre. Te mira fijo, suspira y vuelve a ordenar | Te quedás quieto a su lado |
+La sección 4 de `ARQUITECTURA.md` usa los números de etapa de esa primera parte.
 
-Estados de todos: tranquilo, curioso, enojado, persiguiendo, cansado y encariñado.
+## Etapas de Tokio
 
-### Las diez travesuras del MVP
+Cada una termina con un APK y tres preguntas para Nicolás. Se cierra cuando pasa sus pruebas y las
+de todas las anteriores, no por fecha.
 
-| # | Travesura | Vecino | Etapa |
-|---|---|---|---|
-| 1 | Tirar el balde al agua | Pescador | 2 |
-| 2 | Robar un pescado del cajón | Pescador | 2 |
-| 3 | Enredarte en las redes | Pescador | 2 |
-| 4 | Tirar las tazas de la repisa, una por una | Posada | 3 |
-| 5 | Dejar huellas en las sábanas tendidas | Posada | 3 |
-| 6 | Rasguñar la puerta de papel | Posada | 3 |
-| 7 | Dormirte sobre el futón limpio | Posada | 3 |
-| 8 | Colgarte de la cuerda de la campana | Monje | 3 |
-| 9 | Llevarte una sandalia | Monje | 3 |
-| 10 | Pasear por el jardín de arena rastrillada | Monje | 3 |
+- [ ] **0. Idiomas y banco de pruebas.** Todos los textos en `datos/textos.csv`, en inglés y español;
+      idioma en Opciones; revisor de textos, revisor de modelos y los cuatro bots.
+      *¿Los textos suenan bien?*
+- [ ] **1. Capitán y la persecución.** Un modelo con cuatro cuerpos, caminata y galope de los videos,
+      persecución en banda, olfato. En el pueblo pesquero.
+      *¿Escaparse da adrenalina? ¿Capitán impone?*
+- [ ] **2. Trepar y saltar entre techos.** Agarrarse, subir, colgarse, impulsarse y resbalar, con una
+      pared de práctica. En el pueblo pesquero.
+      *¿Se entiende qué se puede trepar?*
+- [ ] **3. La camioneta, en gris.** Subirse a un vehículo en marcha, no caerse y tirarle cosas, con
+      bloques. En el pueblo pesquero.
+      *¿Emociona aunque sean bloques?*
+- [ ] **4. Un pedazo de Tokio terminado.** Cuarenta metros de calle, callejón, escalera y techo con
+      la luz y los carteles finales. Antes, aligerar a las personas.
+      *¿Se parece a las imágenes? ¿Cuántos fps da el A32?*
+- [ ] **5. El acto 1 completo.** Misiones y diálogos como datos, cámara de escena, Hana y la casa.
+      *¿Alguien que no conoce el juego quiere seguir?*
+- [ ] **6. El barrio entero y el acto 2.** Tres historias en cualquier orden y las noches con Hana.
+      *¿Qué misión aburre?*
+- [ ] **7. El acto 3 y el final.** El duelo, la camioneta de verdad y el paso al valle del pan.
+      *¿Emociona?*
+- [ ] **8. Los extras del MVP.** Tres minijuegos, misiones secundarias, siete habilidades y cinco
+      accesorios. *¿Dan ganas de repetir un minijuego?*
+- [ ] **9. Prueba cerrada en Google Play.** Inglés leído por alguien nativo, ficha de la tienda
+      primero en inglés, política de privacidad y los testers que pide Google.
 
-## Etapas
-
-Cada una termina con un APK en tu celular y se cierra cuando pasa su prueba, no por fecha.
-
-### 0. El gato: hecha
-Modelo, seis pelajes, esqueleto y seis animaciones: quieto, caminar, correr, saltar,
-zarpazo y sacar la lengua.
-
-### 1. Moverse da gusto
-- [x] **1.1 Revisión automática y APK** armados por GitHub.
-- [x] **1.2 Núcleo del movimiento** con sus pruebas: intención, foto, ajustes y máquinas.
-- [x] **1.3 Gato en la plaza de cajas:** caminar, correr, saltar y caer parado.
-- [x] **1.4 Cámara y controles:** joystick, cámara con el dedo y botones.
-- [x] **1.5 Trepar** bordes, con las animaciones de trepar, caer y aterrizar.
-- [x] **1.6 "Algo anda mal":** informe con los últimos 30 segundos y su repetidor.
-- [x] **1.7 Calidad automática** (baja, media, alta) y contador de cuadros por segundo.
-
-Programado y probado en la nube; falta medirlo y jugarlo en los celulares.
-
-**Prueba:** cinco minutos de dar vueltas sin objetivo no aburren. A34 a 30 fps estables;
-A32 jugable en calidad baja.
-
-### 2. Molestar da gusto
-- [x] **2.1 Objetos que se empujan, se caen y se llevan** en la boca.
-- [x] **2.2 El pescador:** modelo simple, rutina, vista y oído.
-- [x] **2.3 Sus reacciones:** los seis estados, con gestos claros y un ícono sobre la cabeza.
-- [x] **2.4 Travesuras 1 a 3.**
-- [x] **2.5 Escapar:** esconderse, techos y despertar en la guarida.
-- [x] **2.6 Sonidos básicos:** pasos, maullido, golpes y quejas sin palabras.
-
-Programado y probado en la nube; falta jugarlo.
-
-**Prueba:** tres personas que no conocen el juego se ríen o quieren repetir. Si no pasa,
-se cambia esto antes de seguir. **Es la prueba más importante del proyecto.**
-
-### 3. El pueblo (MVP)
-- [ ] **3.1 Escenario final:** muelle, calle, posada y templo ya están, con bloques simples.
-      Faltan el arte definitivo y la luz precalculada; se deciden después de medir en el A32.
-- [x] **3.2 Posadera y monje.**
-- [x] **3.3 Travesuras 4 a 10.**
-- [x] **3.4 Fama, accesorios y álbum de travesuras.**
-- [x] **3.5 Guarida:** guardar partida, cambiar de pelaje y dormir.
-- [x] **3.6 Historia:** principio en plena persecución, sueños con la viajera y un final que
-      despierta en otra vida.
-- [x] **3.7 Animaciones:** sentarse, dormir, llevar algo en la boca y maullar.
-- [x] **3.9 Vecinos que no se traban:** el pescador quedaba clavado en el escalón del muelle y el
-      monje en su escalera. Ahora siguen el mapa de caminos sin chocar, y hay prueba para cada uno.
-- [x] **3.8 Primeros comentarios del A32 (24/12):** sentada con los talones en el piso, gesto de
-      pedir, y salto que cae con las manos primero. Se hicieron mirando videos de gatos reales.
-
-- [x] **3.10 Segunda vida, el valle del pan:** campiña francesa abierta con el gato naranja, río,
-      puente, molino, cinco vecinos y diez travesuras. El último sueño de Japón despierta ahí.
-- [x] **3.11 Más historia:** nueve sueños en total, y cada vecino que se encariña con vos cuenta un
-      recuerdo de la viajera. Los textos son una propuesta, todos en `datos/`.
-
-- [x] **3.12 Segundos comentarios del A32 (24/12):** personas con pasos que no patinan, cuerpos que
-      se chocan, barriles macizos, barrancas que resbalan, boca que muerde, voces y pisadas nuevas.
-
-Programado y probado en la nube, salvo 3.1; falta jugarlo.
-
-**Prueba:** 20 minutos completos y estables, de principio a fin.
-**Acá se decide Godot o Unity.**
-
-### 4. Dos gatos conectados
-- [x] **4.1 Mismo wifi:** dos celulares en el mismo pueblo, sin servidor ni cuentas.
-- [ ] **4.2 Internet:** comparar Epic Online Services y noray, y elegir uno.
-
-Detalle y costos en [ARQUITECTURA.md](ARQUITECTURA.md), sección 6.
-
-El 4.1 se probó con dos juegos abiertos a la vez en la nube; falta con dos celulares.
-
-**Prueba:** los dos ven la misma travesura y la misma reacción.
-
-### 5. Prueba cerrada en Google Play
-- [ ] Tutorial sin texto, sonido final, ficha de la tienda, política de privacidad y los 12
-      testers que Google pide a las cuentas personales nuevas.
+**Freno:** si algo no divierte en las etapas 1 a 3, se cambia antes de construir Tokio.
 
 ### Después
-París como tercera vida, gatos contra un humano en línea, y las pandillas con peleas por
-territorio en Buenos Aires.
+El caos online (gatos contra perros en el mismo barrio), que necesita elegir entre Epic Online
+Services y noray; y París como tercera vida.
 
 ## Celulares de prueba
 
@@ -181,38 +119,30 @@ territorio en Buenos Aires.
 | `.gdshader`: mezcla de colores y ojos | No, se reescribe (es corto) |
 | `.gd` y `.tscn`: código y escenas | No, se rehace |
 
-## Reglas del código
-
-Están en [ARQUITECTURA.md](ARQUITECTURA.md): capas, clases por etapa, reglas y forma de trabajo.
-
-## Presupuesto gráfico inicial
+## Presupuesto gráfico
 
 Son puntos de partida; se ajustan midiendo en el celular.
 
-| Cosa | Límite |
-|---|---|
-| Triángulos en pantalla | 150.000 en el A34, 80.000 en el A32 (el valle, lo más cargado: 120.000 en media y 67.000 en baja) |
-| Gato protagonista | 20.000 (hoy 19.920, sin contar versiones lejanas; a confirmar en celular) |
-| Vecino | 8.000 |
-| Personajes animados a la vista | 10 |
-| Luces en tiempo real con sombra | 1, el sol. El resto va precalculado |
-| Texturas del gato | 2048 en calidad alta, 1024 en media, 512 en baja |
+| Cosa | Límite | Hoy |
+|---|---|---|
+| Triángulos en pantalla | 150.000 en el A34, 80.000 en el A32 | El valle, lo más cargado: 120.000 en media y 67.000 en baja |
+| Gato protagonista | 21.000 en el archivo | 20.240; a 2 m dibuja 5.700 en media. El límite era 20.000 y se corrió por la boca: lo que cuesta es lo que dibuja, no el archivo |
+| Persona | 12.000 en el archivo | **No cumple:** de 20.000 a 27.000; a 4 m dibuja de 11.000 a 13.000 en media |
+| Perro | 12.000 Capitán, 8.000 los demás | Sin hacer |
+| Personajes animados a la vista | 5 personas, 4 perros y 2 gatos | 6 |
+| Luces en tiempo real con sombra | 1, el sol. El resto va pintado | 1 |
+| Texturas del gato | 2048 en calidad alta, 1024 en media, 512 en baja | Cumple |
 
-## Qué le falta al gato
-
-- Versiones simplificadas para verlo de lejos.
-- Animaciones: están repartidas en las etapas 1 y 3.
-- Pelo con volumen en los bordes, solo para calidad alta.
-- Más gestos de la cara. Ya pestañea, guiña, saca la lengua y abre la boca para maullar y morder.
-- La malla sale simplificada de forma automática. Alcanza para el MVP; para la versión
-  final conviene rehacer su topología a mano o partir de un modelo comprado.
+Godot simplifica las mallas con la distancia. Por eso el peso de las personas no se notó hasta
+ahora, y por eso importa en Tokio, donde van a estar cerca y junto a los perros.
 
 ## Riesgos
 
 | Riesgo | Qué hacemos |
 |---|---|
+| La camioneta en movimiento con el gato arriba | Se prueba en gris en la etapa 3, antes de construir el barrio |
+| Que perseguir o trepar no divierta | Etapas 1 y 2 en el pueblo pesquero, con piezas simples |
+| El A32 no alcanza para Tokio | La etapa 4 mide un pedazo terminado antes de hacer el resto |
+| Que el inglés suene traducido | Se escribe a la par del español y lo lee alguien nativo en la etapa 9 |
 | Querer nueve países de entrada | Dos hasta publicar, y los dos con el mismo código |
-| Parecerse a *Little Kitty, Big City* | Otro gato, isla en vez de ciudad, vecinos con memoria y cambio de vidas |
-| Que sea lindo pero no divierta | La etapa 2 se prueba con cajas grises |
-| El A32 no alcanza | La etapa 1.1 lo mide antes de construir nada más |
-| Online demasiado pronto | Etapa 4, con prueba chica antes de más contenido |
+| Parecerse a *Little Kitty, Big City* | Banda de perros con historia propia, techos y cambio de vidas |

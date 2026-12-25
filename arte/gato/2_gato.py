@@ -364,6 +364,10 @@ for o, mi, hueso_ in extra:
 gato.select_set(True); bpy.context.view_layer.objects.active = gato; bpy.ops.object.join()
 bpy.ops.object.vertex_group_limit_total(limit=4); bpy.ops.object.vertex_group_normalize_all(lock_active=False)
 
+# ---------------------------------------------------------------- boca que se abre
+import boca
+boca.abrir(gato, esq)
+
 # ---------------------------------------------------------------- animaciones
 # Viven en animaciones.py: se rehacen sin volver a armar el gato.
 animaciones.grabar_todo(esq, animaciones.ACCIONES + ([("pose_d", 2, animaciones.pose_d, False)] if GRIS else []))

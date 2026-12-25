@@ -6,7 +6,7 @@ extends RefCounted
 const ALCANCE := 0.2
 const RADIO := 0.24
 const ALTURA := 0.16
-const BOCA := Vector3(0.0, 0.2, 0.235)
+const BOCA := Vector3(0.0, 0.24, 0.19)
 const FUERZA_ZARPAZO := 2.6
 const ELEVACION := 0.35
 const FUERZA_EMPUJON := 0.5

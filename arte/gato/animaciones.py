@@ -138,7 +138,7 @@ def maullar(t):
     po.rot("raiz", 2*g_); po.rot("cuello", 9*g_); po.mundo("cabeza", 17*g_, 0, 0, .9)
     for s_ in "DI":
         apoya(po, s_); apoya(po, s_, False); po.parpado(s_, .55*g_); po.rot(f"oreja_{s_}", -9*g_)
-    cola(po, t, -26*g_, 3, 6); return po
+    po.rot("mandibula", -19 * curva(t, 0,0, .16,0, .30,1, .55,.75, .72,0, 1,0)); cola(po, t, -26*g_, 3, 6); return po
 
 def dormir(t):
     """Baja, apoya la cabeza en las manos y respira hondo."""
@@ -170,13 +170,25 @@ def atrapado(t):
     for s_ in "DI":
         x = 1 if s_ == "D" else -1; po.rot(f"brazo_{s_}", -48 + 6*o*x); po.rot(f"antebrazo_{s_}", 16); po.rot(f"mano_{s_}", -34)
         po.rot(f"muslo_{s_}", -34 + 7*o*x); po.rot(f"pierna_{s_}", 14); po.rot(f"pie_{s_}", -18); po.rot(f"oreja_{s_}", -16)
-    cola(po, t, -14, 5, 12); return po
+    po.rot("mandibula", -5 - 3*o); cola(po, t, -14, 5, 12); return po
 
 def pose_d(t):
     """Copia de la vista D, para probar hombros, codos, caderas, rodillas y talones."""
     po = Pose(); po.t[2] = 5; po.rot("raiz", 9); po.rot("lomo", 2); po.rot("cuello", -4); po.mundo("cabeza", 0, 0, 0, .9)
     for s_ in "DI": po.rot(f"escapula_{s_}", 15); en_aire(po, s_, 1, 1)
     cola_estirada(po, 1); return po
+
+def llevar(t):
+    """Algo en la boca. El juego la suma a lo que este haciendo: cabeza en alto y cola parada, orgulloso."""
+    po = Pose(); po.rot("mandibula", -15); po.rot("cuello", 7); po.rot("cabeza", 3)
+    for i, a in enumerate((-20, -18, -10, 4, 8, 8)): po.rot(f"cola{i + 1}", a)
+    return po
+
+def tomar(t):
+    """Baja la cara, muerde y vuelve a subir. Al soltar, el juego la usa tal cual."""
+    po = Pose(); g_ = curva(t, 0,0, .36,1, .50,1, 1,0); po.t[:] = (0, .6*g_, -2.6*g_); po.rot("raiz", -5*g_); po.rot("pecho", -7*g_); po.rot("cuello", -34*g_); po.mundo("cabeza", -20*g_, 0, 0, .85)
+    for s_ in "DI": apoya(po, s_); apoya(po, s_, False); po.rot(f"oreja_{s_}", 7*g_); po.parpado(s_, .3*g_)
+    po.rot("mandibula", -26 * curva(t, 0,0, .30,1, .46,0, 1,0)); cola(po, t, -8*g_, 4, 8); return po
 
 def _golpe(t): return curva(t, 0,0, .30,1, .70,.9, 1,0), curva(t, 0,-.6, .32,-1, .50,1, .72,.35, 1,-.3)      # mano en alto, y de atras (-1) a adelante (1)
 
@@ -203,7 +215,7 @@ def lengua(t):
 
 
 # ---- los mismos gestos, para cuando ya esta sentado: el juego los elige solo por el nombre
-def _sentado_con(gesto, huesos=("cuello", "cabeza", "lengua", "oreja", "parpado")):
+def _sentado_con(gesto, huesos=("cuello", "cabeza", "mandibula", "lengua", "oreja", "parpado")):
     """Toma de un gesto parado solo lo que mueven esos huesos y lo suma al cuerpo sentado."""
     def f(t):
         po, g, quieta = sentado(0), gesto(t), gesto(0)
@@ -225,8 +237,8 @@ ACCIONES = [      # nombre, cuadros, funcion, si va en bucle
     ("quieto", 90, quieto, True), ("caminar", 21, caminar, True), ("correr", 13, correr, True),
     ("saltar", 24, saltar, False), ("caer", 24, caer, True), ("aterrizar", 15, aterrizar, False), ("trepar", 15, trepar, False),
     ("sentarse", 27, sentarse, False), ("sentado", 120, sentado, True), ("atrapado", 30, atrapado, True),
-    ("zarpazo", 21, zarpazo, False), ("lengua", 78, lengua, False), ("maullar", 24, maullar, False), ("dormir", 180, dormir, False), ("pedir", 108, pedir, False),
-    ("zarpazo_sentado", 21, zarpazo_sentado, False), ("lengua_sentado", 78, _sentado_con(lengua), False), ("maullar_sentado", 24, _sentado_con(maullar), False),
+    ("zarpazo", 21, zarpazo, False), ("lengua", 78, lengua, False), ("maullar", 24, maullar, False), ("tomar", 13, tomar, False), ("llevar", 2, llevar, True), ("dormir", 180, dormir, False), ("pedir", 108, pedir, False),
+    ("zarpazo_sentado", 21, zarpazo_sentado, False), ("lengua_sentado", 78, _sentado_con(lengua), False), ("maullar_sentado", 24, _sentado_con(maullar), False), ("tomar_sentado", 13, _sentado_con(tomar), False),
     ("dormir_sentado", 180, dormir_sentado, False), ("pedir_sentado", 108, _suplica, False),
 ]
 GIRO = np.diag([-1., -1., 1.])      # del gato mirando a +y a la escena de Blender

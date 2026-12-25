@@ -27,6 +27,8 @@ var _animador: AnimadorGato
 var _sombra := SombraGato.new()
 var _arriba := Vector3.UP
 var _puesto: Node3D
+var _boca: BocaGato
+var _carga := 0
 var _pupilas := 0.0
 
 
@@ -37,6 +39,7 @@ func _init(acciones: Array[DatosAccion]) -> void:
 	var animaciones: AnimationPlayer = _modelo.find_child("AnimationPlayer", true, false)
 	_animador = AnimadorGato.new(animaciones, acciones)
 	_modelo.add_child(_animador)
+	_boca = BocaGato.new(_esqueleto())
 	_preparar_materiales()
 
 
@@ -54,7 +57,7 @@ func poner(accesorio: DatosAccesorio) -> void:
 		_puesto = null
 	if accesorio == null:
 		return
-	var esqueleto: Skeleton3D = _modelo.find_children("*", "Skeleton3D", true, false)[0]
+	var esqueleto := _esqueleto()
 	var enganche := BoneAttachment3D.new()
 	enganche.bone_name = accesorio.hueso
 	esqueleto.add_child(enganche)
@@ -64,6 +67,18 @@ func poner(accesorio: DatosAccesorio) -> void:
 	var reposo := esqueleto.get_bone_global_rest(esqueleto.find_bone(accesorio.hueso))
 	pieza.transform = reposo.affine_inverse() * accesorio.lugar()
 	_puesto = enganche
+
+
+## `buscar` recibe el numero de una cosa y devuelve [como se ve, como se muerde].
+func llevar(carga: int, buscar: Callable) -> void:
+	if carga == _carga:
+		return
+	_carga = carga
+	var cosa: Array = buscar.call(carga) if carga != 0 and buscar.is_valid() else []
+	if cosa.is_empty():
+		_boca.soltar()
+	else:
+		_boca.morder(cosa[0], cosa[1])
 
 
 func mostrar(foto: FotoActor, delta: float) -> void:
@@ -99,6 +114,10 @@ func _mirar(delta: float) -> void:
 	if _pupilas != _animador.pupilas():
 		_pupilas = move_toward(_pupilas, _animador.pupilas(), PUPILAS * delta)
 		_ojos.set_shader_parameter("pupilas", _pupilas)
+
+
+func _esqueleto() -> Skeleton3D:
+	return _modelo.find_children("*", "Skeleton3D", true, false)[0]
 
 
 func _preparar_materiales() -> void:

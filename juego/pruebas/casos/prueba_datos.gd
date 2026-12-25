@@ -69,7 +69,7 @@ func prueba_mezcla_de_fotos_gira_por_el_lado_corto() -> void:
 func prueba_cada_movimiento_y_accion_tiene_animacion() -> void:
 	var modelo := VistaGato.MODELO.instantiate()
 	var animaciones: AnimationPlayer = modelo.find_child("AnimationPlayer", true, false)
-	for nombre in AnimadorGato.POSTURAS:
+	for nombre in ArbolGato.POSTURAS:
 		verificar(animaciones.has_animation(nombre), "falta la animacion " + nombre)
 	for datos in Catalogo.acciones:
 		verificar(animaciones.has_animation(datos.animacion), "falta " + datos.animacion)

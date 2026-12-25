@@ -22,13 +22,12 @@ const DE_ANIMO: Dictionary[Tipos.Animo, String] = {
 }
 const VOLUMEN_AMBIENTE := -20.0
 const VOLUMEN_PREMIO := -6.0
-const METROS_POR_PASO := 0.34
-const VOLUMEN_PASOS := -9.0
+const VOLUMEN_VOCES := -3.0
 
 var _parlantes := Parlantes.new()
 var _ambiente := AudioStreamPlayer.new()
 var _premio := AudioStreamPlayer.new()
-var _andado: Dictionary[int, float] = {}
+var _pasos: Dictionary[int, PasosGato] = {}
 var _antes: Dictionary[int, FotoActor] = {}
 
 
@@ -52,11 +51,11 @@ func ambientar(nombre: String) -> void:
 
 func oir_hecho(hecho: Hecho, tono_voz: float) -> void:
 	if hecho.tipo in [Hecho.Tipo.MAULLIDO, Hecho.Tipo.PIDIO]:
-		_parlantes.sonar_variante("maullido", 3, hecho.donde)
+		_parlantes.sonar("maullido", hecho.donde)
 	elif hecho.tipo == Hecho.Tipo.ANIMO:
 		var animo := hecho.valor as Tipos.Animo
 		if DE_ANIMO.has(animo):
-			_parlantes.sonar(DE_ANIMO[animo], hecho.donde, tono_voz)
+			_parlantes.sonar(DE_ANIMO[animo], hecho.donde, tono_voz, VOLUMEN_VOCES)
 	elif hecho.tipo == Hecho.Tipo.TRAVESURA:
 		_premio.play()
 	elif DE_HECHO.has(hecho.tipo):
@@ -79,15 +78,6 @@ func oir_gato(foto: FotoActor) -> void:
 	elif antes.movimiento == Tipos.Movimiento.AIRE and foto.movimiento != antes.movimiento:
 		if antes.velocidad.y < -2.0:
 			_parlantes.sonar("aterriza", foto.posicion, 1.0, -6.0)
-	_pisar(foto, antes)
-
-
-func _pisar(foto: FotoActor, antes: FotoActor) -> void:
-	if foto.movimiento != Tipos.Movimiento.SUELO:
-		return
-	var andado: float = _andado.get(foto.actor, 0.0)
-	andado += foto.posicion.distance_to(antes.posicion)
-	if andado > METROS_POR_PASO:
-		andado = 0.0
-		_parlantes.sonar_variante("paso", 3, foto.posicion, VOLUMEN_PASOS)
-	_andado[foto.actor] = andado
+	if not _pasos.has(foto.actor):
+		_pasos[foto.actor] = PasosGato.new(_parlantes)
+	_pasos[foto.actor].seguir(foto, antes)

@@ -1,6 +1,6 @@
 {
-  "triangulos": 19920,
-  "huesos": 33,
+  "triangulos": 20240,
+  "huesos": 34,
   "animaciones": {
     "quieto": 3.0,
     "caminar": 0.7,
@@ -15,11 +15,14 @@
     "zarpazo": 0.7,
     "lengua": 2.6,
     "maullar": 0.8,
+    "tomar": 0.433,
+    "llevar": 0.067,
     "dormir": 6.0,
     "pedir": 3.6,
     "zarpazo_sentado": 0.7,
     "lengua_sentado": 2.6,
     "maullar_sentado": 0.8,
+    "tomar_sentado": 0.433,
     "dormir_sentado": 6.0,
     "pedir_sentado": 3.6
   },

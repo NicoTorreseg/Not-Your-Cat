@@ -160,7 +160,7 @@ material = SubResource("agua")
 [node name="Bloques" type="NavigationRegion3D" parent="."]
 navigation_mesh = ExtResource("r8")
 
-[node name="Terreno" type="StaticBody3D" parent="Bloques"]
+[node name="Terreno" type="StaticBody3D" parent="Bloques" groups=["blando"]]
 physics_material_override = SubResource("tierra")
 script = ExtResource("r9")
 alturas = ExtResource("r10")
@@ -238,13 +238,13 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15.6, 0.25, 8.6)
 script = ExtResource("r17")
 modelo = ExtResource("r19")
 
-[node name="MesaAmasar" type="StaticBody3D" parent="Bloques"]
+[node name="MesaAmasar" type="StaticBody3D" parent="Bloques" groups=["madera"]]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12.4, 0.3, 8)
 script = ExtResource("r17")
 modelo = ExtResource("r20")
 tapa_la_vista = false
 
-[node name="Harina" type="StaticBody3D" parent="Bloques"]
+[node name="Harina" type="StaticBody3D" parent="Bloques" groups=["blando"]]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12.4, 1.075, 8)
 script = ExtResource("r17")
 modelo = ExtResource("r21")
@@ -258,7 +258,7 @@ nombre = &"harina"
 metros = 1.3
 medida = Vector3(0.9, 0.6, 2.3)
 
-[node name="MesaPan" type="StaticBody3D" parent="Bloques"]
+[node name="MesaPan" type="StaticBody3D" parent="Bloques" groups=["madera"]]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -11.25, 0.3, 13.2)
 script = ExtResource("r17")
 modelo = ExtResource("r20")
@@ -272,6 +272,7 @@ nombre = &"pan"
 medida = Vector3(0.17, 0.15, 0.035)
 modelo = ExtResource("r24")
 se_agarra = true
+agarre = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, -0.015, 0.018)
 radio_robo = 7.0
 
 [node name="Pan2" type="RigidBody3D" parent="Objetos"]
@@ -282,6 +283,7 @@ nombre = &"pan"
 medida = Vector3(0.17, 0.15, 0.035)
 modelo = ExtResource("r24")
 se_agarra = true
+agarre = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, -0.015, 0.018)
 radio_robo = 7.0
 
 [node name="Pan3" type="RigidBody3D" parent="Objetos"]
@@ -292,6 +294,7 @@ nombre = &"pan"
 medida = Vector3(0.17, 0.15, 0.035)
 modelo = ExtResource("r24")
 se_agarra = true
+agarre = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, -0.015, 0.018)
 radio_robo = 7.0
 
 [node name="Pan4" type="RigidBody3D" parent="Objetos"]
@@ -302,15 +305,16 @@ nombre = &"pan"
 medida = Vector3(0.17, 0.15, 0.035)
 modelo = ExtResource("r24")
 se_agarra = true
+agarre = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, -0.015, 0.018)
 radio_robo = 7.0
 
-[node name="Baguettes" type="StaticBody3D" parent="Bloques"]
+[node name="Baguettes" type="StaticBody3D" parent="Bloques" groups=["blando"]]
 transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, -11.3, 1.075, 13.85)
 script = ExtResource("r17")
 modelo = ExtResource("r25")
 se_choca = false
 
-[node name="Canasta" type="StaticBody3D" parent="Bloques"]
+[node name="Canasta" type="StaticBody3D" parent="Bloques" groups=["madera"]]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -11.7, 0.3, 17.2)
 script = ExtResource("r17")
 modelo = ExtResource("r26")
@@ -324,31 +328,31 @@ nombre = &"canasta"
 metros = 1.5
 medida = Vector3(0.85, 0.5, 0.95)
 
-[node name="FarditoPan" type="StaticBody3D" parent="Bloques"]
+[node name="FarditoPan" type="StaticBody3D" parent="Bloques" groups=["blando"]]
 transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, -9.95, 0.3, 10.5)
 script = ExtResource("r17")
 modelo = ExtResource("r27")
 macizo = true
 
-[node name="Barril1" type="StaticBody3D" parent="Bloques"]
+[node name="Barril1" type="StaticBody3D" parent="Bloques" groups=["madera"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.85, 0.3, 10.55)
 script = ExtResource("r17")
 modelo = ExtResource("r28")
 macizo = true
 
-[node name="FardoPan" type="StaticBody3D" parent="Bloques"]
+[node name="FardoPan" type="StaticBody3D" parent="Bloques" groups=["blando"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.05, 0.3, 10.75)
 script = ExtResource("r17")
 modelo = ExtResource("r29")
 macizo = true
 
-[node name="FarditoPan2" type="StaticBody3D" parent="Bloques"]
+[node name="FarditoPan2" type="StaticBody3D" parent="Bloques" groups=["blando"]]
 transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, -12.05, 1.52, 10.75)
 script = ExtResource("r17")
 modelo = ExtResource("r27")
 macizo = true
 
-[node name="Barril2" type="StaticBody3D" parent="Bloques"]
+[node name="Barril2" type="StaticBody3D" parent="Bloques" groups=["madera"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.3, 0.3, 18.5)
 script = ExtResource("r17")
 modelo = ExtResource("r28")
@@ -368,7 +372,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.2, 0.5, -4)
 script = ExtResource("r17")
 modelo = ExtResource("r30")
 
-[node name="MesaTambo" type="StaticBody3D" parent="Bloques"]
+[node name="MesaTambo" type="StaticBody3D" parent="Bloques" groups=["madera"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -24.6, 0.55, -7.6)
 script = ExtResource("r17")
 modelo = ExtResource("r20")
@@ -398,37 +402,37 @@ nombre = &"lechera"
 medida = Vector3(0.25, 0.53, 0.25)
 modelo = ExtResource("r31")
 
-[node name="Fardo1" type="StaticBody3D" parent="Bloques"]
+[node name="Fardo1" type="StaticBody3D" parent="Bloques" groups=["blando"]]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.2, 0.55, 1.8)
 script = ExtResource("r17")
 modelo = ExtResource("r29")
 macizo = true
 
-[node name="Fardo2" type="StaticBody3D" parent="Bloques"]
+[node name="Fardo2" type="StaticBody3D" parent="Bloques" groups=["blando"]]
 transform = Transform3D(-0.0872, 0, 0.9962, 0, 1, 0, -0.9962, 0, -0.0872, -31.2, 0.55, 1.7)
 script = ExtResource("r17")
 modelo = ExtResource("r29")
 macizo = true
 
-[node name="Fardo3" type="StaticBody3D" parent="Bloques"]
+[node name="Fardo3" type="StaticBody3D" parent="Bloques" groups=["blando"]]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.2, 1.77, 1.75)
 script = ExtResource("r17")
 modelo = ExtResource("r29")
 macizo = true
 
-[node name="Fardito1" type="StaticBody3D" parent="Bloques"]
+[node name="Fardito1" type="StaticBody3D" parent="Bloques" groups=["blando"]]
 transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, -28.3, 0.55, 2.2)
 script = ExtResource("r17")
 modelo = ExtResource("r27")
 macizo = true
 
-[node name="Fardito2" type="StaticBody3D" parent="Bloques"]
+[node name="Fardito2" type="StaticBody3D" parent="Bloques" groups=["blando"]]
 transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -27, 0.55, -8.2)
 script = ExtResource("r17")
 modelo = ExtResource("r27")
 macizo = true
 
-[node name="Barril3" type="StaticBody3D" parent="Bloques"]
+[node name="Barril3" type="StaticBody3D" parent="Bloques" groups=["madera"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -26, 0.55, -0.2)
 script = ExtResource("r17")
 modelo = ExtResource("r28")
@@ -493,7 +497,7 @@ script = ExtResource("r40")
 script = ExtResource("r5")
 modelo = ExtResource("r41")
 
-[node name="Cobertizo" type="StaticBody3D" parent="Bloques"]
+[node name="Cobertizo" type="StaticBody3D" parent="Bloques" groups=["madera"]]
 transform = Transform3D(0.8192, 0, 0.5736, 0, 1, 0, -0.5736, 0, 0.8192, -28, 4, -24.4)
 script = ExtResource("r17")
 modelo = ExtResource("r42")
@@ -510,19 +514,19 @@ nombre = &"guarida"
 metros = 1.5
 medida = Vector3(1.5, 0.8, 1.2)
 
-[node name="Barril4" type="StaticBody3D" parent="Bloques"]
+[node name="Barril4" type="StaticBody3D" parent="Bloques" groups=["madera"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -31, 4, -22)
 script = ExtResource("r17")
 modelo = ExtResource("r28")
 macizo = true
 
-[node name="Fardito3" type="StaticBody3D" parent="Bloques"]
+[node name="Fardito3" type="StaticBody3D" parent="Bloques" groups=["blando"]]
 transform = Transform3D(0.6428, 0, 0.766, 0, 1, 0, -0.766, 0, 0.6428, -26.4, 4, -25.7)
 script = ExtResource("r17")
 modelo = ExtResource("r27")
 macizo = true
 
-[node name="Carpa" type="StaticBody3D" parent="Bloques"]
+[node name="Carpa" type="StaticBody3D" parent="Bloques" groups=["blando"]]
 transform = Transform3D(0.766, 0, -0.6428, 0, 1, 0, 0.6428, 0, 0.766, 30.2, 0.45, -16.6)
 script = ExtResource("r17")
 modelo = ExtResource("r43")
@@ -534,35 +538,35 @@ script = ExtResource("r17")
 modelo = ExtResource("r44")
 macizo = true
 
-[node name="Tronco1" type="StaticBody3D" parent="Bloques"]
+[node name="Tronco1" type="StaticBody3D" parent="Bloques" groups=["madera"]]
 transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, 27.2, 0.45, -11.5)
 script = ExtResource("r17")
 modelo = ExtResource("r45")
 tapa_la_vista = false
 macizo = true
 
-[node name="Tronco2" type="StaticBody3D" parent="Bloques"]
+[node name="Tronco2" type="StaticBody3D" parent="Bloques" groups=["madera"]]
 transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, 25.4, 0.45, -12.6)
 script = ExtResource("r17")
 modelo = ExtResource("r45")
 tapa_la_vista = false
 macizo = true
 
-[node name="Mochila1" type="StaticBody3D" parent="Bloques"]
+[node name="Mochila1" type="StaticBody3D" parent="Bloques" groups=["blando"]]
 transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 28.7, 0.45, -17.3)
 script = ExtResource("r17")
 modelo = ExtResource("r46")
 tapa_la_vista = false
 macizo = true
 
-[node name="Mochila2" type="StaticBody3D" parent="Bloques"]
+[node name="Mochila2" type="StaticBody3D" parent="Bloques" groups=["blando"]]
 transform = Transform3D(0.6428, 0, -0.766, 0, 1, 0, 0.766, 0, 0.6428, 26, 0.45, -16.6)
 script = ExtResource("r17")
 modelo = ExtResource("r46")
 tapa_la_vista = false
 macizo = true
 
-[node name="Frazada" type="StaticBody3D" parent="Bloques"]
+[node name="Frazada" type="StaticBody3D" parent="Bloques" groups=["blando"]]
 transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 24.4, 0.45, -15.6)
 script = ExtResource("r17")
 modelo = ExtResource("r47")
@@ -594,7 +598,7 @@ transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 25.3, 0.
 [node name="Fogon2" type="Marker3D" parent="Lugares"]
 transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 26.6, 0.45, -14.3)
 
-[node name="Muelle" type="StaticBody3D" parent="Bloques"]
+[node name="Muelle" type="StaticBody3D" parent="Bloques" groups=["madera"]]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.4946, -0.0398, -12)
 script = ExtResource("r17")
 modelo = ExtResource("r49")
@@ -603,7 +607,7 @@ tapa_la_vista = false
 [node name="Muelle" type="Marker3D" parent="Lugares"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 14.5946, -0.0048, -12)
 
-[node name="Caballete" type="StaticBody3D" parent="Bloques"]
+[node name="Caballete" type="StaticBody3D" parent="Bloques" groups=["madera"]]
 transform = Transform3D(0, 0, 0.72, 0, 0.72, 0, -0.72, 0, 0, 22.3, 0.2953, 9.6)
 script = ExtResource("r17")
 modelo = ExtResource("r50")
@@ -619,7 +623,7 @@ modelo = ExtResource("r51")
 [node name="Caballete" type="Marker3D" parent="Lugares"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 23.35, 0.2953, 9.6)
 
-[node name="MesaPintora" type="StaticBody3D" parent="Bloques"]
+[node name="MesaPintora" type="StaticBody3D" parent="Bloques" groups=["madera"]]
 transform = Transform3D(0.6106, 0, 0.1077, 0, 0.62, 0, -0.1077, 0, 0.6106, 23.6, 0.2953, 11.4)
 script = ExtResource("r17")
 modelo = ExtResource("r20")
@@ -649,7 +653,7 @@ nombre = &"tarro"
 medida = Vector3(0.095, 0.13, 0.095)
 modelo = ExtResource("r52")
 
-[node name="Banco" type="StaticBody3D" parent="Bloques"]
+[node name="Banco" type="StaticBody3D" parent="Bloques" groups=["madera"]]
 transform = Transform3D(0.342, 0, -0.9397, 0, 1, 0, 0.9397, 0, 0.342, 26.8, 0.2953, 7.4)
 script = ExtResource("r17")
 modelo = ExtResource("r53")
@@ -663,6 +667,7 @@ nombre = &"boina"
 medida = Vector3(0.26, 0.07, 0.24)
 modelo = ExtResource("r54")
 se_agarra = true
+agarre = Transform3D(0.86, 0, 0, 0, 0.7696, -0.4886, 0, 0.985, 0.3817, 0, -0.0507, 0.0459)
 radio_robo = 4.5
 
 [node name="Banco" type="Marker3D" parent="Lugares"]
@@ -671,7 +676,7 @@ transform = Transform3D(-0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, -0.342, 25.7, 0.
 [node name="Orilla" type="Marker3D" parent="Lugares"]
 transform = Transform3D(0.1736, 0, -0.9848, 0, 1, 0, 0.9848, 0, 0.1736, 21.9981, 0.2669, 14.2)
 
-[node name="Puente" type="StaticBody3D" parent="Bloques"]
+[node name="Puente" type="StaticBody3D" parent="Bloques" groups=["madera"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 15.9786, 0, 4)
 script = ExtResource("r17")
 modelo = ExtResource("r55")

@@ -72,6 +72,12 @@ func objeto_numero(numero: int) -> Objeto:
 	return _objetos[numero - 1] if numero >= 1 and numero <= _objetos.size() else null
 
 
+## Como se ve y como se muerde ese objeto. Mientras exista la copia, el de verdad no se ve.
+func para_la_boca(numero: int) -> Array:
+	var cual := objeto_numero(numero)
+	return [cual.copia(), cual.agarre] if cual != null else []
+
+
 func esta_en_el_agua(lugar: Vector3) -> bool:
 	return lugar.y < altura_agua - hondura
 

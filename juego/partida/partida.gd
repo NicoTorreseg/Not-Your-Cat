@@ -7,7 +7,6 @@ signal salio(motivo: String)
 ## Termino esta vida y se despierta en otra.
 signal desperto_en(clave_vida: String)
 
-const SEGUNDOS_ENTRE_MEDIDAS := 0.5
 const CAMA_GUARIDA := &"guarida"
 
 var _vida: DatosVida
@@ -46,6 +45,7 @@ func _ready() -> void:
 		_empezar_aca()
 	else:
 		_entrar_de_invitado()
+	_escenario.buscar_cosa = _zona.para_la_boca
 	add_child(_escenario)
 	add_child(_camara)
 	_armar_pantalla()
@@ -85,7 +85,7 @@ func _process(delta: float) -> void:
 		var lugar := vista.get_global_transform_interpolated().origin
 		_camara.seguir(lugar, _foto.velocidad, delta)
 	_desde_medidas += delta
-	if _desde_medidas > SEGUNDOS_ENTRE_MEDIDAS:
+	if _desde_medidas > 0.5:
 		_desde_medidas = 0.0
 		_pantalla.mostrar_medidas(CalidadGrafica.resumen())
 		_pantalla.mostrar_fama(_cuaderno.resumen())

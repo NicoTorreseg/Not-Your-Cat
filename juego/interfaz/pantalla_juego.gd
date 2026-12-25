@@ -56,8 +56,9 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	_telon.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	menu.set_anchors_and_offsets_preset(PRESET_TOP_RIGHT)
-	menu.offset_left = -MenuPrueba.ANCHO - 36
+	menu.grow_horizontal = GROW_DIRECTION_BEGIN
 	menu.offset_right = -36
+	menu.offset_left = -36
 	menu.offset_top = 18
 	_situacion.set_anchors_and_offsets_preset(PRESET_CENTER_TOP)
 	_situacion.offset_top = ALTO_SITUACION

@@ -1,16 +1,10 @@
-"""Todos los sonidos, sintetizados: no hay grabaciones ajenas. Uso: python arte/pueblo/sonidos.py"""
-import os, wave
+"""Los sonidos del juego, sintetizados: no hay grabaciones ajenas. Las voces de los vecinos y los pasos
+estan en voces.py. Uso: python arte/pueblo/sonidos.py"""
+import os
 import numpy as np
-from scipy.signal import butter, sosfilt
-R = 22050; OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "juego", "sonidos"); rng = np.random.default_rng(7)
-t_ = lambda s: np.arange(int(R * s)) / R
+from sintesis import OUT, R, curva, filtro, guardar, t_, tono
+rng = np.random.default_rng(7)
 def ruido(s): return rng.standard_normal(int(R * s))
-def filtro(x, a, b=None, tipo="band"): return sosfilt(butter(2, (a, b) if b else a, tipo, fs=R, output="sos"), x)
-def curva(s, *kv): return np.interp(np.linspace(0, 1, int(R * s)), kv[::2], kv[1::2])
-def tono(f): return np.sin(2 * np.pi * np.cumsum(np.broadcast_to(f, np.shape(f))) / R)
-def guardar(n, x, pico=.8, suelta=.01):
-    k = min(int(R * suelta), len(x) // 2); x = np.array(x, float); x[-k:] *= np.linspace(1, 0, k); x = x / (np.abs(x).max() + 1e-9) * pico
-    with wave.open(os.path.join(OUT, n + ".wav"), "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(R); w.writeframes((x * 32767).astype("<i2").tobytes())
 def voz(f, formantes, s):
     """Cuerda vocal (armonicos) pasada por la forma de la boca, que cambia con el tiempo."""
     x = np.zeros(int(R * s)); fase = 2 * np.pi * np.cumsum(f) / R
@@ -23,14 +17,7 @@ def maullido(base, s=.62):
     F1 = curva(s, 0, 420, .3, 1050, .7, 900, 1, 420); F2 = curva(s, 0, 2300, .3, 1750, .7, 1350, 1, 950); return voz(f, [(F1, 330, 1), (F2, 420, .6), (3600, 700, .14)], s) * curva(s, 0, 0, .1, .8, .4, 1, .75, .7, 1, 0)
 for i, b in enumerate((560, 620, 510)): guardar(f"maullido_{i+1}", maullido(b, (.62, .5, .74)[i]), .7)
 s = 2.0; tt = t_(s); pulso = (.5 + .5 * np.sin(2 * np.pi * 25 * tt)) ** 3; guardar("ronroneo", filtro(ruido(s), 60, 420) * pulso * (.65 + .35 * np.sin(2 * np.pi * 1.0 * tt) ** 2), .5, .001)
-def queja(base, notas, s=.17):      # vecinos: silabas sin palabras
-    p = []
-    for k, (n, F1, F2) in enumerate(notas):
-        d = s * (1.5 if k == len(notas) - 1 else 1); f = base * n * curva(d, 0, 1.06, .3, 1, 1, .9); p += [voz(f, [(F1, 160, 1), (F2, 260, .55), (2600, 400, .15)], d) * curva(d, 0, 0, .15, 1, .7, .8, 1, 0), np.zeros(int(R * .025))]
-    return np.concatenate(p)
-guardar("queja_sorpresa", queja(150, [(1.0, 420, 900), (1.55, 700, 1200)]), .7); guardar("queja_enojo", queja(165, [(1.3, 720, 1150), (1.0, 380, 1900), (1.4, 720, 1150), (1.15, 500, 900), (1.5, 740, 1200)], .13), .8)
-guardar("queja_cansado", queja(125, [(1.0, 600, 1000), (.8, 400, 850)], .36) + .25 * filtro(ruido(1), 500, 2500)[:1].sum() * 0, .55); guardar("queja_carino", queja(185, [(1.0, 420, 1900), (1.3, 700, 1250), (1.55, 420, 2100)], .2), .6)
-for i in range(3): guardar(f"paso_{i+1}", filtro(ruido(.06), 250 + 90 * i, 1300) * np.exp(-t_(.06) * 85), .28)
+ruido(1); [ruido(.06) for _ in range(3)]      # las voces y los pasos ahora salen de voces.py; se gasta el mismo azar para que lo demas no cambie
 guardar("salto", filtro(ruido(.16), 500, 2400) * curva(.16, 0, 0, .3, 1, 1, 0) + 0, .25); guardar("aterriza", tono(curva(.14, 0, 150, 1, 70)) * np.exp(-t_(.14) * 28) + .25 * filtro(ruido(.14), 200, 1200) * np.exp(-t_(.14) * 45), .42)
 guardar("zarpazo", filtro(ruido(.17), 1200, 5200) * curva(.17, 0, 0, .35, 1, 1, 0) ** 1.5, .4)
 guardar("golpe", tono(curva(.16, 0, 310, 1, 170)) * np.exp(-t_(.16) * 30) + .5 * filtro(ruido(.16), 600, 3200) * np.exp(-t_(.16) * 70), .6)

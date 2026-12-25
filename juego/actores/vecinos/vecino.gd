@@ -84,6 +84,9 @@ func enterarse(hecho: Hecho) -> void:
 	var gato := _gato_numero(hecho.quien)
 	if gato == null or animo() in [Tipos.Animo.PERSIGUIENDO, Tipos.Animo.ENOJADO]:
 		return
+	# Lo que se le cae a un gato al atraparlo no es otra travesura.
+	if gato.movimiento_actual() == Tipos.Movimiento.ATRAPADO:
+		return
 	var lo_vio := sentidos.ve(gato) and sentidos.ve_lugar(hecho.donde)
 	if hecho.tipo == Hecho.Tipo.SOLTADO and String(hecho.que) == datos.regalo:
 		_recibir_regalo(gato, hecho)

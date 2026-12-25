@@ -145,6 +145,27 @@ Tres dudas que esta tabla resuelve:
 | sistema/red | `BuscadorPartidas`, `CartelPartida`, `Encuentro` | Encontrarse y saludarse |
 | partida | `Anfitrion`, `Invitado` | El que decide y el que muestra |
 
+### Cuerpos, boca y sonidos (0.4.25)
+
+| Carpeta | Clase | Única responsabilidad |
+|---|---|---|
+| actores/vecinos | `CuerpoVecino` | Lo que ocupa una persona. `Vecino` le suma el ánimo; al invitado le alcanza con esto para chocar igual que el anfitrión |
+| actores/vecinos | `Esquive` | Correr el paso de un vecino para no llevarse puesto a nadie |
+| vista/gato | `ArbolGato` | Cómo se combinan postura, gesto y llevar algo. `AnimadorGato` decide qué se ve |
+| vista/gato | `BocaGato` | Lo que va entre los dientes, pegado a la cabeza |
+| vista/pueblo | `PasosGato` | Cada cuánto suena una pisada y contra qué |
+
+- **Qué se choca con qué** está en `Tipos.Capa`. Las personas tienen la suya, `VECINOS`: el gato las
+  choca, pero no las usa de piso ni trepa por ellas.
+- **Resbalar:** solo pasa en suelos con `physics_material_override`, y su fricción es el agarre.
+  Un suelo sin ese dato agarra siempre.
+- **Sin huecos:** un `Adorno` o un `Repetidos` con `macizo` se choca con su contorno. Va en todo lo
+  que por dentro es hueco pero no se puede entrar, como un barril.
+- **Llevar en la boca:** cada `Objeto` trae su `agarre`, el lugar respecto de los dientes. La vista
+  muestra una copia pegada a la cabeza y el original no se ve mientras tanto.
+- **Sonido con versiones:** si existen `paso_madera_1`, `_2` y `_3`, `Parlantes` elige una. Sumar otra
+  es sumar el archivo. El piso dice cómo suena con un grupo: `madera`, `blando`, o ninguno si es piedra.
+
 ## 5. Las nueve vidas
 
 Una vida es **un bloque de datos** en `datos/vidas.json`, no código:

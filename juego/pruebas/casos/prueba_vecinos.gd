@@ -68,6 +68,18 @@ func prueba_ve_el_robo_y_atrapa_al_que_no_escapa() -> void:
 	cerca(_gato.global_position.distance_to(a_la_guarida), 0.0, 0.5, "desperto en la guarida")
 
 
+func prueba_al_atraparlo_con_algo_en_la_boca_queda_conforme() -> void:
+	var vecino := _empezar("pescador", Vector3(0, 0.1, -6))
+	_poner(vecino, Vector3(0, 0, -8), 0.0)
+	await _paso()
+	_gato.manos.recibir(Agarrable.de(_simulacion.zona.objeto(&"pescado")), _gato.numero)
+	vecino.perseguir(_gato)
+	await _pasos(180)
+	verificar(_hubo(Hecho.Tipo.ATRAPADO), "lo atrapo")
+	var despues := _animos.slice(_animos.find(Tipos.Animo.PERSIGUIENDO) + 1)
+	verificar(Tipos.Animo.CURIOSO not in despues, "no se pone a buscar: %s" % [despues])
+
+
 func prueba_no_alcanza_a_un_gato_en_lo_alto() -> void:
 	var vecino := _empezar("pescador", Vector3(-9.5, 4.6, -6.5))
 	_poner(vecino, Vector3(-6.0, 0, -6.5), -PI / 2.0)

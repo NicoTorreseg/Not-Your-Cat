@@ -18,6 +18,7 @@ Con Python 3.13, `pip install bpy==5.3.1 scikit-image scipy pillow pymeshlab ope
     python arte/gato/2_gato.py --gris   # esqueleto y animaciones, sin pelaje, en arte/gato/forma_v2
     python arte/gato/medir.py       # compara el perfil con la foto de referencia
     python arte/gato/2_gato.py      # versión final: pinta el pelaje y pisa el gato del juego
+    python arte/gato/boca.py         # agrega la mandibula a un gato.blend que no la tenga
     python arte/gato/animaciones.py  # solo las animaciones, en segundos y sin tocar la malla ni el pelaje
     python arte/gato/3_renders.py   # imágenes de control en arte/gato/renders
 

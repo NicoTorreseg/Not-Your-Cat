@@ -135,6 +135,9 @@ se cambia esto antes de seguir. **Es la prueba más importante del proyecto.**
 - [x] **3.11 Más historia:** nueve sueños en total, y cada vecino que se encariña con vos cuenta un
       recuerdo de la viajera. Los textos son una propuesta, todos en `datos/`.
 
+- [x] **3.12 Segundos comentarios del A32 (24/12):** personas con pasos que no patinan, cuerpos que
+      se chocan, barriles macizos, barrancas que resbalan, boca que muerde, voces y pisadas nuevas.
+
 Programado y probado en la nube, salvo 3.1; falta jugarlo.
 
 **Prueba:** 20 minutos completos y estables, de principio a fin.
@@ -200,7 +203,7 @@ Son puntos de partida; se ajustan midiendo en el celular.
 - Versiones simplificadas para verlo de lejos.
 - Animaciones: están repartidas en las etapas 1 y 3.
 - Pelo con volumen en los bordes, solo para calidad alta.
-- Gestos de la cara: abrir la boca para maullar. Ya pestañea, guiña y saca la lengua.
+- Más gestos de la cara. Ya pestañea, guiña, saca la lengua y abre la boca para maullar y morder.
 - La malla sale simplificada de forma automática. Alcanza para el MVP; para la versión
   final conviene rehacer su topología a mano o partir de un modelo comprado.
 

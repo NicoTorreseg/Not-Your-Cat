@@ -4,6 +4,8 @@ extends RefCounted
 
 const FUERZA_PARA_CORRER := 0.75
 const PARTE_SUBIDA := 0.62
+## Cuan rapido se resbala por cada parte de la pendiente que las patas no aguantan.
+const RESBALON := 6.0
 
 
 ## Con el joystick a medias camina; cerca del tope corre.
@@ -21,6 +23,14 @@ static func velocidad_pedida(direccion: Vector3, ajustes: AjustesMovimiento) -> 
 static func acercar(actual: Vector3, pedida: Vector3, cambio: float) -> Vector3:
 	var horizontal := Vector3(actual.x, 0.0, actual.z).move_toward(pedida, cambio)
 	return Vector3(horizontal.x, actual.y, horizontal.z)
+
+
+## Hacia abajo de la pendiente, tanto mas rapido cuanto menos agarre tiene el suelo. Con
+## `agarre` 1 se aguanta hasta 45 grados.
+static func resbalon(normal: Vector3, agarre: float) -> Vector3:
+	var cuesta := Vector3(normal.x, 0.0, normal.z)
+	var exceso := cuesta.length() - agarre * normal.y
+	return cuesta.normalized() * exceso * RESBALON if exceso > 0.0 else Vector3.ZERO
 
 
 static func girar(rumbo: float, direccion: Vector3, giro_maximo: float) -> float:

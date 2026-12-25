@@ -18,6 +18,7 @@ Con Python 3.13, `pip install bpy==5.3.1 scikit-image scipy pillow pymeshlab ope
     python arte/gato/2_gato.py --gris   # esqueleto y animaciones, sin pelaje, en arte/gato/forma_v2
     python arte/gato/medir.py       # compara el perfil con la foto de referencia
     python arte/gato/2_gato.py      # versión final: pinta el pelaje y pisa el gato del juego
+    python arte/gato/boca.py         # agrega la mandibula a un gato.blend que no la tenga
     python arte/gato/animaciones.py  # solo las animaciones, en segundos y sin tocar la malla ni el pelaje
     python arte/gato/3_renders.py   # imágenes de control en arte/gato/renders
 
@@ -30,7 +31,8 @@ Los colores están en `juego/datos/pelajes.json`: agregar un gato es agregar un 
     python arte/pueblo/vecinos.py    # pescador, posadera, monje y viajera (base humana CC0)
     python arte/pueblo/duenos.py     # la dueña y el dueño del gato, sobre la misma base (el pelo sale de pelo.py)
     python arte/pueblo/objetos.py    # objetos y accesorios
-    python arte/pueblo/sonidos.py    # todos los sonidos, sintetizados
+    python arte/pueblo/sonidos.py    # sonidos de cosas y ambiente
+    python arte/pueblo/voces.py      # voces de los vecinos y pasos del gato
     python arte/pueblo/iconos.py     # íconos de ánimo
 
 ## Rehacer el campo

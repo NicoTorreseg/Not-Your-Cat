@@ -11,6 +11,10 @@ const OJO := preload("res://personajes/gato/gato_ojo.png")
 const CARPETA := "res://personajes/gato/"
 const ACCESORIOS := "res://personajes/accesorios/%s.glb"
 const INCLINARSE := 10.0
+## Hasta donde acompana una pendiente, de frente y de costado. Un gato cruza una cuesta
+## parado, no acostado contra ella.
+const CABECEO_MAXIMO := deg_to_rad(32.0)
+const ROLIDO_MAXIMO := deg_to_rad(9.0)
 ## Un salto de posicion mayor que esto es un traslado, no un movimiento.
 const TRASLADO := 1.0
 ## Cuanto cambian las pupilas por segundo.
@@ -23,6 +27,8 @@ var _animador: AnimadorGato
 var _sombra := SombraGato.new()
 var _arriba := Vector3.UP
 var _puesto: Node3D
+var _boca: BocaGato
+var _carga := 0
 var _pupilas := 0.0
 
 
@@ -33,6 +39,7 @@ func _init(acciones: Array[DatosAccion]) -> void:
 	var animaciones: AnimationPlayer = _modelo.find_child("AnimationPlayer", true, false)
 	_animador = AnimadorGato.new(animaciones, acciones)
 	_modelo.add_child(_animador)
+	_boca = BocaGato.new(_esqueleto())
 	_preparar_materiales()
 
 
@@ -50,7 +57,7 @@ func poner(accesorio: DatosAccesorio) -> void:
 		_puesto = null
 	if accesorio == null:
 		return
-	var esqueleto: Skeleton3D = _modelo.find_children("*", "Skeleton3D", true, false)[0]
+	var esqueleto := _esqueleto()
 	var enganche := BoneAttachment3D.new()
 	enganche.bone_name = accesorio.hueso
 	esqueleto.add_child(enganche)
@@ -60,6 +67,18 @@ func poner(accesorio: DatosAccesorio) -> void:
 	var reposo := esqueleto.get_bone_global_rest(esqueleto.find_bone(accesorio.hueso))
 	pieza.transform = reposo.affine_inverse() * accesorio.lugar()
 	_puesto = enganche
+
+
+## `buscar` recibe el numero de una cosa y devuelve [como se ve, como se muerde].
+func llevar(carga: int, buscar: Callable) -> void:
+	if carga == _carga:
+		return
+	_carga = carga
+	var cosa: Array = buscar.call(carga) if carga != 0 and buscar.is_valid() else []
+	if cosa.is_empty():
+		_boca.soltar()
+	else:
+		_boca.morder(cosa[0], cosa[1])
 
 
 func mostrar(foto: FotoActor, delta: float) -> void:
@@ -76,18 +95,29 @@ func mostrar(foto: FotoActor, delta: float) -> void:
 ## Acompana la pendiente del piso, para que las patas no queden en el aire en los techos.
 func _inclinar(foto: FotoActor, delta: float) -> void:
 	var en_suelo := foto.movimiento == Tipos.Movimiento.SUELO
-	var arriba := _sombra.normal if en_suelo else Vector3.UP
 	var frente := Vector3(sin(foto.rumbo), 0.0, cos(foto.rumbo))
+	var arriba := _acompanar(_sombra.normal, frente) if en_suelo else Vector3.UP
 	# El rumbo ya viene suavizado por el gato; aca solo se suaviza la inclinacion.
 	_arriba = _arriba.slerp(arriba, 1.0 - exp(-INCLINARSE * delta)).normalized()
 	var costado := _arriba.cross(frente).normalized()
 	_modelo.basis = Basis(costado, _arriba, costado.cross(_arriba))
 
 
+func _acompanar(normal: Vector3, frente: Vector3) -> Vector3:
+	var costado := Vector3.UP.cross(frente)
+	var cabeceo := clampf(atan2(normal.dot(frente), normal.y), -CABECEO_MAXIMO, CABECEO_MAXIMO)
+	var rolido := clampf(atan2(normal.dot(costado), normal.y), -ROLIDO_MAXIMO, ROLIDO_MAXIMO)
+	return (Vector3.UP + frente * tan(cabeceo) + costado * tan(rolido)).normalized()
+
+
 func _mirar(delta: float) -> void:
 	if _pupilas != _animador.pupilas():
 		_pupilas = move_toward(_pupilas, _animador.pupilas(), PUPILAS * delta)
 		_ojos.set_shader_parameter("pupilas", _pupilas)
+
+
+func _esqueleto() -> Skeleton3D:
+	return _modelo.find_children("*", "Skeleton3D", true, false)[0]
 
 
 func _preparar_materiales() -> void:

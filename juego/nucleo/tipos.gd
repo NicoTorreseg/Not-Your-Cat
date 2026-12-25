@@ -21,7 +21,7 @@ enum Animo { TRANQUILO, CURIOSO, ENOJADO, PERSIGUIENDO, CANSADO, ENCARINADO }
 enum Uso { NADA, TOMAR, SOLTAR, DORMIR }
 enum Calidad { BAJA, MEDIA, ALTA }
 ## Capas de choque. CAMARA es lo que le tapa la vista: paredes y techos, no postes.
-enum Capa { MUNDO = 1, ACTORES = 2, CAMARA = 4, OBJETOS = 8, RINCONES = 16 }
+enum Capa { MUNDO = 1, ACTORES = 2, CAMARA = 4, OBJETOS = 8, RINCONES = 16, VECINOS = 32 }
 
 const ACCIONES: Dictionary[String, Accion] = {
 	"zarpazo": Accion.ZARPAZO,

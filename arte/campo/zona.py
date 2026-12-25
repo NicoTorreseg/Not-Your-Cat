@@ -22,14 +22,22 @@ def guion(ruta): return ext("res://" + ruta, "Script")
 def forma(tipo, nombre, **datos): sueltos.append(f'[sub_resource type="{tipo}" id="{nombre}"]\n' + "".join(f"{k} = {v}\n" for k, v in datos.items())); return f'SubResource("{nombre}")'
 def lugar(x, y, z, giro=0., escala=1.):
     c, s = math.cos(math.radians(giro)) * escala, math.sin(math.radians(giro)) * escala; return f"Transform3D({num(c)}, 0, {num(s)}, 0, {num(escala)}, 0, {num(-s)}, 0, {num(c)}, {num(x)}, {num(y)}, {num(z)})"
-def nodo(nombre, tipo, padre=".", caminos=(), /, **datos):
+def nodo(nombre, tipo, padre=".", caminos=(), /, suelo=None, **datos):
+    """suelo: grupo con el que suenan las pisadas, "madera" o "blando". Sin eso, piedra."""
     extra = f' node_paths=PackedStringArray({", ".join(chr(34) + c + chr(34) for c in caminos)})' if caminos else ""
+    if suelo: extra += f' groups=["{suelo}"]'
     nodos.append(f'[node name="{nombre}" type="{tipo}"' + ("" if padre is None else f' parent="{padre}"') + extra + "]\n" + "".join(f"{k} = {v}\n" for k, v in datos.items()))
 
 
 # --- atajos ---------------------------------------------------------------------------------
 def marca(nombre, x, z, giro=0, y=None): nodo(nombre, "Marker3D", "Lugares", transform=lugar(x, piso(x, z) if y is None else y, z, giro))
-def adorno(nombre, cual, x, z, giro=0, y=None, escala=1., **datos): nodo(nombre, "StaticBody3D", "Bloques", transform=lugar(x, piso(x, z) if y is None else y, z, giro, escala), script=guion("mundo/campo/adorno.gd"), modelo=modelo(cual), **datos)
+# como queda cada cosa respecto de los dientes del gato: inclinada hacia adelante, para no taparle la cara
+EN_LA_BOCA = {"pan": "Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, -0.015, 0.018)", "boina": "Transform3D(0.86, 0, 0, 0, 0.7696, -0.4886, 0, 0.985, 0.3817, 0, -0.0507, 0.0459)"}
+MACIZOS = ("barril", "fardo", "fardito", "tronco", "mochila", "fogon")      # sin huecos: se chocan por su contorno
+SUENA = {"madera": ("barril", "banco", "caballete", "canasta", "cobertizo", "mesa", "muelle_rio", "puente", "tronco"), "blando": ("harina", "frazada", "mochila", "carpa", "fardo", "fardito", "baguettes")}
+def adorno(nombre, cual, x, z, giro=0, y=None, escala=1., **datos):
+    if cual in MACIZOS: datos["macizo"] = "true"
+    nodo(nombre, "StaticBody3D", "Bloques", transform=lugar(x, piso(x, z) if y is None else y, z, giro, escala), script=guion("mundo/campo/adorno.gd"), modelo=modelo(cual), suelo=next((s for s, cuales in SUENA.items() if cual in cuales), None), **datos)
 def objeto(nombre, clave, cual, medida, x, y, z, giro=0, peso=.3, echado=None, **datos): nodo(nombre, "RigidBody3D", "Objetos", transform=acostado(*echado) if echado else lugar(x, y + medida[1] / 2 + .004, z, giro), mass=peso, script=guion("mundo/objetos/objeto.gd"), nombre=f'&"{clave}"', medida=vec(medida), modelo=modelo(cual), **datos)
 def acostado(x, y, z, giro): c, s = math.cos(math.radians(giro)), math.sin(math.radians(giro)); return f"Transform3D({num(c)}, {num(s)}, 0, 0, 0, -1, {num(-s)}, {num(c)}, 0, {num(x)}, {num(y)}, {num(z)})"
 def fijo(nombre, clave, cual, medida, x, y, z, giro=0): nodo(nombre, "StaticBody3D", "Golpeables", transform=lugar(x, y, z, giro), script=guion("mundo/objetos/fijo_golpeable.gd"), nombre=f'&"{clave}"', medida=vec(medida), modelo=modelo(cual))
@@ -74,7 +82,7 @@ def ambiente():
 
 def terreno():
     nodo("Bloques", "NavigationRegion3D", navigation_mesh=ext("res://mundo/zonas/campina_navegacion.res", "NavigationMesh"))
-    nodo("Terreno", "StaticBody3D", "Bloques", script=guion("mundo/campo/terreno.gd"), alturas=ext("res://mundo/zonas/campina/altura.png", "Texture2D"), colores=ext("res://mundo/zonas/campina/color.png", "Texture2D"), ruido=ext("res://mundo/campo/ruido.png", "Texture2D"))
+    agarre = lambda n, f: forma("PhysicsMaterial", n, friction=f); nodo("Terreno", "StaticBody3D", "Bloques", suelo="blando", physics_material_override=agarre("tierra", .55), script=guion("mundo/campo/terreno.gd"), alturas=ext("res://mundo/zonas/campina/altura.png", "Texture2D"), colores=ext("res://mundo/zonas/campina/color.png", "Texture2D"), ruido=ext("res://mundo/campo/ruido.png", "Texture2D"))
     nodo("Bordes", "StaticBody3D", "Bloques"); a, b = MEDIO      # paredes que no se ven
     for i, (x, z, m) in enumerate(((a + .5, 0, (1, 40, b * 2 + 2)), (-a - .5, 0, (1, 40, b * 2 + 2)), (0, b + .5, (a * 2 + 2, 40, 1)), (0, -b - .5, (a * 2 + 2, 40, 1)))): nodo(f"Borde{i + 1}", "CollisionShape3D", "Bloques/Bordes", transform=lugar(x, 15, z), shape=forma("BoxShape3D", f"borde{i + 1}", size=vec(m)))
     pradera("Pasto", "pasto", 0, por_metro=7., alcance=17.); pradera("Flores", "flor", 1, por_metro=1.6, alcance=19., tintes="PackedColorArray(0.86, 0.27, 0.2, 1, 0.97, 0.95, 0.88, 1, 0.96, 0.79, 0.33, 1, 0.62, 0.5, 0.82, 1, 0.97, 0.95, 0.88, 1)"); pradera("Trigo", "trigo", 2, por_metro=5., alcance=21., tamano="Vector2(0.9, 1.2)")
@@ -83,7 +91,7 @@ def terreno():
 def panaderia():
     y = piso(-13, 14); adorno("Panaderia", "panaderia", -15.6, 15, 90, y - .06); adorno("Horno", "horno", -15.6, 8.6, 90, y - .05)
     adorno("MesaAmasar", "mesa", -12.4, 8.0, 90, y, tapa_la_vista="false"); adorno("Harina", "harina", -12.4, 8.0, 90, y + .775, se_choca="false"); rincon("RinconHarina", 2, "harina", (.9, .6, 2.3), -12.4, y + 1.05, 8.0, metros=1.3)
-    adorno("MesaPan", "mesa", -11.25, 13.2, 90, y, tapa_la_vista="false"); [objeto(f"Pan{i + 1}", "pan", "pan", (.17, .15, .035), 0, 0, 0, peso=.15, se_agarra="true", radio_robo="7.0", echado=(-11.12 + .06 * (i % 2), y + .797, 12.5 + .22 * i, 78 + 14 * i)) for i in range(4)]; adorno("Baguettes", "baguettes", -11.3, 13.85, 80, y + .775, se_choca="false")
+    adorno("MesaPan", "mesa", -11.25, 13.2, 90, y, tapa_la_vista="false"); [objeto(f"Pan{i + 1}", "pan", "pan", (.17, .15, .035), 0, 0, 0, peso=.15, se_agarra="true", agarre=EN_LA_BOCA["pan"], radio_robo="7.0", echado=(-11.12 + .06 * (i % 2), y + .797, 12.5 + .22 * i, 78 + 14 * i)) for i in range(4)]; adorno("Baguettes", "baguettes", -11.3, 13.85, 80, y + .775, se_choca="false")
     adorno("Canasta", "canasta", -11.7, 17.2, 90, y, tapa_la_vista="false"); rincon("CamaCanasta", 0, "canasta", (.85, .5, .95), -11.7, y + .3, 17.2)
     adorno("FarditoPan", "fardito", -9.95, 10.5, 80, y); adorno("Barril1", "barril", -10.85, 10.55, 0, y); adorno("FardoPan", "fardo", -12.05, 10.75, 0, y); adorno("FarditoPan2", "fardito", -12.05, 10.75, 8, y + 1.22); adorno("Barril2", "barril", -12.3, 18.5, 0, y); marca("Horno", -14.0, 8.6, -90, y); marca("Mesa", -11.5, 8.0, -90, y); marca("Mostrador", -12.25, 13.4, 90, y)
 def granja():
@@ -105,7 +113,7 @@ def campamento():
 def pintora():
     y = piso(25, 9); adorno("Caballete", "caballete", 22.3, 9.6, 90, y, .72, tapa_la_vista="false"); fijo("Lienzo", "lienzo", "lienzo", (.95, 1.15, .10), 22.40, y + .86, 9.6, 90); marca("Caballete", 23.35, 9.6, -90, y)
     adorno("MesaPintora", "mesa", 23.6, 11.4, 10, y, .62, tapa_la_vista="false"); [objeto(f"Tarro{i + 1}", "tarro", "tarro", (.095, .13, .095), 23.2 + .3 * i, y + .775 * .62, 11.52 - .05 * i, 40 * i, .2) for i in range(3)]
-    adorno("Banco", "banco", 26.8, 7.4, -70, y, tapa_la_vista="false"); objeto("Boina", "boina", "boina", (.26, .07, .24), 26.8, y + .455, 7.0, 15, .1, se_agarra="true", radio_robo="4.5"); marca("Banco", 25.7, 7.8, 110, y); marca("Orilla", float(rio(14)) + 5.0, 14.2, -80)
+    adorno("Banco", "banco", 26.8, 7.4, -70, y, tapa_la_vista="false"); objeto("Boina", "boina", "boina", (.26, .07, .24), 26.8, y + .455, 7.0, 15, .1, se_agarra="true", agarre=EN_LA_BOCA["boina"], radio_robo="4.5"); marca("Banco", 25.7, 7.8, 110, y); marca("Orilla", float(rio(14)) + 5.0, 14.2, -80)
 def cruces():
     adorno("Puente", "puente", float(rio(4)), 4, 0, 0); marca("Puente", float(rio(4)) - .2, 4.6, 0, 1.25); c = float(rio(-24))
     [adorno(f"Piedra{i + 1}", "piedra_rio", c - 3.0 + 1.18 * i, -24 + .35 * math.sin(i * 2.4), 74 * i, AGUA + .24, tapa_la_vista="false") for i in range(6)]
@@ -114,7 +122,7 @@ def plantas():
     repetidos("Alamos", "alamo", [(-4.6 + .3 * math.sin(i), 13.5 + 4.4 * i, i * 1.3, .9 + .16 * (i % 3)) for i in range(5)] + [(float(rio(z)) + 7.4 + .5 * math.sin(z), z, z, 1. + .12 * math.sin(z * 3)) for z in (17, 21.5, 26, 30.5, 34.5)] + [(19.5, -24, 1, 1.1), (21, -28, 2, .95)], choque("tronco_alamo", .16, 3), 1.5)
     repetidos("Robles", "roble", [(30.5, 11.5, .4, 1.15), (34, -9.5, 2, 1.0), (22.5, -19.5, 4, .9), (-20.5, 7.5, 1, 1.05), (-36.5, 5.5, 3, 1.1), (3.5, 10.5, 5, .95)] + al_azar(9, 31, oeste, 8., 4.), choque("tronco_roble", .28, 3), 1.5)
     repetidos("Pinos", "pino", al_azar(16, 5, lambda x, z: z < -27 or (x > 35 and z < 0), 3.2), choque("tronco_pino", .2, 3), 1.5); repetidos("Arbustos", "arbusto", al_azar(30, 8, lejos=3., aire=1.8, tamano=(.7, 1.3)), choque("mata", .42, .7), .3, 55, tapa_la_vista="true")
-    repetidos("Rocas", "roca", al_azar(18, 12, lejos=4., aire=1.8, tamano=(.8, 1.25)) + [(c, z, z, k) for z, k, c in ((-19, 1.1, float(rio(-19)) - 4.4), (-1, .9, float(rio(-1)) + 4.3), (16, 1.2, float(rio(16)) - 4.5), (24, 1., float(rio(24)) + 4.4))], choque("piedra", .55, .55), .2, 60, tapa_la_vista="true")
+    repetidos("Rocas", "roca", al_azar(18, 12, lejos=4., aire=1.8, tamano=(.8, 1.25)) + [(c, z, z, k) for z, k, c in ((-19, 1.1, float(rio(-19)) - 4.4), (-1, .9, float(rio(-1)) + 4.3), (16, 1.2, float(rio(16)) - 4.5), (24, 1., float(rio(24)) + 4.4))], None, alcance=60, tapa_la_vista="true", macizo="true", physics_material_override=forma("PhysicsMaterial", "roca", friction=.6))
     x, z, a, b = LAVANDA; repetidos("Lavandas", "lavanda", [(x - a + .7 + 1.45 * i, z - b + .6 + .62 * j, i * 2.1 + j * 1.7, .95 + .2 * ((i + 2 * j) % 3) / 2) for i in range(11) for j in range(18)], None, alcance=26, sombra=False)
     pasto = "res://mundo/objetos/modelos/pasto.glb"
     for i, (x, z) in enumerate(((-3.5, 1.0), (-18.5, -2.5), (4.5, -10.5), (22.5, -5.0), (29.5, 3.5), (-22.5, -23.0))):

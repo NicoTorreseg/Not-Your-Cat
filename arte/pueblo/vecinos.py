@@ -7,6 +7,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 from taller import limpiar
 from humano import Persona, alisar, color, suave
 from armado import CARAS, cejas, esqueleto, ojos, piel, terminar
+from marcha import Marcha, piernas
 SALIDA = os.path.join(AQUI, "..", "..", "juego", "personajes", "vecinos"); cos, sin, pi = math.cos, math.sin, math.pi
 
 
@@ -198,14 +199,17 @@ def viajera():
     return terminar(p, "viajera", piel(p, "e2ab86", "b8584f", "c8604a")), p, 1.
 
 
-G = math.radians; S = lambda t, k=1, d=0: math.sin(math.tau * (t * k + d))
+G = math.radians; C = lambda t: math.cos(math.tau * t); S = lambda t, k=1, d=0: math.sin(math.tau * (t * k + d))
 def quieto(t): return {"torso": (1.5*S(t), 0, 0), "cabeza": (0, 0, 9*S(t)), "brazo_D": (2*S(t), 0, 0), "brazo_I": (2*S(t), 0, 0)}
 PASO = 1.0      # las tunicas dan pasos cortos: si no, las piernas las atraviesan
-def caminar(t, a=26, codo=18, incl=4):
-    a, brazo = a * PASO, a; c = S(t); return {"torso": (incl, 0, 5*c), "raiz_z": -.012 + .014*S(t, 2, .1), "cabeza": (-incl*.6, 0, -4*c), "muslo_D": (-a*c, 0, 0), "muslo_I": (a*c, 0, 0),
-        "pierna_D": (max(0, -S(t, 1, .16))*a*1.5, 0, 0), "pierna_I": (max(0, S(t, 1, .16))*a*1.5, 0, 0), "brazo_D": (brazo*.9*c, 0, 0), "brazo_I": (-brazo*.9*c, 0, 0), "antebrazo_D": (-codo, 0, 0), "antebrazo_I": (-codo, 0, 0)}
+def marchas():
+    """A que rapidez va cada una sin patinar: son las mismas PASO_CAMINAR y PASO_CORRER de vista_vecino.gd."""
+    k = .4 + .6 * PASO; return {"caminar": Marcha(1.0, 1.0 * k, .60, .045, 17, 38, .036, .012, .05), "correr": Marcha(2.6, .57 * k, .36, .17, 6, 48, .055, .028, .18)}
+def caminar(t, a=20, codo=-24, incl=3):
+    """Solo de la cintura para arriba: en t=0 llega al piso el talon derecho. Las piernas las pone la marcha."""
+    c = C(t); return {"torso": (incl, 1.5*S(t), 6*c), "cabeza": (-incl*.6, -1*S(t), -5*c), "brazo_D": (a*c - 3, 0, 0), "brazo_I": (-a*c - 3, 0, 0), "antebrazo_D": (-codo - a*.6*(1 - c), 0, 0), "antebrazo_I": (-codo - a*.6*(1 + c), 0, 0)}
 def correr(t):
-    p = caminar(t, 46, 75, 16); p["raiz_z"] = -.02 + .05*abs(S(t)); p.update({"ceja_D": (0, -26, 0), "ceja_I": (0, 26, 0), "ceja_z": -.012, "boca_s": (1.1, 1, 2.6)}); return p
+    p = caminar(t, 38, 26, 14); p.update({"ceja_D": (0, -26, 0), "ceja_I": (0, 26, 0), "ceja_z": -.012, "boca_s": (1.1, 1, 2.6)}); return p
 def trabajar(t): return {"torso": (17 + 4*S(t, 2), 0, 0), "cabeza": (6, 0, 0), "brazo_D": (-42 + 15*S(t, 2), 0, 0), "brazo_I": (-42 - 15*S(t, 2), 0, 0), "antebrazo_D": (-28, 0, 0), "antebrazo_I": (-28, 0, 0)}
 def enojo(t):
     z = abs(S(t, 2)); return {"raiz_z": .028*z, "torso": (4 + 4*S(t, 4), 0, 0), "cabeza": (4, 6*S(t, 4), 0), "brazo_D": (-92 + 16*S(t, 4), 0, 0), "antebrazo_D": (-78 - 14*S(t, 4), 0, 0), "brazo_I": (14, 22, 0), "antebrazo_I": (-72, 0, 30),
@@ -226,18 +230,20 @@ GESTOS = {"correr": {"furia": .7}, "enojo": {"furia": 1.}, "cansado": {"cansanci
 def pose_de(nombre, fn, t):
     """Lleva las poses, pensadas para un muneco simple, a este esqueleto."""
     q = fn(t); r = {k: v for k, v in q.items() if k in ("raiz_z", "brazo_D", "brazo_I", "antebrazo_D", "antebrazo_I", "muslo_D", "muslo_I", "pierna_D", "pierna_I", "raiz")}; a = q.get("torso", (0, 0, 0)); r["abdomen"] = tuple(k * .45 for k in a); r["torso"] = tuple(k * .55 for k in a); c = q.get("cabeza", (0, 0, 0)); r["cuello"] = tuple(k * .35 for k in c); r["cabeza"] = tuple(k * .65 for k in c)
-    for s in "DI": r[f"pie_{s}"] = tuple(-.75 * (u + v) for u, v in zip(q.get(f"muslo_{s}", (0, 0, 0)), q.get(f"pierna_{s}", (0, 0, 0)))) if nombre != "correr" else (0, 0, 0)
+    for s in "DI": r[f"pie_{s}"] = tuple(-.75 * (u + v) for u, v in zip(q.get(f"muslo_{s}", (0, 0, 0)), q.get(f"pierna_{s}", (0, 0, 0))))
     return r
 
 
 def animar(e, o, piso, sin_torcer=()):
     for b in e.pose.bones: b.rotation_mode = "QUATERNION"
-    llaves = o.data.shape_keys
+    llaves = o.data.shape_keys; pasos = marchas()
     for nombre, n, fn in ACC:
+        va = pasos.get(nombre); n = va.cuadros() if va else n
         ac = bpy.data.actions.new(nombre); ac.use_fake_user = True; e.animation_data_create(); e.animation_data.action = ac
         for k in range(0, n + 1):
-            if k % 2 and k != n: continue
+            if k % 2 and k != n and not va: continue
             t = (k % n) / n; po = pose_de(nombre, fn, t)
+            if va: po["raiz_z"] = va.altura(t); po.update(piernas(e.data.bones, va, t, po["raiz_z"]))
             for b in e.pose.bones:
                 R = b.bone.matrix_local.to_3x3(); x, y, z = po.get(b.name, (0, 0, 0)); giro = Euler((G(x), G(y), G(z))).to_matrix()
                 if b.name.startswith("brazo"): giro = giro @ Euler((0, G(BAJAR if b.name.endswith("D") else -BAJAR), 0)).to_matrix()

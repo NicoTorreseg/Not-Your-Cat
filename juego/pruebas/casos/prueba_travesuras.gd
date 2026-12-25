@@ -25,6 +25,17 @@ func prueba_robar_un_pescado() -> void:
 	verificar(_cumplio("pescado"), "no cumplio")
 
 
+func prueba_lo_que_esta_en_la_boca_no_se_ve_dos_veces() -> void:
+	_empezar(Vector3(3.95, 0.67, 0.12), 0.0)
+	var pescado := _simulacion.zona.objeto(&"pescado")
+	var en_la_boca: Array = _simulacion.zona.para_la_boca(pescado.numero)
+	add_child(en_la_boca[0])
+	verificar(not pescado.visible, "el de verdad se esconde")
+	en_la_boca[0].free()
+	verificar(pescado.visible, "y vuelve a verse al soltarlo")
+	iguales(_simulacion.zona.para_la_boca(9999), [], "un numero que no existe")
+
+
 func prueba_redes() -> void:
 	_empezar(Vector3(-2.7, -0.04, -20.2), 0.0)
 	await _hacer(_ida_y_vuelta(Vector3(1, 0, 0), 4))

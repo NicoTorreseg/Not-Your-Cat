@@ -1,22 +1,20 @@
-**Segunda vida: el valle del pan.** Un campo abierto en Francia, con el gato naranja y un pan en la boca.
-
-Para entrar directo: en la portada, **"Elegir vida"** y **"El valle del pan"**. (Por ahora están abiertas las dos para probar; jugando normal, se llega durmiendo hasta el final de Japón.)
+**Arreglos de lo que probaste:** las personas caminan bien, los cuerpos se chocan y el gato muerde de verdad.
 
 Lo que más me sirve saber:
 
-1. **¿Cuántos fps da?** Arriba a la izquierda. Es un lugar mucho más grande que el pueblo: mirá sobre todo en el A32, corriendo por el pasto.
-2. **¿Dan ganas de recorrerlo?** Se puede cruzar el puente, saltar por las piedras del río, subir a los techos y esconderse en el trigo.
-3. **¿Los vecinos atrapan bien?** El panadero y la granjera corren. La pintora y los dos mochileros, no.
-4. **La historia.** Si un vecino se encariña con vos, te cuenta un recuerdo. Queda guardado en "Álbum".
+1. **Las voces de los vecinos.** Son nuevas: tararean en vez de gruñir. ¿Siguen dando miedo? Yo no las puedo escuchar, así que acá mandan tus oídos.
+2. **Las pisadas del gato.** Suenan distinto en madera, piedra y pasto, y al correr van de a pares. ¿Muy fuertes, muy bajas?
+3. **Agarrar cosas.** Probá con un pan, un pescado, la sandalia y la boina: el gato baja la cabeza, abre la boca y se la lleva con la cola parada.
+4. **La orilla del río.** Ahora en lo muy empinado se resbala. ¿Se siente natural o molesta?
 
 También cambió:
 
-- Los vecinos ya no se quedan caminando contra algo ni clavados en una esquina.
-- Los carteles de arriba salen de a dos, para no tapar al gato.
+- Las personas ya no caminan para atrás, y se esquivan entre ellas y al gato.
+- El gato no atraviesa a la gente ni se mete adentro de los barriles.
+- Al maullar abre la boca.
+- "Opciones" se abre hacia el costado y no tapa "Pedir".
 
-Si todavía no lo hiciste, probá **de a dos**: los dos celulares en el mismo wifi y con esta misma versión.
-
-Cuando aparece una luna a lo lejos, volvé a tu guarida y dormí: ahí sigue la historia. En el valle es el montón de paja al lado del molino. La partida se guarda sola.
+Arriba a la izquierda hay un renglón nuevo: **"juego … ms · dibujo … ms"**. Si me mandás una captura del A32 donde se lea, sé qué conviene aliviar para que vaya más fluido.
 
 Si algo falla, tocá **"Algo anda mal"** enseguida y mandá el archivo con una línea de qué esperabas. El juego muestra dónde lo guardó.
 

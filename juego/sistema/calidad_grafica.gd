@@ -17,6 +17,7 @@ var _desde_medicion := 0.0
 
 func _ready() -> void:
 	Engine.max_fps = CUADROS_MAXIMOS
+	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 	aplicar(nivel)
 
 
@@ -64,12 +65,30 @@ func actual() -> DatosCalidad:
 ## Renglon para mirar en pantalla mientras se prueba.
 func resumen() -> String:
 	var version: String = ProjectSettings.get_setting("application/config/version")
-	var valores := [version, cuadros.promedio(), cuadros.peor(), nombre()]
-	return "v%s  ·  %.0f fps (peor %.0f)  ·  %s" % valores
+	var valores := [version, cuadros.promedio(), cuadros.peor(), nombre(), _ms_juego(), _ms_placa()]
+	return "v%s  ·  %.0f fps (peor %.0f)  ·  %s\njuego %.0f ms  ·  dibujo %.0f ms" % valores
 
 
 func medidas() -> Dictionary:
-	return {"calidad": nombre(), "fps_promedio": cuadros.promedio(), "fps_peor": cuadros.peor()}
+	return {
+		"calidad": nombre(),
+		"fps_promedio": cuadros.promedio(),
+		"fps_peor": cuadros.peor(),
+		"ms_juego": _ms_juego(),
+		"ms_placa": _ms_placa(),
+	}
+
+
+## Los cuadros por segundo van de a saltos (90, 45, 30): esto dice cuanto falta de verdad para
+## el escalon siguiente, y si el que se atrasa es el procesador o la placa grafica.
+func _ms_juego() -> float:
+	var logica := Performance.get_monitor(Performance.TIME_PROCESS)
+	var fisica := Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)
+	return (logica + fisica) * 1000.0
+
+
+func _ms_placa() -> float:
+	return RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid())
 
 
 func nombre() -> String:

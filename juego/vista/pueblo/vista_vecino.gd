@@ -23,8 +23,11 @@ const BUCLES: Array[String] = [
 ]
 const ALTURA_ICONO := 1.9
 const LADO_ICONO := 0.34
+## Mas cerca de la camara que esto, el icono ya no crece en la pantalla.
+const CERCA_ICONO := 3.6
 const RAPIDEZ_CAMINAR := 0.12
 const RAPIDEZ_CORRER := 1.6
+## Metros por segundo que avanza cada animacion a ritmo normal: con otros, los pies patinan.
 const PASO_CAMINAR := 1.0
 const PASO_CORRER := 2.6
 const MEZCLA := 0.18
@@ -69,7 +72,7 @@ func mostrar(foto: FotoActor, _delta: float) -> void:
 	if rapidez > RAPIDEZ_CORRER:
 		_animar("correr", clampf(rapidez / PASO_CORRER, 0.8, 1.5))
 	elif rapidez > RAPIDEZ_CAMINAR:
-		_animar("caminar", clampf(rapidez / PASO_CAMINAR, 0.6, 1.8))
+		_animar("caminar", clampf(rapidez / PASO_CAMINAR, 0.35, 1.8))
 	else:
 		_animar(QUIETO_EN[nuevo], 1.0)
 
@@ -92,6 +95,7 @@ func _process(_delta: float) -> void:
 	var lugar := get_global_transform_interpolated().origin + Vector3.UP * ALTURA_ICONO
 	var lejos := -(camara.global_transform.affine_inverse() * lugar).z
 	if lejos > camara.near:
+		_icono.pixel_size = LADO_ICONO / 128.0 * minf(lejos / CERCA_ICONO, 1.0)
 		var punto := camara.unproject_position(lugar)
 		var alto := get_viewport().get_visible_rect().size.y
 		if punto.y < alto * BORDE_ICONO:

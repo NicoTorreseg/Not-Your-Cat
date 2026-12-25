@@ -17,6 +17,8 @@ const SEGUNDOS_ENTRE_GOLPES := 0.25
 @export var medida := Vector3(0.2, 0.2, 0.2)
 @export var modelo: PackedScene
 @export var se_agarra := false
+## Donde y como queda respecto de los dientes: el gato mira a +Z.
+@export var agarre := Transform3D.IDENTITY
 ## Si se lo llevan mas lejos que esto de su lugar, cuenta como robado. 0: nunca.
 @export var radio_robo := 0.0
 
@@ -102,6 +104,15 @@ func acercarse_al_reflejo() -> void:
 		global_transform = global_transform.interpolate_with(lugar, REFLEJO_POR_PASO)
 
 
+## Algo igual a esto, para mostrarlo en la boca de un gato en lugar del original.
+func copia() -> Node3D:
+	var igual: Node3D = modelo.instantiate()
+	igual.transform = global_transform
+	hide()
+	igual.tree_exited.connect(show)
+	return igual
+
+
 func volver_a_su_lugar() -> void:
 	global_transform = _casa
 	linear_velocity = Vector3.ZERO
@@ -118,7 +129,7 @@ func _preparar_agarre() -> void:
 	_agarrable.numero = numero
 	_agarrable.nombre = nombre
 	_agarrable.tomado.connect(_al_tomar)
-	_agarrable.movido.connect(set_global_transform)
+	_agarrable.movido.connect(_ir_con_la_boca)
 	_agarrable.soltado.connect(_al_soltar)
 	add_child(_agarrable)
 
@@ -149,6 +160,10 @@ func _al_tomar(quien: int) -> void:
 	freeze = true
 	collision_layer = 0
 	sucedio.emit(Hecho.crear(Hecho.Tipo.TOMADO, quien, nombre, global_position))
+
+
+func _ir_con_la_boca(lugar: Transform3D) -> void:
+	global_transform = (lugar * agarre).orthonormalized()
 
 
 func _al_soltar(envion: Vector3) -> void:

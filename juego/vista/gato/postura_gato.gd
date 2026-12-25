@@ -15,15 +15,19 @@ const SEGUNDOS_PARA_SENTARSE := 5.0
 const PARTE_ATERRIZAR_CAMINANDO := 0.5
 ## Metros por segundo que pierde en un segundo quien solto el joystick, aun en el aire.
 const FRENADA := 5.0
+## Radianes por foto. Mientras gira, va para un lado y mira para otro sin estar resbalando.
+const GIRA := 0.02
 
+## Metros por segundo que caminan las patas. Si resbala por una cuesta, es cero.
+var rapidez := 0.0
 var _segundos_aterrizar: float
 var _sentado_del_todo: float
 var _caida := 0.0
 var _aterrizando := 0.0
 var _en_el_aire := 0.0
 var _quieto := 0.0
-var _rapidez := 0.0
 var _frena := false
+var _rumbo := 0.0
 
 
 func _init(segundos_aterrizar: float, segundos_sentarse: float) -> void:
@@ -52,9 +56,9 @@ func avance_aterrizar() -> float:
 
 func _en_suelo() -> String:
 	var se_clava := _aterrizando > 0.0 and _frena
-	if _rapidez > RAPIDEZ_CORRER and not se_clava:
+	if rapidez > RAPIDEZ_CORRER and not se_clava:
 		return "correr"
-	var camina := _rapidez > RAPIDEZ_QUIETO and not se_clava
+	var camina := rapidez > RAPIDEZ_QUIETO and not se_clava
 	var falta := _segundos_aterrizar * PARTE_ATERRIZAR_CAMINANDO if camina else 0.0
 	if _aterrizando > falta:
 		return "aterrizar"
@@ -77,9 +81,13 @@ func _anotar_aire(foto: FotoActor, delta: float) -> void:
 
 
 func _anotar_frenada(foto: FotoActor, delta: float) -> void:
-	var antes := _rapidez
-	_rapidez = Vector2(foto.velocidad.x, foto.velocidad.z).length()
-	_frena = antes - _rapidez > FRENADA * delta
+	var antes := rapidez
+	rapidez = Vector2(foto.velocidad.x, foto.velocidad.z).length()
+	if absf(angle_difference(_rumbo, foto.rumbo)) < GIRA:
+		var adelante := Vector3(sin(foto.rumbo), 0.0, cos(foto.rumbo))
+		rapidez = maxf(foto.velocidad.dot(adelante), 0.0)
+	_rumbo = foto.rumbo
+	_frena = antes - rapidez > FRENADA * delta
 
 
 ## Si lo dejan tranquilo un rato y no lleva nada en la boca, se sienta. Es solo para mirar:

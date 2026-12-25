@@ -4,31 +4,12 @@ extends AnimationTree
 ## movimiento y, por encima, va el gesto: por eso puede correr y tirar un zarpazo a la vez.
 
 const EN_BUCLE: Array[String] = ["quieto", "caminar", "correr", "caer", "sentado", "atrapado"]
-const POSTURAS: Array[String] = [
-	"quieto",
-	"caminar",
-	"correr",
-	"saltar",
-	"caer",
-	"aterrizar",
-	"trepar",
-	"sentarse",
-	"sentado",
-	"atrapado",
-]
-## Las que siguen el paso del gato y las que se pueden ubicar en un momento justo.
-const CON_RITMO: Array[String] = ["caminar", "correr"]
-const CON_MOMENTO: Array[String] = ["saltar", "trepar", "correr", "aterrizar"]
 const SENTADAS: Array[String] = ["sentarse", "sentado"]
 const EN_EL_AIRE: Array[String] = ["saltar", "caer"]
 ## En estas las patas estan ocupadas: el gesto mueve solo la parte de adelante.
 const OCUPADAS: Array[String] = ["caminar", "correr", "saltar", "caer", "trepar"]
 ## Un gesto que tiene otra version con este final la usa cuando el gato esta sentado.
 const VARIANTE_SENTADO := "_sentado"
-## Huesos que mueve un gesto cuando las patas estan ocupadas.
-const DELANTEROS: Array[String] = [
-	"pecho", "cuello", "cabeza", "escapula_D", "brazo_D", "antebrazo_D", "mano_D"
-]
 ## Metros por segundo que avanza cada animacion a ritmo normal.
 const PASO_CAMINAR := 0.258
 const PASO_CORRER := 0.974
@@ -38,19 +19,23 @@ const RITMO_MAXIMO_CORRER := 1.45
 const SUBIDA_PLENA := 5.0
 ## Punto del galope en el que apoyan las manos: ahi sigue corriendo el que cae corriendo.
 const GALOPE_AL_CAER := 0.34
-const MEZCLA := 0.12
 const ENTRADA_GESTO := 0.06
 const ENTRADA_GESTO_SENTADO := 0.14
+## Agarrar y soltar no son gestos del juego: se ven, pero no frenan ni cambian nada.
+const TOMAR := "tomar"
+## Partes por segundo con las que aprieta la boca y levanta la cola al llevar algo.
+const LLEVAR := 6.0
+const PUPILAS_LLEVAR := 0.45
 
 var _animaciones: AnimationPlayer
 var _acciones: Dictionary[Tipos.Accion, DatosAccion] = {}
-var _mezclador := AnimationNodeBlendTree.new()
-var _gesto := AnimationNodeAnimation.new()
-var _disparo := AnimationNodeOneShot.new()
+var _arbol: ArbolGato
 var _postura := ""
 var _selector: PosturaGato
 var _accion := Tipos.Accion.NINGUNA
 var _avance_accion := 0.0
+var _carga := 0
+var _llevando := 0.0
 
 
 func _init(animaciones: AnimationPlayer, acciones: Array[DatosAccion]) -> void:
@@ -63,9 +48,8 @@ func _init(animaciones: AnimationPlayer, acciones: Array[DatosAccion]) -> void:
 		animaciones.get_animation(nombre).loop_mode = Animation.LOOP_LINEAR
 	# Lo que una animacion no mueve vuelve a su lugar: si se corta el gesto, la lengua se guarda.
 	deterministic = true
-	_armar_posturas()
-	_armar_gestos()
-	tree_root = _mezclador
+	_arbol = ArbolGato.new(animaciones)
+	tree_root = _arbol
 
 
 func _ready() -> void:
@@ -79,6 +63,7 @@ func mostrar(foto: FotoActor, delta: float) -> void:
 	_pasar_a(_selector.elegir(foto, delta))
 	_marcar_ritmo(foto)
 	_mostrar_gesto(foto, sentado)
+	_mostrar_carga(foto, sentado, delta)
 
 
 func postura() -> String:
@@ -86,7 +71,8 @@ func postura() -> String:
 
 
 func pupilas() -> float:
-	return _acciones[_accion].pupilas if _acciones.has(_accion) else 0.0
+	var gesto := _acciones[_accion].pupilas if _acciones.has(_accion) else 0.0
+	return maxf(gesto, PUPILAS_LLEVAR if _carga != 0 else 0.0)
 
 
 func _pasar_a(nueva: String) -> void:
@@ -101,9 +87,8 @@ func _pasar_a(nueva: String) -> void:
 
 
 func _marcar_ritmo(foto: FotoActor) -> void:
-	var rapidez := Vector2(foto.velocidad.x, foto.velocidad.z).length()
-	var caminar := clampf(rapidez / PASO_CAMINAR, 0.6, RITMO_MAXIMO_CAMINAR)
-	var correr := clampf(rapidez / PASO_CORRER, 0.8, RITMO_MAXIMO_CORRER)
+	var caminar := clampf(_selector.rapidez / PASO_CAMINAR, 0.6, RITMO_MAXIMO_CAMINAR)
+	var correr := clampf(_selector.rapidez / PASO_CORRER, 0.8, RITMO_MAXIMO_CORRER)
 	set("parameters/ritmo_caminar/scale", caminar)
 	set("parameters/ritmo_correr/scale", correr)
 	if _postura == "saltar":
@@ -130,66 +115,25 @@ func _mostrar_gesto(foto: FotoActor, sentado: bool) -> void:
 
 func _empezar_gesto(foto: FotoActor, sentado: bool) -> void:
 	var datos := _acciones[foto.accion]
-	var nombre := datos.animacion
+	_disparar(datos.animacion, datos.duracion, sentado)
+
+
+## La cabeza baja a buscar la cosa, o a dejarla.
+func _mostrar_carga(foto: FotoActor, sentado: bool, delta: float) -> void:
+	if foto.carga != _carga and foto.accion == Tipos.Accion.NINGUNA:
+		if foto.movimiento == Tipos.Movimiento.SUELO:
+			_disparar(TOMAR, _animaciones.get_animation(TOMAR).length, sentado)
+	_carga = foto.carga
+	_llevando = move_toward(_llevando, 1.0 if _carga != 0 else 0.0, LLEVAR * delta)
+	set("parameters/llevar/add_amount", _llevando)
+
+
+func _disparar(nombre: String, duracion: float, sentado: bool) -> void:
 	if sentado and _animaciones.has_animation(nombre + VARIANTE_SENTADO):
 		nombre += VARIANTE_SENTADO
-	_gesto.animation = nombre
-	_disparo.filter_enabled = _postura in OCUPADAS
-	_disparo.fadein_time = ENTRADA_GESTO_SENTADO if sentado else ENTRADA_GESTO
-	var ritmo := _animaciones.get_animation(nombre).length / datos.duracion
+	_arbol.gesto.animation = nombre
+	_arbol.disparo.filter_enabled = _postura in OCUPADAS
+	_arbol.disparo.fadein_time = ENTRADA_GESTO_SENTADO if sentado else ENTRADA_GESTO
+	var ritmo := _animaciones.get_animation(nombre).length / duracion
 	set("parameters/ritmo_gesto/scale", ritmo)
 	set("parameters/gesto/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
-
-
-func _armar_posturas() -> void:
-	var cambio := AnimationNodeTransition.new()
-	cambio.xfade_time = MEZCLA
-	_mezclador.add_node("postura", cambio)
-	for i in POSTURAS.size():
-		var nombre := POSTURAS[i]
-		var nodo := AnimationNodeAnimation.new()
-		nodo.animation = nombre
-		_mezclador.add_node(nombre, nodo)
-		cambio.add_input(nombre)
-		_mezclador.connect_node("postura", i, _con_control(nombre))
-
-
-## Agrega los nodos que manejan el tiempo de una postura y devuelve cual conectar.
-func _con_control(nombre: String) -> String:
-	var ultimo := nombre
-	if nombre in CON_MOMENTO:
-		ultimo = _encadenar("momento_" + nombre, AnimationNodeTimeSeek.new(), ultimo)
-	if nombre in CON_RITMO:
-		ultimo = _encadenar("ritmo_" + nombre, AnimationNodeTimeScale.new(), ultimo)
-	return ultimo
-
-
-func _encadenar(nombre: String, nodo: AnimationNode, entrada: String) -> String:
-	_mezclador.add_node(nombre, nodo)
-	_mezclador.connect_node(nombre, 0, entrada)
-	return nombre
-
-
-func _armar_gestos() -> void:
-	_gesto.animation = _acciones.values()[0].animacion
-	_disparo.fadein_time = ENTRADA_GESTO
-	_disparo.fadeout_time = 0.14
-	for hueso in _pistas_de(DELANTEROS):
-		_disparo.set_filter_path(hueso, true)
-	_mezclador.add_node("animacion_gesto", _gesto)
-	_mezclador.add_node("ritmo_gesto", AnimationNodeTimeScale.new())
-	_mezclador.add_node("gesto", _disparo)
-	_mezclador.connect_node("ritmo_gesto", 0, "animacion_gesto")
-	_mezclador.connect_node("gesto", 0, "postura")
-	_mezclador.connect_node("gesto", 1, "ritmo_gesto")
-	_mezclador.connect_node("output", 0, "gesto")
-
-
-func _pistas_de(huesos: Array[String]) -> Array[NodePath]:
-	var pistas: Array[NodePath] = []
-	var animacion := _animaciones.get_animation("zarpazo")
-	for i in animacion.get_track_count():
-		var pista := animacion.track_get_path(i)
-		if pista.get_concatenated_subnames() in huesos:
-			pistas.append(pista)
-	return pistas

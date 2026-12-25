@@ -6,6 +6,8 @@ extends StaticBody3D
 
 @export var modelo: PackedScene
 @export var se_choca := true
+## Sin huecos: un barril, un fardo, una piedra. Se choca con su contorno.
+@export var macizo := false
 ## Las cosas finas no frenan la camara.
 @export var tapa_la_vista := true
 ## Si es mayor que cero, mas lejos que esto no se dibuja.
@@ -23,8 +25,5 @@ func _ready() -> void:
 	collision_layer = Tipos.Capa.MUNDO | (Tipos.Capa.CAMARA if tapa_la_vista else 0)
 	for malla in Modelos.mallas(modelo):
 		var choque := CollisionShape3D.new()
-		var forma := malla.create_trimesh_shape()
-		# Un toldo o un techo se pisan de arriba y se chocan de abajo.
-		forma.backface_collision = true
-		choque.shape = forma
+		choque.shape = Modelos.contorno(malla) if macizo else Modelos.superficie(malla)
 		add_child(choque, false, INTERNAL_MODE_FRONT)

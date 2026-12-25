@@ -7,6 +7,8 @@ const MARCA := preload("res://vista/pueblo/iconos/dormir.png")
 const ALTURA_MARCA := 1.3
 const TAMANO_MARCA := 0.0007
 
+## Busca como se ve y como se muerde la cosa con ese numero. La da la zona.
+var buscar_cosa := Callable()
 var _vecinos: Array[DatosVecino]
 var _acciones: Array[DatosAccion]
 var _vistas: Dictionary[int, Node3D] = {}
@@ -40,6 +42,7 @@ func mostrar(cuadro: Cuadro, delta: float) -> void:
 	for foto in cuadro.actores:
 		_vista_para(foto).mostrar(foto, delta)
 		if foto.clase == Tipos.Clase.GATO:
+			(vista(foto.actor) as VistaGato).llevar(foto.carga, buscar_cosa)
 			_sonidos.oir_gato(foto)
 	for hecho in cuadro.hechos:
 		_sonidos.oir_hecho(hecho, _tono_de(hecho.quien))

@@ -1,12 +1,10 @@
 class_name Vecino
-extends CharacterBody3D
+extends CuerpoVecino
 ## Un habitante del pueblo. Escucha los hechos, decide con su animo y sale en una foto como
 ## cualquier actor. El pescador, la posadera y el monje son este mismo codigo con otros datos.
 
 signal sucedio(hecho: Hecho)
 
-const RADIO := 0.24
-const ALTO := 1.5
 const DISTANCIA_REGALO := 2.2
 const CERCA := 0.95
 const ALTURA_ALCANCE := 1.15
@@ -27,14 +25,13 @@ var _gatos: Array[Gato] = []
 var _companeros: Dictionary[Gato, float] = {}
 
 
-func _init(nuevos_datos: DatosVecino, gatos: Array[Gato]) -> void:
+func _init(nuevos_datos: DatosVecino, gatos: Array[Gato], vecinos: Array[Vecino]) -> void:
+	super()
 	datos = nuevos_datos
 	_gatos = gatos
 	paciencia = Paciencia.new(datos.recuperacion)
 	sentidos = SentidosVecino.new(self, datos)
-	caminata = Caminata.new(self)
-	collision_layer = Tipos.Capa.ACTORES
-	collision_mask = Tipos.Capa.MUNDO
+	caminata = Caminata.new(self, Esquive.new(self, gatos, vecinos))
 	_animo.agregar(Tipos.Animo.TRANQUILO, AnimoTranquilo.new(self))
 	_animo.agregar(Tipos.Animo.CURIOSO, AnimoCurioso.new(self))
 	_animo.agregar(Tipos.Animo.ENOJADO, AnimoEnojado.new(self))
@@ -44,13 +41,7 @@ func _init(nuevos_datos: DatosVecino, gatos: Array[Gato]) -> void:
 
 
 func _ready() -> void:
-	var forma := CapsuleShape3D.new()
-	forma.radius = RADIO
-	forma.height = ALTO
-	var nodo := CollisionShape3D.new()
-	nodo.shape = forma
-	nodo.position.y = ALTO * 0.5
-	add_child(nodo)
+	super()
 	_animo.ir_a(Tipos.Animo.TRANQUILO)
 
 
@@ -92,6 +83,9 @@ func restaurar(anterior: FotoActor, gato: Gato) -> void:
 func enterarse(hecho: Hecho) -> void:
 	var gato := _gato_numero(hecho.quien)
 	if gato == null or animo() in [Tipos.Animo.PERSIGUIENDO, Tipos.Animo.ENOJADO]:
+		return
+	# Lo que se le cae a un gato al atraparlo no es otra travesura.
+	if gato.movimiento_actual() == Tipos.Movimiento.ATRAPADO:
 		return
 	var lo_vio := sentidos.ve(gato) and sentidos.ve_lugar(hecho.donde)
 	if hecho.tipo == Hecho.Tipo.SOLTADO and String(hecho.que) == datos.regalo:

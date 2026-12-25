@@ -154,6 +154,58 @@ func prueba_si_suelta_el_joystick_al_caer_aterriza_una_sola_vez() -> void:
 	iguales(posturas, ["saltar", "aterrizar", "quieto"] as Array[String], "secuencia")
 
 
+## Antes flotaba delante de la cara: ahora va mordido y se mueve con la cabeza.
+func prueba_lo_que_lleva_va_en_la_boca() -> void:
+	var cosa := Node3D.new()
+	var foto := FotoActor.new()
+	await _mostrar(foto, 5)
+	var cerrada := _abertura()
+	_vista.llevar(1, func(_cual: int) -> Array: return [cosa, Transform3D.IDENTITY])
+	foto.carga = 1
+	foto.velocidad = Vector3(0, 0, 2.9)
+	await _mostrar(foto, 40)
+	verificar(_abertura() - cerrada > deg_to_rad(10.0), "abre la boca")
+	var distancia := _lugar("cabeza").distance_to(cosa.global_position)
+	verificar(distancia < 0.09, "lejos de los dientes: %.3f" % distancia)
+	for i in 6:
+		await _mostrar(foto, 3)
+		var ahora := _lugar("cabeza").distance_to(cosa.global_position)
+		cerca(ahora, distancia, 0.004, "se mueve con la cabeza")
+	_vista.llevar(0, Callable())
+	verificar(cosa.is_queued_for_deletion(), "al soltar ya no esta en la boca")
+
+
+func _abertura() -> float:
+	var esqueleto: Skeleton3D = _vista.find_children("*", "Skeleton3D", true, false)[0]
+	var hueso := esqueleto.find_bone("mandibula")
+	var reposo := esqueleto.get_bone_rest(hueso).basis.get_rotation_quaternion()
+	return reposo.angle_to(esqueleto.get_bone_pose_rotation(hueso))
+
+
+## Parecia que caminaban para atras: el pie apoyado iba para adelante junto con el cuerpo.
+func prueba_el_pie_apoyado_de_los_vecinos_no_patina() -> void:
+	for datos: DatosVecino in Catalogo.vecinos.values():
+		var vecino := VistaVecino.new(datos.modelo)
+		add_child(vecino)
+		_medir_pisada(vecino, "caminar", Vector2(0.15, 0.31), VistaVecino.PASO_CAMINAR)
+		_medir_pisada(vecino, "correr", Vector2(0.09, 0.18), VistaVecino.PASO_CORRER)
+		vecino.free()
+
+
+## `apoyado`: entre que partes del ciclo el pie derecho esta entero en el piso.
+func _medir_pisada(quien: VistaVecino, como: String, apoyado: Vector2, paso: float) -> void:
+	var cuerpo: AnimationPlayer = quien.find_child("AnimationPlayer", true, false)
+	var esqueleto: Skeleton3D = quien.find_children("*", "Skeleton3D", true, false)[0]
+	var largo := cuerpo.get_animation(como).length
+	var lugares := []
+	for parte: float in [apoyado.x, apoyado.y]:
+		cuerpo.play(como)
+		cuerpo.seek(largo * parte, true)
+		lugares.append(esqueleto.get_bone_global_pose(esqueleto.find_bone("pie_D")).origin)
+	var rapidez: float = (lugares[1].z - lugares[0].z) / (largo * (apoyado.y - apoyado.x))
+	cerca(rapidez, -paso, paso * 0.12, como)
+
+
 func _pupilas() -> float:
 	for malla: MeshInstance3D in _vista.find_children("*", "MeshInstance3D", true, false):
 		for i in malla.mesh.get_surface_count():

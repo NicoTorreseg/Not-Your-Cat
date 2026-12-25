@@ -21,6 +21,11 @@ func entrar() -> void:
 	_sin_verlo = 0.0
 	_arriba = 0.0
 	_vecino.caminata.olvidar()
+	_vecino.caminata.esquive.menos_a = _vecino.culpable
+
+
+func salir() -> void:
+	_vecino.caminata.esquive.menos_a = null
 
 
 func paso(_intencion: Intencion, delta: float) -> int:

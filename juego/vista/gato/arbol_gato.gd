@@ -12,13 +12,17 @@ const POSTURAS: Array[String] = [
 	"caer",
 	"aterrizar",
 	"trepar",
+	"escalar",
+	"colgado",
+	"brinco",
+	"resbalar",
 	"sentarse",
 	"sentado",
 	"atrapado",
 ]
 ## Las que siguen el paso del gato y las que se pueden ubicar en un momento justo.
-const CON_RITMO: Array[String] = ["caminar", "correr"]
-const CON_MOMENTO: Array[String] = ["saltar", "trepar", "correr", "aterrizar"]
+const CON_RITMO: Array[String] = ["caminar", "correr", "escalar"]
+const CON_MOMENTO: Array[String] = ["saltar", "trepar", "correr", "aterrizar", "brinco"]
 ## Huesos que mueve un gesto cuando las patas estan ocupadas.
 const DELANTEROS: Array[String] = [
 	"pecho", "cuello", "cabeza", "mandibula", "escapula_D", "brazo_D", "antebrazo_D", "mano_D"

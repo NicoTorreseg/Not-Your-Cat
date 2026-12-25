@@ -9,7 +9,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
-from pose import LENGUA_ADENTRO, TALON_AL_PISO, TAU, Pose, apoya, cola, cola_al_piso, curva, ini, leer_esqueleto, mano_en, mezcla
+from pose import A_D, A_T, LENGUA_ADENTRO, TALON_AL_PISO, TAU, Pose, apoya, cola, cola_al_piso, curva, ini, leer_esqueleto, mano_en, mezcla
 
 SALIDA = os.path.join(AQUI, "..", "..", "juego", "personajes", "gato")
 CUADROS = 30      # por segundo
@@ -100,6 +100,55 @@ def trepar(t):
         apoya(po, s_, True, par*(3.2 + .8*x*(1 - tira)), par*(21 - 9*tira + 1.6*x*(1 - tira)), 42*par*(1 - .5*tira))
         apoya(po, s_, False, 5.5*junta + 1.5*par*x*tira, 3.6*junta + 2.6*par*tira*(.5 + .5*x), -30*par*tira - 16*junta)
     cola_estirada(po, .45*par + .2*junta); return po
+
+PARED = 19.6      # cm del origen a la pared cuando esta agarrado: ahi van las manos
+
+def _en_pared(po, sube=0, pega=0, arquea=0):
+    """Panza contra la pared y cabeza arriba. sube: cm hacia arriba. pega: cm hacia la pared. arquea: junta la cadera."""
+    po.pliegue = .62; po.rot("raiz", 79 - arquea); po.rot("cadera", -4 - .6*arquea); po.rot("lomo", 3 + arquea); po.rot("pecho", 5 + .6*arquea); po.rot("cuello", -8)
+    po.asentar("muslo_D", 5.6 + pega, 9.2 + sube)
+
+def _garra(po, s_, del_, z, y=PARED, fi=None):
+    """Clava una mano o un pie en la pared a esa altura."""
+    a0 = A_D if del_ else A_T; apoya(po, s_, del_, y - a0[1], z - a0[2], (88 if del_ else 74) if fi is None else fi)
+    if not del_: po.rot(f"dedos_{s_}", 12)
+
+def _cola_colgando(po, t, v=1, lat=10):
+    for i in range(1, 7): po.rot(f"cola{i}", (-26, -10, 4, 14, 20, 18)[i-1] + 3*math.sin(TAU*t*v - i*.6), 0, lat*math.sin(TAU*t*v - i*.7)*(.4 + i*.12))
+
+def escalar(t):
+    """Sube a los saltitos: se estira con las manos, junta la cadera y empuja con las de atras."""
+    po = Pose(); c = math.cos(TAU*t); _en_pared(po, .9*math.sin(TAU*t + .5), .5*math.sin(TAU*t), 7 + 9*c)
+    po.mundo("cabeza", 36 + 4*c, 0, 0, .55)
+    for s_, ft, fd in (("I", .50, 0), ("D", .60, .10)):
+        for del_, f, alto, amp, saca in ((True, fd, 37.5, 7.4, 4.2), (False, ft, 5.4, 6.4, 3.2)):
+            f = (t + f) % 1; ap = .46
+            if f < ap: z, fuera = amp*(1 - 2*f/ap), 0
+            else: u = (f - ap)/(1 - ap); z, fuera = amp*(2*(u*u*(3 - 2*u)) - 1), saca*math.sin(math.pi*u)
+            if del_: po.rot(f"escapula_{s_}", 1.6*z)
+            _garra(po, s_, del_, alto + z, PARED - fuera, (88 if del_ else 74) - 6*fuera)
+    for o in "DI": po.rot(f"oreja_{o}", -12)
+    _cola_colgando(po, t, 1, 5); return po
+
+def colgado(t):
+    """Quieto en la pared, con las unas clavadas. Mira arriba, buscando por donde seguir."""
+    po = Pose(); r = math.sin(TAU*t); _en_pared(po, .25*r, 0, 9 + 1.2*r); po.mundo("cabeza", 30 + 3*r, 0, 16*math.sin(TAU*t + .8), .6)
+    for s_, x in (("D", 1), ("I", -1)): _garra(po, s_, True, 38 + 2.2*x); _garra(po, s_, False, 5.2 - 1.8*x)
+    _cola_colgando(po, t, 1, 14); return po
+
+def brinco(t):
+    """Se encoge y se dispara hacia arriba sin despegarse mucho."""
+    e = curva(t, 0,0, .16,-1, .42,1, .72,.75, 1,0); po = Pose(); vuela = max(0, e); _en_pared(po, 2.2*e, -2.6*vuela, 8 - 13*e); po.mundo("cabeza", 38, 0, 0, .6)
+    for s_, x in (("D", 1), ("I", -1)):
+        po.rot(f"escapula_{s_}", 12*vuela); _garra(po, s_, True, 37 + 7*e + x, PARED - 3.4*vuela, 88 - 12*vuela); _garra(po, s_, False, 5.6 - 5.5*e + 1.4*x*vuela, PARED - 4.6*vuela, 74 - 26*vuela); po.rot(f"oreja_{s_}", -14)
+    _cola_colgando(po, 0, 0, 0); return po
+
+def resbalar(t):
+    """Se le acabaron las unas: baja rasgando, con las patas de atras buscando donde agarrarse."""
+    po = Pose(); v = math.sin(TAU*3*t); _en_pared(po, .3*v, -.4, 5 + 2*v); po.mundo("cabeza", 30, 4*v, 0, .6); po.rot("mandibula", -12 - 3*v)
+    for s_, x in (("D", 1), ("I", -1)):
+        q = math.sin(TAU*(2*t + .25*(1 - x))); _garra(po, s_, True, 40.5 + .8*x + .4*v); _garra(po, s_, False, 6 + 3.4*q, PARED - 1.6*max(0, math.cos(TAU*(2*t + .25*(1 - x))))); po.rot(f"oreja_{s_}", -20, 18*x)
+    _cola_colgando(po, t, 2, 9); return po
 
 PARADO, ABAJO = np.array([-12, 18.35]), np.array([-10.6, 7.1])      # donde esta la cadera: (y, z)
 
@@ -236,6 +285,7 @@ def dormir_sentado(t): return mezcla(sentado(0), dormir(t), curva(t, 0,0, .14,1,
 ACCIONES = [      # nombre, cuadros, funcion, si va en bucle
     ("quieto", 90, quieto, True), ("caminar", 21, caminar, True), ("correr", 13, correr, True),
     ("saltar", 24, saltar, False), ("caer", 24, caer, True), ("aterrizar", 15, aterrizar, False), ("trepar", 15, trepar, False),
+    ("escalar", 14, escalar, True), ("colgado", 75, colgado, True), ("brinco", 14, brinco, False), ("resbalar", 24, resbalar, True),
     ("sentarse", 27, sentarse, False), ("sentado", 120, sentado, True), ("atrapado", 30, atrapado, True),
     ("zarpazo", 21, zarpazo, False), ("lengua", 78, lengua, False), ("maullar", 24, maullar, False), ("tomar", 13, tomar, False), ("llevar", 2, llevar, True), ("dormir", 180, dormir, False), ("pedir", 108, pedir, False),
     ("zarpazo_sentado", 21, zarpazo_sentado, False), ("lengua_sentado", 78, _sentado_con(lengua), False), ("maullar_sentado", 24, _sentado_con(maullar), False), ("tomar_sentado", 13, _sentado_con(tomar), False),

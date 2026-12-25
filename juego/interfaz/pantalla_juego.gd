@@ -9,6 +9,9 @@ signal eligio_ropa(pelaje: String, accesorio: String)
 const FUNDIDO_AL_ATRAPAR := 0.55
 ## Arriba al medio, lejos de los dedos; los avisos van abajo de esto.
 const ALTO_SITUACION := 16.0
+## Las unas van abajo al medio, entre los dos pulgares.
+const ALTO_UNAS := 96.0
+const POSES_DE_CAZA: Array[Tipos.Pose] = [Tipos.Pose.LADRA, Tipos.Pose.GRUNE]
 
 var menu := MenuPrueba.new()
 var _progreso: Progreso
@@ -23,6 +26,7 @@ var _avisos := Avisos.new()
 var _medidas := Estilo.texto_sobre_juego(17)
 var _fama := Estilo.texto_sobre_juego(24)
 var _situacion := Estilo.texto_sobre_juego(26)
+var _unas := MedidorUnas.new()
 var _telon := ColorRect.new()
 var _izquierda := VBoxContainer.new()
 
@@ -40,6 +44,7 @@ func _init() -> void:
 	add_child(_izquierda)
 	add_child(menu)
 	add_child(_situacion)
+	add_child(_unas)
 	_telon.mouse_filter = MOUSE_FILTER_IGNORE
 	fundir(0.0)
 	add_child(_telon)
@@ -63,6 +68,8 @@ func _ready() -> void:
 	_situacion.set_anchors_and_offsets_preset(PRESET_CENTER_TOP)
 	_situacion.offset_top = ALTO_SITUACION
 	_situacion.grow_horizontal = GROW_DIRECTION_BOTH
+	_unas.set_anchors_and_offsets_preset(PRESET_CENTER_BOTTOM, PRESET_MODE_MINSIZE)
+	_unas.position.y -= ALTO_UNAS
 
 
 func avisar(titulo: String, detalle := "") -> void:
@@ -104,6 +111,7 @@ func conocer(progreso: Progreso, vecinos: Array[DatosVecino]) -> void:
 func mostrar_situacion(cuadro: Cuadro, propia: FotoActor, uso: Tipos.Uso) -> void:
 	_controles.ofrecer_uso(uso)
 	_situacion.text = _texto_situacion(cuadro, propia)
+	_unas.mostrar(propia)
 	var atrapado := propia.movimiento == Tipos.Movimiento.ATRAPADO
 	var oscuro := smoothstep(FUNDIDO_AL_ATRAPAR, 0.95, propia.avance_movimiento)
 	fundir(oscuro if atrapado else 0.0)
@@ -157,5 +165,7 @@ func _texto_situacion(cuadro: Cuadro, propia: FotoActor) -> String:
 		return "juego.escondido"
 	for foto in cuadro.actores:
 		if foto.clase == Tipos.Clase.VECINO and foto.estado == Tipos.Animo.PERSIGUIENDO:
+			return "juego.corre"
+		if foto.clase == Tipos.Clase.PERRO and foto.estado in POSES_DE_CAZA:
 			return "juego.corre"
 	return ""

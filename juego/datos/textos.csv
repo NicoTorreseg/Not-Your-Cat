@@ -86,9 +86,9 @@ vida.japon.comienzo.detalle,The fish is yours. Now convince the fisherman,El pes
 vida.francia.nombre,Bread Valley,El valle del pan
 vida.francia.comienzo,Run!,¡Corre!
 vida.francia.comienzo.detalle,The bread is yours. There's plenty of room to run: use it,El pan ya es tuyo. Aquí hay lugar para correr: úsalo
-vida.practica.nombre,Practice: Captain's gang,Práctica: la banda de Capitán
-vida.practica.comienzo,Four dogs are loose in the village,Hay cuatro perros sueltos en el pueblo
-vida.practica.comienzo.detalle,They see and smell you. Get up high and they can't reach you,Te ven y te huelen. Súbete a algo alto y no podrán alcanzarte
+vida.practica.nombre,Practice ground,Zona de práctica
+vida.practica.comienzo,Four dogs are loose,Hay cuatro perros sueltos
+vida.practica.comienzo.detalle,"Run at wood, ivy, fences or pipes to climb them","Corre contra la madera, la enredadera, la reja o un tubo para trepar"
 vecino.pescador.nombre,The fisherman,El pescador
 vecino.pescador.recuerdo,A woman with a lantern used to come by. She bought one fish a day and never ate it herself.,Venía una mujer con un farol. Me compraba un pescado por día y nunca se lo comía ella.
 vecino.posadera.nombre,The innkeeper,La posadera

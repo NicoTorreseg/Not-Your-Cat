@@ -17,7 +17,10 @@
     "altura_escalon": 0.32,
     "alcance_trepar": 0.55,
     "velocidad_trepar": 1.7,
-    "duracion_trepar_minima": 0.2
+    "duracion_trepar_minima": 0.2,
+    "velocidad_pared": 1.5,
+    "velocidad_pared_costado": 0.9,
+    "metros_unas": 6.0
   },
   "gato_campo": {
     "velocidad_caminar": 0.8,
@@ -37,6 +40,9 @@
     "altura_escalon": 0.32,
     "alcance_trepar": 0.55,
     "velocidad_trepar": 1.7,
-    "duracion_trepar_minima": 0.2
+    "duracion_trepar_minima": 0.2,
+    "velocidad_pared": 1.5,
+    "velocidad_pared_costado": 0.9,
+    "metros_unas": 6.0
   }
 }

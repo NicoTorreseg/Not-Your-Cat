@@ -3,16 +3,21 @@ extends AnimationTree
 ## Mezcla las animaciones de un gato a partir de una foto. El cuerpo sigue el
 ## movimiento y, por encima, va el gesto: por eso puede correr y tirar un zarpazo a la vez.
 
-const EN_BUCLE: Array[String] = ["quieto", "caminar", "correr", "caer", "sentado", "atrapado"]
+const EN_BUCLE: Array[String] = [
+	"quieto", "caminar", "correr", "caer", "sentado", "atrapado", "escalar", "colgado", "resbalar"
+]
 const SENTADAS: Array[String] = ["sentarse", "sentado"]
 const EN_EL_AIRE: Array[String] = ["saltar", "caer"]
 ## En estas las patas estan ocupadas: el gesto mueve solo la parte de adelante.
-const OCUPADAS: Array[String] = ["caminar", "correr", "saltar", "caer", "trepar"]
+const OCUPADAS: Array[String] = [
+	"caminar", "correr", "saltar", "caer", "trepar", "escalar", "colgado", "brinco", "resbalar"
+]
 ## Un gesto que tiene otra version con este final la usa cuando el gato esta sentado.
 const VARIANTE_SENTADO := "_sentado"
 ## Metros por segundo que avanza cada animacion a ritmo normal.
 const PASO_CAMINAR := 0.258
 const PASO_CORRER := 0.974
+const PASO_ESCALAR := 0.69
 const RITMO_MAXIMO_CAMINAR := 2.2
 const RITMO_MAXIMO_CORRER := 1.45
 ## Velocidad vertical con la que sale un salto entero. Con la contraria toca el piso.
@@ -80,6 +85,8 @@ func _pasar_a(nueva: String) -> void:
 		return
 	if nueva == "correr" and _postura in EN_EL_AIRE:
 		_ubicar("correr", GALOPE_AL_CAER)
+	elif nueva == "brinco":
+		_ubicar("brinco", 0.0)
 	elif nueva == "aterrizar":
 		_ubicar("aterrizar", _selector.avance_aterrizar())
 	_postura = nueva
@@ -91,6 +98,11 @@ func _marcar_ritmo(foto: FotoActor) -> void:
 	var correr := clampf(_selector.rapidez / PASO_CORRER, 0.8, RITMO_MAXIMO_CORRER)
 	set("parameters/ritmo_caminar/scale", caminar)
 	set("parameters/ritmo_correr/scale", correr)
+	if _postura == "escalar":
+		set(
+			"parameters/ritmo_escalar/scale",
+			clampf(foto.velocidad.length() / PASO_ESCALAR, 0.5, 2.6)
+		)
 	if _postura == "saltar":
 		_ubicar("saltar", clampf(0.5 - 0.5 * foto.velocidad.y / SUBIDA_PLENA, 0.0, 1.0))
 	elif _postura == "trepar":

@@ -29,6 +29,7 @@ var sensor: SensorTrepar
 var manos: ManosGato
 var entorno: EntornoGato
 var suelo: SueloGato
+var unas: UnasGato
 var _movimiento := MaquinaEstados.new()
 var _accion := MaquinaEstados.new()
 
@@ -43,12 +44,14 @@ func _init(nuevos_ajustes: AjustesMovimiento, acciones: Array[DatosAccion]) -> v
 	floor_max_angle = deg_to_rad(50.0)
 	sensor = SensorTrepar.new(self)
 	suelo = SueloGato.new(self)
+	unas = UnasGato.new(self, ajustes.metros_unas)
 	manos = ManosGato.new(self)
 	entorno = EntornoGato.new(self)
 	_movimiento.agregar(Tipos.Movimiento.SUELO, MovimientoSuelo.new(self))
 	_movimiento.agregar(Tipos.Movimiento.AIRE, MovimientoAire.new(self))
 	_movimiento.agregar(Tipos.Movimiento.TREPAR, MovimientoTrepar.new(self))
 	_movimiento.agregar(Tipos.Movimiento.ATRAPADO, MovimientoAtrapado.new(self))
+	_movimiento.agregar(Tipos.Movimiento.PARED, MovimientoPared.new(self))
 	_accion.agregar(Tipos.Accion.NINGUNA, AccionNinguna.new(self))
 	for datos in acciones:
 		_accion.agregar(datos.accion, AccionGesto.new(self, datos))
@@ -71,6 +74,7 @@ func paso(delta: float) -> void:
 	intencion = fuente.leer()
 	if intencion.pide(Tipos.Boton.GUARIDA):
 		ir_a_la_guarida()
+	unas.pasar_tiempo(delta, movimiento_actual() == Tipos.Movimiento.SUELO)
 	_movimiento.paso(intencion, delta)
 	_accion.paso(intencion, delta)
 	manos.empujar(numero)

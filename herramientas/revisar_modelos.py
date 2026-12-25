@@ -19,6 +19,7 @@ ESTIRAMIENTO = 3.5      # lo mas estirado, sin contar una de cada mil aristas; u
 DESGARRO = 8.0          # la peor arista de todas
 HUNDIDO = 0.012         # metros por debajo del piso
 CIERRE = 0.001          # metros entre el ultimo cuadro y el primero
+EN_LA_PARED = 0.02      # metros que puede faltarle a una mano para tocar la pared
 PATINAZO = 0.12         # parte de la rapidez
 AL_REVES = 8             # grados que un codo o una rodilla puede pasarse de derecho
 # El pelaje de Luna copia a un gato real: si cambia, tiene que ser a proposito.
@@ -56,18 +57,23 @@ def revisar_animacion(modelo, nombre, pide):
     fallas, pares = [], aristas(modelo.caras)
     reposo = largos(modelo.lugares, pares)
     sirven = reposo > 0.004
-    dura, estirado, peor, bajo = modelo.duracion(nombre), 0.0, 0.0, 0.0
+    dura, estirado, peor, bajo, adelante = modelo.duracion(nombre), 0.0, 0.0, 0.0, []
     for momento in np.linspace(0, dura, MUESTRAS):
         puntos = modelo.piel(modelo.pose(nombre, momento))
         cuanto = largos(puntos, pares)[sirven] / reposo[sirven]
         estirado, peor = max(estirado, float(np.quantile(cuanto, 0.999))), max(peor, float(cuanto.max()))
         bajo = min(bajo, float(puntos[:, 1].min()))
+        adelante.append(float(puntos[:, 2].max()))
     if estirado > pide.get("estiramiento", ESTIRAMIENTO):
         fallas.append(f"{nombre}: la piel se estira {estirado:.1f} veces")
     elif peor > DESGARRO:
         fallas.append(f"{nombre}: hay un punto donde la piel se estira {peor:.0f} veces")
     if nombre in pide["en_el_piso"] and bajo < -HUNDIDO:
         fallas.append(f"{nombre}: se hunde {-bajo * 100:.1f} cm en el piso")
+    pared = pide.get("pared", {})
+    if nombre in pared.get("animaciones", []):
+        if max(adelante) > pared["lejos"] + 0.002 or min(adelante) < pared["lejos"] - EN_LA_PARED:
+            fallas.append(f"{nombre}: las manos quedan entre {min(adelante):.3f} y {max(adelante):.3f} m y la pared esta a {pared['lejos']}")
     if nombre in pide["ciclos"]:
         salto = np.abs(modelo.piel(modelo.pose(nombre, 0)) - modelo.piel(modelo.pose(nombre, dura))).max()
         if salto > CIERRE:

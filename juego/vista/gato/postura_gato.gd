@@ -10,6 +10,10 @@ const CAIDA_FUERTE := -2.5
 const CAIDA_LARGA := -5.8
 ## Bajar un escalon corriendo no llega a ser un salto.
 const SEGUNDOS_ESCALON := 0.07
+## En una pared, segun cuanto sube o baja. Un brinco sube mucho mas rapido que las patas.
+const BRINCO := 2.0
+const SE_MUEVE_EN_PARED := 0.12
+const RESBALA := -0.7
 const SEGUNDOS_PARA_SENTARSE := 5.0
 ## Si ya camina, se levanta de la caida sin esperar al final.
 const PARTE_ATERRIZAR_CAMINANDO := 0.5
@@ -44,6 +48,8 @@ func elegir(foto: FotoActor, delta: float) -> String:
 			return "trepar"
 		Tipos.Movimiento.ATRAPADO:
 			return "atrapado"
+		Tipos.Movimiento.PARED:
+			return _en_pared(foto.velocidad)
 	if foto.movimiento == Tipos.Movimiento.AIRE and _en_el_aire > SEGUNDOS_ESCALON:
 		return "caer" if foto.velocidad.y < CAIDA_LARGA else "saltar"
 	return _en_suelo()
@@ -52,6 +58,14 @@ func elegir(foto: FotoActor, delta: float) -> String:
 ## Que parte de la caida ya paso, por si se empieza a mostrar tarde.
 func avance_aterrizar() -> float:
 	return 1.0 - _aterrizando / _segundos_aterrizar
+
+
+func _en_pared(velocidad: Vector3) -> String:
+	if velocidad.y > BRINCO:
+		return "brinco"
+	if velocidad.y < RESBALA:
+		return "resbalar"
+	return "escalar" if velocidad.length() > SE_MUEVE_EN_PARED else "colgado"
 
 
 func _en_suelo() -> String:

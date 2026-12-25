@@ -34,6 +34,7 @@ Los colores están en `juego/datos/pelajes.json`: agregar un gato es agregar un 
     python arte/pueblo/objetos.py    # objetos y accesorios
     python arte/pueblo/sonidos.py    # sonidos de cosas y ambiente
     python arte/pueblo/voces.py      # voces de los vecinos y pasos del gato
+    python arte/pueblo/practica.py   # la zona de práctica: paredes, techos y calle al lado de la plaza
     python arte/pueblo/iconos.py     # íconos de ánimo
 
 ## Rehacer el campo

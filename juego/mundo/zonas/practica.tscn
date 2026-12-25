@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://mundo/zonas/plaza.tscn" id="plaza"]
+[ext_resource type="Script" path="res://mundo/bloque.gd" id="bloque"]
+[ext_resource type="Script" path="res://mundo/barrio/superficie.gd" id="superficie"]
+[ext_resource type="NavigationMesh" path="res://mundo/zonas/practica_navegacion.res" id="nav"]
+
+[node name="Practica" instance=ExtResource("plaza")]
+
+[node name="Bloques" parent="." index="4"]
+navigation_mesh = ExtResource("nav")
+
+[node name="Baldio" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, -0.5, 0)
+script = ExtResource("bloque")
+medida = Vector3(24, 1, 26)
+color = Color(0.70, 0.69, 0.67, 1)
+
+[node name="Calle1" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, -0.485, -10)
+script = ExtResource("bloque")
+medida = Vector3(20, 1, 3.4)
+color = Color(0.42, 0.43, 0.46, 1)
+
+[node name="Calle2" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, -0.485, 10)
+script = ExtResource("bloque")
+medida = Vector3(20, 1, 3.4)
+color = Color(0.42, 0.43, 0.46, 1)
+
+[node name="Calle3" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.7, -0.485, 0)
+script = ExtResource("bloque")
+medida = Vector3(3.4, 1, 16.6)
+color = Color(0.42, 0.43, 0.46, 1)
+
+[node name="Calle4" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.3, -0.485, 0)
+script = ExtResource("bloque")
+medida = Vector3(3.4, 1, 16.6)
+color = Color(0.42, 0.43, 0.46, 1)
+
+[node name="EdificioA" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 3.0, 0)
+script = ExtResource("bloque")
+medida = Vector3(5, 6.0, 5)
+color = Color(0.80, 0.78, 0.74, 1)
+
+[node name="EdificioB" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.1, 2.6, 0)
+script = ExtResource("bloque")
+medida = Vector3(4, 5.2, 5)
+color = Color(0.70, 0.69, 0.67, 1)
+
+[node name="EdificioC" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5, 2.2, 5.85)
+script = ExtResource("bloque")
+medida = Vector3(5, 4.4, 3.5)
+color = Color(0.80, 0.78, 0.74, 1)
+
+[node name="Madera" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 21.5, 0, 0)
+script = ExtResource("superficie")
+tipo = 0
+ancho = 2.0
+alto = 5.95
+color = Color(0.62, 0.46, 0.30, 1)
+
+[node name="Enredadera" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, 24, 0, -2.5)
+script = ExtResource("superficie")
+tipo = 1
+ancho = 2.4
+alto = 5.95
+color = Color(0.36, 0.55, 0.27, 1)
+
+[node name="Reja" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, 32.1, 0, 0)
+script = ExtResource("superficie")
+tipo = 2
+ancho = 2.0
+alto = 5.15
+color = Color(0.33, 0.36, 0.38, 1)
+
+[node name="Tubo" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, 30.1, 0, -2.5)
+script = ExtResource("superficie")
+tipo = 3
+ancho = 0.14
+alto = 5.15
+color = Color(0.60, 0.64, 0.67, 1)
+
+[node name="Persiana" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 26.5, 0, 7.6)
+script = ExtResource("superficie")
+tipo = 4
+ancho = 2.4
+alto = 2.6
+color = Color(0.60, 0.64, 0.67, 1)
+
+[node name="MaderaAlta" type="StaticBody3D" parent="Bloques"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 26.5, 2.6, 7.6)
+script = ExtResource("superficie")
+tipo = 0
+ancho = 2.4
+alto = 1.75
+color = Color(0.62, 0.46, 0.30, 1)

@@ -23,6 +23,8 @@ func paso(intencion: Intencion, delta: float) -> int:
 	if hacia.length() > EMPUJE_PARA_SUBIR:
 		if _gato.sensor.hay_borde(hacia, ajustes.altura_escalon):
 			return Tipos.Movimiento.TREPAR
+		if _gato.unas.insiste(hacia, delta):
+			return Tipos.Movimiento.PARED
 	var cambio := ajustes.frenado if hacia.is_zero_approx() else ajustes.aceleracion
 	# Un empujoncito hacia abajo mantiene las patas apoyadas en bajadas y bordes.
 	_gato.velocity.y = APOYO

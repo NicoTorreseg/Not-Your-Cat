@@ -148,7 +148,7 @@ def caja_blanda(p, c, medida, tono, frente, hueso, n=20, m=9):
 
 def hacer(personas):
     """Anima y exporta. Brazos caidos y una sonrisa apenas: es el modo de estar de esta gente."""
-    V.BAJAR = 37.; suelto = {"antebrazo_D": (17, 0, 0), "antebrazo_I": (17, 0, 0)}; poses = {"quieto": lambda t: V.quieto(t) | suelto, "caminar": lambda t: V.caminar(t, codo=0)}; V.ACC = [(k, n, poses.get(k, f)) for k, n, f in V.ACC]
+    V.BAJAR = 37.; suelto = {"antebrazo_D": (17, 0, 0), "antebrazo_I": (17, 0, 0)}; poses = {"quieto": lambda t: V.quieto(t) | suelto}; V.ACC = [(k, n, poses.get(k, f)) for k, n, f in V.ACC]
     V.GESTOS = dict(V.GESTOS, carino={"alegria": .7}, quieto={"alegria": .24}, caminar={"alegria": .3}, trabajar={"alegria": .2})
     for fn in personas:
         if len(sys.argv) > 1 and fn.__name__ not in sys.argv[1:]: continue

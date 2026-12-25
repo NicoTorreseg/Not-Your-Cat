@@ -101,9 +101,8 @@ func _pasar_a(nueva: String) -> void:
 
 
 func _marcar_ritmo(foto: FotoActor) -> void:
-	var rapidez := Vector2(foto.velocidad.x, foto.velocidad.z).length()
-	var caminar := clampf(rapidez / PASO_CAMINAR, 0.6, RITMO_MAXIMO_CAMINAR)
-	var correr := clampf(rapidez / PASO_CORRER, 0.8, RITMO_MAXIMO_CORRER)
+	var caminar := clampf(_selector.rapidez / PASO_CAMINAR, 0.6, RITMO_MAXIMO_CAMINAR)
+	var correr := clampf(_selector.rapidez / PASO_CORRER, 0.8, RITMO_MAXIMO_CORRER)
 	set("parameters/ritmo_caminar/scale", caminar)
 	set("parameters/ritmo_correr/scale", correr)
 	if _postura == "saltar":

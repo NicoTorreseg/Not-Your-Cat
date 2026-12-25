@@ -68,8 +68,14 @@ func _hay_apoyo(pared: Dictionary, entrada: float, altura_maxima: float) -> bool
 	return _entra(borde)
 
 
+## Tiene que haber lugar arriba del borde y paso libre hasta ahi: el piso de adentro de un
+## barril cerrado no es un borde.
 func _entra(apoyo: Vector3) -> bool:
-	_hueco.transform.origin = apoyo + Vector3.UP * (RADIO_LIBRE + 0.05)
+	var por_arriba := apoyo + Vector3.UP * (RADIO_LIBRE + 0.05)
+	var gato := _cuerpo.global_position
+	if not _mirar(Vector3(gato.x, por_arriba.y, gato.z), por_arriba).is_empty():
+		return false
+	_hueco.transform.origin = por_arriba
 	return _espacio().intersect_shape(_hueco, 1).is_empty()
 
 

@@ -29,7 +29,10 @@ def nodo(nombre, tipo, padre=".", caminos=(), /, **datos):
 
 # --- atajos ---------------------------------------------------------------------------------
 def marca(nombre, x, z, giro=0, y=None): nodo(nombre, "Marker3D", "Lugares", transform=lugar(x, piso(x, z) if y is None else y, z, giro))
-def adorno(nombre, cual, x, z, giro=0, y=None, escala=1., **datos): nodo(nombre, "StaticBody3D", "Bloques", transform=lugar(x, piso(x, z) if y is None else y, z, giro, escala), script=guion("mundo/campo/adorno.gd"), modelo=modelo(cual), **datos)
+MACIZOS = ("barril", "fardo", "fardito", "tronco", "mochila", "fogon")      # sin huecos: se chocan por su contorno
+def adorno(nombre, cual, x, z, giro=0, y=None, escala=1., **datos):
+    if cual in MACIZOS: datos["macizo"] = "true"
+    nodo(nombre, "StaticBody3D", "Bloques", transform=lugar(x, piso(x, z) if y is None else y, z, giro, escala), script=guion("mundo/campo/adorno.gd"), modelo=modelo(cual), **datos)
 def objeto(nombre, clave, cual, medida, x, y, z, giro=0, peso=.3, echado=None, **datos): nodo(nombre, "RigidBody3D", "Objetos", transform=acostado(*echado) if echado else lugar(x, y + medida[1] / 2 + .004, z, giro), mass=peso, script=guion("mundo/objetos/objeto.gd"), nombre=f'&"{clave}"', medida=vec(medida), modelo=modelo(cual), **datos)
 def acostado(x, y, z, giro): c, s = math.cos(math.radians(giro)), math.sin(math.radians(giro)); return f"Transform3D({num(c)}, {num(s)}, 0, 0, 0, -1, {num(-s)}, {num(c)}, 0, {num(x)}, {num(y)}, {num(z)})"
 def fijo(nombre, clave, cual, medida, x, y, z, giro=0): nodo(nombre, "StaticBody3D", "Golpeables", transform=lugar(x, y, z, giro), script=guion("mundo/objetos/fijo_golpeable.gd"), nombre=f'&"{clave}"', medida=vec(medida), modelo=modelo(cual))
@@ -74,7 +77,7 @@ def ambiente():
 
 def terreno():
     nodo("Bloques", "NavigationRegion3D", navigation_mesh=ext("res://mundo/zonas/campina_navegacion.res", "NavigationMesh"))
-    nodo("Terreno", "StaticBody3D", "Bloques", script=guion("mundo/campo/terreno.gd"), alturas=ext("res://mundo/zonas/campina/altura.png", "Texture2D"), colores=ext("res://mundo/zonas/campina/color.png", "Texture2D"), ruido=ext("res://mundo/campo/ruido.png", "Texture2D"))
+    agarre = lambda n, f: forma("PhysicsMaterial", n, friction=f); nodo("Terreno", "StaticBody3D", "Bloques", physics_material_override=agarre("tierra", .55), script=guion("mundo/campo/terreno.gd"), alturas=ext("res://mundo/zonas/campina/altura.png", "Texture2D"), colores=ext("res://mundo/zonas/campina/color.png", "Texture2D"), ruido=ext("res://mundo/campo/ruido.png", "Texture2D"))
     nodo("Bordes", "StaticBody3D", "Bloques"); a, b = MEDIO      # paredes que no se ven
     for i, (x, z, m) in enumerate(((a + .5, 0, (1, 40, b * 2 + 2)), (-a - .5, 0, (1, 40, b * 2 + 2)), (0, b + .5, (a * 2 + 2, 40, 1)), (0, -b - .5, (a * 2 + 2, 40, 1)))): nodo(f"Borde{i + 1}", "CollisionShape3D", "Bloques/Bordes", transform=lugar(x, 15, z), shape=forma("BoxShape3D", f"borde{i + 1}", size=vec(m)))
     pradera("Pasto", "pasto", 0, por_metro=7., alcance=17.); pradera("Flores", "flor", 1, por_metro=1.6, alcance=19., tintes="PackedColorArray(0.86, 0.27, 0.2, 1, 0.97, 0.95, 0.88, 1, 0.96, 0.79, 0.33, 1, 0.62, 0.5, 0.82, 1, 0.97, 0.95, 0.88, 1)"); pradera("Trigo", "trigo", 2, por_metro=5., alcance=21., tamano="Vector2(0.9, 1.2)")
@@ -114,7 +117,7 @@ def plantas():
     repetidos("Alamos", "alamo", [(-4.6 + .3 * math.sin(i), 13.5 + 4.4 * i, i * 1.3, .9 + .16 * (i % 3)) for i in range(5)] + [(float(rio(z)) + 7.4 + .5 * math.sin(z), z, z, 1. + .12 * math.sin(z * 3)) for z in (17, 21.5, 26, 30.5, 34.5)] + [(19.5, -24, 1, 1.1), (21, -28, 2, .95)], choque("tronco_alamo", .16, 3), 1.5)
     repetidos("Robles", "roble", [(30.5, 11.5, .4, 1.15), (34, -9.5, 2, 1.0), (22.5, -19.5, 4, .9), (-20.5, 7.5, 1, 1.05), (-36.5, 5.5, 3, 1.1), (3.5, 10.5, 5, .95)] + al_azar(9, 31, oeste, 8., 4.), choque("tronco_roble", .28, 3), 1.5)
     repetidos("Pinos", "pino", al_azar(16, 5, lambda x, z: z < -27 or (x > 35 and z < 0), 3.2), choque("tronco_pino", .2, 3), 1.5); repetidos("Arbustos", "arbusto", al_azar(30, 8, lejos=3., aire=1.8, tamano=(.7, 1.3)), choque("mata", .42, .7), .3, 55, tapa_la_vista="true")
-    repetidos("Rocas", "roca", al_azar(18, 12, lejos=4., aire=1.8, tamano=(.8, 1.25)) + [(c, z, z, k) for z, k, c in ((-19, 1.1, float(rio(-19)) - 4.4), (-1, .9, float(rio(-1)) + 4.3), (16, 1.2, float(rio(16)) - 4.5), (24, 1., float(rio(24)) + 4.4))], choque("piedra", .55, .55), .2, 60, tapa_la_vista="true")
+    repetidos("Rocas", "roca", al_azar(18, 12, lejos=4., aire=1.8, tamano=(.8, 1.25)) + [(c, z, z, k) for z, k, c in ((-19, 1.1, float(rio(-19)) - 4.4), (-1, .9, float(rio(-1)) + 4.3), (16, 1.2, float(rio(16)) - 4.5), (24, 1., float(rio(24)) + 4.4))], None, alcance=60, tapa_la_vista="true", macizo="true", physics_material_override=forma("PhysicsMaterial", "roca", friction=.6))
     x, z, a, b = LAVANDA; repetidos("Lavandas", "lavanda", [(x - a + .7 + 1.45 * i, z - b + .6 + .62 * j, i * 2.1 + j * 1.7, .95 + .2 * ((i + 2 * j) % 3) / 2) for i in range(11) for j in range(18)], None, alcance=26, sombra=False)
     pasto = "res://mundo/objetos/modelos/pasto.glb"
     for i, (x, z) in enumerate(((-3.5, 1.0), (-18.5, -2.5), (4.5, -10.5), (22.5, -5.0), (29.5, 3.5), (-22.5, -23.0))):

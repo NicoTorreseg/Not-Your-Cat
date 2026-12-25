@@ -19,7 +19,7 @@ var _gatos: Array[Gato] = []
 var _vecinos: Array[Vecino] = []
 var _registro := RegistroTravesuras.new([])
 var _hechos: Array[Hecho] = []
-## Ultimo lugar seco donde piso cada gato.
+## Ultimo lugar seco y firme donde piso cada gato.
 var _orillas: Dictionary[int, Vector3] = {}
 
 
@@ -122,7 +122,8 @@ func paso(delta: float) -> Cuadro:
 func _cuidar_del_agua(gato: Gato) -> void:
 	var lugar := gato.global_position
 	if not zona.esta_en_el_agua(lugar):
-		if gato.is_on_floor() and lugar.y > zona.altura_agua + ORILLA:
+		var firme := gato.is_on_floor() and gato.resbalon().is_zero_approx()
+		if firme and lugar.y > zona.altura_agua + ORILLA:
 			_orillas[gato.numero] = lugar
 		return
 	if not zona.vuelve_a_la_orilla or not _orillas.has(gato.numero):
@@ -144,7 +145,7 @@ func vecino(clave: String) -> Vecino:
 
 
 func _agregar_vecino(datos: DatosVecino) -> void:
-	var nuevo := Vecino.new(datos, _gatos)
+	var nuevo := Vecino.new(datos, _gatos, _vecinos)
 	nuevo.numero = Cuadro.PRIMER_VECINO + _vecinos.size()
 	nuevo.rutina = zona.lugares(datos.rutina)
 	nuevo.sucedio.connect(zona.bus.publicar)

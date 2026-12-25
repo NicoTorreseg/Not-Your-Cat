@@ -11,6 +11,10 @@ const OJO := preload("res://personajes/gato/gato_ojo.png")
 const CARPETA := "res://personajes/gato/"
 const ACCESORIOS := "res://personajes/accesorios/%s.glb"
 const INCLINARSE := 10.0
+## Hasta donde acompana una pendiente, de frente y de costado. Un gato cruza una cuesta
+## parado, no acostado contra ella.
+const CABECEO_MAXIMO := deg_to_rad(32.0)
+const ROLIDO_MAXIMO := deg_to_rad(9.0)
 ## Un salto de posicion mayor que esto es un traslado, no un movimiento.
 const TRASLADO := 1.0
 ## Cuanto cambian las pupilas por segundo.
@@ -76,12 +80,19 @@ func mostrar(foto: FotoActor, delta: float) -> void:
 ## Acompana la pendiente del piso, para que las patas no queden en el aire en los techos.
 func _inclinar(foto: FotoActor, delta: float) -> void:
 	var en_suelo := foto.movimiento == Tipos.Movimiento.SUELO
-	var arriba := _sombra.normal if en_suelo else Vector3.UP
 	var frente := Vector3(sin(foto.rumbo), 0.0, cos(foto.rumbo))
+	var arriba := _acompanar(_sombra.normal, frente) if en_suelo else Vector3.UP
 	# El rumbo ya viene suavizado por el gato; aca solo se suaviza la inclinacion.
 	_arriba = _arriba.slerp(arriba, 1.0 - exp(-INCLINARSE * delta)).normalized()
 	var costado := _arriba.cross(frente).normalized()
 	_modelo.basis = Basis(costado, _arriba, costado.cross(_arriba))
+
+
+func _acompanar(normal: Vector3, frente: Vector3) -> Vector3:
+	var costado := Vector3.UP.cross(frente)
+	var cabeceo := clampf(atan2(normal.dot(frente), normal.y), -CABECEO_MAXIMO, CABECEO_MAXIMO)
+	var rolido := clampf(atan2(normal.dot(costado), normal.y), -ROLIDO_MAXIMO, ROLIDO_MAXIMO)
+	return (Vector3.UP + frente * tan(cabeceo) + costado * tan(rolido)).normalized()
 
 
 func _mirar(delta: float) -> void:

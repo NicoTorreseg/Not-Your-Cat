@@ -154,6 +154,30 @@ func prueba_si_suelta_el_joystick_al_caer_aterriza_una_sola_vez() -> void:
 	iguales(posturas, ["saltar", "aterrizar", "quieto"] as Array[String], "secuencia")
 
 
+## Parecia que caminaban para atras: el pie apoyado iba para adelante junto con el cuerpo.
+func prueba_el_pie_apoyado_de_los_vecinos_no_patina() -> void:
+	for datos: DatosVecino in Catalogo.vecinos.values():
+		var vecino := VistaVecino.new(datos.modelo)
+		add_child(vecino)
+		_medir_pisada(vecino, "caminar", Vector2(0.15, 0.31), VistaVecino.PASO_CAMINAR)
+		_medir_pisada(vecino, "correr", Vector2(0.09, 0.18), VistaVecino.PASO_CORRER)
+		vecino.free()
+
+
+## `apoyado`: entre que partes del ciclo el pie derecho esta entero en el piso.
+func _medir_pisada(quien: VistaVecino, como: String, apoyado: Vector2, paso: float) -> void:
+	var cuerpo: AnimationPlayer = quien.find_child("AnimationPlayer", true, false)
+	var esqueleto: Skeleton3D = quien.find_children("*", "Skeleton3D", true, false)[0]
+	var largo := cuerpo.get_animation(como).length
+	var lugares := []
+	for parte: float in [apoyado.x, apoyado.y]:
+		cuerpo.play(como)
+		cuerpo.seek(largo * parte, true)
+		lugares.append(esqueleto.get_bone_global_pose(esqueleto.find_bone("pie_D")).origin)
+	var rapidez: float = (lugares[1].z - lugares[0].z) / (largo * (apoyado.y - apoyado.x))
+	cerca(rapidez, -paso, paso * 0.12, como)
+
+
 func _pupilas() -> float:
 	for malla: MeshInstance3D in _vista.find_children("*", "MeshInstance3D", true, false):
 		for i in malla.mesh.get_surface_count():

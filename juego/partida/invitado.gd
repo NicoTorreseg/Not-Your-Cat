@@ -18,6 +18,7 @@ var _enviados: Array[Intencion] = []
 var _hechos: Array[Hecho] = []
 var _paso_propio := 0
 var _carga_distinta := 0
+var _cuerpos: Dictionary[int, CuerpoVecino] = {}
 
 
 func _init(transporte: Transporte) -> void:
@@ -55,6 +56,7 @@ func paso(delta: float) -> Cuadro:
 		for foto in recibido.actores:
 			if foto.actor != gato.numero:
 				cuadro.actores.append(foto)
+				_ocupar_lugar(foto)
 	cuadro.hechos = _hechos
 	_hechos = []
 	return cuadro
@@ -68,6 +70,16 @@ func anunciar_ropa(pelaje: String, accesorio: String) -> void:
 	var datos := {"pelaje": pelaje, "accesorio": accesorio}
 	var mensaje := Mensaje.con_datos(Mensaje.Tipo.ROPA, datos)
 	_transporte.enviar(Transporte.ANFITRION, mensaje, true)
+
+
+## Los vecinos los mueve el anfitrion, pero tienen que chocar tambien aca.
+func _ocupar_lugar(foto: FotoActor) -> void:
+	if foto.clase != Tipos.Clase.VECINO:
+		return
+	if not _cuerpos.has(foto.actor):
+		_cuerpos[foto.actor] = CuerpoVecino.new()
+		add_child(_cuerpos[foto.actor])
+	_cuerpos[foto.actor].global_position = foto.posicion
 
 
 func _foto_propia() -> FotoActor:

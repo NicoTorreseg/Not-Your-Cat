@@ -1,14 +1,16 @@
 extends Node
 ## Corre todas las pruebas y sale con la cantidad de fallas.
 ## Uso: godot --headless --fixed-fps 60 --path juego res://pruebas/corredor.tscn
+## Con `-- choques` al final corre solo los casos con ese nombre.
 
 const CARPETA := "res://pruebas/casos/"
 
 
 func _ready() -> void:
 	var fallas := 0
+	var pedido := " ".join(OS.get_cmdline_user_args())
 	for archivo in DirAccess.get_files_at(CARPETA):
-		if archivo.ends_with(".gd"):
+		if archivo.ends_with(".gd") and (pedido.is_empty() or pedido in archivo):
 			fallas += await _correr_caso(archivo)
 	print("RESULTADO: ", "TODO BIEN" if fallas == 0 else "%d fallas" % fallas)
 	get_tree().quit(mini(fallas, 100))

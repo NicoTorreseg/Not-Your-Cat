@@ -9,6 +9,8 @@ const RADIO := 0.1
 const ALTO := 0.27
 const CABEZA := Vector3(0.0, 0.2, 0.12)
 const RADIO_CABEZA := 0.07
+## Rapidez con la que se baja de la cabeza de un vecino.
+const BAJARSE := 1.5
 const HECHO_DE_ACCION: Dictionary[Tipos.Accion, Hecho.Tipo] = {
 	Tipos.Accion.LENGUA: Hecho.Tipo.LENGUA,
 	Tipos.Accion.MAULLIDO: Hecho.Tipo.MAULLIDO,
@@ -28,6 +30,8 @@ var memoria_salto: MemoriaSalto
 var sensor: SensorTrepar
 var manos: ManosGato
 var entorno: EntornoGato
+## Lo ultimo que piso. En algunos pasos la fisica no avisa que lo esta tocando.
+var _suelo: CollisionObject3D
 var _movimiento := MaquinaEstados.new()
 var _accion := MaquinaEstados.new()
 
@@ -36,7 +40,8 @@ func _init(nuevos_ajustes: AjustesMovimiento, acciones: Array[DatosAccion]) -> v
 	ajustes = nuevos_ajustes
 	memoria_salto = MemoriaSalto.new(ajustes)
 	collision_layer = Tipos.Capa.ACTORES
-	collision_mask = Tipos.Capa.MUNDO | Tipos.Capa.OBJETOS
+	collision_mask = Tipos.Capa.MUNDO | Tipos.Capa.OBJETOS | Tipos.Capa.VECINOS
+	platform_floor_layers = Tipos.Capa.MUNDO
 	floor_snap_length = 0.08
 	floor_max_angle = deg_to_rad(50.0)
 	sensor = SensorTrepar.new(self)
@@ -152,9 +157,28 @@ func hacer_efecto(accion: Tipos.Accion) -> void:
 func desplazar(hacia: Vector3, giro: float, cambio: float) -> void:
 	rumbo = CalculoMovimiento.girar(rumbo, hacia, giro)
 	rotation.y = rumbo
-	var pedida := CalculoMovimiento.velocidad_pedida(hacia, ajustes)
+	var pedida := CalculoMovimiento.velocidad_pedida(hacia, ajustes) + resbalon()
 	velocity = CalculoMovimiento.acercar(velocity, pedida, cambio)
 	move_and_slide()
+
+
+## Hacia donde lo lleva la pendiente. En madera, tejas y piedra tallada las unas agarran; en
+## tierra y rocas, que declaran cuanta friccion tienen, no tanto.
+func resbalon() -> Vector3:
+	if not is_on_floor():
+		return Vector3.ZERO
+	for i in get_slide_collision_count():
+		var choque := get_slide_collision(i)
+		if choque.get_normal().y > cos(floor_max_angle):
+			_suelo = choque.get_collider()
+	if _suelo is CuerpoVecino:
+		# Nadie se queda parado en la cabeza de otro.
+		var afuera: Vector3 = global_position - _suelo.global_position
+		return Vector3(afuera.x, 0.0, afuera.z + 0.01).normalized() * BAJARSE
+	if _suelo is StaticBody3D and _suelo.physics_material_override != null:
+		var agarre: float = _suelo.physics_material_override.friction
+		return CalculoMovimiento.resbalon(get_floor_normal(), agarre)
+	return Vector3.ZERO
 
 
 func impulsar_salto() -> void:

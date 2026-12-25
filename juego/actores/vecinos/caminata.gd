@@ -23,6 +23,7 @@ const PARTE_QUE_ES_AVANZAR := 0.2
 const SEGUNDOS_PARA_RODEAR := 0.1
 const EN_LA_ESQUINA := 0.01
 
+var esquive: Esquive
 var _cuerpo: CharacterBody3D
 var _camino := PackedVector3Array()
 var _destino := Vector3.INF
@@ -33,8 +34,9 @@ var _rodeando := false
 var _rayo := PhysicsRayQueryParameters3D.new()
 
 
-func _init(cuerpo: CharacterBody3D) -> void:
+func _init(cuerpo: CharacterBody3D, nuevo_esquive: Esquive) -> void:
 	_cuerpo = cuerpo
+	esquive = nuevo_esquive
 	_rayo.collision_mask = Tipos.Capa.MUNDO
 
 
@@ -49,8 +51,9 @@ func avanzar(destino: Vector3, velocidad: float, delta: float) -> bool:
 		quedarse(delta)
 		return true
 	var falta := _plano(_proxima_meta())
-	mirar(falta.normalized(), delta)
-	_mover(falta.limit_length(velocidad * delta) / delta, delta)
+	var paso := esquive.corregir(falta.limit_length(velocidad * delta) / delta, destino, delta)
+	mirar(paso.normalized(), delta)
+	_mover(paso, delta)
 	var avanza := _cuerpo.velocity.length() > velocidad * PARTE_QUE_ES_AVANZAR
 	_sin_avanzar = 0.0 if avanza else _sin_avanzar + delta
 	return false

@@ -10,8 +10,10 @@ const SECTOR := 24.0
 @export var modelo: PackedScene
 ## Donde va cada uno: x, z, giro en radianes y tamano.
 @export var lugares := PackedVector4Array()
-## Con que se choca cada uno. Vacio: se atraviesa.
+## Con que se choca cada uno. Vacio y sin ser macizo: se atraviesa.
 @export var choque: Shape3D
+## Se choca con el contorno del modelo, en vez de con una forma aparte.
+@export var macizo := false
 ## A que altura del suelo queda el centro del choque.
 @export var altura_choque := 0.5
 @export var alcance := 0.0
@@ -26,7 +28,10 @@ func _ready() -> void:
 		var suelo := Vector3(lugar.x, terreno.altura(lugar.x, lugar.y), lugar.y)
 		var giro := Basis(Vector3.UP, lugar.z)
 		if choque != null:
-			_agregar_choque(Transform3D(giro, suelo + Vector3.UP * altura_choque))
+			_agregar_choque(choque, Transform3D(giro, suelo + Vector3.UP * altura_choque))
+		elif macizo:
+			for malla in Modelos.mallas(modelo):
+				_agregar_choque(Modelos.contorno(malla, lugar.w), Transform3D(giro, suelo))
 		var sector := Vector2i((Vector2(lugar.x, lugar.y) / SECTOR).floor())
 		grupos.get_or_add(sector, []).append(Transform3D(giro.scaled(Vector3.ONE * lugar.w), suelo))
 	for sector in grupos:
@@ -35,9 +40,9 @@ func _ready() -> void:
 			_dibujar(malla, grupos[sector], centro)
 
 
-func _agregar_choque(donde: Transform3D) -> void:
+func _agregar_choque(cual: Shape3D, donde: Transform3D) -> void:
 	var forma := CollisionShape3D.new()
-	forma.shape = choque
+	forma.shape = cual
 	forma.transform = donde
 	add_child(forma, false, INTERNAL_MODE_FRONT)
 

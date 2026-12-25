@@ -120,7 +120,7 @@ Tres dudas que esta tabla resuelve:
 | nucleo | `Paciencia`, `DatosVecino` | Cuánto aguanta un vecino y cómo es |
 | nucleo | `DatosTravesura`, `RegistroTravesuras` | Qué hecho cumple cada travesura, y contarlos |
 | actores/gato | `ManosGato`, `EntornoGato`, `MovimientoAtrapado` | Tocar cosas; saber en qué rincón está; que lo agarren |
-| actores/vecinos | `Vecino`, `SentidosVecino`, `Caminata` y seis `Animo...` | El mismo código para los tres vecinos |
+| actores/vecinos | `Vecino` y seis `Animo...` | El mismo código para los tres vecinos |
 | mundo | `BusHechos`, `Objeto`, `FijoGolpeable` | Uno por zona; lo que se cae y lo que no |
 | vista | `Escenario`, `VistaVecino`, `SonidosPueblo`, `Parlantes`, `PosturaGato` | Poner un `Cuadro` en pantalla y hacerlo sonar |
 | interfaz | `PantallaJuego`, `Album`, `Avisos`, `Estilo` | Lo que se dibuja encima |
@@ -160,7 +160,6 @@ Tres dudas que esta tabla resuelve:
 | Carpeta | Clase | Única responsabilidad |
 |---|---|---|
 | actores/vecinos | `CuerpoVecino` | Lo que ocupa una persona. `Vecino` le suma el ánimo; al invitado le alcanza con esto para chocar igual que el anfitrión |
-| actores/vecinos | `Esquive` | Correr el paso de un vecino para no llevarse puesto a nadie |
 | vista/gato | `ArbolGato` | Cómo se combinan postura, gesto y llevar algo. `AnimadorGato` decide qué se ve |
 | vista/gato | `BocaGato` | Lo que va entre los dientes, pegado a la cabeza |
 | vista/pueblo | `PasosGato` | Cada cuánto suena una pisada y contra qué |
@@ -298,7 +297,26 @@ configuración de GitHub y Google Play.
 
 ## 10. Lo que se suma para Tokio
 
-Es el mapa previsto, no código que ya exista. Los números de etapa son los de `PLAN.md`.
+Los números de etapa son los de `PLAN.md`. La 0 y la 1 ya existen; lo demás es el mapa previsto.
+
+### Los perros y lo que comparten con las personas (etapa 1)
+
+| Carpeta | Clase | Única responsabilidad |
+|---|---|---|
+| nucleo | `DatosPerro`, `Rastro` | Cómo es cada perro; por dónde pasó un gato y hace cuánto |
+| nucleo | `Reparto` | Quién es cada actor según su número: lo usan la vista y el invitado |
+| actores | `Vecindario` | Crear y mover a las personas y los perros de una zona. Salió de `Simulacion` |
+| actores | `Presentes` | Quiénes están y cuánto lugar ocupan |
+| actores | `Sentidos`, `Caminata`, `Esquive` | Ver y oír; seguir un camino; no llevarse puesto a nadie |
+| actores/perros | `Perro`, `CuerpoPerro`, `Banda` | Uno; lo que ocupa; quién persigue y quién corta el paso |
+| actores/perros | `PerroPatrulla`, `PerroRastrea`, `PerroPersigue`, `PerroEspera`, `PerroCansado` | Una conducta cada una |
+| vista | `CuerpoVisible`, `IconoAnimo` | Modelo con sus animaciones; el dibujo sobre la cabeza |
+| vista/perros | `VistaPerro` | Qué animación se ve según la foto |
+
+**Un perro nuevo** es un bloque en `datos/perros.json`, su modelo en `personajes/perros/` y su ronda en
+`datos/vidas.json`. **Un charco** (`Rincon` de tipo `CHARCO`) corta el rastro.
+
+### Lo que falta
 
 | Etapa | Carpeta | Clase o archivo | Única responsabilidad |
 |---|---|---|---|
@@ -306,9 +324,6 @@ Es el mapa previsto, no código que ya exista. Los números de etapa son los de 
 | 0 | sistema | `Idioma` | Elegir el idioma: el guardado o el del celular. Fuera del español, inglés |
 | 0 | pruebas/bots | `Bot` y sus cuatro estilos | Jugar solos, como una `FuenteIntencion` más |
 | 0 | partida, vista, interfaz | `Medicion`, `Multitud`, `PanelMedicion` | Medir cuánto aguanta un celular. No va en la versión de la tienda |
-| 1 | nucleo | `DatosPerro`, `Rastro` | Cómo es cada perro; por dónde pasó el gato y hace cuánto |
-| 1 | actores/perros | `Perro`, `Olfato`, `Banda` | Uno; seguir un rastro; quién persigue y quién corta el paso |
-| 1 | vista/perros | `VistaPerro` | Modelo y animación de los cuatro cuerpos |
 | 2 | contratos | `Trepable` | Que una superficie se puede trepar |
 | 2 | nucleo | `FuerzaUnas` | Cuánto aguantan las uñas |
 | 2 | actores/gato | `MovimientoPared`, `SensorPared` | Subir, colgarse e impulsarse; dónde hay pared |
@@ -324,7 +339,7 @@ Cinco decisiones que ordenan todo lo demás:
 
 - **Los datos y la red llevan claves, no frases.** Solo `interfaz` y los sueños traducen. Así dos
   celulares en idiomas distintos juegan juntos y una partida guardada sirve en los dos.
-- **Un perro no hereda de un vecino.** Comparten por composición lo que ya existe: `SentidosVecino`,
+- **Un perro no hereda de un vecino.** Comparten por composición lo que ya existe: `Sentidos`,
   `Caminata` y `Esquive`.
 - **La historia escucha, no manda.** `Historia` mira el bus de hechos. Ninguna clase del gato, de los
   perros o de los objetos sabe que existe una misión.

@@ -18,7 +18,8 @@ var _enviados: Array[Intencion] = []
 var _hechos: Array[Hecho] = []
 var _paso_propio := 0
 var _carga_distinta := 0
-var _cuerpos: Dictionary[int, CuerpoVecino] = {}
+var _cuerpos: Dictionary[int, CharacterBody3D] = {}
+var _reparto: Reparto
 
 
 func _init(transporte: Transporte) -> void:
@@ -28,6 +29,7 @@ func _init(transporte: Transporte) -> void:
 
 
 func cargar(vida: DatosVida, numero: int, fuente: FuenteIntencion) -> void:
+	_reparto = Catalogo.reparto_de(vida)
 	zona = load(Simulacion.RUTA_ZONA % vida.zona).instantiate()
 	add_child(zona)
 	gato = Gato.new(Catalogo.movimientos[vida.movimiento], Catalogo.acciones)
@@ -72,14 +74,18 @@ func anunciar_ropa(pelaje: String, accesorio: String) -> void:
 	_transporte.enviar(Transporte.ANFITRION, mensaje, true)
 
 
-## Los vecinos los mueve el anfitrion, pero tienen que chocar tambien aca.
+## Los vecinos y los perros los mueve el anfitrion, pero tienen que chocar tambien aca.
 func _ocupar_lugar(foto: FotoActor) -> void:
-	if foto.clase != Tipos.Clase.VECINO:
+	if foto.clase == Tipos.Clase.GATO:
 		return
 	if not _cuerpos.has(foto.actor):
-		_cuerpos[foto.actor] = CuerpoVecino.new()
+		var es_perro := foto.clase == Tipos.Clase.PERRO
+		_cuerpos[foto.actor] = (
+			CuerpoPerro.new(_reparto.perro(foto.actor)) if es_perro else CuerpoVecino.new()
+		)
 		add_child(_cuerpos[foto.actor])
 	_cuerpos[foto.actor].global_position = foto.posicion
+	_cuerpos[foto.actor].rotation.y = foto.rumbo
 
 
 func _foto_propia() -> FotoActor:

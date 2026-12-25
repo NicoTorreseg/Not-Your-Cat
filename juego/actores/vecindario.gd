@@ -5,7 +5,9 @@ extends Node3D
 signal sucedio(hecho: Hecho)
 
 var presentes := Presentes.new()
+var banda := Banda.new(presentes)
 var _vecinos: Array[Vecino] = []
+var _perros: Array[Perro] = []
 
 
 func agregar_vecino(datos: DatosVecino, rutina: Array[Transform3D]) -> void:
@@ -20,8 +22,28 @@ func agregar_vecino(datos: DatosVecino, rutina: Array[Transform3D]) -> void:
 		nuevo.global_position = rutina[0].origin
 
 
+func agregar_perro(datos: DatosPerro, ronda: Array[Transform3D]) -> void:
+	var nuevo := Perro.new(datos, banda)
+	nuevo.numero = Cuadro.PRIMER_PERRO + _perros.size()
+	nuevo.ronda = ronda
+	nuevo.sucedio.connect(sucedio.emit)
+	add_child(nuevo)
+	_perros.append(nuevo)
+	presentes.entra(nuevo, nuevo.radio())
+	banda.suma(nuevo)
+	if not ronda.is_empty():
+		nuevo.global_position = ronda[0].origin
+
+
 func vecino(clave: String) -> Vecino:
 	for candidato in _vecinos:
+		if candidato.datos.modelo == clave:
+			return candidato
+	return null
+
+
+func perro(clave: String) -> Perro:
+	for candidato in _perros:
 		if candidato.datos.modelo == clave:
 			return candidato
 	return null
@@ -32,6 +54,10 @@ func paso(delta: float) -> Array[FotoActor]:
 	for candidato in _vecinos:
 		candidato.paso(delta)
 		fotos.append(candidato.foto())
+	banda.paso(delta)
+	for cada in _perros:
+		cada.paso(delta)
+		fotos.append(cada.foto())
 	return fotos
 
 
@@ -44,6 +70,7 @@ func olvidar(gato: Gato) -> void:
 	presentes.sale_gato(gato)
 	for candidato in _vecinos:
 		candidato.olvidar(gato)
+	banda.olvidar(gato)
 
 
 ## Los pone como estaban en una grabacion.
@@ -52,3 +79,7 @@ func restaurar(mundo: Cuadro, gato: Gato) -> void:
 		var foto := mundo.actor(candidato.numero)
 		if foto != null:
 			candidato.restaurar(foto, gato)
+	for cada in _perros:
+		var foto := mundo.actor(cada.numero)
+		if foto != null:
+			cada.restaurar(foto)

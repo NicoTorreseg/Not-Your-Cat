@@ -128,9 +128,10 @@ func _plano(lugar: Vector3) -> Vector3:
 func _mover(pedida: Vector3, delta: float) -> void:
 	var antes := _cuerpo.global_position
 	var velocidad := CalculoMovimiento.acercar(_cuerpo.velocity, pedida, agarre * delta)
-	if velocidad.is_zero_approx() and _cuerpo.velocity.is_zero_approx():
-		return
 	var lugar := antes + Vector3(velocidad.x, 0.0, velocidad.z) * delta
+	lugar += esquive.separar(lugar)
+	if lugar.is_equal_approx(antes) and _cuerpo.velocity.is_zero_approx():
+		return
 	var afuera := _fuera_del_mapa(lugar)
 	if afuera.length() < FUERA_DEL_MAPA:
 		lugar -= afuera

@@ -10,6 +10,8 @@ const OTRO_PISO := 1.2
 const SEGUNDOS_ESPERANDO := 0.35
 const PARTE_QUE_ES_AVANZAR := 0.3
 
+## Con esto se corre si igual quedo encima de alguien.
+var se_aparta := false
 ## Al que esta persiguiendo no lo esquiva.
 var menos_a: Node3D
 var _cuerpo: CharacterBody3D
@@ -32,6 +34,22 @@ func corregir(pedida: Vector3, destino: Vector3, delta: float) -> Vector3:
 	var avanza := _cuerpo.velocity.length() > pedida.length() * PARTE_QUE_ES_AVANZAR
 	_esperando = maxf(_esperando - delta, 0.0) if avanza else _esperando + delta
 	return paso if _esperando < SEGUNDOS_ESPERANDO else pedida
+
+
+## Cuanto hay que correr ese lugar para no quedar metido adentro de otro.
+func separar(lugar: Vector3) -> Vector3:
+	var correr := Vector3.ZERO
+	if not se_aparta:
+		return correr
+	for otro in _presentes.cuerpos():
+		var falta := lugar + correr - otro.global_position
+		if otro == _cuerpo or otro == menos_a or absf(falta.y) > OTRO_PISO:
+			continue
+		falta.y = 0.0
+		var hueco := _presentes.radio(_cuerpo) + _presentes.radio(otro)
+		if falta.length() < hueco:
+			correr += falta.normalized() * (hueco - falta.length())
+	return correr
 
 
 func _al_costado(pedida: Vector3, otro: CharacterBody3D, destino: Vector3) -> Vector3:

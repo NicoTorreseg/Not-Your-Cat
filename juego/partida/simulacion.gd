@@ -29,6 +29,8 @@ func cargar_vida(vida: DatosVida) -> void:
 	for clave in vida.vecinos:
 		var datos := Catalogo.vecinos[clave]
 		vecindario.agregar_vecino(datos, zona.lugares(datos.rutina))
+	for clave in vida.rondas:
+		vecindario.agregar_perro(Catalogo.perros[clave], zona.lugares(vida.rondas[clave]))
 
 
 func cargar_zona(nombre: String) -> void:

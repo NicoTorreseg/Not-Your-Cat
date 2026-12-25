@@ -1,9 +1,9 @@
 @tool
 class_name Rincon
 extends Area3D
-## Un lugar donde estar tiene efecto: una cama, un escondite o algo que el vecino cuida.
+## Un lugar donde estar tiene efecto: una cama, un escondite, un charco o algo que el vecino cuida.
 
-enum Tipo { CAMA, ESCONDITE, TRAVESURA }
+enum Tipo { CAMA, ESCONDITE, TRAVESURA, CHARCO }
 
 @export var tipo := Tipo.TRAVESURA
 @export var nombre := &""

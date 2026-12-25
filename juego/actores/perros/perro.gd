@@ -1,0 +1,125 @@
+class_name Perro
+extends CuerpoPerro
+## Un perro de la banda. Ve, huele y corre; a quien y por donde lo arregla con los demas en
+## la Banda. Los cuatro son este mismo codigo con otros datos.
+
+signal sucedio(hecho: Hecho)
+
+## Hasta donde llega con la boca por delante de su hocico.
+const MORDIDA := 0.3
+const DEBAJO := -0.5
+const ALTURA_OJOS := 0.85
+
+var numero := 0
+var banda: Banda
+var sentidos: Sentidos
+var caminata: Caminata
+## Lugares por donde pasea. La flecha azul de cada marca dice para donde mira.
+var ronda: Array[Transform3D] = []
+var presa: Gato
+var pose := Tipos.Pose.NADA
+var _conducta := MaquinaEstados.new()
+
+
+func _init(nuevos_datos: DatosPerro, nueva_banda: Banda) -> void:
+	super(nuevos_datos)
+	banda = nueva_banda
+	sentidos = Sentidos.new(self, datos.vista, datos.oido)
+	sentidos.ojos = datos.alto * ALTURA_OJOS
+	caminata = Caminata.new(self, Esquive.new(self, banda.presentes))
+	caminata.agarre = datos.agarre
+	caminata.esquive.se_aparta = true
+	_conducta.agregar(Tipos.Conducta.PATRULLA, PerroPatrulla.new(self))
+	_conducta.agregar(Tipos.Conducta.RASTREA, PerroRastrea.new(self))
+	_conducta.agregar(Tipos.Conducta.PERSIGUE, PerroPersigue.new(self))
+	_conducta.agregar(Tipos.Conducta.ESPERA, PerroEspera.new(self))
+	_conducta.agregar(Tipos.Conducta.CANSADO, PerroCansado.new(self))
+
+
+func _ready() -> void:
+	super()
+	_conducta.ir_a(Tipos.Conducta.PATRULLA)
+
+
+func paso(delta: float) -> void:
+	_conducta.paso(null, delta)
+
+
+func foto() -> FotoActor:
+	var nueva := FotoActor.new()
+	nueva.actor = numero
+	nueva.clase = Tipos.Clase.PERRO
+	nueva.posicion = global_position
+	nueva.velocidad = velocity
+	nueva.rumbo = rotation.y
+	nueva.estado = pose
+	return nueva
+
+
+func conducta() -> Tipos.Conducta:
+	return _conducta.actual as Tipos.Conducta
+
+
+func hacer(nueva: Tipos.Conducta) -> void:
+	_conducta.ir_a(nueva)
+
+
+## Lo pone a correr a alguien ya mismo.
+func perseguir(gato: Gato) -> void:
+	presa = gato
+	hacer(Tipos.Conducta.PERSIGUE)
+
+
+func olvidar(gato: Gato) -> void:
+	if presa == gato:
+		presa = null
+		hacer(Tipos.Conducta.PATRULLA)
+
+
+## Lo deja como estaba en una foto. El aguante y el camino no viajan: arrancan de nuevo.
+func restaurar(anterior: FotoActor) -> void:
+	global_position = anterior.posicion
+	velocity = anterior.velocidad
+	rotation.y = anterior.rumbo
+
+
+func alcanza(gato: Gato) -> bool:
+	if not llega_tan_alto(gato):
+		return false
+	var hocico := global_position + global_basis.z * datos.largo * 0.5
+	var falta := gato.global_position - hocico
+	return Vector2(falta.x, falta.z).length() < MORDIDA
+
+
+## Si el gato no esta trepado a algo, ni metido donde un perro no entra.
+func llega_tan_alto(gato: Gato) -> bool:
+	var altura := gato.global_position.y - global_position.y
+	return altura < datos.alcance_alto and altura > DEBAJO and not gato.entorno.escondido
+
+
+func atrapar(gato: Gato) -> void:
+	gato.atrapar()
+	var hecho := Hecho.crear(Hecho.Tipo.ATRAPADO, gato.numero, _nombre(), gato.global_position)
+	sucedio.emit(hecho)
+	banda.festejar(gato)
+
+
+func ladrar() -> void:
+	sucedio.emit(Hecho.crear(Hecho.Tipo.LADRO, numero, StringName(datos.ladrido), global_position))
+
+
+func grunir() -> void:
+	sucedio.emit(Hecho.crear(Hecho.Tipo.LADRO, numero, &"grunido", global_position))
+
+
+func distancia(lugar: Vector3) -> float:
+	return Vector2(lugar.x - global_position.x, lugar.z - global_position.z).length()
+
+
+func mirar(lugar: Vector3, delta: float) -> void:
+	var falta := lugar - global_position
+	caminata.mirar(Vector3(falta.x, 0.0, falta.z), delta)
+
+
+func _nombre() -> StringName:
+	return StringName(datos.modelo)

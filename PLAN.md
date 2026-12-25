@@ -70,7 +70,7 @@ de todas las anteriores, no por fecha.
 - [x] **0. Idiomas y banco de pruebas.** Todos los textos en `datos/textos.csv`, en inglés y español;
       idioma en Opciones; revisor de textos, revisor de modelos y los cuatro bots.
       *¿Los textos suenan bien?*
-- [ ] **1. Capitán y la persecución.** Un modelo con cuatro cuerpos, caminata y galope de los videos,
+- [x] **1. Capitán y la persecución.** Un modelo con cuatro cuerpos, caminata y galope de los videos,
       persecución en banda, olfato. En el pueblo pesquero.
       *¿Escaparse da adrenalina? ¿Capitán impone?*
 - [ ] **2. Trepar y saltar entre techos.** Agarrarse, subir, colgarse, impulsarse y resbalar, con una
@@ -128,7 +128,7 @@ Son puntos de partida; se ajustan midiendo en el celular.
 | Triángulos en pantalla | 150.000 en el A34, 80.000 en el A32 | El valle, lo más cargado: 120.000 en media y 67.000 en baja |
 | Gato protagonista | 21.000 en el archivo | 20.240; a 2 m dibuja 5.700 en media. El límite era 20.000 y se corrió por la boca: lo que cuesta es lo que dibuja, no el archivo |
 | Persona | De 16.000 a 20.000 en el archivo | 18.000. Eran de 20.000 a 27.000 hasta la 0.4.26 |
-| Perro | 12.000 Capitán, 8.000 los demás | Sin hacer |
+| Perro | 12.000 Capitán, 8.000 los demás | 11.700 y 7.700 a 8.000 |
 | Personajes animados a la vista | 5 personas, 4 perros y 2 gatos | 6 |
 | Luces en tiempo real con sombra | 1, el sol. El resto va pintado | 1 |
 | Texturas del gato | 2048 en calidad alta, 1024 en media, 512 en baja | Cumple |

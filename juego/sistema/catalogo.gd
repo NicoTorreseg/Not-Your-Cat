@@ -7,6 +7,7 @@ var movimientos: Dictionary[String, AjustesMovimiento] = {}
 var acciones: Array[DatosAccion] = []
 var pelajes: Dictionary[String, Pelaje] = {}
 var vecinos: Dictionary[String, DatosVecino] = {}
+var perros: Dictionary[String, DatosPerro] = {}
 var travesuras: Dictionary[String, DatosTravesura] = {}
 var accesorios: Dictionary[String, DatosAccesorio] = {}
 var suenos: Dictionary[String, DatosSueno] = {}
@@ -22,6 +23,7 @@ func _init() -> void:
 	_leer("pelajes.json", _agregar_pelaje)
 	_leer("calidad.json", _agregar_calidad)
 	_leer("vecinos.json", _agregar_vecino)
+	_leer("perros.json", _agregar_perro)
 	_leer("travesuras.json", _agregar_travesura)
 	_leer("accesorios.json", _agregar_accesorio)
 	_leer("suenos.json", _agregar_sueno)
@@ -50,6 +52,10 @@ func _agregar_vecino(nombre: String, lector: LectorDatos) -> void:
 	vecinos[nombre] = DatosVecino.desde(nombre, lector)
 
 
+func _agregar_perro(nombre: String, lector: LectorDatos) -> void:
+	perros[nombre] = DatosPerro.desde(lector)
+
+
 func _agregar_accesorio(nombre: String, lector: LectorDatos) -> void:
 	accesorios[nombre] = DatosAccesorio.desde(nombre, lector)
 
@@ -72,6 +78,14 @@ func vecinos_de(vida: DatosVida) -> Array[DatosVecino]:
 	return lista
 
 
+func reparto_de(vida: DatosVida) -> Reparto:
+	var reparto := Reparto.new()
+	reparto.vecinos = vecinos_de(vida)
+	for clave in vida.rondas:
+		reparto.perros.append(perros[clave])
+	return reparto
+
+
 func travesuras_de(vida: DatosVida) -> Array[DatosTravesura]:
 	var lista: Array[DatosTravesura] = []
 	for clave in vida.travesuras:
@@ -92,6 +106,7 @@ func _agregar_vida(nombre: String, lector: LectorDatos) -> void:
 	if not pelajes.has(vida.pelaje):
 		lector.errores.append("datos/vidas.json, '%s': no existe el pelaje" % nombre)
 	_revisar_nombres(lector, vecinos, vida.vecinos)
+	_revisar_nombres(lector, perros, vida.rondas.keys())
 	_revisar_nombres(lector, travesuras, vida.travesuras)
 	_revisar_nombres(lector, suenos, vida.suenos)
 	_revisar_nombres(lector, movimientos, [vida.movimiento])

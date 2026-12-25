@@ -76,7 +76,9 @@ func prueba_el_final_de_una_vida_abre_la_siguiente() -> void:
 
 func prueba_comienzo_escapando() -> void:
 	for clave in Catalogo.vidas:
-		await _escapar_derecho(Catalogo.vidas[clave])
+		# La de practica no empieza con una persecucion.
+		if not Catalogo.vidas[clave].persigue.is_empty():
+			await _escapar_derecho(Catalogo.vidas[clave])
 
 
 func _escapar_derecho(vida: DatosVida) -> void:

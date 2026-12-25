@@ -4,7 +4,8 @@ extends RefCounted
 ## agregar siempre al final.
 
 enum Clase { GATO, VECINO, PERRO }
-enum Movimiento { SUELO, AIRE, TREPAR, ATRAPADO }
+## TREPAR es subirse a un borde; PARED, ir por una pared con las unas clavadas.
+enum Movimiento { SUELO, AIRE, TREPAR, ATRAPADO, PARED }
 enum Accion { NINGUNA, ZARPAZO, LENGUA, MAULLIDO, DORMIR, PEDIR }
 enum Boton {
 	SALTAR = 1,

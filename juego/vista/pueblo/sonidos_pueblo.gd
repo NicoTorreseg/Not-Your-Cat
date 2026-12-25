@@ -25,6 +25,8 @@ const DE_PERRO: Array[StringName] = [&"ladrido_grande", &"ladrido_chico", &"grun
 const VOLUMEN_PERROS := -2.0
 const VOLUMEN_JADEO := -9.0
 const TONO_PISADA := 0.8
+const METROS_POR_RASGUNO := 0.36
+const VOLUMEN_RASGUNO := -7.0
 const VOLUMEN_AMBIENTE := -20.0
 const VOLUMEN_PREMIO := -6.0
 const VOLUMEN_VOCES := -3.0
@@ -34,6 +36,8 @@ var _ambiente := AudioStreamPlayer.new()
 var _premio := AudioStreamPlayer.new()
 var _pasos: Dictionary[int, PasosGato] = {}
 var _antes: Dictionary[int, FotoActor] = {}
+## Metros que subio cada gato desde el ultimo rasguno.
+var _trepado: Dictionary[int, float] = {}
 
 
 func _init() -> void:
@@ -86,7 +90,19 @@ func oir_gato(foto: FotoActor) -> void:
 	elif antes.movimiento == Tipos.Movimiento.AIRE and foto.movimiento != antes.movimiento:
 		if antes.velocidad.y < -2.0:
 			_parlantes.sonar("aterriza", foto.posicion, 1.0, -6.0)
+	if foto.movimiento == Tipos.Movimiento.PARED:
+		_rasgar(foto, antes)
 	_pisar(foto, antes, 1.0)
+
+
+## Las unas en la pared: una vez por cada tramo que sube, y sin parar si resbala.
+func _rasgar(foto: FotoActor, antes: FotoActor) -> void:
+	_trepado[foto.actor] = _trepado.get(foto.actor, 0.0) + foto.posicion.distance_to(antes.posicion)
+	var recien := antes.movimiento != Tipos.Movimiento.PARED
+	if recien or _trepado[foto.actor] > METROS_POR_RASGUNO:
+		_trepado[foto.actor] = 0.0
+		var volumen := VOLUMEN_RASGUNO if recien else VOLUMEN_RASGUNO - 6.0
+		_parlantes.sonar("rasguno", foto.posicion, 1.25, volumen)
 
 
 ## Las patas se oyen venir de atras, y cansado se lo oye jadear.

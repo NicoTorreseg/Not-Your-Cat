@@ -86,7 +86,7 @@ func _process(delta: float) -> void:
 	var vista := _escenario.vista(_gato.numero)
 	if vista != null and not _siesta.sonando:
 		var lugar := vista.get_global_transform_interpolated().origin
-		_camara.seguir(lugar, _foto.velocidad, delta)
+		_camara.seguir(lugar, _foto, delta)
 	_desde_medidas += delta
 	if _desde_medidas > 0.5:
 		_desde_medidas = 0.0

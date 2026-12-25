@@ -297,7 +297,7 @@ configuración de GitHub y Google Play.
 
 ## 10. Lo que se suma para Tokio
 
-Los números de etapa son los de `PLAN.md`. La 0 y la 1 ya existen; lo demás es el mapa previsto.
+Los números de etapa son los de `PLAN.md`. La 0, la 1 y la 2 ya existen; lo demás es el mapa previsto.
 
 ### Los perros y lo que comparten con las personas (etapa 1)
 
@@ -316,6 +316,20 @@ Los números de etapa son los de `PLAN.md`. La 0 y la 1 ya existen; lo demás es
 **Un perro nuevo** es un bloque en `datos/perros.json`, su modelo en `personajes/perros/` y su ronda en
 `datos/vidas.json`. **Un charco** (`Rincon` de tipo `CHARCO`) corta el rastro.
 
+### Trepar paredes (etapa 2)
+
+| Carpeta | Clase | Única responsabilidad |
+|---|---|---|
+| contratos | `Trepable` | Que en una superficie agarran las uñas, y cuánto cansa |
+| nucleo | `FuerzaUnas` | Cuánto aguantan, en metros |
+| actores/gato | `MovimientoPared`, `UnasGato`, `SensorPared` | Subir, colgarse, impulsarse y resbalar; si se puede agarrar; dónde hay pared |
+| mundo/barrio | `Superficie`, `MallaSuperficie` | Un tramo trepable de madera, enredadera, reja, tubo o persiana; cómo se dibuja |
+| interfaz | `MedidorUnas` | Las cuatro uñas que se van gastando |
+
+Lo que no tiene un `Trepable` no se trepa: no hay lista de excepciones. En la foto, `avance_movimiento`
+es lo que queda de uñas mientras el movimiento es `PARED`. La zona `practica` es la plaza con un baldío
+al lado; la escribe `arte/pueblo/practica.py`.
+
 ### Lo que falta
 
 | Etapa | Carpeta | Clase o archivo | Única responsabilidad |
@@ -324,9 +338,6 @@ Los números de etapa son los de `PLAN.md`. La 0 y la 1 ya existen; lo demás es
 | 0 | sistema | `Idioma` | Elegir el idioma: el guardado o el del celular. Fuera del español, inglés |
 | 0 | pruebas/bots | `Bot` y sus cuatro estilos | Jugar solos, como una `FuenteIntencion` más |
 | 0 | partida, vista, interfaz | `Medicion`, `Multitud`, `PanelMedicion` | Medir cuánto aguanta un celular. No va en la versión de la tienda |
-| 2 | contratos | `Trepable` | Que una superficie se puede trepar |
-| 2 | nucleo | `FuerzaUnas` | Cuánto aguantan las uñas |
-| 2 | actores/gato | `MovimientoPared`, `SensorPared` | Subir, colgarse e impulsarse; dónde hay pared |
 | 3 | contratos | `Montable` | Algo que se mueve con el gato arriba |
 | 3 | mundo/vehiculos | `Vehiculo`, `Trayecto` | Moverse y frenar; por dónde |
 | 4 | mundo/barrio | `Edificio`, `PiezaEdificio` | Armar un edificio a partir de datos y piezas repetidas |

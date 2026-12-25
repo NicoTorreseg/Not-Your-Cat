@@ -73,7 +73,7 @@ de todas las anteriores, no por fecha.
 - [x] **1. Capitán y la persecución.** Un modelo con cuatro cuerpos, caminata y galope de los videos,
       persecución en banda, olfato. En el pueblo pesquero.
       *¿Escaparse da adrenalina? ¿Capitán impone?*
-- [ ] **2. Trepar y saltar entre techos.** Agarrarse, subir, colgarse, impulsarse y resbalar, con una
+- [x] **2. Trepar y saltar entre techos.** Agarrarse, subir, colgarse, impulsarse y resbalar, con una
       pared de práctica. En el pueblo pesquero.
       *¿Se entiende qué se puede trepar?*
 - [ ] **3. La camioneta, en gris.** Subirse a un vehículo en marcha, no caerse y tirarle cosas, con

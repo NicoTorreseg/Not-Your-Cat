@@ -21,6 +21,10 @@ var altura_escalon: float
 var alcance_trepar: float
 var velocidad_trepar: float
 var duracion_trepar_minima: float
+## Por una pared: subida, costado y cuantos metros aguantan las unas.
+var velocidad_pared: float
+var velocidad_pared_costado: float
+var metros_unas: float
 
 
 static func desde(lector: LectorDatos) -> AjustesMovimiento:
@@ -43,4 +47,7 @@ static func desde(lector: LectorDatos) -> AjustesMovimiento:
 	a.alcance_trepar = lector.numero("alcance_trepar", 0.0, 2.0)
 	a.velocidad_trepar = lector.numero("velocidad_trepar", 0.2, 10.0)
 	a.duracion_trepar_minima = lector.numero("duracion_trepar_minima", 0.05, 1.0)
+	a.velocidad_pared = lector.numero("velocidad_pared", 0.2, 5.0)
+	a.velocidad_pared_costado = lector.numero("velocidad_pared_costado", 0.1, 5.0)
+	a.metros_unas = lector.numero("metros_unas", 1.0, 30.0)
 	return a

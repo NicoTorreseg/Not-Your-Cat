@@ -24,6 +24,8 @@ func paso(intencion: Intencion, delta: float) -> int:
 	if _gato.velocity.y < SUBIDA_PARA_AGARRARSE:
 		if _gato.sensor.hay_borde(hacia, ajustes.alcance_trepar):
 			return Tipos.Movimiento.TREPAR
+		if _gato.unas.se_puede_agarrar(hacia):
+			return Tipos.Movimiento.PARED
 	_gato.desplazar(hacia, ajustes.giro_aire * delta, ajustes.aceleracion_aire * delta)
 	return Tipos.Movimiento.SUELO if _gato.is_on_floor() else SEGUIR
 

@@ -3,7 +3,7 @@ extends Control
 ## Una conversacion abajo de la pantalla: quien habla y que dice, letra por letra. Pasa sola
 ## despues de dar tiempo a leer; un toque la apura y el boton la saltea entera.
 
-signal habla(quien: String)
+signal habla(quien: String, cual: int)
 signal termino
 
 const LETRAS_POR_SEGUNDO := 42.0
@@ -11,6 +11,8 @@ const LETRAS_POR_SEGUNDO := 42.0
 const LECTURA := 15.0
 const PAUSA := 1.1
 const ANCHO := 980.0
+## Lo que dura un momento sin palabras.
+const SILENCIO := 3.6
 const COLORES: Dictionary[String, Color] = {
 	"hana": Color("ffc27a"), "capitan": Color("e8d7b0"), "luna": Color("bcd4ff")
 }
@@ -18,26 +20,27 @@ const COLORES: Dictionary[String, Color] = {
 var _dialogo: DatosDialogo
 var _actual := 0
 var _segundos := 0.0
+var _dura := 0.0
+var _fondo := PanelContainer.new()
 var _quien := Estilo.texto_sobre_juego(24)
 var _frase := Estilo.texto_sobre_juego(31)
 
 
 func _init() -> void:
-	var fondo := PanelContainer.new()
-	fondo.mouse_filter = MOUSE_FILTER_IGNORE
-	fondo.add_theme_stylebox_override("panel", Estilo.caja(Estilo.NOCHE, 20))
+	_fondo.mouse_filter = MOUSE_FILTER_IGNORE
+	_fondo.add_theme_stylebox_override("panel", Estilo.caja(Estilo.NOCHE, 20))
 	var columna := VBoxContainer.new()
 	columna.mouse_filter = MOUSE_FILTER_IGNORE
 	columna.add_child(_quien)
 	_frase.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_frase.custom_minimum_size = Vector2(ANCHO, 88)
 	columna.add_child(_frase)
-	fondo.add_child(columna)
-	add_child(fondo)
-	fondo.set_anchors_and_offsets_preset(PRESET_CENTER_BOTTOM)
-	fondo.grow_horizontal = GROW_DIRECTION_BOTH
-	fondo.grow_vertical = GROW_DIRECTION_BEGIN
-	fondo.offset_bottom = -34
+	_fondo.add_child(columna)
+	add_child(_fondo)
+	_fondo.set_anchors_and_offsets_preset(PRESET_CENTER_BOTTOM)
+	_fondo.grow_horizontal = GROW_DIRECTION_BOTH
+	_fondo.grow_vertical = GROW_DIRECTION_BEGIN
+	_fondo.offset_bottom = -34
 	var saltear := Estilo.boton("historia.saltear", _terminar, 150)
 	add_child(saltear)
 	saltear.set_anchors_and_offsets_preset(PRESET_TOP_RIGHT)
@@ -54,7 +57,7 @@ func _process(delta: float) -> void:
 		return
 	_segundos += delta
 	_frase.visible_characters = int(_segundos * LETRAS_POR_SEGUNDO)
-	if _segundos > segundos_de_lectura(_frase.text):
+	if _segundos > _dura:
 		_seguir()
 
 
@@ -91,7 +94,10 @@ func _seguir() -> void:
 	_frase.text = tr(_dialogo.frases[_actual])
 	_frase.visible_characters = 0
 	_segundos = 0.0
-	habla.emit(quien)
+	var callados := _dialogo.es_de_los_dos(_actual)
+	_fondo.visible = not callados
+	_dura = SILENCIO if callados else segundos_de_lectura(_frase.text)
+	habla.emit(quien, _actual)
 
 
 func _terminar() -> void:

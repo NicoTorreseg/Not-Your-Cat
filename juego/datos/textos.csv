@@ -17,6 +17,7 @@ portada.de_cero,Start over,Empezar de cero
 idioma.boton,Language: English,Idioma: español
 control.agarrar,Grab,Agarrar
 control.soltar,Drop,Soltar
+control.dar,Give,Dar
 control.dormir,Sleep,Dormir
 control.aferrarse,Hold on,Aferrarse
 control.saltar,Jump,Saltar
@@ -41,6 +42,7 @@ vestidor.pelaje,Coat,Pelaje
 vestidor.accesorio,Accessory,Accesorio
 vestidor.nada,None,Nada
 vestidor.falta_fama,Fame %d,Fama %d
+vestidor.escondido,Hidden,Escondido
 juego.fama,Fame %d   ·   %d of %d,Fama %d   ·   %d de %d
 juego.escondido,Hidden,Escondido
 juego.corre,Run! Climb something or hide,¡Corre! Súbete a algo o escóndete
@@ -58,6 +60,7 @@ aviso.fama,+%d fame,+%d de fama
 aviso.recuerda,%s remembers,%s recuerda
 aviso.premio,%s!,¡%s!
 aviso.premio.detalle,It's waiting in your wardrobe,Te espera en el vestidor
+aviso.hallo.detalle,You found it! It's yours to keep in the wardrobe,¡La encontraste! Queda guardada en el vestidor
 aviso.sueno,You're getting sleepy,Te dio sueño
 aviso.sueno.detalle,Follow the moon: that's your den,Busca la luna: ahí está tu guarida
 aviso.dormiste,You slept well,Dormiste bien
@@ -83,6 +86,10 @@ pelaje.gris,Gray tabby,Gris atigrado
 accesorio.cascabel,Bell,Cascabel
 accesorio.panuelo,Red bandana,Pañuelo rojo
 accesorio.sombrero,Straw hat,Sombrero de paja
+accesorio.gorro,Santa hat,Gorro de Navidad
+accesorio.corona,Flower crown,Corona de flores
+accesorio.lentes,Sunglasses,Lentes de sol
+accesorio.pescadito,Fish hat,Gorro de pescadito
 vida.japon.nombre,Cat Island,La isla de los gatos
 vida.japon.comienzo,Run!,¡Corre!
 vida.japon.comienzo.detalle,The fish is yours. Now convince the fisherman,El pescado ya es tuyo. Falta convencer al pescador
@@ -218,6 +225,7 @@ mision.techos,The rooftops,Los techos
 mision.techos.subir,Climb the vine up to the roof,Trepa por la enredadera hasta el techo
 mision.techos.marcar,Swipe the five scratching posts,Dale un zarpazo a los cinco postes
 mision.techos.pescado,Bring a fish up to the water tank,Lleva un pescado al tanque de agua
+mision.techos.dar,Give Hana the fish,Dale el pescado a Hana
 mision.cuenta,%d of %d,%d de %d
 mision.lejos,%d m,%d m
 historia.gano.refugio,You have a place to sleep,Tienes dónde dormir
@@ -263,3 +271,7 @@ dialogo.una_noche.3,One night.,Una noche.
 dialogo.una_noche.4,That big dog. He knew me.,Ese perro grande. Me conocía.
 dialogo.una_noche.5,Captain doesn't chase strangers like that. What did you do to him?,Capitán no persigue así a un desconocido. ¿Qué le hiciste?
 dialogo.una_noche.6,I wish I knew.,Ojalá lo supiera.
+dialogo.gracias.1,"For me? The whole thing? ...Nobody ever brings the whole thing.","¿Para mí? ¿Entero? ...Nadie lo trae nunca entero."
+dialogo.gracias.2,Hold still. And not a word about this.,Quédate quieto. Y de esto ni una palabra.
+dialogo.gracias.3,...,...
+dialogo.gracias.4,I didn't say anything.,No dije nada.

@@ -3,10 +3,10 @@
     "archivo": "gato/gato.glb",
     "triangulos": 21000,
     "alto": [0.33, 0.37],
-    "animaciones": ["quieto", "caminar", "correr", "saltar", "caer", "aterrizar", "trepar", "escalar", "colgado", "brinco", "resbalar", "agazapado", "atrapado", "llevar", "sentado", "sentarse", "zarpazo", "lengua", "maullar", "tomar", "pedir", "dormir"],
+    "animaciones": ["quieto", "caminar", "correr", "saltar", "caer", "aterrizar", "trepar", "escalar", "colgado", "brinco", "resbalar", "agazapado", "atrapado", "llevar", "sentado", "sentarse", "zarpazo", "lengua", "maullar", "tomar", "pedir", "beso", "dormir"],
     "ciclos": ["quieto", "caminar", "correr", "sentado", "llevar", "atrapado", "caer", "escalar", "colgado", "resbalar", "agazapado"],
     "pared": {"lejos": 0.205, "animaciones": ["escalar", "colgado", "resbalar"]},
-    "en_el_piso": ["agazapado", "quieto", "caminar", "correr", "sentado", "zarpazo", "lengua", "maullar", "tomar", "pedir", "dormir"],
+    "en_el_piso": ["agazapado", "quieto", "caminar", "correr", "sentado", "zarpazo", "lengua", "maullar", "tomar", "pedir", "beso", "dormir"],
     "dobla": {}
   },
   "personas": {

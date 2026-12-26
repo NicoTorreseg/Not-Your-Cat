@@ -3,6 +3,8 @@ extends RefCounted
 ## Anota lo que el jugador va logrando y lo guarda en el momento.
 
 signal aviso(titulo: String, detalle: String)
+## Encontro una prenda escondida: conviene ponersela ya.
+signal hallo(prenda: String)
 
 var progreso: Progreso
 ## Las pruebas usan otro archivo, para no tocar la partida de nadie.
@@ -50,6 +52,8 @@ func anotar(hecho: Hecho, numero_propio: int) -> void:
 				_cumplir(travesura)
 	elif hecho.tipo == Hecho.Tipo.ANIMO and hecho.valor == Tipos.Animo.ENCARINADO:
 		_escuchar(String(hecho.que))
+	elif hecho.tipo == Hecho.Tipo.HALLO and hecho.quien == numero_propio:
+		_hallar(String(hecho.que))
 	elif hecho.tipo == Hecho.Tipo.ATRAPADO and hecho.quien == numero_propio:
 		progreso.atrapado += 1
 		aviso.emit("aviso.atrapado", _despues_de_atrapado())
@@ -110,6 +114,16 @@ func resumen() -> String:
 	return tr("juego.fama") % valores
 
 
+func _hallar(prenda: String) -> void:
+	if not progreso.hallar(prenda):
+		return
+	for accesorio in _accesorios:
+		if accesorio.modelo == prenda:
+			aviso.emit(tr("aviso.premio") % tr(accesorio.nombre), "aviso.hallo.detalle")
+	hallo.emit(prenda)
+	guardar()
+
+
 func _cumplir(travesura: DatosTravesura) -> void:
 	var antes := progreso.fama
 	var tenia_sueno := tiene_sueno()
@@ -129,7 +143,7 @@ func _escuchar(modelo: String) -> void:
 
 func _premiar(antes: int, tenia_sueno: bool) -> void:
 	for accesorio in _accesorios:
-		if antes < accesorio.fama and progreso.fama >= accesorio.fama:
+		if not accesorio.escondido and antes < accesorio.fama and progreso.fama >= accesorio.fama:
 			aviso.emit(tr("aviso.premio") % tr(accesorio.nombre), "aviso.premio.detalle")
 	if tiene_sueno() and not tenia_sueno:
 		aviso.emit("aviso.sueno", "aviso.sueno.detalle")

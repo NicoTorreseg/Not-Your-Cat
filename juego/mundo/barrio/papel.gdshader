@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode diffuse_lambert, specular_disabled;
+render_mode diffuse_lambert, specular_disabled, vertex_lighting;
 // Cortinas, afiches y menus: tienen dibujo, pero no luz propia.
 global uniform float faroles;
 uniform sampler2D dibujo : source_color, filter_linear_mipmap;

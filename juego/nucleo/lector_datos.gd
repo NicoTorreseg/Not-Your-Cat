@@ -55,6 +55,10 @@ func textos(clave: String) -> PackedStringArray:
 	return PackedStringArray(valor) if valor is Array else _falla(clave, "no es una lista", [])
 
 
+func textos_opcional(clave: String) -> PackedStringArray:
+	return textos(clave) if _datos.has(clave) else PackedStringArray()
+
+
 ## Una lista de bloques, cada uno con su propio lector.
 func bloques(clave: String) -> Array[LectorDatos]:
 	var lista: Array[LectorDatos] = []

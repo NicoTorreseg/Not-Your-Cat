@@ -7,6 +7,7 @@ const MARCA := preload("res://vista/pueblo/iconos/dormir.png")
 const META := preload("res://vista/pueblo/iconos/meta.png")
 const ALTURA_MARCA := 1.3
 const TAMANO_MARCA := 0.0007
+const CABEZA := Vector3(0, 0.42, 0)
 
 ## Busca como se ve y como se muerde la cosa con ese numero. La da la zona.
 var buscar_cosa := Callable()
@@ -51,6 +52,8 @@ func mostrar(cuadro: Cuadro, delta: float) -> void:
 			_sonidos.oir_perro(foto)
 	for hecho in cuadro.hechos:
 		_sonidos.oir_hecho(hecho, _reparto.tono(hecho.quien))
+		if hecho.tipo == Hecho.Tipo.BESO:
+			Corazones.soltar(self, hecho.donde + CABEZA)
 		if hecho.tipo == Hecho.Tipo.LADRO and vista(hecho.quien) is VistaPerro:
 			(vista(hecho.quien) as VistaPerro).ladrar()
 	_quitar_ausentes(cuadro)

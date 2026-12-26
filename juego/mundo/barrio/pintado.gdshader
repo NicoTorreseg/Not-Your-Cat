@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode diffuse_lambert, specular_disabled;
+render_mode diffuse_lambert, specular_disabled, vertex_lighting;
 // Las paredes del barrio. El color ya trae las sombras de los rincones; el alfa, cuanto lo
 // alumbran los faroles, que asi no cuestan nada.
 global uniform float faroles;

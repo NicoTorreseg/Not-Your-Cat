@@ -36,6 +36,25 @@ def pasto(f):
         f.malla([(x - w * s_, y + w * c, 0), (x + w * s_, y - w * c, 0), (x + c * d * .4 + w * .6 * s_, y + s_ * d * .4 - w * .6 * c, h * .6), (x + c * d, y + s_ * d, h)], [(0, 1, 2), (0, 2, 3), (2, 1, 0), (3, 2, 0)], ("5f8f4a", "6fa055", "527f42", "86b062")[i % 4])
 def sombrero(f):
     f.tubo([((0, 0, -.004), .155, .155, {}, Z), ((0, 0, .012), .10, .10, {}, Z), ((0, 0, .055), .062, .062, {}, Z), ((0, 0, .095), .016, .016, {}, Z)], "e0bd6b", 20); f.tubo([((0, 0, .018), .096, .096, {}, Z), ((0, 0, .034), .083, .083, {}, Z)], "c1443c", 20)
+def gorro(f):         # de Navidad: el frente mira a -Y
+    f.tubo([((.064 * math.cos(t), .064 * math.sin(t), .012), .017, .017, {}) for t in [math.tau * k / 20 for k in range(21)]], "f6f3ec", 8, False)
+    f.tubo([((0, 0, .010), .064, .064, {}, Z), ((.002, .004, .050), .054, .054, {}, Z), ((.012, .014, .088), .038, .038, {}, Z), ((.034, .024, .112), .024, .024, {}, Z), ((.058, .030, .112), .012, .012, {}, Z)], "d2362e", 16); f.bola((.068, .032, .098), .021, "f6f3ec", None, 10, 8)
+def corona(f):
+    f.tubo([((.060 * math.cos(t), .060 * math.sin(t), .010), .008, .008, {}) for t in [math.tau * k / 20 for k in range(21)]], "5f8f4a", 6, False)
+    for k in range(9):
+        t = math.tau * k / 9 - math.pi / 2; x, y = .062 * math.cos(t), .062 * math.sin(t); c = ("f7b6cc", "fff4e2", "f4c04a")[k % 3]
+        for j in range(5): a = math.tau * j / 5; f.bola((x - .012 * math.sin(t) * math.cos(a), y + .012 * math.cos(t) * math.cos(a), .016 + .012 * math.sin(a)), .0085, c, None, 6, 5)
+        f.bola((x * 1.10, y * 1.10, .016), .007, "f0a63c" if k % 3 != 2 else "8a5a2a", None, 6, 5)
+def lentes(f):
+    for s in (1, -1):
+        f.tubo([((s * .034, -.008, 0), .029, .025, {}, (0, 1, 0)), ((s * .034, .000, 0), .029, .025, {}, (0, 1, 0))], "c8382f", 16); f.tubo([((s * .034, -.0095, 0), .024, .020, {}, (0, 1, 0)), ((s * .034, -.007, 0), .024, .020, {}, (0, 1, 0))], "1d2030", 16)
+        f.caja((s * .064, .030, .004), (.005, .075, .008), "c8382f")
+    f.caja((0, -.004, .006), (.014, .006, .007), "c8382f")
+def pescadito(f):     # un pescado a cuestas, mirando para adelante
+    f.tubo([((0, -.085, .034), .012, .012, {}), ((0, -.062, .040), .034, .036, {}), ((0, -.010, .042), .046, .046, {}), ((0, .045, .042), .030, .034, {}), ((0, .078, .044), .010, .013, {})], "f08a5a", 14)
+    f.tubo([((0, -.055, .022), .024, .018, {}), ((0, -.010, .014), .036, .024, {}), ((0, .038, .024), .020, .018, {})], "fbe6d2", 12)
+    f.tubo([((0, .072, .044), .006, .012, {}), ((0, .118, .052), .005, .046, {})], "e06a3e", 10); f.malla([(-.004, -.03, .080), (.004, -.03, .080), (0, .012, .116), (-.004, .034, .076), (.004, .034, .076)], [(0, 1, 2), (3, 2, 4), (0, 2, 3), (1, 4, 2)], "e06a3e")
+    for s in (1, -1): f.bola((s * .030, -.056, .050), .012, "ffffff", None, 8, 6); f.bola((s * .037, -.061, .051), .007, "1c1c22", None, 7, 5)
 def panuelo(f):
     f.tubo([((.060 * math.cos(t), .056 * math.sin(t), -.012 * math.sin(t)), .013, .015, {}) for t in [math.tau * k / 20 for k in range(21)]], "c8382f", 8, False)
     f.malla([(-.045, -.058, .0), (.045, -.058, .0), (0, -.078, -.075), (-.045, -.050, .0), (.045, -.050, .0), (0, -.066, -.072)], [(0, 1, 2), (5, 4, 3), (0, 2, 5, 3), (1, 4, 5, 2)], "c8382f"); f.bola((0, .062, .008), .017, "c8382f", None, 8, 6)
@@ -43,6 +62,6 @@ def cascabel(f):
     f.tubo([((.058 * math.cos(t), .054 * math.sin(t), -.012 * math.sin(t)), .007, .010, {}) for t in [math.tau * k / 20 for k in range(21)]], "2f6fae", 8, False); f.bola((0, -.066, -.016), .023, "f0c33c", None, 12, 8); f.caja((0, -.089, -.022), (.026, .006, .005), "6b4a12")
 
 
-for carpeta, lista in ((COSAS, (balde, pescado, taza, sandalia, redes, campana, pasto)), (PUESTOS, (sombrero, panuelo, cascabel))):
+for carpeta, lista in ((COSAS, (balde, pescado, taza, sandalia, redes, campana, pasto)), (PUESTOS, (sombrero, panuelo, cascabel, gorro, corona, lentes, pescadito))):
     for fn in lista:
         limpiar(); f = Figura(); fn(f); k = .68 if fn is sombrero else 1; f.v = [(x * k, y * k, z * k) for x, y, z in f.v]; o = f.objeto(fn.__name__, 45); exportar(os.path.join(carpeta, fn.__name__ + ".glb")); print(fn.__name__, len(o.data.polygons), "caras")

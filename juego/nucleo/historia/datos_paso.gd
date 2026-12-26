@@ -2,11 +2,16 @@ class_name DatosPaso
 extends RefCounted
 ## Una cosa por hacer dentro de una mision. Sale de datos/misiones.json.
 
-## LLEGAR a un lugar; HABLAR; MARCAR varios lugares con las unas, en cualquier orden; TRAER algo.
-enum Tipo { LLEGAR, HABLAR, MARCAR, TRAER }
+## LLEGAR a un lugar; HABLAR; MARCAR varios lugares con las unas, en cualquier orden; TRAER algo;
+## DAR lo que se trajo, soltandolo delante de quien lo pidio.
+enum Tipo { LLEGAR, HABLAR, MARCAR, TRAER, DAR }
 
 const NOMBRES: Dictionary[String, Tipo] = {
-	"llegar": Tipo.LLEGAR, "hablar": Tipo.HABLAR, "marcar": Tipo.MARCAR, "traer": Tipo.TRAER
+	"llegar": Tipo.LLEGAR,
+	"hablar": Tipo.HABLAR,
+	"marcar": Tipo.MARCAR,
+	"traer": Tipo.TRAER,
+	"dar": Tipo.DAR,
 }
 
 ## Clave del cartel que dice que hacer. Las conversaciones no tienen.
@@ -21,6 +26,8 @@ var ordenes: Array[PackedStringArray] = []
 ## Donde se vuelve si lo atrapan o si se retoma la partida.
 var desde := ""
 var gana := ""
+## Una flecha en ese lugar, para mostrar algo que se hace por primera vez.
+var ayuda := ""
 
 
 ## La clave de lo que se le dice al jugador cuando gana algo.
@@ -37,6 +44,7 @@ static func crear(mision: String, lector: LectorDatos) -> DatosPaso:
 	paso.tipo = NOMBRES[tipo_escrito]
 	paso.desde = lector.texto_opcional("desde", "")
 	paso.gana = lector.texto_opcional("gana", "")
+	paso.ayuda = lector.texto_opcional("ayuda", "")
 	for orden in lector.textos("ordenes"):
 		paso.ordenes.append(orden.split(" "))
 	if paso.tipo == Tipo.HABLAR:

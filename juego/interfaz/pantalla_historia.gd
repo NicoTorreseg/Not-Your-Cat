@@ -8,6 +8,10 @@ signal termino_dialogo
 signal termino_titulo
 
 const DURA_TITULO := 3.4
+## Lo que tarda en oscurecerse, y en volver, antes de una conversacion.
+const PARPADEO := 0.16
+## Cuanto crece el contador al sumar uno.
+const FESTEJO := 1.35
 
 var titulando := false
 var _dialogo := CuadroDialogo.new()
@@ -20,6 +24,9 @@ var _telon := ColorRect.new()
 var _por_titular: Array[Array] = []
 var _con_mapa := false
 var _parpados: Array[ColorRect] = []
+var _hechos := 0
+var _contador := Estilo.texto_sobre_juego(26)
+var _marco := PanelContainer.new()
 
 
 func _init() -> void:
@@ -29,7 +36,11 @@ func _init() -> void:
 	_columna.add_theme_constant_override("separation", 8)
 	_cartel.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_cartel.custom_minimum_size.x = 258
-	for pieza: Control in [_cartel, _distancia]:
+	_marco.add_child(_contador)
+	_marco.mouse_filter = MOUSE_FILTER_IGNORE
+	_marco.size_flags_horizontal = SIZE_SHRINK_BEGIN
+	_marco.add_theme_stylebox_override("panel", _borde(Estilo.PAPEL, 2))
+	for pieza: Control in [_cartel, _marco, _distancia]:
 		_columna.add_child(pieza)
 	add_child(_columna)
 	add_child(_mapa)
@@ -69,8 +80,36 @@ func conversar(dialogo: DatosDialogo) -> void:
 func pedir(cartel: String, hechos := 0, total := 0) -> void:
 	_columna.show()
 	_cartel.text = tr(cartel)
-	if total > 1:
-		_cartel.text += "   " + tr("mision.cuenta") % [hechos, total]
+	_marco.visible = total > 1
+	_contador.text = tr("mision.cuenta") % [hechos, total]
+	if hechos > _hechos and _marco.visible:
+		_festejar()
+	_hechos = hechos
+
+
+## Uno mas: el contador salta y el borde se enciende.
+func _festejar() -> void:
+	_marco.pivot_offset = _marco.size * 0.5
+	_marco.add_theme_stylebox_override("panel", _borde(Estilo.ACENTO, 6))
+	_marco.scale = Vector2.ONE * FESTEJO
+	var salto := create_tween().set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	salto.tween_property(_marco, "scale", Vector2.ONE, 0.9)
+	salto.tween_interval(0.8)
+	salto.tween_callback(_marco.add_theme_stylebox_override.bind("panel", _borde(Estilo.PAPEL, 2)))
+
+
+func _borde(color: Color, ancho: int) -> StyleBoxFlat:
+	var caja := Estilo.caja(Estilo.NOCHE, 8)
+	caja.border_color = color
+	caja.set_border_width_all(ancho)
+	return caja
+
+
+## Un parpadeo a oscuras. Lo que se cambie mientras tanto no se ve.
+func oscurecer(si: bool) -> void:
+	var animacion := create_tween()
+	animacion.tween_property(_telon, "color:a", 1.0 if si else 0.0, PARPADEO)
+	await animacion.finished
 
 
 ## El nombre de una parte. A oscuras, tapa todo: pasa el tiempo.

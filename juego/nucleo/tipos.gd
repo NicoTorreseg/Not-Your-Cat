@@ -6,7 +6,7 @@ extends RefCounted
 enum Clase { GATO, VECINO, PERRO, VEHICULO }
 ## TREPAR es subirse a un borde; PARED, ir por una pared con las unas clavadas.
 enum Movimiento { SUELO, AIRE, TREPAR, ATRAPADO, PARED }
-enum Accion { NINGUNA, ZARPAZO, LENGUA, MAULLIDO, DORMIR, PEDIR }
+enum Accion { NINGUNA, ZARPAZO, LENGUA, MAULLIDO, DORMIR, PEDIR, BESO }
 enum Boton {
 	SALTAR = 1,
 	SALTO_SOSTENIDO = 2,
@@ -37,7 +37,7 @@ enum Pose {
 	SACUDE,
 }
 ## Que haria ahora el boton de usar.
-enum Uso { NADA, TOMAR, SOLTAR, DORMIR, AGARRARSE }
+enum Uso { NADA, TOMAR, SOLTAR, DORMIR, AGARRARSE, DAR }
 ## Lo que un gato muestra ademas de moverse.
 enum Aspecto { NADA, ESCONDIDO, AGAZAPADO }
 enum Calidad { BAJA, MEDIA, ALTA }
@@ -58,4 +58,5 @@ const ACCIONES: Dictionary[String, Accion] = {
 	"maullido": Accion.MAULLIDO,
 	"dormir": Accion.DORMIR,
 	"pedir": Accion.PEDIR,
+	"beso": Accion.BESO,
 }

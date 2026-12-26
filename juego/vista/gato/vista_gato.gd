@@ -98,7 +98,8 @@ func _inclinar(foto: FotoActor, delta: float) -> void:
 	var frente := Vector3(sin(foto.rumbo), 0.0, cos(foto.rumbo))
 	var arriba := _acompanar(_sombra.normal, frente) if en_suelo else Vector3.UP
 	# El rumbo ya viene suavizado por el gato; aca solo se suaviza la inclinacion.
-	_arriba = _arriba.slerp(arriba, 1.0 - exp(-INCLINARSE * delta)).normalized()
+	# Nada de slerp: cuando ya casi llego se queja en cada cuadro, y escribir eso traba el celular.
+	_arriba = _arriba.lerp(arriba, 1.0 - exp(-INCLINARSE * delta)).normalized()
 	var costado := _arriba.cross(frente).normalized()
 	_modelo.basis = Basis(costado, _arriba, costado.cross(_arriba))
 

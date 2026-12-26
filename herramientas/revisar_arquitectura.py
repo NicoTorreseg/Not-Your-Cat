@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 JUEGO = Path(__file__).resolve().parent.parent / "juego"
-TODAS = {"nucleo", "contratos", "entrada", "actores", "vista", "interfaz", "sistema", "mundo", "partida", "pruebas", "herramientas"}
+TODAS = {"nucleo", "contratos", "entrada", "actores", "vista", "interfaz", "sistema", "mundo", "relato", "partida", "pruebas", "herramientas"}
 PUEDE_USAR = {
     "nucleo": set(),
     "contratos": {"nucleo"},
@@ -17,12 +17,13 @@ PUEDE_USAR = {
     "sistema": {"nucleo"},
     "mundo": {"nucleo", "contratos"},
     "actores": {"nucleo", "entrada", "contratos"},
+    "relato": TODAS - {"partida", "pruebas", "herramientas"},
     "partida": TODAS - {"pruebas", "herramientas"},
     "pruebas": TODAS,
     "herramientas": TODAS - {"pruebas"},
 }
 GLOBALES = {"Catalogo": "sistema", "CalidadGrafica": "sistema"}
-MAX_LINEAS, MAX_FUNCION, MAX_PARAMETROS, MAX_CLASES_PARTIDA = 200, 30, 4, 8
+MAX_LINEAS, MAX_FUNCION, MAX_PARAMETROS, MAX_CLASES = 200, 30, 4, 8
 # Desde aca conviene separar una responsabilidad, antes de tener que apretar renglones.
 AVISO_LINEAS = 180
 
@@ -88,9 +89,10 @@ def main() -> int:
         lineas = archivo.read_text(encoding="utf-8").count("\n")
         if AVISO_LINEAS <= lineas <= MAX_LINEAS and carpeta(archivo) != "pruebas":
             print(f"cerca del limite: {archivo.relative_to(JUEGO)}, {lineas} lineas")
-    en_partida = sum(1 for c in clases.values() if c == "partida")
-    if en_partida > MAX_CLASES_PARTIDA:
-        fallas.append(f"partida/ tiene {en_partida} clases (maximo {MAX_CLASES_PARTIDA})")
+    for conecta in ("partida", "relato"):      # las dos que conectan todo no pueden volverse un cajon de sastre
+        tiene = sum(1 for c in clases.values() if c == conecta)
+        if tiene > MAX_CLASES:
+            fallas.append(f"{conecta}/ tiene {tiene} clases (maximo {MAX_CLASES})")
     print("\n".join(fallas) or f"arquitectura: bien ({len(archivos)} archivos)")
     return 1 if fallas else 0
 

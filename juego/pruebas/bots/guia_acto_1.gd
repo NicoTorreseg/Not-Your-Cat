@@ -52,7 +52,7 @@ const CAMINOS: Dictionary[String, Array] = {
 		Vector3(-32.4, 5.64, -3.3),
 		Vector3(-32.3, 8.6, -5.0),
 		Vector3(-31.5, 9.1, -6.8),
-		Vector3(-29.5, 10.0, -9.9),
+		Vector3(-29.6, 10.1, -9.9),
 	],
 	"mision.techos.marcar":
 	[
@@ -119,6 +119,7 @@ const CAMINOS: Dictionary[String, Array] = {
 		Vector3(29.5, 9.62, -9.1),
 		Vector3(29.5, 13.02, -11),
 	],
+	"mision.techos.dar": ["soltar"],
 }
 
 var _simulacion: Simulacion

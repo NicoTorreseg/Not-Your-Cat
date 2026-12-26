@@ -25,5 +25,7 @@ void sky() {
 	float hay = step(0.5, edificio.r) * step(alto, 0.33);
 	vec3 pared = mix(vec3(0.36, 0.30, 0.38), vec3(0.09, 0.09, 0.17), noche);
 	pared = mix(pared, color, edificio.b * 0.75) + vec3(1.0, 0.78, 0.45) * edificio.g * mix(0.45, 0.8, noche);
-	COLOR = mix(color, pared, hay);
+	// Mirando desde un techo hacia abajo tambien hay ciudad, cada vez mas en sombra.
+	vec3 abajo = mix(vec3(0.44, 0.34, 0.43), vec3(0.07, 0.07, 0.15), noche);
+	COLOR = mix(mix(color, pared, hay), abajo, smoothstep(0.0, 0.30, -EYEDIR.y));
 }

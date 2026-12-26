@@ -59,9 +59,9 @@ func agregar_gato(fuente: FuenteIntencion) -> Gato:
 ## Suma la historia: quien la lleva, quien la actua y Hana.
 func contar(guardado: EstadoHistoria, misiones: Array[DatosMision], gato: Gato) -> void:
 	historia = Historia.new(misiones, zona, guardado)
-	director = Director.new(vecindario, gato, zona.lugar, zona.objeto)
-	director.hana = _nuevo_gato(Cuadro.PRIMER_AMIGO, GuiaGato.new())
-	director.hana.hide()
+	director = Director.new(vecindario, gato, zona.lugar, zona.objeto_cerca)
+	var gata := _nuevo_gato(Cuadro.PRIMER_AMIGO, GuiaAmiga.new())
+	director.hana = PapelHana.new(gata, gato, zona.lugar)
 	historia.ordeno.connect(director.cumplir)
 
 
@@ -116,6 +116,7 @@ func paso(delta: float) -> Cuadro:
 	for gato in vecindario.presentes.gatos:
 		gato.paso(delta)
 		_cuidar_del_agua(gato)
+		zona.buscar(gato.numero, gato.global_position)
 		cuadro.actores.append(gato.foto())
 	cuadro.actores.append_array(vecindario.paso(delta))
 	cuadro.actores.append_array(zona.transito.fotos())

@@ -1,18 +1,17 @@
 class_name Director
 extends RefCounted
-## Cumple lo que pide la historia: "capitan en Encuentro", "banda corre 0.9", "hana va TechoKenji".
+## Cumple lo que pide la historia: "capitan en Encuentro", "banda corre 0.9", "hana va TechoKenji",
+## "hana hace beso".
 ## Es el unico que sabe traducir esas palabras a perros y gatos.
 
 const TODOS := "banda"
 const HANA := "hana"
-const AL_LADO := 0.9
 const CAIDA := 3.5
-const ANGULOS := 8
 ## Por encima de los toldos y los carteles; el balcon del refugio ya cuenta.
 const ALTO_DE_TECHO := 5.5
 
-## Los gatos de la historia. No entran en Presentes: los perros no los persiguen.
-var hana: Gato
+## Se crea al empezar la historia.
+var hana: PapelHana
 ## Si lo atrapan, vuelve al ultimo techo que piso: asi no hay que cruzar todo el barrio otra vez.
 var _recuerda_techos := false
 var _vecindario: Vecindario
@@ -32,21 +31,30 @@ func _init(vecindario: Vecindario, gato: Gato, lugar: Callable, cosa: Callable) 
 func paso(delta: float) -> Array[FotoActor]:
 	if _recuerda_techos and _esta_en_un_techo():
 		_gato.guarida = _gato.global_transform
-	if hana == null or not hana.visible:
+	if hana == null or not hana.gata.visible:
 		return []
 	hana.paso(delta)
-	return [hana.foto()]
+	return [hana.gata.foto()]
 
 
 ## Que actor es ese nombre, para saber a quien mostrar cuando habla. 0 si no esta.
 func numero_de(nombre: String) -> int:
 	if nombre == HANA:
-		return hana.numero
+		return hana.gata.numero
 	var perro := _vecindario.perro(nombre)
 	if perro != null:
 		return perro.numero
 	var vecino := _vecindario.vecino(nombre)
 	return vecino.numero if vecino != null else _gato.numero
+
+
+## Que se miren los dos que van a hablar.
+func acomodar(nombre: String) -> void:
+	if nombre == HANA:
+		hana.quedarse()
+		Acomodador.de_frente(_gato, hana.gata)
+	elif _vecindario.perro(nombre) != null:
+		Acomodador.de_frente(_gato, _vecindario.perro(nombre))
 
 
 func cumplir(orden: PackedStringArray) -> void:
@@ -93,6 +101,9 @@ func _esta_en_un_techo() -> bool:
 
 
 func _ordenar_gato(orden: PackedStringArray) -> void:
+	if orden[1] in ["hace", "toma"]:
+		_actuar(_gato, orden)
+		return
 	_recuerda_techos = orden[1] == "recuerda"
 	if _recuerda_techos:
 		return
@@ -104,17 +115,10 @@ func _ordenar_gato(orden: PackedStringArray) -> void:
 
 
 func _ordenar_hana(orden: PackedStringArray) -> void:
-	hana.visible = orden[1] != "se_va"
-	match orden[1]:
-		"en":
-			_poner(hana, _lugar.call(orden[2]))
-		"al_lado":
-			_poner(hana, _al_lado())
-		"va":
-			var camino: Array[Vector3] = []
-			for nombre in orden.slice(2):
-				camino.append((_lugar.call(nombre) as Transform3D).origin)
-			(hana.fuente as GuiaGato).conducir(hana, camino)
+	if orden[1] in ["hace", "toma"]:
+		_actuar(hana.gata, orden)
+	else:
+		hana.ordenar(orden)
 
 
 func _poner(gato: Gato, lugar: Transform3D) -> void:
@@ -122,32 +126,25 @@ func _poner(gato: Gato, lugar: Transform3D) -> void:
 	foto.posicion = lugar.origin
 	foto.rumbo = lugar.basis.get_euler().y
 	gato.restaurar(foto)
-	if gato == hana:
-		(hana.fuente as GuiaGato).conducir(hana, [])
 
 
-## Un lugar libre pegado al gato, a su misma altura y mirandolo.
-func _al_lado() -> Transform3D:
-	var centro := _gato.global_position
-	var espacio := _gato.get_world_3d().direct_space_state
-	for i in ANGULOS:
-		var hacia := Vector3.FORWARD.rotated(Vector3.UP, TAU * i / ANGULOS)
-		var pecho := centro + Vector3.UP * 0.3
-		var punto := pecho + hacia * AL_LADO
-		var tapa := PhysicsRayQueryParameters3D.create(pecho, punto, Tipos.Capa.MUNDO)
-		var piso := PhysicsRayQueryParameters3D.create(
-			punto, punto + Vector3.DOWN * 0.5, Tipos.Capa.MUNDO
-		)
-		if espacio.intersect_ray(tapa).is_empty() and not espacio.intersect_ray(piso).is_empty():
-			return Transform3D(
-				Basis(Vector3.UP, atan2(-hacia.x, -hacia.z)), centro + hacia * AL_LADO
-			)
-	return _gato.global_transform
+## Un gesto, o recibir algo en la boca: "hana hace beso", "hana toma pescado".
+func _actuar(quien: Gato, orden: PackedStringArray) -> void:
+	if orden[1] == "hace":
+		quien.gesticular(Tipos.ACCIONES[orden[2]])
+		return
+	var cosa: Node3D = _cosa.call(StringName(orden[2]), quien.global_position)
+	if cosa == null or quien.manos.nombre_carga() == StringName(orden[2]):
+		return
+	for otro: Gato in [_gato, hana.gata]:
+		if otro != quien and otro.manos.nombre_carga() == StringName(orden[2]):
+			otro.manos.soltar()
+	quien.manos.recibir(Agarrable.de(cosa), quien.numero)
 
 
 ## Algo que se cae de arriba: "cae Balde Corte2".
 func _dejar_caer(orden: PackedStringArray) -> void:
-	var cosa: RigidBody3D = _cosa.call(StringName(orden[1].to_lower()))
+	var cosa: RigidBody3D = _cosa.call(StringName(orden[1].to_lower()), _gato.global_position)
 	if cosa == null:
 		return
 	var donde: Transform3D = _lugar.call(orden[2])

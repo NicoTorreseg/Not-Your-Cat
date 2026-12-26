@@ -57,6 +57,7 @@ func _ready() -> void:
 	add_child(_relator)
 	CalidadGrafica.cambio.connect(_zona.aplicar_calidad)
 	_zona.aplicar_calidad(CalidadGrafica.actual())
+	_zona.guardar_hallazgos(_cuaderno.progreso.hallazgos)
 	_foto = _gato.foto()
 	_camara.ubicar(_foto.posicion, _foto.rumbo)
 	_empezar_historia()
@@ -64,7 +65,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	# Con invitados no se puede frenar el mundo mientras uno suena.
-	if _relator.sonando and _transporte == null:
+	if _relator.sonando() and _transporte == null:
 		return
 	_fuente.rumbo_camara = _camara.rumbo()
 	if _anfitrion != null:
@@ -82,13 +83,13 @@ func _physics_process(delta: float) -> void:
 		_cuaderno.anotar(hecho, _gato.numero)
 		if hecho.tipo == Hecho.Tipo.DURMIO and hecho.quien == _gato.numero:
 			_relator.dormir(hecho.que)
-	_pantalla.mostrar_situacion(cuadro, _foto, _gato.uso_posible())
+	_pantalla.mostrar_situacion(cuadro, _foto, _relator.uso(_gato.uso_posible()))
 	_metas = _relator.paso(cuadro, _foto)
 
 
 func _process(delta: float) -> void:
 	var vista := _escenario.vista(_gato.numero)
-	if vista != null and not _relator.sonando:
+	if vista != null and not _relator.sonando():
 		var lugar := vista.get_global_transform_interpolated().origin
 		_camara.seguir(lugar, _foto, delta)
 	_desde_medidas += delta
@@ -140,7 +141,9 @@ func _empezar_historia() -> void:
 	var misiones := Catalogo.misiones_de(_cuaderno.clave_vida())
 	if misiones.is_empty() or _transporte != null:
 		return
-	_relator.contar(_origen as Simulacion, _gato, misiones)
+	var simulacion := _origen as Simulacion
+	simulacion.contar(_cuaderno.progreso.historia, misiones, _gato)
+	_relator.contar(simulacion.historia, simulacion.director, _zona, _gato)
 	_escenario.vestir(Cuadro.PRIMER_AMIGO, Catalogo.pelajes["tricolor"], null)
 
 
@@ -161,7 +164,6 @@ func _armar_pantalla() -> void:
 	_pantalla.arrastre_camara.connect(_camara.girar)
 	_pantalla.llenar(Catalogo.travesuras_de(_vida), Catalogo.pelajes, Catalogo.accesorios)
 	_pantalla.conocer(_cuaderno.progreso, Catalogo.vecinos_de(_vida))
-	_pantalla.eligio_ropa.connect(_elegir_ropa)
 	_pantalla.menu.algo_anda_mal.connect(_guardar_informe)
 	_pantalla.menu.otra_calidad.connect(CalidadGrafica.rotar)
 	_pantalla.menu.agregar("menu.salir", salio.emit.bind(""))
@@ -175,15 +177,12 @@ func _vestirse() -> void:
 	if _anfitrion != null:
 		_vestuario.anunciar_por(_anfitrion.ropa_de, _anfitrion.anunciar_ropa.bind(_gato.numero))
 	_vestuario.vestir_propio()
+	_pantalla.eligio_ropa.connect(_vestuario.cambiar)
+	_cuaderno.hallo.connect(_vestuario.estrenar)
 	if _origen is Invitado:
 		# Al saludar ya dijo que tenia puesto: solo hace falta avisar los cambios.
 		var invitado := _origen as Invitado
 		_vestuario.anunciar_por(invitado.ropa_de, invitado.anunciar_ropa)
-
-
-func _elegir_ropa(pelaje: String, accesorio: String) -> void:
-	_cuaderno.vestir(pelaje, accesorio)
-	_vestuario.elegir(pelaje, accesorio)
 
 
 func _guardar_informe() -> void:

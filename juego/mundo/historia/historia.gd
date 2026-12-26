@@ -70,8 +70,8 @@ func metas(gato: FotoActor) -> Array[Vector3]:
 	if termino() or _esperando:
 		return puntos
 	var ahora := paso_actual()
-	if ahora.tipo == DatosPaso.Tipo.TRAER and not _lo_lleva(ahora, gato):
-		return [_zona.objeto(ahora.objeto).global_position]
+	if not ahora.objeto.is_empty() and not _lo_lleva(ahora, gato):
+		return [_zona.objeto_cerca(ahora.objeto, gato.posicion).global_position]
 	for lugar in _faltan(ahora):
 		puntos.append(_zona.lugar(lugar).origin)
 	puntos.sort_custom(
@@ -112,6 +112,8 @@ func _cumplio(ahora: DatosPaso, gato: FotoActor) -> bool:
 			return pisa and _cerca(ahora.lugares[0], gato.posicion, ahora.radio)
 		DatosPaso.Tipo.TRAER:
 			return _lo_lleva(ahora, gato) and _cerca(ahora.lugares[0], gato.posicion, ahora.radio)
+		DatosPaso.Tipo.DAR:
+			return _lo_dejo(ahora, gato)
 		DatosPaso.Tipo.MARCAR:
 			return _marco_todo(ahora, gato)
 	return false
@@ -120,6 +122,22 @@ func _cumplio(ahora: DatosPaso, gato: FotoActor) -> bool:
 func _lo_lleva(ahora: DatosPaso, gato: FotoActor) -> bool:
 	var cosa := _zona.objeto_numero(gato.carga)
 	return cosa != null and cosa.nombre == ahora.objeto
+
+
+## Lo solto, y quedo cerca de quien lo esperaba.
+func _lo_dejo(ahora: DatosPaso, gato: FotoActor) -> bool:
+	if _lo_lleva(ahora, gato):
+		return false
+	var cosa := _zona.objeto_cerca(ahora.objeto, _zona.lugar(ahora.lugares[0]).origin)
+	return _cerca(ahora.lugares[0], cosa.global_position, ahora.radio)
+
+
+## Si lo que lleva es para darselo a alguien que tiene adelante.
+func puede_dar(gato: FotoActor) -> bool:
+	var ahora := paso_actual()
+	if _esperando or ahora == null or ahora.tipo != DatosPaso.Tipo.DAR:
+		return false
+	return _lo_lleva(ahora, gato) and _cerca(ahora.lugares[0], gato.posicion, ahora.radio)
 
 
 func _marco_todo(ahora: DatosPaso, gato: FotoActor) -> bool:

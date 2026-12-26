@@ -24,6 +24,11 @@ func paso(_intencion: Intencion, delta: float) -> int:
 		_vecino.caminata.quedarse(delta)
 		_vecino.caminata.mirar(_hacia, delta)
 		return SEGUIR
+	if _vecino.rutina.size() == 1:
+		# La historia lo puso ahi: no camina, solo mira para donde le dicen.
+		_vecino.caminata.quedarse(delta)
+		_vecino.caminata.mirar(_vecino.rutina[0].basis.z, delta)
+		return SEGUIR
 	var destino := _vecino.rutina[_proximo].origin
 	if _vecino.caminata.avanzar(destino, _vecino.datos.velocidad, delta):
 		_trabajando = SEGUNDOS_TRABAJANDO

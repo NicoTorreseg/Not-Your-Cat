@@ -29,6 +29,19 @@ def redes(f):
 def campana(f):
     f.tubo([((0, 0, .32), .03, .03, {}, Z), ((0, 0, .27), .15, .15, {}, Z), ((0, 0, .12), .20, .20, {}, Z), ((0, 0, -.22), .235, .235, {}, Z), ((0, 0, -.30), .27, .27, {}, Z), ((0, 0, -.30), .22, .22, {}, Z), ((0, 0, .1), .17, .17, {}, Z)], "5f7f6a", 22)
     for z, r_ in ((.10, .206), (-.12, .228)): f.tubo([((0, 0, z - .014), r_, r_, {}, Z), ((0, 0, z + .014), r_, r_, {}, Z)], "8fae8f", 22)
+def lata(f):
+    f.tubo([((0, 0, -.055), .034, .034, {}, Z), ((0, 0, -.048), .038, .038, {}, Z), ((0, 0, .048), .038, .038, {}, Z), ((0, 0, .055), .034, .034, {}, Z), ((0, 0, .055), .001, .001, {}, Z)], "c8d0d4", 14); f.tubo([((0, 0, -.036), .0392, .0392, {}, Z), ((0, 0, .036), .0392, .0392, {}, Z)], "d2452f", 14); f.tubo([((0, 0, -.008), .0398, .0398, {}, Z), ((0, 0, .010), .0398, .0398, {}, Z)], "f4ead2", 14)
+def sonajero(f):      # el cascabel de regalo, con su cinta
+    f.bola((0, 0, 0), .042, "f0c33c", None, 14, 10); f.caja((0, -.040, -.010), (.05, .012, .008), "6b4a12"); f.caja((0, 0, .044), (.02, .02, .016), "c89a2a")
+    for s in (1, -1): f.bola((s * .030, 0, .058), .020, "c8382f", None, 8, 6)
+def flor(f):
+    f.tubo([((-.10, 0, 0), .005, .005, {}), ((.05, 0, .006), .005, .005, {})], "5f8f4a", 6); f.bola((-.03, .014, .004), .014, "6fa055", None, 6, 5)
+    for k in range(6): a = math.tau * k / 6; f.bola((.066, .028 * math.cos(a), .008 + .028 * math.sin(a)), .017, "f7a6c0", None, 7, 5)
+    f.bola((.075, 0, .008), .014, "f4c04a", None, 8, 6)
+def fideos(f):        # la caja atada con un pano
+    f.caja((0, 0, 0), (.17, .13, .09), "f3ead6"); f.caja((0, 0, .012), (.174, .134, .03), "c8382f"); f.caja((0, 0, .048), (.18, .14, .012), "e2d4b4"); f.tubo([((.0, .05 * math.cos(t), .055 + .05 * math.sin(t)), .006, .006, {}) for t in [math.pi * i / 8 for i in range(9)]], "c8382f", 6)
+def pedazo(f):        # un pedazo de foto
+    v = [(-.08, -.05, 0), (.02, -.065, .004), (.085, -.02, 0), (.06, .055, .006), (-.03, .06, 0), (-.075, .02, .004)]; f.malla([(0, 0, .008)] + v, [(0, i + 1, (i + 1) % 6 + 1) for i in range(6)], "f4ecd8"); w = [(x * .8, y * .78, z + .003) for x, y, z in v]; f.malla([(0, 0, .012)] + w, [(0, i + 1, (i + 1) % 6 + 1) for i in range(6)], "a8825a"); f.malla([(0, 0, .004)] + v, [(0, (i + 1) % 6 + 1, i + 1) for i in range(6)], "e6dcc4")
 def pasto(f):
     import random; r = random.Random(5)
     for i in range(150):
@@ -62,6 +75,6 @@ def cascabel(f):
     f.tubo([((.058 * math.cos(t), .054 * math.sin(t), -.012 * math.sin(t)), .007, .010, {}) for t in [math.tau * k / 20 for k in range(21)]], "2f6fae", 8, False); f.bola((0, -.066, -.016), .023, "f0c33c", None, 12, 8); f.caja((0, -.089, -.022), (.026, .006, .005), "6b4a12")
 
 
-for carpeta, lista in ((COSAS, (balde, pescado, taza, sandalia, redes, campana, pasto)), (PUESTOS, (sombrero, panuelo, cascabel, gorro, corona, lentes, pescadito))):
+for carpeta, lista in ((COSAS, (balde, pescado, taza, sandalia, redes, campana, lata, sonajero, flor, fideos, pedazo, pasto)), (PUESTOS, (sombrero, panuelo, cascabel, gorro, corona, lentes, pescadito))):
     for fn in lista:
         limpiar(); f = Figura(); fn(f); k = .68 if fn is sombrero else 1; f.v = [(x * k, y * k, z * k) for x, y, z in f.v]; o = f.objeto(fn.__name__, 45); exportar(os.path.join(carpeta, fn.__name__ + ".glb")); print(fn.__name__, len(o.data.polygons), "caras")

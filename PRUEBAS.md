@@ -1,6 +1,6 @@
 # Pruebas de Not Your Cat
 
-Cada mecánica y cada modelo nuevo se revisa solo antes de llegar al celular. Al 25/12/2026 hay 194
+Cada mecánica y cada modelo nuevo se revisa solo antes de llegar al celular. Al 25/12/2026 hay 207
 pruebas en `juego/pruebas/casos/`, que tardan un minuto y medio.
 
 ## Reglas
@@ -155,7 +155,7 @@ no dicen si algo es lindo.
 | Habilidades opcionales | Se termina aunque falten las tres de los minijuegos |
 | Pelaje elegido | Aparece en todas las escenas |
 | Historia completa | 10 partidas seguidas, sin trabarse, que terminan en el valle del pan |
-| Duración | El bot hábil tarda entre 45 y 65 minutos |
+| Duración | El bot hábil tarda entre 45 y 65 minutos. **No llega:** va derecho y tarda unos 20. Se mide con Nicolás jugando y se completa en la etapa 8 |
 
 ### 8. Los extras del MVP
 

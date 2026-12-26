@@ -17,6 +17,8 @@ var numero := 0
 var ajustes: AjustesMovimiento
 var fuente := FuenteIntencion.new()
 var rumbo := 0.0
+## En una conversacion nadie lo atrapa.
+var a_salvo := false
 ## Donde despierta si lo atrapan.
 var guarida := Transform3D.IDENTITY
 ## Lo que se quiso hacer en el ultimo paso, para grabarlo.

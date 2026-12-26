@@ -8,6 +8,8 @@ var frases: PackedStringArray
 ## Lo que pasa mientras se dice cada frase, separado por comas: "hana hace beso, gato hace beso".
 ## Una lista mas corta que las frases vale: al resto no le pasa nada.
 var actos: PackedStringArray
+## Cuanto se aleja la camara respecto de lo normal: en un balcon hay poco lugar.
+var aire := 1.0
 
 
 ## La clave del nombre de quien habla.
@@ -19,6 +21,7 @@ static func desde(clave: String, lector: LectorDatos) -> DatosDialogo:
 	var datos := DatosDialogo.new()
 	datos.quienes = lector.textos("quienes")
 	datos.actos = lector.textos_opcional("actos")
+	datos.aire = lector.numero_opcional("aire", 0.3, 2.0, 1.0)
 	for i in datos.quienes.size():
 		datos.frases.append("dialogo.%s.%d" % [clave, i + 1])
 	return datos

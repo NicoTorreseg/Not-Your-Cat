@@ -8,8 +8,12 @@ const TOQUES_MAXIMOS := 8
 const ABAJO := 1.6
 ## Antes de bajar a la calle mira que no haya un perro a menos de esto de donde va a caer.
 const CALLE_LIBRE := 11.0
+## Trabado, prueba este rato para cualquier otro lado antes de insistir.
+const ZAFAR := 70
+const MAS_CAUTELA := 1.5
 const EN_LA_CALLE := 1.0
 const SE_MOVIO := 0.5
+const SUBIO := 1.2
 const PACIENCIA_QUIETO := 60 * 5
 const MUY_ALTO := 3.1
 const PASOS_ATRAS := 75
@@ -33,6 +37,9 @@ var _tramo: Array[Vector3] = []
 var _estaba := Vector3.ZERO
 var _quieto := 0
 var _toques := 0
+var _zafando := 0
+## Cada vez que lo atrapan se fija mejor antes de bajar.
+var _cautela := 0.0
 
 
 ## Cada camino es una lista de lugares; una cadena es un boton: "zarpazo", "usar" o "soltar".
@@ -52,14 +59,19 @@ func leer() -> Intencion:
 	if ahora != _paso:
 		_paso = ahora
 		volver_a_empezar()
+		_cautela = 0.0
 	if _bot != null and _se_cayo():
 		volver_a_empezar(desde_la_calle.call())
+	var colgado := _gato.movimiento_actual() == Tipos.Movimiento.PARED
+	if colgado and _quieto >= PACIENCIA_QUIETO:
+		# Quedo colgado al costado de la enredadera: se suelta de un salto.
+		_quieto = 0
+		return Intencion.crear(Vector3.ZERO, Tipos.Boton.SALTAR)
+	if _zafando > 0:
+		_zafando -= 1
+		return _probar_para_otro_lado()
 	if _bot != null and _se_trabo():
-		if _empezo_a - _gato.global_position.y > ABAJO:
-			# Quedo en una cornisa, y el principio del tramo esta mas arriba.
-			volver_a_empezar(desde_la_calle.call())
-		else:
-			_intentar()
+		_destrabarse()
 	if _bot != null:
 		var intencion := _bot.leer()
 		if _bot.llego():
@@ -71,10 +83,25 @@ func leer() -> Intencion:
 ## Despues de que lo atrapan el camino empieza otra vez, o el que
 ## le digan si desde el refugio conviene otro.
 func volver_a_empezar(antes: Array = []) -> void:
+	_cautela = minf(_cautela + MAS_CAUTELA, CALLE_LIBRE)
 	_restan = _caminos.get(_paso.cartel, []).duplicate()
 	if not antes.is_empty():
 		_restan = antes.duplicate()
 	_bot = null
+
+
+func _destrabarse() -> void:
+	_zafando = ZAFAR
+	if _empezo_a - _gato.global_position.y > ABAJO:
+		# Quedo en una cornisa, y el principio del tramo esta mas arriba.
+		volver_a_empezar(desde_la_calle.call())
+	else:
+		_intentar()
+
+
+func _probar_para_otro_lado() -> Intencion:
+	var hacia := Vector3.FORWARD.rotated(Vector3.UP, 2.4 * int(_reloj / float(ZAFAR)))
+	return Intencion.crear(hacia, Tipos.Boton.SALTAR if _zafando == ZAFAR / 2 else 0)
 
 
 func donde() -> String:
@@ -118,7 +145,9 @@ func _intentar() -> void:
 
 ## Hace rato que no se mueve del lugar: vuelve al principio del tramo y prueba otra vez.
 func _se_trabo() -> bool:
-	if _gato.global_position.distance_to(_estaba) > SE_MOVIO:
+	# Saltar en el lugar, debajo de una escalera, no es moverse.
+	var falta := _gato.global_position - _estaba
+	if Vector2(falta.x, falta.z).length() > SE_MOVIO or absf(falta.y) > SUBIO:
 		_estaba = _gato.global_position
 		_quieto = 0
 	_quieto += 1
@@ -137,7 +166,9 @@ func _es_bajada(desde: float) -> bool:
 
 
 func _hay_perros(donde: Vector3) -> bool:
-	return perros.any(func(perro: Vector3) -> bool: return perro.distance_to(donde) < CALLE_LIBRE)
+	return perros.any(
+		func(perro: Vector3) -> bool: return perro.distance_to(donde) < CALLE_LIBRE + _cautela
+	)
 
 
 func _apretar() -> Intencion:

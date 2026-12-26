@@ -7,6 +7,10 @@ extends RefCounted
 const LLAMADO := 14.0
 ## Despues de rendirse o de atraparlo, este rato no lo buscan.
 const DESINTERES := 5.0
+## Si lo atrapan varias veces seguidas, cada vez lo dejan tranquilo un poco mas.
+const PIEDAD := 4.0
+const PIEDAD_MAXIMA := 16.0
+const SEGUIDAS := 75.0
 const CADA_REPARTO := 0.25
 ## Cuanto se abren los que cortan el paso y desde que distancia van directo.
 const ABRIRSE := 1.7
@@ -22,6 +26,7 @@ var _rastros: Dictionary[Gato, Rastro] = {}
 var _visto: Dictionary[Gato, Vector3] = {}
 var _sin_ver: Dictionary[Gato, float] = {}
 var _desinteres: Dictionary[Gato, float] = {}
+var _piedad: Dictionary[Gato, float] = {}
 ## 0 corre derecho; 1 y -1 se abren a cada lado; 2 se adelanta.
 var _papeles: Dictionary[Perro, int] = {}
 var _para_repartir := 0.0
@@ -45,6 +50,7 @@ func paso(delta: float) -> void:
 		_seguir_rastro(gato, delta)
 		_desinteres[gato] = maxf(_desinteres.get(gato, 0.0) - delta, 0.0)
 		_sin_ver[gato] = _sin_ver.get(gato, 0.0) + delta
+		_piedad[gato] = maxf(_piedad.get(gato, 0.0) - delta * PIEDAD / SEGUIDAS, 0.0)
 	_para_repartir -= delta
 	if _para_repartir <= 0.0:
 		_para_repartir = CADA_REPARTO
@@ -66,7 +72,7 @@ func avisar(quien: Perro, gato: Gato) -> void:
 	for perro in _perros:
 		var oye := perro.distancia(quien.global_position) < LLAMADO
 		var libre := perro.conducta() in [Tipos.Conducta.PATRULLA, Tipos.Conducta.RASTREA]
-		if perro != quien and oye and libre:
+		if perro != quien and oye and libre and not perro.tregua and perro.visible:
 			perro.perseguir(gato)
 
 
@@ -94,6 +100,8 @@ func interesarse(gato: Gato) -> void:
 
 func festejar(gato: Gato) -> void:
 	dejar(gato)
+	_desinteres[gato] += _piedad.get(gato, 0.0)
+	_piedad[gato] = minf(_piedad.get(gato, 0.0) + PIEDAD, PIEDAD_MAXIMA)
 	rastro(gato).cortar()
 	for perro in _perros:
 		if perro.presa == gato:
@@ -101,7 +109,7 @@ func festejar(gato: Gato) -> void:
 
 
 func olvidar(gato: Gato) -> void:
-	for cada: Dictionary in [_rastros, _visto, _sin_ver, _desinteres]:
+	for cada: Dictionary in [_rastros, _visto, _sin_ver, _desinteres, _piedad]:
 		cada.erase(gato)
 	for perro in _perros:
 		perro.olvidar(gato)

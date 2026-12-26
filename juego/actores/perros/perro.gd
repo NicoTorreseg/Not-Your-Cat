@@ -8,6 +8,8 @@ signal sucedio(hecho: Hecho)
 ## Hasta donde llega con la boca por delante de su hocico.
 const MORDIDA := 0.3
 const DEBAJO := -0.5
+## Lo que se queda oliendo donde hubo un ruido: alcanza para que llegue el otro.
+const ESPERA_A_VER := 6.0
 const ALTURA_OJOS := 0.85
 
 var numero := 0
@@ -18,6 +20,9 @@ var caminata: Caminata
 var ronda: Array[Transform3D] = []
 var presa: Gato
 var pose := Tipos.Pose.NADA
+## Ya son amigos: no lo corre mas.
+var tregua := false
+var _actua: PerroActua
 var _conducta := MaquinaEstados.new()
 
 
@@ -34,7 +39,8 @@ func _init(nuevos_datos: DatosPerro, nueva_banda: Banda) -> void:
 	_conducta.agregar(Tipos.Conducta.PERSIGUE, PerroPersigue.new(self))
 	_conducta.agregar(Tipos.Conducta.ESPERA, PerroEspera.new(self))
 	_conducta.agregar(Tipos.Conducta.CANSADO, PerroCansado.new(self))
-	_conducta.agregar(Tipos.Conducta.ACTUA, PerroActua.new(self))
+	_actua = PerroActua.new(self)
+	_conducta.agregar(Tipos.Conducta.ACTUA, _actua)
 
 
 func _ready() -> void:
@@ -43,6 +49,8 @@ func _ready() -> void:
 
 
 func paso(delta: float) -> void:
+	if not visible:
+		return
 	_conducta.paso(null, delta)
 
 
@@ -72,9 +80,35 @@ func perseguir(gato: Gato) -> void:
 
 
 ## Se queda quieto mirando a alguien: lo usa la historia.
-func plantarse(gato: Gato) -> void:
+func plantarse(gato: Gato, nueva_pose := Tipos.Pose.NADA) -> void:
 	presa = gato
+	_actua.preparar(nueva_pose)
 	hacer(Tipos.Conducta.ACTUA)
+
+
+## Va a ver que fue ese ruido. Si esta corriendo a alguien, ni lo oye.
+func investigar(donde: Vector3) -> void:
+	if conducta() != Tipos.Conducta.PERSIGUE:
+		_actua.preparar(Tipos.Pose.OLFATEA, donde, ESPERA_A_VER)
+		hacer(Tipos.Conducta.ACTUA)
+
+
+## Se llevo un golpe: se sacude un rato y sigue con lo que venia haciendo.
+func marearse(segundos: float) -> void:
+	_actua.preparar(Tipos.Pose.SACUDE, Vector3.INF, segundos)
+	hacer(Tipos.Conducta.ACTUA)
+
+
+## Va corriendo hasta ahi y se queda.
+func ir_a(donde: Vector3, y_ahi := Tipos.Pose.NADA) -> void:
+	_actua.preparar(y_ahi, donde)
+	hacer(Tipos.Conducta.ACTUA)
+
+
+## Cuando no esta en la escena, tampoco se lo choca.
+func mostrarse(si: bool) -> void:
+	visible = si
+	collision_layer = Tipos.Capa.VECINOS if si else 0
 
 
 ## Aparece ahi, quieto.
@@ -108,6 +142,8 @@ func alcanza(gato: Gato) -> bool:
 
 ## Si el gato no esta trepado a algo, ni metido donde un perro no entra.
 func llega_tan_alto(gato: Gato) -> bool:
+	if gato.a_salvo:
+		return false
 	var altura := gato.global_position.y - global_position.y
 	return altura < datos.alcance_alto and altura > DEBAJO and not gato.entorno.escondido
 

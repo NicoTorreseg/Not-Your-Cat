@@ -24,6 +24,10 @@ func _ready() -> void:
 	for parte: MeshInstance3D in copia.find_children("*", "MeshInstance3D", true, false):
 		if String(parte.name) in SIN_SOMBRA:
 			parte.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		for i in parte.mesh.get_surface_count():
-			var piel := parte.mesh.surface_get_material(i).resource_name
-			parte.set_surface_override_material(i, PIEL[piel])
+		pintar(parte)
+
+
+static func pintar(parte: MeshInstance3D) -> void:
+	for i in parte.mesh.get_surface_count():
+		var piel := parte.mesh.surface_get_material(i).resource_name
+		parte.set_surface_override_material(i, PIEL[piel])

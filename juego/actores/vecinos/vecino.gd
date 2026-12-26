@@ -119,6 +119,32 @@ func alcanza(gato: Gato) -> bool:
 	return falta.length() < DISTANCIA_ATRAPAR and altura < ALTURA_ALCANCE and altura > -0.5
 
 
+## Aparece ahi y ahi se queda: lo usa la historia.
+func ponerse(lugar: Transform3D) -> void:
+	rutina = [lugar]
+	global_position = lugar.origin
+	rotation.y = lugar.basis.get_euler().y
+	_animo.ir_a(Tipos.Animo.TRANQUILO)
+
+
+## Mira al gato, o le da la espalda.
+func mirar_a(gato: Gato, si: bool) -> void:
+	var hacia := (gato.global_position - global_position) * Vector3(1, 0, 1)
+	if rutina.size() == 1 and not hacia.is_zero_approx():
+		rutina[0].basis = Basis.looking_at(hacia if not si else -hacia, Vector3.UP)
+		_animo.ir_a(Tipos.Animo.TRANQUILO)
+
+
+func ablandarse(gato: Gato) -> void:
+	_cambiar(Tipos.Animo.ENCARINADO, gato, gato.global_position)
+
+
+## Cuando no esta en la escena, tampoco se lo choca.
+func mostrarse(si: bool) -> void:
+	visible = si
+	collision_layer = Tipos.Capa.VECINOS if si else 0
+
+
 ## Lo pone a correr a alguien ya mismo, como en el comienzo de la historia.
 func perseguir(gato: Gato) -> void:
 	_cambiar(Tipos.Animo.PERSIGUIENDO, gato, gato.global_position)

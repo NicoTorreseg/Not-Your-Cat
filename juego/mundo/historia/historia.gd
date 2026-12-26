@@ -8,13 +8,22 @@ signal ordeno(orden: PackedStringArray)
 signal converso(dialogo: String)
 signal gano(que: String)
 signal termino_mision(mision: DatosMision)
+## Hay varias historias para seguir.
+signal hay_que_elegir(cuales: Array[DatosMision])
 signal avanzo
 
-const ZARPAZO_VALE := Tipos.Accion.ZARPAZO
+## Donde despierta si todavia no eligio como seguir.
+const REFUGIO := "Refugio"
+const CERCA_DE_ELEGIR := 2.2
 
 var estado: EstadoHistoria
+## Convierte un nombre en numero de actor. La pone quien arma la partida.
+var numero_de := Callable()
+## Si alguien muestra las conversaciones, cada uno se acomoda recien con la pantalla a oscuras.
+var hay_telon := false
 var _misiones: Array[DatosMision] = []
 var _zona: Zona
+var _regla: ReglaPaso
 var _estaba_atrapado := false
 var _esperando := false
 
@@ -29,31 +38,57 @@ func termino() -> bool:
 	return estado.mision >= _misiones.size()
 
 
+## Null si ya termino o si todavia no eligio como seguir.
 func paso_actual() -> DatosPaso:
-	return null if termino() else _misiones[estado.mision].pasos[estado.paso]
+	return null if termino() or estado.eligiendo else mision_actual().pasos[estado.paso]
+
+
+func mision_actual() -> DatosMision:
+	return null if termino() else _misiones[estado.mision]
+
+
+## Como se cumple el paso de ahora; null si no hay nada que hacer.
+func regla() -> ReglaPaso:
+	return null if _esperando else _regla
 
 
 ## Al empezar o al retomar: pone a cada uno en su lugar y sigue desde el paso guardado.
 func arrancar() -> void:
+	for mision in _misiones:
+		if mision.clave in estado.hechas:
+			mandar(mision.despues)
 	if termino():
 		return
-	var pasos := _misiones[estado.mision].pasos
+	if estado.eligiendo:
+		ordeno.emit(PackedStringArray(["gato", "en", REFUGIO]))
+		hay_que_elegir.emit(opciones())
+		return
 	for i in estado.paso:
-		_ordenar(pasos[i])
+		mandar(mision_actual().pasos[i].ordenes)
 	if not paso_actual().desde.is_empty():
 		ordeno.emit(PackedStringArray(["gato", "en", paso_actual().desde]))
 	_empezar()
 
 
-func paso(gato: FotoActor) -> void:
-	if termino() or _esperando:
+func paso(gato: FotoActor, cuadro: Cuadro) -> void:
+	if estado.eligiendo:
+		_mirar_que_elige(gato)
+	if _regla == null or _esperando:
 		return
-	var ahora := paso_actual()
 	var atrapado := gato.movimiento == Tipos.Movimiento.ATRAPADO
 	if _estaba_atrapado and not atrapado:
-		_ordenar(ahora)
+		_regla.reiniciar()
+		preparar_escena()
 	_estaba_atrapado = atrapado
-	if not atrapado and _cumplio(ahora, gato):
+	if atrapado:
+		return
+	var antes := estado.marcados.size()
+	var cumplio := _regla.cumplio(Momento.crear(gato, cuadro, numero_de))
+	mandar(_regla.pedidos)
+	_regla.pedidos.clear()
+	if estado.marcados.size() > antes:
+		avanzo.emit()
+	if cumplio:
 		_avanzar()
 
 
@@ -64,16 +99,36 @@ func seguir() -> void:
 		_avanzar()
 
 
-## Adonde hay que ir ahora, lo mas cerca primero. Si hay que traer algo, primero donde esta eso.
+## Da por hecho el paso de ahora, sin jugarlo. Lo usan las pruebas.
+func saltear() -> void:
+	_esperando = false
+	_avanzar()
+	_esperando = false
+
+
+## Pone a cada uno donde lo pide el paso de ahora.
+func preparar_escena() -> void:
+	var cual := paso_actual()
+	if not cual.desde.is_empty():
+		ordeno.emit(PackedStringArray(["gato", "vuelve_a", cual.desde]))
+	mandar(cual.ordenes)
+
+
+func mandar(ordenes: Array[PackedStringArray]) -> void:
+	for escrita in ordenes:
+		var orden := estado.cumple(escrita)
+		if not orden.is_empty():
+			ordeno.emit(orden)
+
+
+## Adonde hay que ir ahora, lo mas cerca primero.
 func metas(gato: FotoActor) -> Array[Vector3]:
 	var puntos: Array[Vector3] = []
-	if termino() or _esperando:
-		return puntos
-	var ahora := paso_actual()
-	if not ahora.objeto.is_empty() and not _lo_lleva(ahora, gato):
-		return [_zona.objeto_cerca(ahora.objeto, gato.posicion).global_position]
-	for lugar in _faltan(ahora):
-		puntos.append(_zona.lugar(lugar).origin)
+	if estado.eligiendo:
+		for mision in opciones():
+			puntos.append(_zona.lugar(mision.comienza).origin)
+	elif _regla != null and not _esperando:
+		puntos = _regla.metas(gato)
 	puntos.sort_custom(
 		func(a: Vector3, b: Vector3) -> bool:
 			return a.distance_to(gato.posicion) < b.distance_to(gato.posicion)
@@ -81,86 +136,61 @@ func metas(gato: FotoActor) -> Array[Vector3]:
 	return puntos
 
 
+## Las que faltan de las que pueden venir despues de la ultima que termino.
+func opciones() -> Array[DatosMision]:
+	return _misiones.filter(
+		func(otra: DatosMision) -> bool:
+			return otra.clave in mision_actual().sigue and not otra.clave in estado.hechas
+	)
+
+
+func _mirar_que_elige(gato: FotoActor) -> void:
+	for mision in opciones():
+		if _zona.lugar(mision.comienza).origin.distance_to(gato.posicion) < CERCA_DE_ELEGIR:
+			estado.eligiendo = false
+			estado.mision = _misiones.find(mision)
+			avanzo.emit()
+			_empezar()
+			return
+
+
 func _empezar() -> void:
 	var ahora := paso_actual()
-	_ordenar(ahora)
+	_regla = null
+	if ahora.tipo != DatosPaso.Tipo.HABLAR:
+		_regla = Reglamento.para(ahora, _zona, estado)
+	if _regla != null or not hay_telon:
+		preparar_escena()
 	empezo.emit(ahora)
 	if ahora.tipo == DatosPaso.Tipo.HABLAR:
 		_esperando = true
-		converso.emit(ahora.dialogo)
-
-
-func _ordenar(cual: DatosPaso) -> void:
-	if not cual.desde.is_empty():
-		ordeno.emit(PackedStringArray(["gato", "vuelve_a", cual.desde]))
-	for orden in cual.ordenes:
-		ordeno.emit(orden)
-
-
-func _faltan(ahora: DatosPaso) -> PackedStringArray:
-	var faltan := PackedStringArray()
-	for lugar in ahora.lugares:
-		if not lugar in estado.marcados:
-			faltan.append(lugar)
-	return faltan
-
-
-func _cumplio(ahora: DatosPaso, gato: FotoActor) -> bool:
-	match ahora.tipo:
-		DatosPaso.Tipo.LLEGAR:
-			var pisa := gato.movimiento == Tipos.Movimiento.SUELO
-			return pisa and _cerca(ahora.lugares[0], gato.posicion, ahora.radio)
-		DatosPaso.Tipo.TRAER:
-			return _lo_lleva(ahora, gato) and _cerca(ahora.lugares[0], gato.posicion, ahora.radio)
-		DatosPaso.Tipo.DAR:
-			return _lo_dejo(ahora, gato)
-		DatosPaso.Tipo.MARCAR:
-			return _marco_todo(ahora, gato)
-	return false
-
-
-func _lo_lleva(ahora: DatosPaso, gato: FotoActor) -> bool:
-	var cosa := _zona.objeto_numero(gato.carga)
-	return cosa != null and cosa.nombre == ahora.objeto
-
-
-## Lo solto, y quedo cerca de quien lo esperaba.
-func _lo_dejo(ahora: DatosPaso, gato: FotoActor) -> bool:
-	if _lo_lleva(ahora, gato):
-		return false
-	var cosa := _zona.objeto_cerca(ahora.objeto, _zona.lugar(ahora.lugares[0]).origin)
-	return _cerca(ahora.lugares[0], cosa.global_position, ahora.radio)
-
-
-## Si lo que lleva es para darselo a alguien que tiene adelante.
-func puede_dar(gato: FotoActor) -> bool:
-	var ahora := paso_actual()
-	if _esperando or ahora == null or ahora.tipo != DatosPaso.Tipo.DAR:
-		return false
-	return _lo_lleva(ahora, gato) and _cerca(ahora.lugares[0], gato.posicion, ahora.radio)
-
-
-func _marco_todo(ahora: DatosPaso, gato: FotoActor) -> bool:
-	if gato.accion == ZARPAZO_VALE:
-		for lugar in _faltan(ahora):
-			if _cerca(lugar, gato.posicion, ahora.radio):
-				estado.marcar(lugar)
-				avanzo.emit()
-	return _faltan(ahora).is_empty()
-
-
-func _cerca(lugar: String, punto: Vector3, radio: float) -> bool:
-	return _zona.lugar(lugar).origin.distance_to(punto) < radio
+		converso.emit(estado.completar(ahora.dialogo))
 
 
 func _avanzar() -> void:
 	var terminado := paso_actual()
-	var mision := _misiones[estado.mision]
 	if not terminado.gana.is_empty() and not estado.tiene(terminado.gana):
 		estado.ganado.append(terminado.gana)
 		gano.emit(terminado.gana)
-	if estado.avanzar(mision.pasos.size()):
-		termino_mision.emit(mision)
+	if estado.avanzar(mision_actual().pasos.size()):
+		_terminar_mision()
 	avanzo.emit()
-	if not termino():
+	if not termino() and not estado.eligiendo:
 		_empezar()
+
+
+func _terminar_mision() -> void:
+	var hecha := mision_actual()
+	estado.terminar(hecha.clave)
+	mandar(hecha.despues)
+	_regla = null
+	var faltan := opciones()
+	if faltan.is_empty():
+		estado.mision = _misiones.size()
+	elif hecha.elige:
+		estado.eligiendo = true
+	else:
+		estado.mision = _misiones.find(faltan[0])
+	termino_mision.emit(hecha)
+	if estado.eligiendo:
+		hay_que_elegir.emit(faltan)

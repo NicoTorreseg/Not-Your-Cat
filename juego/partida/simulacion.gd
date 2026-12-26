@@ -18,7 +18,8 @@ var vecindario := Vecindario.new()
 var historia: Historia
 var director: Director
 var paso_actual := 0
-var _movimiento := "gato"
+var _escenografia: Escenografia
+var _vida := DatosVida.new()
 var _registro := RegistroTravesuras.new([])
 var _hechos: Array[Hecho] = []
 var _relanzador := Relanzador.new()
@@ -28,7 +29,7 @@ var _orillas: Dictionary[int, Vector3] = {}
 
 func cargar_vida(vida: DatosVida) -> void:
 	_registro = RegistroTravesuras.new(Catalogo.travesuras_de(vida))
-	_movimiento = vida.movimiento
+	_vida = vida
 	cargar_zona(vida.zona)
 	for clave in vida.vecinos:
 		var datos := Catalogo.vecinos[clave]
@@ -60,9 +61,13 @@ func agregar_gato(fuente: FuenteIntencion) -> Gato:
 func contar(guardado: EstadoHistoria, misiones: Array[DatosMision], gato: Gato) -> void:
 	historia = Historia.new(misiones, zona, guardado)
 	director = Director.new(vecindario, gato, zona.lugar, zona.objeto_cerca)
-	var gata := _nuevo_gato(Cuadro.PRIMER_AMIGO, GuiaAmiga.new())
-	director.hana = PapelHana.new(gata, gato, zona.lugar)
+	for nombre in _vida.elenco:
+		var numero := Cuadro.PRIMER_AMIGO + director.elenco.size()
+		director.sumar(nombre, _nuevo_gato(numero, GuiaAmiga.new()))
+	_escenografia = Escenografia.new(zona)
+	historia.numero_de = director.numero_de
 	historia.ordeno.connect(director.cumplir)
+	historia.ordeno.connect(_escenografia.cumplir)
 
 
 func quitar_gato(gato: Gato) -> void:
@@ -132,7 +137,7 @@ func paso(delta: float) -> Cuadro:
 
 
 func _nuevo_gato(numero: int, fuente: FuenteIntencion) -> Gato:
-	var gato := Gato.new(Catalogo.movimientos[_movimiento], Catalogo.acciones)
+	var gato := Gato.new(Catalogo.movimientos[_vida.movimiento], Catalogo.acciones)
 	gato.numero = numero
 	gato.fuente = fuente
 	gato.guarida = zona.lugar_guarida()

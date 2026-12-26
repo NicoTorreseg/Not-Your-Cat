@@ -378,16 +378,21 @@ borde de luz del gato, que pone cada `Zona`).
 |---|---|---|
 | nucleo/historia | `DatosMision`, `DatosPaso`, `DatosDialogo` | Qué hay que hacer, en qué orden y quién dice cada frase. Salen de `misiones.json` y `dialogos.json` |
 | nucleo/historia | `EstadoHistoria` | Por dónde va: es lo único que se guarda |
-| mundo/historia | `Historia` | Mirar al gato y pasar de paso. Avisa; no manda |
+| mundo/historia | `Historia` | Mirar al gato, pasar de paso y dejar elegir qué historia sigue. Avisa; no manda |
+| mundo/historia/reglas | `ReglaPaso` y una por tipo | Cuándo se cumple un paso. Un tipo nuevo es una regla nueva y un renglón en `Reglamento` |
+| nucleo/historia | `Pestillo` | Las tres trabas y su aguja, sin pantalla |
+| mundo/historia | `Escenografia`, `Movil`, `Cielo` | Lo que la historia le pide al lugar: `"abre TrampaRed"`, `"cielo noche"`, `"camioneta arranca"` |
 | actores | `Director` | Cumplir lo que piden los datos: `"capitan en Encuentro"`, `"banda corre 0.88"`, `"hana va TechoKenji"` |
 | actores/perros | `PerroActua` | Quieto y mirando, hasta que la historia diga otra cosa |
 | actores/gato | `GuiaGato` | Llevar a un gato por una lista de lugares. Lo usan Hana y los bots |
 | vista | `CamaraEscena` | Encuadrar al que habla sin nada adelante |
 | interfaz | `PantallaHistoria`, `CuadroDialogo`, `Minimapa` | Lo que la historia dibuja encima |
-| actores | `PapelHana`, `GuiaAmiga` | Lo que hace Hana. Guía, espera al que se queda atrás y, si no avanza, da un salto largo: nunca se traba |
+| actores | `PapelGato`, `GuiaAmiga` | Lo que hace un gato del elenco (Hana, Tinta; se eligen en `vidas.json`). Guía, espera al que se queda atrás y, si no avanza, da un salto largo: nunca se traba |
 | actores | `Acomodador` | Poner frente a frente a dos que van a hablar, a oscuras |
 | relato | `Relator` | Qué hay que hacer, dónde y qué se ganó |
 | relato | `Conversacion`, `Suenos` | Las escenas habladas, con lo que pasa en cada frase (`actos`), y los sueños de la guarida |
+| relato | `AlbumFoto`, `Herencia` | La foto rota, y lo que pasa de una vida a la otra |
+| vista | `Retrato` | Sacar la foto con los modelos del juego y el pelaje elegido |
 | vista | `Pistas`, `Corazones` | El aro en el piso, la flecha de por dónde se trepa, los corazones |
 | mundo/hallazgos | `Hallazgo` | Una prenda escondida. Cuál es sale de `datos/accesorios.json` (`"donde": "escondido"`) |
 | nucleo | `ReglaEscala` | Achicar la imagen del mundo cuando ni en baja alcanza |

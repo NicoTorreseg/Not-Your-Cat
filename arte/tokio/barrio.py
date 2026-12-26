@@ -17,11 +17,11 @@ def lados(lote):
 def cara(lote, cual): x, z, mira, largo = lados(lote)[cual]; o.frente(x, z, mira); return largo
 
 
-def volumen(lote, alto, color, frente, huecos=(), ciegas=(), techo="77736c", zocalo=None, bordes=("sur", "norte", "este", "oeste"), hondo=0.):
+def volumen(lote, alto, color, frente, huecos=(), ciegas=(), techo="77736c", zocalo=None, bordes=("sur", "norte", "este", "oeste"), hondo=0., nichos={}):
     x0, x1, z0, z1 = LOTES[lote]; o.en(lote)
     for c in ("sur", "norte", "este", "oeste"):
         if c in ciegas: continue
-        largo = cara(lote, c); P.muro(o, 0, largo, 0, alto, color if c == frente else tono(color, .92), huecos if c == frente else (), 1.1 if c == frente else 2.2, zocalo)
+        largo = cara(lote, c); P.muro(o, 0, largo, 0, alto, color if c == frente else tono(color, .92), huecos if c == frente else nichos.get(c, ()), 1.1 if c == frente else 2.2, zocalo)
         if c in bordes: P.parapeto(o, 0, largo, alto, color=tono(color, .85))
     o.frente(0, 0); nx, nz = round((x1 - x0) / 2.4), round((z1 - z0) / 2.4)
     for i in range(nx):
@@ -74,6 +74,13 @@ def aiko():
     azotea("aiko", 8.9); o.caja(3.4, .9, -3, 2.4, 1.8, 2.2, "a39680", solido="tapa"); o.panel(2.9, .05, 3.8, 1.75, -1.89, "5e4a3a"); [P.maceta(o, -4.6 + i * .5, 4.6, 0, .16, .26, azar.choice(("5b8a45", "7a9a4a", "86a65a"))) for i in range(4)]; P.ropa(o, -1.5, 1.9, 4.2, 1.5); [o.cilindro((x, 0, 1.5), (x, 1.95, 1.5), .03, HIERRO, 5) for x in (-3.6, .6)]
 
 
+def antena():
+    """La antena vieja donde terminan las carreras."""
+    x, z = -2.2, -4.6; o.cilindro((x, 0, z), (x, 2.6, z), .04, HIERRO, 6); o.choca(x, 1.3, z, .1, 2.6, .1, "chico")
+    for y, l in ((2.5, .7), (2.25, .9), (2.0, 1.1), (1.75, 1.3)): o.tubo_libre([(x - l / 2, y, z), (x + l / 2, y, z)], .014, "9aa3a8", 4)
+    [o.tubo_libre([(x, 1.5, z), (x + a, .02, z + b)], .008, HIERRO, 3) for a, b in ((.8, .5), (-.8, .5), (0, -.9))]; o.marca("Antena", x, .02, z + 1.1, 180)
+
+
 def kenji():
     """El puesto de fideos: abierto, con mostrador, cortina de tela y cinco faroles."""
     volumen("kenji", 8.4, "7c5a45", "sur", huecos=[(3.4, 8.8, 0, 2.45)], hondo=1.7, zocalo="4b3527"); cara("kenji", "sur"); P.cartel_h(o, 5.6, 3.3, 4.6, 1.15, "ramen")
@@ -84,11 +91,12 @@ def kenji():
     [o.caja(3.9 + k * .75, 1.75, -1.55, .55, .5, .1, azar.choice(("e9dcc0", "c25b4e", "f0d9a0")), LUZ) for k in range(6)]; o.cilindro((8.2, 1.05, -1.1), (8.2, 1.5, -1.1), .26, CHAPA, 12, LUZ)
     o.textura(a + .1, 1.62, b - .1, 2.32, .10, "noren", PAPEL); o.caja(6.1, 2.35, .1, 5.5, .05, .05, "4a3727"); P.toldo(o, 2.6, 9.8, 2.72, 1.25, "a8342b", "8f2a24", .6); [P.farol(o, u, 2.28, 1.02) for u in (3.1, 4.5, 5.9, 7.3, 9.2)]; o.foco(6.1, 1.6, .8, 1.1, 5.5)
     o.caja(9.5, .62, .55, .5, 1.05, .05, "a9794a", atras=True, solido="chico"); o.textura(9.28, .2, 9.72, 1.1, .58, "menu", PAPEL); P.maquina(o, 1.75, .38, "maquina_roja"); P.cajon(o, .55, .35, 0); P.cajon(o, .55, .35, .34, "5f86ad"); P.maceta(o, 2.65, .35, 0, .15, .3)
+    o.marca("Fideos", 3.7, 1.16, -.5)
     # la subida a los saltos: maquina, toldo, y de aire en aire hasta el techo
     P.aire(o, 9.0, 3.28); P.aire(o, 7.9, 4.38); P.aire(o, 9.0, 5.46); P.aire(o, 7.9, 6.5); o.caja(9.0, 7.62, .18, 1.1, .1, .36, HORMIGON, solido="chico")
     fila_ventanas((1.8, 4.4, 6.2), 4.45, 1.3, 1.25, (3, 0, 1)); fila_ventanas((1.8, 4.4, 6.2), 6.55, 1.3, 1.25, (0, 1, 0)); P.cartel_v(o, .55, 3.7, .62, 2.6, "ramen_v"); P.cartel_v(o, 10.4, 3.4, .66, 2.9, "tsukimi")
     cara("kenji", "norte"); P.puerta(o, 3, color="4b3527", luz=CALIDA); fila_ventanas((2, 5.5, 9), 3.6, 1.1, 1.1, (1, 0, 0)); fila_ventanas((2, 5.5, 9), 6.0, 1.1, 1.1, (0, 0, 2)); P.columna(o, 7.3, 1.4, 4.2, REJA, HIERRO); o.trepa(REJA, 7.3, 4.2, 1.3, 4.55, HIERRO); P.aire(o, 1.2, 2.6); [P.cajon(o, 5 + i * .6, .3, 0, c) for i, c in enumerate(("5f86ad", "c79a4e"))]
-    azotea("kenji", 8.4); [P.aire(o, u, .02, 2) for u in (-3, -1.9)]; o.cilindro((3, 0, -2), (3, 1.1, -2), .32, CHAPA, 10); o.cilindro((3, 1.1, -2), (3, 1.25, -2), .42, HIERRO, 10); o.choca(3, .6, -2, .6, 1.2, .6, "chico"); o.caja(-1, .5, -4, 1.6, 1.0, 1.2, "8b8378", solido="chico")
+    azotea("kenji", 8.4); antena(); [P.aire(o, u, .02, 2) for u in (-3, -1.9)]; o.cilindro((3, 0, -2), (3, 1.1, -2), .32, CHAPA, 10); o.cilindro((3, 1.1, -2), (3, 1.25, -2), .42, HIERRO, 10); o.choca(3, .6, -2, .6, 1.2, .6, "chico"); o.caja(-1, .5, -4, 1.6, 1.0, 1.2, "8b8378", solido="chico")
 
 
 def escalera():
@@ -123,15 +131,29 @@ def tanque():
 
 
 # ------------------------------------------------------------ lado sur
+def deposito():
+    """El cuarto del mercado que da al pasaje. La puerta se corre y es un mueble aparte (moviles.py)."""
+    x0, x1, z0, z1 = LOTES["mercado"]; a, b, h, d = 8.4, 10.6, 2.35, 2.2; za, zb = z0 + a, z0 + b
+    entero = next(s for s in o.solidos["tapa"] if s[3] == x1 - x0 and s[4] == 6.0); o.solidos["tapa"].remove(entero); fondo = entero[2] - entero[5] / 2; o.frente(0, 0)
+    for xa, xb, z2, z3, y0, y1 in ((x0 + d, x1, fondo, z1, 0, 6.), (x0, x0 + d, fondo, za, 0, 6.), (x0, x0 + d, zb, z1, 0, 6.), (x0, x0 + d, za, zb, h, 6.)): o.choca((xa + xb) / 2, (y0 + y1) / 2, (z2 + z3) / 2, xb - xa, y1 - y0, z3 - z2)
+    cara("mercado", "oeste"); o.panel(a, 0, b, h, -d, "8a6442", PARED, "6d5138"); o._cara([(a, .005, 0), (b, .005, 0), (b, .005, -d), (a, .005, -d)], "6e5338", PARED); o._cara([(a, h, -d), (b, h, -d), (b, h, 0), (a, h, 0)], "4a3727", PARED); o._cara([(a, 0, 0), (a, 0, -d), (a, h, -d), (a, h, 0)], "7a5636", PARED); o._cara([(b, 0, -d), (b, 0, 0), (b, h, 0), (b, h, -d)], "7a5636", PARED)
+    for u, v, w, c in ((8.8, 0, -1.8, "c79a4e"), (9.4, 0, -1.85, "5f86ad"), (8.85, .34, -1.8, "b3423a"), (10.2, 0, -1.8, "5b8a6a")): P.cajon(o, u, w, v, c)
+    for v in (1.35, 1.8): o.caja((a + b) / 2, v, -d + .2, b - a, .05, .36, "5c4030", solido="chico"); [o.caja(a + .3 + k * .32, v + .13, -d + .2, .2, .2, .2, azar.choice(("d8cdb4", "b98350", "8f9aa0", "c25b4e"))) for k in range(6)]
+    o.foco((a + b) / 2, 1.9, -1.0, .9, 4.); o.caja((a + b) / 2, h - .08, -1.0, .2, .1, .2, CALIDA, LUZ, atras=True)
+    for u in (a - .06, b + .06): o.caja(u, h / 2, .03, .12, h + .1, .1, "4a3727")
+    o.caja((a + b) / 2, h + .1, .05, b - a + 1.9, .14, .14, "4a3727")      # el riel
+    o.marca("Pedazo2", 9.0, .03, -1.0); o.marca("BomboDuerme", 9.6, .02, .75, 90); o.marca("PestilloDeposito", 7.85, .02, .55, 180); o.marca("SalidaDeposito", 5.2, .02, 1.6, 90)
+
+
 def mercado():
-    volumen("mercado", 6.0, "b08a5e", "norte", zocalo="6d5138", huecos=[(1.0, 6.2, 0, 2.7), (7.4, 12.6, 0, 2.7), (13.8, 19.0, 0, 2.7)], hondo=1.6, techo="6f7a74"); cara("mercado", "norte"); P.cartel_h(o, 10, 4.35, 6.8, 1.5, "hinode", .22)
+    volumen("mercado", 6.0, "b08a5e", "norte", zocalo="6d5138", huecos=[(1.0, 6.2, 0, 2.7), (7.4, 12.6, 0, 2.7), (13.8, 19.0, 0, 2.7)], hondo=1.6, techo="6f7a74", nichos={"oeste": [(8.4, 10.6, 0, 2.35)]}); deposito(); cara("mercado", "norte"); P.cartel_h(o, 10, 4.35, 6.8, 1.5, "hinode", .22)
     for k, (a, b) in enumerate(((1.0, 6.2), (7.4, 12.6), (13.8, 19.0))):
         o.panel(a, 0, b, 2.7, -1.6, "9c6a3e", LUZ, "e2a45c"); o._cara([(a, 0, 0), (b, 0, 0), (b, 0, -1.6), (a, 0, -1.6)], "6e5338", LUZ); o._cara([(a, 2.7, -1.6), (b, 2.7, -1.6), (b, 2.7, 0), (a, 2.7, 0)], "7a5636", LUZ); o._cara([(a, 0, 0), (a, 0, -1.6), (a, 2.7, -1.6), (a, 2.7, 0)], "a87848", LUZ); o._cara([(b, 0, -1.6), (b, 0, 0), (b, 2.7, 0), (b, 2.7, -1.6)], "a87848", LUZ)
         for i in range(4):      # cajones inclinados con fruta
             u = a + .75 + i * 1.22; c = (("d8452f", "e9a23a", "7fae4a", "c9d25a"), ("e07a3a", "8a4a8f", "f0d05a", "6a9a4a"), ("d8452f", "f0e6d0", "a8c85a", "e9a23a"))[k][i]; o.caja(u, .335, .05, 1.1, .67, .75, "8a6442"); [o.caja(u - .42 + p * .21, .72, -.2 + q * .22, .17, .15, .17, tono(c, azar.uniform(.8, 1.2)), LUZ) for p in range(5) for q in range(3)]
         o.caja((a + b) / 2, .30, .03, b - a - .24, .60, .74, "5f442c"); o.choca((a + b) / 2, .4, .05, b - a - .24, .8, .75, "chico"); P.toldo(o, a - .2, b + .2, 2.82, 1.35, ("4f8a5a", "a8342b", "3f6fa8")[k], "f0e8d2"); [P.farol(o, u, 2.35, 1.1, "farol_blanco", .13, .34) for u in (a + .4, (a + b) / 2, b - .4)]; o.foco((a + b) / 2, 1.7, .9, 1., 5.)
     [o.caja(u, 1.4, .12, .5, 2.8, .24, "6d5138", solido="chico") for u in (.5, 6.8, 13.2, 19.5)]; fila_ventanas((2.6, 5, 15, 17.4), 4.1, 1.4, 1.0, (0, 1, 0, 0), marco="6d5138"); P.aire(o, .7, 3.4, .1); P.aire(o, 1.6, 4.4, .1); P.cajon(o, 6.8, .55, 0); P.cajon(o, 6.8, .55, .34, "5f86ad"); P.cajon(o, 13.2, .55, 0, "b3423a")
-    cara("mercado", "oeste"); P.columna(o, 5, 1.4, 3.0, MADERA, "8a6442"); o.trepa(MADERA, 5, 3.0, 1.3, 3.35, "8a6442"); P.puerta(o, 9.5, 1.8, 2.3, "5c4030"); fila_ventanas((2, 12.5), 3.4, 1.3, 1.0, (0, 3), marco="6d5138"); [P.cajon(o, 7.4, .3, i * .34, c) for i, c in enumerate(("c79a4e", "5b8a6a"))]; o.foco(9.5, 2.6, .8, .8, 4.); o.caja(9.5, 2.62, .12, .2, .12, .24, CALIDA, LUZ); o.marca("PuertaDeposito", 9.5, .02, 1.0)
+    cara("mercado", "oeste"); P.columna(o, 5, 1.4, 3.0, MADERA, "8a6442"); o.trepa(MADERA, 5, 3.0, 1.3, 3.35, "8a6442"); fila_ventanas((2, 12.5), 3.4, 1.3, 1.0, (0, 3), marco="6d5138"); [P.cajon(o, 7.4, .3, i * .34, c) for i, c in enumerate(("c79a4e", "5b8a6a"))]; o.foco(9.5, 2.6, .8, .8, 4.); o.caja(9.5, 2.62, .12, .2, .12, .24, CALIDA, LUZ); o.marca("PuertaDeposito", 9.5, .02, 1.0)
     cara("mercado", "este"); P.columna(o, 6, 1.4, 3.0, ENREDADERA, HOJA); o.trepa(ENREDADERA, 6, 3.0, 1.3, 3.35, HOJA); fila_ventanas((2, 10, 13), 3.4, 1.3, 1.0, (0, 1, 0), marco="6d5138")
     azotea("mercado", 6.0); [o.caja(x, .28, z, 3.4, .5, 1.5, "8d9a94", solido="chico") or o._cara([(x - 1.6, .54, z + .7), (x + 1.6, .54, z + .7), (x + 1.6, .54, z - .7), (x - 1.6, .54, z - .7)], "f3c98a", LUZ) for x in (-5.5, 0, 5.5) for z in (-2.5, 2.5)]
 
@@ -153,7 +175,7 @@ def placita():
     o.caja(ax, 1.62, az + 2.3, 1.9, .12, .11, "c2412f", atras=True); o.caja(ax, 2.06, az + 2.3, 2.5, .14, .18, "c2412f", atras=True); o.caja(ax, 2.16, az + 2.3, 2.6, .06, .24, "2a2422", atras=True, solido="chico"); [P.farol(o, ax + d, 1.2, az + 1.15, "farol_blanco", .12, .3) for d in (-.75, .75)]
     for bx, bz in ((-1, -5.6), (5.2, -4.8)): o.caja(bx, .42, bz, 1.7, .07, .45, "9a7048", atras=True, solido="chico"); [o.caja(bx + d, .2, bz, .08, .4, .4, HIERRO, atras=True, solido="chico") for d in (-.65, .65)]
     for fx, fz in ((-1.6, 1.6), (.4, 6.0)): o.caja(fx, .5, fz, .2, 1.0, .2, "9b968b", atras=True); o.caja(fx, 1.15, fz, .42, .32, .42, CALIDA, LUZ, atras=True); o.caja(fx, 1.38, fz, .56, .12, .56, "8a857a", atras=True); o.caja(fx, .97, fz, .46, .06, .46, "8a857a", atras=True); o.foco(fx, 1.1, fz, .9, 4.); o.choca(fx, .72, fz, .44, 1.44, .44, "chico")
-    [P.maceta(o, x, -7.0, 0, .2, .3, c, .35) for x, c in ((-6.6, "5b8a45"), (-3, "c25b7a"), (3.0, "d8a03a"), (6.6, "5b8a45"))]; o.marca("Flor", -3, .05, -6.3)
+    [P.maceta(o, x, -7.0, 0, .2, .3, c, .35) for x, c in ((-6.6, "5b8a45"), (-3, "c25b7a"), (3.0, "d8a03a"), (6.6, "5b8a45"))]; o.marca("Flor", -3, .05, -6.0); o.marca("Altar", ax, .62, az + .75)
 
 
 def pescaderia():
@@ -249,6 +271,13 @@ def suelo():
     o.choca(0, -.5, -1, 82, 1, 43, "piso")
 
 
+def charco():
+    """Una canilla que pierde y el agua en el piso del pasaje: tapa cualquier olor."""
+    u, w = 11.9, 3.25; n = 16; g = lambda t, r: (u + math.cos(t) * r * (1 + .16 * math.sin(3 * t + 1)) * 1.25, .022, w + math.sin(t) * r * (1 + .12 * math.sin(2 * t)) * .62)
+    for i in range(n): a, b = math.tau * i / n, math.tau * (i + 1) / n; o._cara([(u, .022, w), g(b, .85), g(a, .85)], "6f97b8", VIDRIO)
+    o.cilindro((u + .2, 0, 3.95), (u + .2, .8, 3.95), .04, HIERRO, 6); o.cilindro((u + .2, .78, 3.95), (u + .2, .74, 3.72), .028, "c98d52", 6); o.choca(u + .2, .4, 3.95, .1, .8, .1, "chico"); o.marca("Charco", u, .02, w)
+
+
 def calle():
     o.en("calle").frente(0, 0)
     for z0, z1 in ((-4.5, -2.6), (2.6, 4.5)):      # el cordon; el dibujo de la vereda va en piso.py
@@ -267,7 +296,7 @@ def calle():
     o.frente(-26, 4.7, 180, ALTO_VEREDA); o.frente(0, 3.2, 180, ALTO_VEREDA)
     P.bici(o, 1.6, 0, color="4f8a5a"); P.bici(o, 3.0, .1, color="d8a03a"); P.maquina(o, -11.0, -.95, "maquina_roja"); P.maquina(o, -12.1, -.95, "maquina_azul", .8)
     [o.cilindro((x, 0, 0), (x, .8, 0), .06, "e6b93a", 8) or o.cilindro((x, .5, 0), (x, .62, 0), .064, NEGRO, 8, tapas=False) or o.choca(x, .4, 0, .14, .8, .14, "chico") for x in (3.9, -9.8, -14.0, 24.0, 28.0)]
-    o.en("pasaje").frente(-28, 19.5, 90); [P.cajon(o, u, .4, v, c) for u, v, c in ((2.0, 0, "c79a4e"), (2.6, 0, "c79a4e"), (2.3, .34, "b98a42"), (6.4, 0, "5f86ad"), (6.4, .34, "b3423a"))]; o.marca("Caja", 3.6, .02, 1.6, 90); o.foco(4.6, 2.4, .7, 1.1, 5.); o.caja(4.6, 2.55, .14, .24, .14, .28, NEGRO); o.caja(4.6, 2.46, .2, .18, .04, .2, CALIDA, LUZ); o.foco(9, 3.0, 1.0, .9, 5); o.caja(9, 3.1, .15, .24, .14, .3, NEGRO); o.caja(9, 3.01, .2, .18, .04, .2, CALIDA, LUZ); [o.cilindro((10.6 + i * .5, 0, .4), (10.6 + i * .5, .75, .4), .2, c, 10) or o.choca(10.6 + i * .5, .38, .4, .38, .75, .38, "chico") for i, c in enumerate(("4d8a5a", "6d7378"))]
+    o.en("pasaje").frente(-28, 19.5, 90); [P.cajon(o, u, .4, v, c) for u, v, c in ((2.0, 0, "c79a4e"), (2.6, 0, "c79a4e"), (2.3, .34, "b98a42"), (6.4, 0, "5f86ad"), (6.4, .34, "b3423a"))]; o.marca("Caja", 3.6, .02, 1.6, 90); charco(); o.foco(4.6, 2.4, .7, 1.1, 5.); o.caja(4.6, 2.55, .14, .24, .14, .28, NEGRO); o.caja(4.6, 2.46, .2, .18, .04, .2, CALIDA, LUZ); o.foco(9, 3.0, 1.0, .9, 5); o.caja(9, 3.1, .15, .24, .14, .3, NEGRO); o.caja(9, 3.01, .2, .18, .04, .2, CALIDA, LUZ); [o.cilindro((10.6 + i * .5, 0, .4), (10.6 + i * .5, .75, .4), .2, c, 10) or o.choca(10.6 + i * .5, .38, .4, .38, .75, .38, "chico") for i, c in enumerate(("4d8a5a", "6d7378"))]
     o.en("callejon").frente(14, -16.5, -90); o.caja(1.4, .5, .5, .5, 1.0, .5, "6d7378", atras=True, solido="chico"); o.caja(2.2, .45, .55, .9, .9, .7, "4d6b5e", atras=True, solido="chico"); [P.cajon(o, 7.0 + i * .56, .38, 0, c) for i, c in enumerate(("5f86ad", "c79a4e"))]
 
 

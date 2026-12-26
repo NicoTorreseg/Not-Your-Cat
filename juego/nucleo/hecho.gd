@@ -24,6 +24,8 @@ enum Tipo {
 	FRENO,
 	BESO,
 	HALLO,
+	## Algo que tiro un gato toco el piso.
+	SONO,
 }
 
 var tipo: Tipo

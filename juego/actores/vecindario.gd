@@ -20,6 +20,7 @@ func agregar_vecino(datos: DatosVecino, rutina: Array[Transform3D]) -> void:
 	presentes.entra(nuevo, CuerpoVecino.RADIO)
 	if not rutina.is_empty():
 		nuevo.global_position = rutina[0].origin
+	nuevo.mostrarse(not datos.ausente)
 
 
 func agregar_perro(datos: DatosPerro, ronda: Array[Transform3D]) -> void:
@@ -37,7 +38,7 @@ func agregar_perro(datos: DatosPerro, ronda: Array[Transform3D]) -> void:
 
 func vecino(clave: String) -> Vecino:
 	for candidato in _vecinos:
-		if candidato.datos.modelo == clave:
+		if candidato.datos.clave == clave:
 			return candidato
 	return null
 
@@ -52,17 +53,21 @@ func perro(clave: String) -> Perro:
 func paso(delta: float) -> Array[FotoActor]:
 	var fotos: Array[FotoActor] = []
 	for candidato in _vecinos:
-		candidato.paso(delta)
-		fotos.append(candidato.foto())
+		if candidato.visible:
+			candidato.paso(delta)
+			fotos.append(candidato.foto())
 	banda.paso(delta)
 	for cada in _perros:
-		cada.paso(delta)
-		fotos.append(cada.foto())
+		if cada.visible:
+			cada.paso(delta)
+			fotos.append(cada.foto())
 	return fotos
 
 
 func enterarse(hecho: Hecho) -> void:
 	for candidato in _vecinos:
+		if not candidato.visible:
+			continue
 		candidato.enterarse(hecho)
 
 

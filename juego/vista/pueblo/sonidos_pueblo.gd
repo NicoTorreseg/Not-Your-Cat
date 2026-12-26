@@ -13,6 +13,7 @@ const DE_HECHO: Dictionary[Hecho.Tipo, String] = {
 	Hecho.Tipo.SUBIO: "aterriza",
 	Hecho.Tipo.ACERTO: "vidrio",
 	Hecho.Tipo.FRENO: "bocina",
+	Hecho.Tipo.BESO: "beso",
 }
 const DE_COSA: Dictionary[String, String] = {
 	"taza": "rompe", "campana": "campana", "puerta": "rasguno"
@@ -71,7 +72,7 @@ func oir_hecho(hecho: Hecho, tono_voz: float) -> void:
 	elif hecho.tipo == Hecho.Tipo.LADRO:
 		if hecho.que in DE_PERRO:
 			_parlantes.sonar(String(hecho.que), hecho.donde, tono_voz, VOLUMEN_PERROS)
-	elif hecho.tipo == Hecho.Tipo.TRAVESURA:
+	elif hecho.tipo in [Hecho.Tipo.TRAVESURA, Hecho.Tipo.HALLO]:
 		_premio.play()
 	elif DE_HECHO.has(hecho.tipo):
 		var propio := hecho.tipo in [Hecho.Tipo.GOLPE, Hecho.Tipo.TIRADO]

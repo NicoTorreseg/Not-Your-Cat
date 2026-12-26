@@ -37,6 +37,17 @@ func elegir(pelaje: String, accesorio: String) -> void:
 		anunciar.call(pelaje, accesorio)
 
 
+## Lo que eligio en el vestidor: se lo pone y queda anotado.
+func cambiar(pelaje: String, accesorio: String) -> void:
+	_cuaderno.vestir(pelaje, accesorio)
+	elegir(pelaje, accesorio)
+
+
+## Lo que se encuentra se estrena en el momento.
+func estrenar(prenda: String) -> void:
+	cambiar(_cuaderno.progreso.pelaje, prenda)
+
+
 ## El propio no: ese ya se vistio en el momento.
 func vestir_a_otro(numero: int, pelaje: String, accesorio: String) -> void:
 	if numero != _propio:

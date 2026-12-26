@@ -14,6 +14,8 @@ var accesorio := ""
 var suenos := 0
 ## Vecinos que ya le contaron su recuerdo.
 var recuerdos: Array[String] = []
+## Prendas escondidas que ya encontro.
+var hallazgos: Array[String] = []
 var atrapado := 0
 var historia := EstadoHistoria.new()
 
@@ -28,6 +30,8 @@ static func desde(datos: Dictionary) -> Progreso:
 	nuevo.historia = EstadoHistoria.desde(datos.get("historia", {}))
 	for clave: String in datos.get("recuerdos", []):
 		nuevo.recuerdos.append(clave)
+	for clave: String in datos.get("hallazgos", []):
+		nuevo.hallazgos.append(clave)
 	var hechas: Dictionary = datos.get("travesuras", {})
 	for clave: String in hechas:
 		nuevo.travesuras[clave] = int(hechas[clave])
@@ -42,6 +46,7 @@ func a_datos() -> Dictionary:
 		"accesorio": accesorio,
 		"suenos": suenos,
 		"recuerdos": recuerdos,
+		"hallazgos": hallazgos,
 		"atrapado": atrapado,
 		"historia": historia.a_datos(),
 	}
@@ -66,6 +71,19 @@ func recordar(vecino: String) -> bool:
 	recuerdos.append(vecino)
 	fama += FAMA_RECUERDO
 	return true
+
+
+## Devuelve si era la primera vez.
+func hallar(prenda: String) -> bool:
+	if prenda in hallazgos:
+		return false
+	hallazgos.append(prenda)
+	return true
+
+
+## Si ya se gano esa prenda: con fama, o porque la encontro.
+func tiene_prenda(clave: String, datos: DatosAccesorio) -> bool:
+	return clave in hallazgos if datos.escondido else fama >= datos.fama
 
 
 func distintas() -> int:

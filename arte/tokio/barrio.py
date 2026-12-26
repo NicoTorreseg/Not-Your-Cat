@@ -62,7 +62,7 @@ def casa():
             za, zc = zb + (zm - zb) * k / n, zb + (zm - zb) * (k + 1) / n; ya, yc = al - .08 + (cu - al + .08) * k / n, al - .08 + (cu - al + .08) * (k + 1) / n; q = [(x0 - .3, ya + .06, za), (x1 + .3, ya + .06, za), (x1 + .3, yc, zc), (x0 - .3, yc, zc)]; o._cara(q if s > 0 else q[::-1], tono("4a5560", .92 + .16 * (k % 2)), PARED); b = [(x0 - .3, ya - .02, za), (x1 + .3, ya - .02, za), (x1 + .3, ya + .06, za), (x0 - .3, ya + .06, za)]; o._cara(b if s > 0 else b[::-1], "333c45", PARED)
         o.mira = 0; largo = math.hypot(zb - zm, cu - al); o.rampas.append([(x0 + x1) / 2, (al + cu) / 2 - .10, (zb + zm) / 2, x1 - x0 + .6, .16, largo, -math.atan2(cu - al, abs(zb - zm)), math.pi if s > 0 else 0.])
     for x, s in ((x0, -1), (x1, 1)): t = [(x, al, z1), (x, al, z0), (x, cu, zm)]; o._cara(t if s > 0 else t[::-1], "7d6046", PARED)
-    o.caja((x0 + x1) / 2, cu + .05, zm, x1 - x0 + .7, .16, .3, "2f3740", atras=True)
+    o.caja((x0 + x1) / 2, cu + .04, zm, x1 - x0 + .7, .09, .34, "2f3740", atras=True, solido="chico")
     cara("casa", "norte"); fila_ventanas((2, 6, 10), 3.4, 1.2, 1.2, (0, 0, 1), marco="4a3727"); P.puerta(o, 3, color="5e4531"); P.columna(o, 8.2, 1.4, 4.4, MADERA, "8a6442", .5, "7a5d44"); o.trepa(MADERA, 8.2, 4.4, 1.3, 3.75, "8a6442"); P.aire(o, 5.2, 3.0)
 
 
@@ -178,15 +178,43 @@ def departamentos():
     cara("departamentos", "oeste"); o.trepa(ENREDADERA, 4, 6.42, 1.3, 5.7, VERDE); fila_ventanas((9, 12), 7, 1.2, 1.2, (2, 0)); azotea("departamentos", 11.8); o.caja(0, 1, 2, 3, 2, 3, "a8927b", solido="tapa")
 
 
+def casilla(x0, z0):
+    """La oficina de la obra, detras de la pared de madera del pasaje. Alguien adorno el techo para Navidad y dejo un gorro."""
+    a, b, w, h = 6.7, 11.75, 8.2, 2.9; m = (a + b) / 2
+    o.caja(m, h / 2, w, b - a, h, 4.8, "e6e1d3", atras=True, solido="tapa"); o.caja(m, h + .02, w, b - a + .16, .1, 4.96, "4f86b0", atras=True, solido="chico")
+    for k in range(13): o.caja(a + .2 + k * .386, h / 2, w - 2.41, .05, h - .3, .04, "cfc9b9")
+    o.caja(m - 1.2, 1.7, w - 2.42, 1.3, .8, .04, CALIDA, LUZ); o.caja(m + 1.1, 1.05, w - 2.42, .9, 2.1, .05, "4f86b0"); [o.caja(u, .55, w - 2.8, .5, 1.1, .5, c, solido="chico") for u, c in ((a + .4, "d8622f"),)]
+    # guirnalda de luces entre cuatro palos, y un arbolito
+    palos = [(a + .2, w - 2.2), (b - .3, w - 2.2), (b - .3, w + 2.2), (a + .2, w + 2.2)]; t = h + .07
+    for u, q in palos: o.cilindro((u, t, q), (u, t + 1.5, q), .03, "7a5434", 6); o.choca(u, t + .75, q, .06, 1.5, .06, "chico")
+    for (u0, w0), (u1, w1) in zip(palos, palos[1:] + palos[:1]):
+        n = 9; punto = lambda k: (u0 + (u1 - u0) * k / n, t + 1.45 - .32 * math.sin(math.pi * k / n), w0 + (w1 - w0) * k / n)
+        o.tubo_libre([punto(k) for k in range(n + 1)], .008, "2f3a34", 3)
+        for k in range(1, n): p = punto(k); o.caja(p[0], p[1] - .05, p[2], .07, .09, .07, ("ff5a4a", "ffd45a", "6fe08a", "6ab8ff")[k % 4], LUZ, atras=True)
+    ar = (a + 1.1, w + 1.2); o.cilindro((ar[0], t, ar[1]), (ar[0], t + .25, ar[1]), .07, "6b4a2c", 7)
+    def ramas():
+        for v, r, al in ((.22, .52, .55), (.55, .42, .5), (.86, .3, .46)): o.cilindro((ar[0], t + v, ar[1]), (ar[0], t + v + al, ar[1]), r, "3f7a4a", 9, radio2=.02)
+        for k in range(14): v = .3 + .07 * k; r = .50 - .034 * k; g = k * 2.4; o.caja(ar[0] + math.cos(g) * r, t + v, ar[1] + math.sin(g) * r, .06, .06, .06, ("ff5a4a", "ffd45a", "6ab8ff")[k % 3], LUZ, atras=True)
+        o.caja(ar[0], t + 1.38, ar[1], .13, .13, .13, "ffe27a", LUZ, atras=True, giro=45)
+    o.exacto(ramas)
+    for u, q, c, d in ((a + 1.9, w + 1.5, "c8382f", .34), (a + 1.7, w + .8, "5f8fc0", .26)): o.caja(u, t + d / 2, q, d, d, d, c, atras=True, solido="chico"); o.caja(u, t + d / 2, q, d + .01, d + .01, .07, "f4e9c8", atras=True)
+    o.foco(m, h + 1.4, w, 1.2, 5.); o.marca("Gorro", m + .9, t, w + .5)
+    # del techo se vuelve al pasaje, y de abajo se sube por el costado: nadie queda encerrado
+    o.frente(x0 + a, z0 + w - 1.2, -90); o.trepa(MADERA, 1.2, 0, 1.3, h + .06, "a9794a")
+    for lv, largo in ((2.44, 9), (4.84, 7)): o.frente(x0 + .5 + largo, z0 + 4.6, 90, lv); o.trepa(MADERA, .6, 0, 1.1, 2.4, "b98a5a")
+    o.frente(x0, z0, 0); o.marca("Lentes", 1.6, 7.24, 4)
+
+
 def obra():
     """Lo que cierra la calle del lado oeste: vallas, andamios y una montana de arena."""
     x0, x1, z0, z1 = LOTES["obra"]; o.en("obra").frente(0, 0)
     for i in range(6): o.frente(x1 - i * 2, z0, 180); o.caja(1, 1.1, .03, 1.94, 2.2, .06, ("e9ebe6", "4f86b0")[i % 2], atras=True); o.caja(1, 1.9, .065, 1.94, .22, .01, "e6b93a")
     o.frente(x1, z0, 180); o.caja(6, 1.1, .0, 12, 2.18, .08, "8f979c", atras=True); o.choca(6, 1.1, 0, 12, 2.2, .12); o.frente(x1, z1, 90); P.muro(o, 0, 15, 0, 3.2, "8f8a80", celda=2.5); o.choca(7.5, 1.6, -.1, 15, 3.2, .2); o.trepa(MADERA, 7, 0, 1.6, 3.2, "a9794a")
     o.frente(x0, z0, 0)
-    for lv in (2.4, 4.8, 7.2):
-        o.caja(6, lv, 4, 11, .08, 1.2, "a9794a", atras=True, solido="chico"); [o.tubo_libre([(u, 0 if lv < 3 else lv - 2.4, w), (u, lv + 1.0, w)], .035, "9aa3a8", 5) for u in (.6, 3.3, 6, 8.7, 11.4) for w in (3.45, 4.55)]; o.tubo_libre([(.6, lv + .95, 3.45), (11.4, lv + .95, 3.45)], .03, "9aa3a8", 4)
-    [o.tubo_libre([(u, 0, 3.45), (u + 2.7, 2.4, 3.45)], .025, "9aa3a8", 4) for u in (.6, 6)]; o._cara([(.4, .2, 5.0), (11.6, .2, 5.0), (11.6, 7.9, 5.0), (.4, 7.9, 5.0)][::-1], "3f7a66", PARED); o._cara([(.4, .2, 5.02), (11.6, .2, 5.02), (11.6, 7.9, 5.02), (.4, 7.9, 5.02)], "3f7a66", PARED)
+    for lv, largo in ((2.4, 11), (4.8, 9), (7.2, 7)):      # cada piso termina antes que el de abajo: por esa punta se sube
+        o.caja(.5 + largo / 2, lv, 4, largo, .08, 1.2, "a9794a", atras=True, solido="chico"); [o.tubo_libre([(u, 0 if lv < 3 else lv - 2.4, w), (u, lv + 1.0, w)], .035, "9aa3a8", 5) for u in (.6, 3.3, 6, 8.7, 11.4) for w in (3.45, 4.55)]; o.tubo_libre([(.6, lv + .95, 3.45), (11.4, lv + .95, 3.45)], .03, "9aa3a8", 4)
+    [o.tubo_libre([(u, 0, 3.45), (u + 2.7, 2.4, 3.45)], .025, "9aa3a8", 4) for u in (.6, 6)]; o._cara([(.4, .2, 5.0), (8.6, .2, 5.0), (8.6, 7.9, 5.0), (.4, 7.9, 5.0)][::-1], "3f7a66", PARED); o._cara([(.4, .2, 5.02), (8.6, .2, 5.02), (8.6, 7.9, 5.02), (.4, 7.9, 5.02)], "3f7a66", PARED); o.choca(4.5, 4.05, 5.01, 8.2, 7.7, .04, "chico")
+    casilla(x0, z0)
     # la arena, donde frena la camioneta
     o.frente(-37.6, 1.6); n = 14
     def monton():

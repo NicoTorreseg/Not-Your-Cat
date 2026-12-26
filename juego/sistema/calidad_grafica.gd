@@ -12,16 +12,22 @@ var nivel := Tipos.Calidad.MEDIA
 var automatica := true
 var cuadros := EstadisticaCuadros.new()
 var _regla := ReglaCalidad.new()
+var _escala := ReglaEscala.new()
+## Lo que tardo la logica del ultimo cuadro, sin contar la espera a la placa.
+var _logica := 0.0
+var _empezo := 0
 var _desde_medicion := 0.0
 
 
 func _ready() -> void:
 	Engine.max_fps = CUADROS_MAXIMOS
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
+	RenderingServer.frame_pre_draw.connect(_al_terminar_la_logica)
 	aplicar(nivel)
 
 
 func _process(delta: float) -> void:
+	_empezo = Time.get_ticks_usec()
 	cuadros.anotar(delta)
 	_desde_medicion += delta
 	if _desde_medicion < SEGUNDOS_POR_MEDICION:
@@ -32,6 +38,11 @@ func _process(delta: float) -> void:
 	var conviene := _regla.revisar(nivel, cuadros.promedio())
 	if conviene != nivel:
 		aplicar(conviene)
+	elif nivel == Tipos.Calidad.BAJA:
+		var pantalla := get_viewport()
+		pantalla.scaling_3d_scale = _escala.revisar(
+			pantalla.scaling_3d_scale, actual().escala, cuadros.promedio()
+		)
 
 
 ## Pasa al nivel siguiente y, despues del ultimo, vuelve a automatica.
@@ -85,9 +96,12 @@ func medidas() -> Dictionary:
 ## Los cuadros por segundo van de a saltos (90, 45, 30): esto dice cuanto falta de verdad para
 ## el escalon siguiente, y si el que se atrasa es el procesador o la placa grafica.
 func _ms_juego() -> float:
-	var logica := Performance.get_monitor(Performance.TIME_PROCESS)
-	var fisica := Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)
-	return (logica + fisica) * 1000.0
+	return _logica + Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0
+
+
+## El contador de Godot suma lo que se espera a la placa y parecia que el lento era el juego.
+func _al_terminar_la_logica() -> void:
+	_logica = (Time.get_ticks_usec() - _empezo) / 1000.0
 
 
 ## Lo que tarda el juego, lo que tarda en preparar el dibujo y lo que tarda la placa.

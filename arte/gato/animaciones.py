@@ -220,6 +220,13 @@ def _suplica(t):
         po.rot(f"oreja_{s_}", -8*m, 40*x*m); po.parpado(s_, curva(t, 0,0, .50,0, .53,1, .555,1, .60,0, 1,0))
     cola_al_piso(po, _doblez(math.sin(TAU*2*t)*m), punta=.5); return po
 
+def beso(t):
+    """Estira el cuello, toca nariz con nariz con los ojos cerrados, frota la cara y se queda un ratito."""
+    po = Pose(); g_ = curva(t, 0,0, .20,1, .82,1, 1,0); m = curva(t, 0,0, .24,0, .34,1, .74,1, .86,0, 1,0); o = math.sin(TAU*2*(t - .34))*m
+    po.t[:] = (0, 4.0*g_, -.7*g_); po.rot("raiz", -2*g_); po.rot("cuello", -15*g_ + 2*o); po.mundo("cabeza", 9*g_ + 2*o, (12 + 5*o)*m, 5*o, .9)
+    for s_ in "DI": apoya(po, s_); apoya(po, s_, False); po.parpado(s_, curva(t, 0,0, .20,.2, .30,1, .80,1, .92,0, 1,0)); po.rot(f"oreja_{s_}", -7*m)
+    cola(po, t, -24*g_, 5, 12, 2); return po
+
 def atrapado(t):
     """Colgado del cogote: patas flojas y cara de yo no fui."""
     po = Pose(); o = math.sin(TAU*t); po.t[2] = 9; po.rot("raiz", 58 + 3*o, 0, 4*o); po.rot("lomo", -5); po.rot("cuello", -30); po.mundo("cabeza", -6, 7*o, 0, .85)
@@ -294,7 +301,7 @@ ACCIONES = [      # nombre, cuadros, funcion, si va en bucle
     ("saltar", 24, saltar, False), ("caer", 24, caer, True), ("aterrizar", 15, aterrizar, False), ("trepar", 15, trepar, False),
     ("escalar", 14, escalar, True), ("colgado", 75, colgado, True), ("brinco", 14, brinco, False), ("resbalar", 24, resbalar, True), ("agazapado", 40, agazapado, True),
     ("sentarse", 27, sentarse, False), ("sentado", 120, sentado, True), ("atrapado", 30, atrapado, True),
-    ("zarpazo", 21, zarpazo, False), ("lengua", 78, lengua, False), ("maullar", 24, maullar, False), ("tomar", 13, tomar, False), ("llevar", 2, llevar, True), ("dormir", 180, dormir, False), ("pedir", 108, pedir, False),
+    ("zarpazo", 21, zarpazo, False), ("lengua", 78, lengua, False), ("maullar", 24, maullar, False), ("tomar", 13, tomar, False), ("llevar", 2, llevar, True), ("dormir", 180, dormir, False), ("pedir", 108, pedir, False), ("beso", 84, beso, False),
     ("zarpazo_sentado", 21, zarpazo_sentado, False), ("lengua_sentado", 78, _sentado_con(lengua), False), ("maullar_sentado", 24, _sentado_con(maullar), False), ("tomar_sentado", 13, _sentado_con(tomar), False),
     ("dormir_sentado", 180, dormir_sentado, False), ("pedir_sentado", 108, _suplica, False),
 ]

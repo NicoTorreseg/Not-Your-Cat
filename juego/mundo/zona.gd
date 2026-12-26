@@ -23,6 +23,7 @@ extends Node3D
 var bus := BusHechos.new()
 var transito := Transito.new()
 var _objetos: Array[Objeto] = []
+var _hallazgos: Array[Hallazgo] = []
 
 
 func _ready() -> void:
@@ -32,6 +33,9 @@ func _ready() -> void:
 		objeto.sucedio.connect(bus.publicar)
 	for fijo: FijoGolpeable in find_children("*", "FijoGolpeable", true, false):
 		fijo.sucedio.connect(bus.publicar)
+	for hallazgo: Hallazgo in find_children("*", "Hallazgo", true, false):
+		_hallazgos.append(hallazgo)
+		hallazgo.sucedio.connect(bus.publicar)
 	transito.conocer(self)
 	transito.sucedio.connect(bus.publicar)
 	add_child(transito)
@@ -41,6 +45,26 @@ func _ready() -> void:
 func paso(delta: float) -> void:
 	for objeto in _objetos:
 		objeto.paso(delta, altura_agua)
+
+
+## Un gato esta en ese lugar: por si hay una prenda escondida.
+func buscar(quien: int, lugar: Vector3) -> void:
+	for hallazgo in _hallazgos:
+		hallazgo.revisar(quien, lugar)
+
+
+func lugar_de_hallazgo(prenda: StringName) -> Vector3:
+	for hallazgo in _hallazgos:
+		if hallazgo.prenda == prenda:
+			return hallazgo.global_position
+	return Vector3.INF
+
+
+## Las prendas que ya encontro no estan mas en su escondite.
+func guardar_hallazgos(prendas: Array[String]) -> void:
+	for hallazgo in _hallazgos:
+		if String(hallazgo.prenda) in prendas:
+			hallazgo.guardar()
 
 
 func objetos_movidos() -> Array[FotoObjeto]:
@@ -77,6 +101,18 @@ func objeto(nombre: StringName) -> Objeto:
 		if candidato.nombre == nombre:
 			return candidato
 	return null
+
+
+## Si hay varios iguales, el que esta mas cerca de ese punto.
+func objeto_cerca(nombre: StringName, punto: Vector3) -> Objeto:
+	var mejor: Objeto = null
+	for candidato in _objetos:
+		if candidato.nombre != nombre:
+			continue
+		var lejos := candidato.global_position.distance_to(punto)
+		if mejor == null or lejos < mejor.global_position.distance_to(punto):
+			mejor = candidato
+	return mejor
 
 
 func objeto_numero(numero: int) -> Objeto:

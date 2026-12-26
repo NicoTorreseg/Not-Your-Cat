@@ -1,6 +1,6 @@
 # Pruebas de Not Your Cat
 
-Cada mecánica y cada modelo nuevo se revisa solo antes de llegar al celular. Al 25/12/2026 hay 131
+Cada mecánica y cada modelo nuevo se revisa solo antes de llegar al celular. Al 25/12/2026 hay 194
 pruebas en `juego/pruebas/casos/`, que tardan un minuto y medio.
 
 ## Reglas

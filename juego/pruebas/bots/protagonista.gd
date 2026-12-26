@@ -35,7 +35,7 @@ var _quieto := 0
 var _toques := 0
 
 
-## Cada camino es una lista de lugares; una cadena es un boton: "zarpazo" o "usar".
+## Cada camino es una lista de lugares; una cadena es un boton: "zarpazo", "usar" o "soltar".
 func _init(gato: Gato, historia: Historia, caminos: Dictionary[String, Array], torpe: bool) -> void:
 	_gato = gato
 	_historia = historia
@@ -141,7 +141,8 @@ func _hay_perros(donde: Vector3) -> bool:
 
 
 func _apretar() -> Intencion:
-	var usar: bool = _restan[0] == "usar"
+	var boton: String = _restan[0]
+	var usar := boton == "usar"
 	if _reloj % TOQUE != 0:
 		return Intencion.new()
 	# Insiste hasta tener algo en la boca, como cualquiera que ve el boton.
@@ -149,11 +150,14 @@ func _apretar() -> Intencion:
 	if not usar or _gato.foto().carga != 0 or _toques > TOQUES_MAXIMOS:
 		_toques = 0
 		_restan.pop_front()
-	return Intencion.crear(Vector3.ZERO, _boton(usar))
+	return Intencion.crear(Vector3.ZERO, _boton(boton))
 
 
 ## Con la boca ocupada, usar otra vez lo soltaria.
-func _boton(usar: bool) -> int:
-	if usar:
-		return 0 if _gato.foto().carga != 0 else Tipos.Boton.USAR
+func _boton(cual: String) -> int:
+	var lleva := _gato.foto().carga != 0
+	if cual == "usar":
+		return 0 if lleva else Tipos.Boton.USAR
+	if cual == "soltar":
+		return Tipos.Boton.USAR if lleva else 0
 	return Tipos.Boton.ZARPAZO

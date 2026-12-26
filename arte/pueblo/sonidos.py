@@ -33,6 +33,8 @@ def arpegio(notas, d, cola):
     for k, n in enumerate(notas): i = int(R * d * k); tt = np.arange(len(x) - i) / R; f = 440 * 2 ** (n / 12); x[i:] += (np.sin(2 * np.pi * f * tt) + .35 * np.sin(4 * np.pi * f * tt) + .12 * np.sin(8 * np.pi * f * tt)) * np.exp(-tt * 6)
     return x
 guardar("travesura", arpegio((3, 7, 10, 15, 19), .085, .6), .55); guardar("atrapado", arpegio((8, 6, 3, -4), .15, .6), .5)
+guardar("logro", arpegio((7, 12, 19, 24), .06, .5), .6)
+s = .22; guardar("beso", (tono(curva(s, 0, 900, .5, 2300, 1, 1500)) * .5 + filtro(ruido(s), 1800, 5200) * .5) * curva(s, 0, 0, .12, .5, .5, .3, .62, 1, .8, .2, 1, 0), .4)
 # mar y grillos lejanos, en bucle sin corte
 s = 8.0; n = int(R * s); espectro = np.fft.rfft(rng.standard_normal(n)); fr = np.fft.rfftfreq(n, 1 / R); espectro *= (fr > 90) * (fr < 1500) / (1 + (fr / 260) ** 1.6); mar = np.fft.irfft(espectro, n); tt = np.arange(n) / R
 guardar("mar", mar * (.55 + .45 * np.sin(2 * np.pi * tt / 8 * 1) ** 2), .32, .0005)

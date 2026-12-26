@@ -1,5 +1,9 @@
 {
   "cascabel": { "modelo": "cascabel", "hueso": "cuello", "fama": 20, "altura": 0.225, "adelante": 0.098, "inclinacion": 38.0 },
   "panuelo": { "modelo": "panuelo", "hueso": "cuello", "fama": 50, "altura": 0.225, "adelante": 0.098, "inclinacion": 38.0 },
-  "sombrero": { "modelo": "sombrero", "hueso": "cabeza", "fama": 90, "altura": 0.318, "adelante": 0.118, "inclinacion": -6.0 }
+  "sombrero": { "modelo": "sombrero", "hueso": "cabeza", "fama": 90, "altura": 0.318, "adelante": 0.118, "inclinacion": -6.0 },
+  "gorro": { "modelo": "gorro", "hueso": "cabeza", "donde": "escondido", "altura": 0.318, "adelante": 0.118, "inclinacion": -6.0 },
+  "corona": { "modelo": "corona", "hueso": "cabeza", "donde": "escondido", "altura": 0.318, "adelante": 0.118, "inclinacion": -6.0 },
+  "lentes": { "modelo": "lentes", "hueso": "cabeza", "donde": "escondido", "altura": 0.272, "adelante": 0.178, "inclinacion": 0.0 },
+  "pescadito": { "modelo": "pescadito", "hueso": "cabeza", "donde": "escondido", "altura": 0.318, "adelante": 0.118, "inclinacion": -6.0 }
 }

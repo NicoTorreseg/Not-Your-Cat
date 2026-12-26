@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode diffuse_lambert, specular_disabled;
+render_mode diffuse_lambert, specular_disabled, vertex_lighting;
 // El suelo del barrio: un solo dibujo y la luz de los faroles que cae encima.
 global uniform float faroles;
 uniform sampler2D dibujo : source_color, filter_linear_mipmap_anisotropic;

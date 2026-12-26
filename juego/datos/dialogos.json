@@ -5,5 +5,6 @@
   "manana": {"quienes": ["hana", "gato", "hana", "luna", "hana", "hana"]},
   "regla": {"quienes": ["hana", "hana", "luna", "hana", "hana"]},
   "alquiler": {"quienes": ["hana", "hana", "luna", "hana", "hana"]},
-  "una_noche": {"quienes": ["hana", "luna", "hana", "luna", "hana", "luna"]}
+  "una_noche": {"quienes": ["hana", "luna", "hana", "luna", "hana", "luna"]},
+  "gracias": {"quienes": ["hana", "hana", "hana", "luna"], "actos": ["hana toma pescado", "hana deja", "hana acerca, hana hace beso, gato hace beso"]}
 }

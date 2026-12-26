@@ -50,6 +50,7 @@ juego/
   interfaz/     controles táctiles, menú, avisos
   sistema/      catálogo de datos, calidad gráfica, informes, guardado, red
   mundo/        zonas y objetos
+  relato/       lleva la historia a la pantalla: conversaciones, sueños, ayudas
   partida/      lo único que conecta todo
   datos/        JSON
   pruebas/      pruebas automáticas y repetidor de informes
@@ -62,11 +63,14 @@ juego/
 | `contratos`, `entrada`, `vista`, `interfaz`, `sistema` | `nucleo` |
 | `actores` | `nucleo`, `entrada`, `contratos` |
 | `mundo` | `nucleo`, `contratos` |
+| `relato` | todo menos `partida` |
 | `partida` | todo |
 
 `partida` es el único lugar con permiso total, así que tiene límite propio: **como máximo ocho
 clases y ninguna regla del juego**. Lo de cada lugar vive en su `Zona`. Eran cinco hasta la 0.4.26:
 con ese tope, `Partida` pasó seis versiones entre 195 y 200 líneas porque no había dónde separar.
+
+`relato` se separó de `partida` cuando la historia empezó a crecer, y tiene el mismo tope de ocho.
 
 Tres dudas que esta tabla resuelve:
 
@@ -380,7 +384,13 @@ borde de luz del gato, que pone cada `Zona`).
 | actores/gato | `GuiaGato` | Llevar a un gato por una lista de lugares. Lo usan Hana y los bots |
 | vista | `CamaraEscena` | Encuadrar al que habla sin nada adelante |
 | interfaz | `PantallaHistoria`, `CuadroDialogo`, `Minimapa` | Lo que la historia dibuja encima |
-| partida | `Relator` | Lo que interrumpe el juego: sueños y conversaciones. Antes era `Siesta` |
+| actores | `PapelHana`, `GuiaAmiga` | Lo que hace Hana. Guía, espera al que se queda atrás y, si no avanza, da un salto largo: nunca se traba |
+| actores | `Acomodador` | Poner frente a frente a dos que van a hablar, a oscuras |
+| relato | `Relator` | Qué hay que hacer, dónde y qué se ganó |
+| relato | `Conversacion`, `Suenos` | Las escenas habladas, con lo que pasa en cada frase (`actos`), y los sueños de la guarida |
+| vista | `Pistas`, `Corazones` | El aro en el piso, la flecha de por dónde se trepa, los corazones |
+| mundo/hallazgos | `Hallazgo` | Una prenda escondida. Cuál es sale de `datos/accesorios.json` (`"donde": "escondido"`) |
+| nucleo | `ReglaEscala` | Achicar la imagen del mundo cuando ni en baja alcanza |
 
 Una misión nueva se escribe en `misiones.json`. Hay cuatro clases de paso: `llegar`, `hablar`, `marcar`
 (varios lugares con las uñas, en cualquier orden) y `traer`. Los lugares son marcas de la zona. Un paso

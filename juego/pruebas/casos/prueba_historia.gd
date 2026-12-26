@@ -33,14 +33,24 @@ func prueba_cada_paso_tiene_una_meta_y_sus_textos() -> void:
 
 func _revisar_orden(orden: PackedStringArray) -> void:
 	var escrita := " ".join(orden)
-	var lugares := orden.slice(2) if orden[1] != "corre" else PackedStringArray()
+	var lugares := (
+		orden.slice(2)
+		if not orden[1] in ["corre", "toma", "hace", "deja", "acerca"]
+		else PackedStringArray()
+	)
 	match orden[0]:
 		"hana":
-			verificar(orden[1] in ["en", "va", "al_lado", "se_va"], escrita)
+			verificar(
+				orden[1] in ["en", "va", "al_lado", "se_va", "toma", "hace", "deja", "acerca"],
+				escrita
+			)
 		"cae":
 			verificar(_simulacion.zona.objeto(StringName(orden[1].to_lower())) != null, escrita)
 		"gato":
-			verificar(orden[1] in ["en", "vuelve_a", "recuerda"], escrita)
+			verificar(
+				orden[1] in ["en", "vuelve_a", "recuerda", "toma", "hace", "deja", "acerca"],
+				escrita
+			)
 		_:
 			var hay := orden[0] == "banda" or Catalogo.perros.has(orden[0])
 			verificar(hay and orden[1] in PRIMERAS_PALABRAS, escrita)
@@ -130,7 +140,12 @@ func prueba_la_camara_muestra_al_que_habla() -> void:
 				_simulacion.historia.arrancar()
 				for k in 40:
 					await _un_paso()
-				_revisar_encuadre(camara, Catalogo.dialogos[misiones[i].pasos[j].dialogo])
+				var dialogo: DatosDialogo = Catalogo.dialogos[misiones[i].pasos[j].dialogo]
+				_acomodar(dialogo)
+				for k in 5:
+					await _un_paso()
+				_revisar_encuadre(camara, dialogo)
+				_revisar_que_se_miren(dialogo)
 	camara.free()
 
 
@@ -151,10 +166,38 @@ func _revisar_encuadre(camara: CamaraEscena, dialogo: DatosDialogo) -> void:
 		verificar(tapa.is_empty(), "%s tapado" % donde)
 
 
+func _acomodar(dialogo: DatosDialogo) -> void:
+	for quien in dialogo.quienes:
+		if _simulacion.director.numero_de(quien) != _gato.numero:
+			_simulacion.director.acomodar(quien)
+			return
+
+
+## Ninguno habla de espaldas, ni encimado, ni metido adentro de algo.
+func _revisar_que_se_miren(dialogo: DatosDialogo) -> void:
+	for quien in dialogo.quienes:
+		var numero := _simulacion.director.numero_de(quien)
+		if numero == _gato.numero:
+			continue
+		var hacia := _ojos_de(quien) - _gato.global_position
+		var giro := absf(angle_difference(_gato.rumbo, atan2(hacia.x, hacia.z)))
+		verificar(giro < deg_to_rad(15.0), "%s: el gato mira para otro lado" % dialogo.frases[0])
+		if numero != Cuadro.PRIMER_AMIGO:
+			continue
+		var hana := _simulacion.director.hana.gata
+		var vuelta := _gato.global_position - hana.global_position
+		if absf(vuelta.y) > Acomodador.MISMO_PISO:
+			continue
+		giro = absf(angle_difference(hana.rumbo, atan2(vuelta.x, vuelta.z)))
+		verificar(giro < deg_to_rad(15.0), "%s: Hana mira para otro lado" % dialogo.frases[0])
+		var lejos := vuelta.length()
+		verificar(lejos > 0.75 and lejos < 2.0, "%s: a %.2f m" % [dialogo.frases[0], lejos])
+
+
 func _ojos_de(quien: String) -> Vector3:
 	var numero := _simulacion.director.numero_de(quien)
 	if numero == Cuadro.PRIMER_AMIGO:
-		return _simulacion.director.hana.global_position + Vector3.UP * 0.3
+		return _simulacion.director.hana.gata.global_position + Vector3.UP * 0.3
 	if numero == _gato.numero:
 		return _gato.global_position + Vector3.UP * 0.3
 	return _simulacion.vecindario.perro(quien).global_position + Vector3.UP * 0.62

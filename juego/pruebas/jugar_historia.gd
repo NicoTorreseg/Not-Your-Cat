@@ -4,6 +4,8 @@ extends Node
 ## Uso: godot --path juego res://pruebas/jugar_historia.tscn -- CARPETA [mision.paso] [idioma]
 
 const CADA := 9.0
+## Solo se dibuja un ratito antes de cada foto: sin placa grafica, es lo que mas tarda.
+const DIBUJA := 0.15
 
 var _carpeta: String
 var _partida: Partida
@@ -31,7 +33,7 @@ func _ready() -> void:
 	_guia = GuiaActo1.new(simulacion, simulacion.vecindario.presentes.gatos[0])
 	_jugador = _guia.jugador()
 	var dialogo: CuadroDialogo = _partida.find_children("*", "CuadroDialogo", true, false)[0]
-	dialogo.habla.connect(func(_quien: String) -> void: _desde_foto = CADA - 1.6)
+	dialogo.habla.connect(func(_quien: String, _cual: int) -> void: _desde_foto = CADA - 1.6)
 	simulacion.historia.termino_mision.connect(
 		func(_mision: DatosMision) -> void: _desde_foto = CADA - 1.0
 	)
@@ -39,6 +41,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_desde_foto += delta
+	RenderingServer.render_loop_enabled = _desde_foto > CADA - DIBUJA
 	if _desde_foto > CADA:
 		_desde_foto = 0.0
 		_numero += 1

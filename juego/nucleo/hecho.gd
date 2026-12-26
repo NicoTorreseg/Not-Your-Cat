@@ -22,6 +22,8 @@ enum Tipo {
 	CAYO,
 	ACERTO,
 	FRENO,
+	BESO,
+	HALLO,
 }
 
 var tipo: Tipo

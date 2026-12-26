@@ -47,12 +47,16 @@ func mostrar(
 	_accesorios.add_child(_opcion("vestidor.nada", _accesorio.is_empty(), _elegir_accesorio, ""))
 	for clave in accesorios:
 		var datos := accesorios[clave]
-		var falta := datos.fama - progreso.fama
-		var texto := datos.nombre if falta <= 0 else tr("vestidor.falta_fama") % datos.fama
+		var tiene := progreso.tiene_prenda(clave, datos)
+		var texto := datos.nombre if tiene else _que_falta(datos)
 		var boton := _opcion(texto, clave == _accesorio, _elegir_accesorio, clave)
-		boton.disabled = falta > 0
+		boton.disabled = not tiene
 		_accesorios.add_child(boton)
 	show()
+
+
+func _que_falta(datos: DatosAccesorio) -> String:
+	return "vestidor.escondido" if datos.escondido else tr("vestidor.falta_fama") % datos.fama
 
 
 func _elegir_pelaje(clave: String) -> void:

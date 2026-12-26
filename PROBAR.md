@@ -1,18 +1,14 @@
-**Etapa 5: empieza la historia.**
+**Acto 1 pulido.** Todo lo que marcaste en la última prueba.
 
-En la portada: **Partida nueva**. Son dos misiones, unos diez minutos. Se guarda sola en cada paso.
+En la portada: **Partida nueva**. Fijate en esto:
 
-1. **¡Corre!** Despertás en un callejón, un perro enorme te reconoce y hay que escapar hasta una ventana con luz.
-2. **Los techos.** Hana te pone nombre, te explica las reglas y te cobra el alquiler.
+1. **La sombra** del gato: tiene que ser redonda y difuminada en los dos celulares.
+2. **Hana**: ya no se atraviesa, no se traba en la escalera y espera si te quedás atrás.
+3. **Las escenas**: siempre arrancan con los dos de frente.
+4. **La flecha** en la enredadera, **el aro de luz** donde hay que ponerse y **el contador** de los postes.
+5. **El pescado**: ahora se lo das en la boca, y hay beso.
+6. **La pared de madera del pasaje**: arriba hay algo. En el barrio hay cuatro prendas escondidas.
 
-La huella amarilla marca adónde ir. En los diálogos, un toque apura el texto y arriba a la derecha se saltean. El juego está en inglés y en español: se cambia en **Opciones**.
-
-Tres preguntas:
-
-1. **¿Dan ganas de saber qué pasó entre Luna y Capitán?**
-2. **¿La primera corrida es justa?** ¿Te atraparon? ¿Cuántas veces?
-3. **¿Hay algún momento donde no supiste qué hacer?** Decime en qué objetivo.
-
-Y si todavía no la mandaste: una captura en el medio de la calle con el A32, para ver los fps.
+En el A32, si va lento, la imagen se achica sola un poco. **"juego ms"** ahora mide solo el juego: mandame ese número en la calle, con la camioneta cerca.
 
 Si algo falla, tocá **"Algo anda mal"** enseguida y mandá el archivo con una línea de qué esperabas.

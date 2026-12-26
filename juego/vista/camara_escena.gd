@@ -43,6 +43,25 @@ func encuadrar(ojos: Vector3, otro: Vector3, aire := 1.0) -> void:
 		make_current()
 
 
+## De costado, para ver a los dos a la vez. Al cambiar de plano corta: no viaja por el medio.
+func encuadrar_a_los_dos(uno: Vector3, otro: Vector3) -> void:
+	var medio := (uno + otro) * 0.5
+	var hacia := ((otro - uno) * Vector3(1, 0, 1)).normalized()
+	for angulo: float in [PI / 2, -PI / 2, PI / 3, -PI / 3, 2.3, -2.3]:
+		for distancia: float in [1.25, 1.0, 0.8]:
+			var lugar := medio + hacia.rotated(Vector3.UP, angulo) * distancia + Vector3.UP * 0.12
+			if _se_ve_bien(lugar, uno) and _se_ve_bien(lugar, otro):
+				_cortar(_mirar(lugar, medio, medio))
+				return
+	_cortar(_mejor_lugar(uno, otro, 1.3))
+
+
+func _cortar(lugar: Transform3D) -> void:
+	_buscado = lugar
+	global_transform = lugar
+	make_current()
+
+
 func _mejor_lugar(ojos: Vector3, otro: Vector3, aire: float) -> Transform3D:
 	var entre := (otro - ojos) * Vector3(1, 0, 1)
 	var lejos := entre.length()

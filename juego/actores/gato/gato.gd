@@ -10,6 +10,7 @@ const HECHO_DE_ACCION: Dictionary[Tipos.Accion, Hecho.Tipo] = {
 	Tipos.Accion.MAULLIDO: Hecho.Tipo.MAULLIDO,
 	Tipos.Accion.DORMIR: Hecho.Tipo.DURMIO,
 	Tipos.Accion.PEDIR: Hecho.Tipo.PIDIO,
+	Tipos.Accion.BESO: Hecho.Tipo.BESO,
 }
 
 var numero := 0
@@ -108,6 +109,11 @@ func restaurar(anterior: FotoActor) -> void:
 	var en_suelo := anterior.movimiento == Tipos.Movimiento.SUELO
 	_movimiento.ir_a(Tipos.Movimiento.SUELO if en_suelo else Tipos.Movimiento.AIRE)
 	_accion.ir_a(Tipos.Accion.NINGUNA)
+
+
+## Un gesto que pide la historia, sin boton.
+func gesticular(accion: Tipos.Accion) -> void:
+	_accion.ir_a(accion)
 
 
 func ir_a_la_guarida() -> void:

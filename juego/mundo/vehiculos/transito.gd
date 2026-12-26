@@ -31,7 +31,8 @@ func paso(delta: float) -> void:
 	for conductor in _conductores:
 		conductor.paso(delta)
 	for vehiculo in _vehiculos:
-		vehiculo.paso(delta)
+		if not vehiculo.ausente:
+			vehiculo.paso(delta)
 	for techo in _techos:
 		techo.paso(delta)
 
@@ -39,7 +40,8 @@ func paso(delta: float) -> void:
 func fotos() -> Array[FotoActor]:
 	var lista: Array[FotoActor] = []
 	for vehiculo in _vehiculos:
-		lista.append(vehiculo.foto())
+		if not vehiculo.ausente:
+			lista.append(vehiculo.foto())
 	return lista
 
 

@@ -122,8 +122,10 @@ func _agregar_mision(nombre: String, lector: LectorDatos) -> void:
 	misiones[nombre] = mision
 	_revisar_nombres(lector, vidas, [mision.vida])
 	for paso in mision.pasos:
-		if not paso.dialogo.is_empty():
-			_revisar_nombres(lector, dialogos, [paso.dialogo])
+		# El que termina en "{algo}" tiene una version por cada eleccion.
+		var comun := paso.dialogo.get_slice("{", 0)
+		if not dialogos.keys().any(func(clave: String) -> bool: return clave.begins_with(comun)):
+			lector.anotar("'%s' no existe" % paso.dialogo)
 
 
 func _agregar_vida(nombre: String, lector: LectorDatos) -> void:

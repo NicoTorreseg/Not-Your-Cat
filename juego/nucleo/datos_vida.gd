@@ -13,6 +13,8 @@ var movimiento := "gato"
 var vecinos: PackedStringArray
 ## Que perros hay y por donde pasea cada uno.
 var rondas: Dictionary[String, PackedStringArray] = {}
+## Los gatos de su historia y de que color son: "hana:tricolor".
+var elenco: Dictionary[String, String] = {}
 var travesuras: PackedStringArray
 var suenos: PackedStringArray
 ## Como empieza: que vecino lo corre (vacio si ninguno), que se robo y que dice el cartel.
@@ -31,6 +33,8 @@ static func desde(clave: String, lector: LectorDatos) -> DatosVida:
 	vida.pelaje = lector.texto("pelaje")
 	vida.vecinos = lector.textos("vecinos")
 	vida.rondas = lector.grupos_opcional("perros")
+	for escrito in lector.textos_opcional("elenco"):
+		vida.elenco[escrito.get_slice(":", 0)] = escrito.get_slice(":", 1)
 	vida.travesuras = lector.textos("travesuras")
 	vida.movimiento = lector.texto("movimiento")
 	vida.suenos = lector.textos("suenos")

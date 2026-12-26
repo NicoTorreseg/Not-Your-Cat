@@ -1,10 +1,12 @@
-class_name PapelHana
+class_name PapelGato
 extends RefCounted
-## Lo que hace Hana en la historia: aparecer, guiar por los techos, arrimarse. No entra en
-## Presentes: los perros no la persiguen.
+## Lo que hace un gato del elenco: aparecer, guiar por los techos, arrimarse. No entra en Presentes:
+## los perros no lo persiguen.
 
 ## Separacion para que se toquen las narices.
 const NARIZ_CON_NARIZ := 0.50
+## Corre un poco menos que el jugador: se le puede ganar.
+const GANAS_DE_CARRERA := 0.86
 const AL_COSTADO := Vector3(1.1, 0.9, 0.0)
 
 var gata: Gato
@@ -56,18 +58,19 @@ func ordenar(orden: PackedStringArray) -> void:
 			var libre := Acomodador.lugar_de_charla(_gato, adelante, Acomodador.CHARLA)
 			Acomodador.poner(gata, libre, aca)
 			quedarse()
-		"va":
+		"va", "corre":
+			# En una carrera no espera a nadie.
+			guiar(_gato if orden[1] == "va" else null)
+			_guia.ganas = 1.0 if orden[1] == "va" else GANAS_DE_CARRERA
 			var camino: Array[Vector3] = []
 			for nombre in orden.slice(2):
 				camino.append((_lugar.call(nombre) as Transform3D).origin)
 			_guia.conducir(gata, camino)
-		"deja":
-			gata.manos.soltar(gata.global_basis * AL_COSTADO)
 		"acerca":
 			_arrimar()
 
 
-## El gato se arrima a Hana hasta casi tocarla.
+## Los dos quedan hasta casi tocarse.
 func _arrimar() -> void:
 	var hacia := (_gato.global_position - gata.global_position) * Vector3(1, 0, 1)
 	var lugar := gata.global_position + hacia.normalized() * NARIZ_CON_NARIZ

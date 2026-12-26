@@ -8,6 +8,8 @@ signal termino_dialogo
 signal termino_titulo
 
 const DURA_TITULO := 3.4
+## Debajo de los avisos y arriba del gato.
+const ALTO_MEDIDORES := 92.0
 ## Lo que tarda en oscurecerse, y en volver, antes de una conversacion.
 const PARPADEO := 0.16
 ## Cuanto crece el contador al sumar uno.
@@ -23,6 +25,8 @@ var _columna := VBoxContainer.new()
 var _telon := ColorRect.new()
 var _por_titular: Array[Array] = []
 var _con_mapa := false
+var _pestillo := MedidorPestillo.new()
+var _sueno := MedidorSueno.new()
 var _parpados: Array[ColorRect] = []
 var _hechos := 0
 var _contador := Estilo.texto_sobre_juego(26)
@@ -51,6 +55,8 @@ func _init() -> void:
 	_titulo.modulate.a = 0.0
 	_telon.color = Color(0.03, 0.02, 0.05, 0.0)
 	_telon.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(_pestillo)
+	add_child(_sueno)
 	add_child(_telon)
 	add_child(_titulo)
 	add_child(_dialogo)
@@ -64,6 +70,9 @@ func _ready() -> void:
 	_titulo.set_anchors_and_offsets_preset(PRESET_CENTER)
 	_titulo.grow_horizontal = GROW_DIRECTION_BOTH
 	_titulo.grow_vertical = GROW_DIRECTION_BOTH
+	for medidor: Control in [_pestillo, _sueno]:
+		medidor.set_anchors_and_offsets_preset(PRESET_CENTER_TOP, PRESET_MODE_MINSIZE)
+		medidor.position.y += ALTO_MEDIDORES
 
 
 func conocer(plano: PackedFloat32Array) -> void:
@@ -158,6 +167,13 @@ func _abrir(cuanto: float) -> void:
 	for lado in 2:
 		_parpados[lado].size = Vector2(size.x, tapa)
 		_parpados[lado].position = Vector2(0, 0.0 if lado == 0 else size.y - tapa)
+
+
+## Lo que se mide mientras se hace: las trabas de una puerta, o cuanto falta para despertar a
+## alguien.
+func medir(pestillo: Pestillo, alerta: float) -> void:
+	_pestillo.mostrar(pestillo, get_physics_process_delta_time())
+	_sueno.mostrar(alerta)
 
 
 func dar_mapa(si: bool) -> void:

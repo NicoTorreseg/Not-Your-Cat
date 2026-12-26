@@ -14,6 +14,9 @@ const CERCA_DE_PARED := 0.16
 const CUERPO := 0.2
 const BAJA_LA_MIRADA := 0.17
 const JUNTOS := 6.0
+const DESNIVEL := 0.6
+## Entre dos que estan lejos no viaja: corta.
+const CORTA_DESDE := 3.2
 
 var _buscado := Transform3D()
 var _consulta := PhysicsShapeQueryParameters3D.new()
@@ -38,7 +41,7 @@ func _process(delta: float) -> void:
 ## Muestra a quien habla. `ojos` y `otro` son las cabezas de los dos.
 func encuadrar(ojos: Vector3, otro: Vector3, aire := 1.0) -> void:
 	_buscado = _mejor_lugar(ojos, otro, aire)
-	if not current:
+	if not current or global_position.distance_to(_buscado.origin) > CORTA_DESDE:
 		global_transform = _buscado
 		make_current()
 
@@ -79,6 +82,8 @@ func _mejor_lugar(ojos: Vector3, otro: Vector3, aire: float) -> Transform3D:
 func _mirar(lugar: Vector3, ojos: Vector3, otro: Vector3) -> Transform3D:
 	# Un poco por debajo de la cara: abajo de todo va el cuadro con el texto.
 	var baja := lugar.distance_to(ojos) * BAJA_LA_MIRADA
+	# Si el otro esta en la calle y este en un techo, mirar para abajo lo sacaria de cuadro.
+	otro.y = clampf(otro.y, ojos.y - DESNIVEL, ojos.y + DESNIVEL)
 	var centro := ojos.lerp(otro, 0.12) + Vector3.DOWN * baja
 	return Transform3D(Basis(), lugar).looking_at(centro, Vector3.UP)
 

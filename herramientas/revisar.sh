@@ -16,7 +16,7 @@ sin_errores() {
 	local salida
 	salida="$(timeout 600 "$GODOT" --headless --path juego "$@" 2>&1)"
 	local codigo=$?
-	echo "$salida" | grep -E "ERROR|FALLA|^  |RESULTADO" | head -60
+	echo "$salida" | grep -E "ERROR|FALLA|^  |RESULTADO" | head -200
 	[ $codigo -eq 0 ] && ! grep -qE "SCRIPT ERROR|^ERROR" <<<"$salida"
 }
 

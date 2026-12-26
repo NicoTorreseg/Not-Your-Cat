@@ -29,6 +29,8 @@ var montable := Montable.new()
 var parabrisas := Blanco.new()
 ## Alguien se cruzo y esta frenando.
 var frenado_por_alguien := false
+var ausente := false
+var cargada := false
 var _consulta := PhysicsShapeQueryParameters3D.new()
 
 
@@ -82,6 +84,17 @@ func paso(delta: float) -> void:
 	parabrisas.revisar()
 
 
+## Sin camioneta en la calle: ni se la ve ni se la choca.
+func ausentarse(si: bool) -> void:
+	ausente = si
+	collision_layer = 0 if si else Tipos.Capa.VEHICULOS | Tipos.Capa.CAMARA
+
+
+## Si lleva a alguien en la jaula de atras.
+func encerrar(si: bool) -> void:
+	cargada = si
+
+
 func foto() -> FotoActor:
 	var nueva := FotoActor.new()
 	nueva.actor = numero
@@ -89,6 +102,7 @@ func foto() -> FotoActor:
 	nueva.posicion = global_position
 	nueva.velocidad = montable.velocidad
 	nueva.rumbo = global_rotation.y
+	nueva.carga = 1 if cargada else 0
 	return nueva
 
 

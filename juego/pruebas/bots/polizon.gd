@@ -8,8 +8,12 @@ const TIRONES := 2.2
 ## Se agarra antes de la curva o del cartel, si queda tan cerca.
 const MIRA_ADELANTE := 1.0
 const ENCIMA := 0.2
+const PARADA := 0.1
+const SALTA_DESDE := 4.2
 const TARDA_EL_TORPE := 0.22
 
+## No salta mientras se mueve: espera a que alguien la frene.
+var paciente := false
 var _gato: Gato
 var _transito: Transito
 var _azar := RandomNumberGenerator.new()
@@ -50,6 +54,16 @@ func _pensar() -> Intencion:
 ## Se tira cuando la mitad del techo va a pasar por delante justo al caer.
 func _esperar() -> Intencion:
 	var movil := _transito.vehiculo()
+	if movil.rapidez < PARADA:
+		# Se la frenaron: alcanza con saltar.
+		var cerca := _gato.global_position.distance_to(movil.global_position) < SALTA_DESDE
+		return (
+			Intencion.crear(_hacia_la_camioneta(), Tipos.Boton.SALTAR | Tipos.Boton.SALTO_SOSTENIDO)
+			if cerca
+			else Intencion.new()
+		)
+	if paciente:
+		return Intencion.new()
 	var trayecto := movil.trayecto
 	var falta := trayecto.falta(movil.metros, trayecto.metros_de(_gato.global_position))
 	var justo := movil.rapidez * (0.62 + _salta)

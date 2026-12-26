@@ -45,6 +45,8 @@ func paso(_intencion: Intencion, delta: float) -> int:
 
 
 func _mirar_y_oler() -> int:
+	if _perro.tregua:
+		return SEGUIR
 	for gato in _perro.banda.presentes.gatos:
 		var pegado := _perro.distancia(gato.global_position) < PEGADO
 		if not _perro.banda.le_interesa(gato) and not pegado:

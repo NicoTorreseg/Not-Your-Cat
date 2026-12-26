@@ -6,10 +6,34 @@ const PASO := 1.0 / 60.0
 const VIDA := "tokio"
 ## Un renglon de 980 puntos con letra de 30 entra comodo hasta aca.
 const LETRAS_POR_FRASE := 110
-const PRIMERAS_PALABRAS: Array[String] = ["en", "mira", "corre", "espera", "suelta"]
+const CON_LUGARES: Array[String] = ["en", "va", "corre", "vuelve_a"]
+const VERBOS: Array[String] = [
+	"en",
+	"va",
+	"corre",
+	"vuelve_a",
+	"suelta",
+	"tregua",
+	"se_va",
+	"vuelve",
+	"arranca",
+	"encierra",
+	"recuerda",
+	"al_lado",
+	"toma",
+	"hace",
+	"deja",
+	"acerca",
+	"aparta",
+	"ablanda",
+	"rendida",
+	"choca",
+	"oye"
+]
 
 var _simulacion: Simulacion
 var _gato: Gato
+var _cuadro: Cuadro
 
 
 func prueba_cada_paso_tiene_una_meta_y_sus_textos() -> void:
@@ -25,37 +49,46 @@ func prueba_cada_paso_tiene_una_meta_y_sus_textos() -> void:
 				verificar(zona.has_node("Lugares/" + lugar), "no esta %s" % lugar)
 			if not paso.desde.is_empty():
 				verificar(zona.has_node("Lugares/" + paso.desde), "no esta %s" % paso.desde)
-			if paso.objeto != &"":
-				verificar(zona.objeto(paso.objeto) != null, "no hay %s" % paso.objeto)
-			for orden in paso.ordenes:
+			for objeto in paso.objetos:
+				if objeto.begins_with("{"):
+					continue
+				verificar(zona.objeto(StringName(objeto)) != null, "no hay %s" % objeto)
+			for orden in paso.ordenes + paso.si_falla:
 				_revisar_orden(orden)
+		for orden in mision.despues:
+			_revisar_orden(orden)
 
 
 func _revisar_orden(orden: PackedStringArray) -> void:
+	if orden[0] == "si":
+		orden = orden.slice(2)
 	var escrita := " ".join(orden)
-	var lugares := (
-		orden.slice(2)
-		if not orden[1] in ["corre", "toma", "hace", "deja", "acerca"]
-		else PackedStringArray()
-	)
+	var zona := _simulacion.zona
 	match orden[0]:
-		"hana":
-			verificar(
-				orden[1] in ["en", "va", "al_lado", "se_va", "toma", "hace", "deja", "acerca"],
-				escrita
-			)
 		"cae":
-			verificar(_simulacion.zona.objeto(StringName(orden[1].to_lower())) != null, escrita)
-		"gato":
-			verificar(
-				orden[1] in ["en", "vuelve_a", "recuerda", "toma", "hace", "deja", "acerca"],
-				escrita
-			)
-		_:
-			var hay := orden[0] == "banda" or Catalogo.perros.has(orden[0])
-			verificar(hay and orden[1] in PRIMERAS_PALABRAS, escrita)
-	for lugar in lugares:
-		verificar(_simulacion.zona.has_node("Lugares/" + lugar), "%s: %s" % [escrita, lugar])
+			verificar(zona.objeto(StringName(orden[1].to_lower())) != null, escrita)
+			verificar(zona.has_node("Lugares/" + orden[2]), escrita)
+			return
+		"abre", "cierra":
+			verificar(zona.has_node("Moviles/" + orden[1]), escrita)
+			return
+		"cielo":
+			verificar(Cielo.HORAS.has(orden[1]), escrita)
+			return
+		"guarda":
+			verificar(zona.objeto(StringName(orden[1])) != null, escrita)
+			return
+		"foto":
+			return
+	var conocido := orden[0] in ["gato", "luna", "banda", "camioneta"]
+	conocido = conocido or orden[0] in _simulacion.director.elenco
+	conocido = conocido or Catalogo.perros.has(orden[0]) or Catalogo.vecinos.has(orden[0])
+	verificar(conocido, "nadie se llama asi: " + escrita)
+	verificar(orden[1] in VERBOS or Director.POSES.has(orden[1]), "no se entiende: " + escrita)
+	if orden[1] in CON_LUGARES:
+		for lugar in orden.slice(2):
+			var es_otra_cosa: bool = Director.POSES.has(lugar) or lugar.is_valid_float()
+			verificar(es_otra_cosa or zona.has_node("Lugares/" + lugar), escrita + ": " + lugar)
 
 
 func prueba_las_frases_entran_en_dos_renglones() -> void:
@@ -69,11 +102,23 @@ func prueba_las_frases_entran_en_dos_renglones() -> void:
 	TranslationServer.set_locale(antes)
 
 
+func prueba_cada_acto_de_una_frase_se_entiende() -> void:
+	_empezar(EstadoHistoria.new())
+	for clave: String in Catalogo.dialogos:
+		var dialogo := Catalogo.dialogos[clave]
+		for i in dialogo.quienes.size():
+			for orden in dialogo.ordenes(i):
+				_revisar_orden(orden)
+			var nombre := DatosDialogo.nombre_de(dialogo.quienes[i])
+			verificar(tr(nombre) != nombre, "%s: no tiene nombre %s" % [clave, nombre])
+
+
 func prueba_salir_y_volver_en_cualquier_paso_deja_todo_igual() -> void:
 	var misiones := Catalogo.misiones_de(VIDA)
 	for i in misiones.size():
 		for j in misiones[i].pasos.size():
 			var estado := EstadoHistoria.new()
+			_elegir_algo(estado)
 			estado.mision = i
 			estado.paso = j
 			estado.ganado.append("mapa")
@@ -134,27 +179,37 @@ func prueba_la_camara_muestra_al_que_habla() -> void:
 		for j in misiones[i].pasos.size():
 			if misiones[i].pasos[j].tipo == DatosPaso.Tipo.HABLAR:
 				var estado := EstadoHistoria.new()
+				_elegir_algo(estado)
 				estado.mision = i
 				estado.paso = j
 				_empezar(estado)
 				_simulacion.historia.arrancar()
 				for k in 40:
 					await _un_paso()
-				var dialogo: DatosDialogo = Catalogo.dialogos[misiones[i].pasos[j].dialogo]
+				var dialogo: DatosDialogo = Catalogo.dialogos[estado.completar(
+					misiones[i].pasos[j].dialogo
+				)]
 				_acomodar(dialogo)
 				for k in 5:
 					await _un_paso()
-				_revisar_encuadre(camara, dialogo)
 				_revisar_que_se_miren(dialogo)
+				await _revisar_encuadre(camara, dialogo)
 	camara.free()
+
+
+func _elegir_algo(estado: EstadoHistoria) -> void:
+	estado.elecciones = {"bombo": "amigo", "carrera": "gano", "regalo": "flor"}
 
 
 func _revisar_encuadre(camara: CamaraEscena, dialogo: DatosDialogo) -> void:
 	for i in dialogo.quienes.size():
+		_simulacion.historia.mandar(dialogo.ordenes(i))
+		await _un_paso()
 		var ojos := _ojos_de(dialogo.quienes[i])
 		var otro := _gato.global_position + Vector3.UP * 0.3
 		camara.clear_current()
-		camara.encuadrar(ojos, otro, 1.5)
+		var numero := _simulacion.director.numero_de(dialogo.quienes[i])
+		camara.encuadrar(ojos, otro, Conversacion.AIRE[_cuadro.actor(numero).clase] * dialogo.aire)
 		var punto := camara.unproject_position(ojos) / camara.get_viewport().get_visible_rect().size
 		var donde := "%s: %s en %s" % [dialogo.frases[i], dialogo.quienes[i], punto]
 		var en_cuadro := Rect2(0.2, 0.1, 0.6, 0.55).has_point(punto)
@@ -175,32 +230,59 @@ func _acomodar(dialogo: DatosDialogo) -> void:
 
 ## Ninguno habla de espaldas, ni encimado, ni metido adentro de algo.
 func _revisar_que_se_miren(dialogo: DatosDialogo) -> void:
-	for quien in dialogo.quienes:
-		var numero := _simulacion.director.numero_de(quien)
-		if numero == _gato.numero:
-			continue
-		var hacia := _ojos_de(quien) - _gato.global_position
-		var giro := absf(angle_difference(_gato.rumbo, atan2(hacia.x, hacia.z)))
-		verificar(giro < deg_to_rad(15.0), "%s: el gato mira para otro lado" % dialogo.frases[0])
-		if numero != Cuadro.PRIMER_AMIGO:
-			continue
-		var hana := _simulacion.director.hana.gata
-		var vuelta := _gato.global_position - hana.global_position
-		if absf(vuelta.y) > Acomodador.MISMO_PISO:
-			continue
-		giro = absf(angle_difference(hana.rumbo, atan2(vuelta.x, vuelta.z)))
-		verificar(giro < deg_to_rad(15.0), "%s: Hana mira para otro lado" % dialogo.frases[0])
-		var lejos := vuelta.length()
-		verificar(lejos > 0.75 and lejos < 2.0, "%s: a %.2f m" % [dialogo.frases[0], lejos])
+	var numeros: Array = Array(dialogo.quienes).map(_simulacion.director.numero_de)
+	numeros = numeros.filter(func(numero: int) -> bool: return numero != _gato.numero)
+	if numeros.is_empty():
+		return
+	var otro := _cuadro.actor(numeros[0])
+	if otro == null:
+		# Todavia no aparecio: llega con un acto de la conversacion.
+		return
+	var hacia := otro.posicion - _gato.global_position
+	var giro := absf(angle_difference(_gato.rumbo, atan2(hacia.x, hacia.z)))
+	verificar(giro < deg_to_rad(15.0), "%s: el gato mira para otro lado" % dialogo.frases[0])
+	if otro.clase != Tipos.Clase.GATO or absf(hacia.y) > Acomodador.MISMO_PISO:
+		return
+	giro = absf(angle_difference(otro.rumbo, atan2(-hacia.x, -hacia.z)))
+	verificar(giro < deg_to_rad(15.0), "%s: el otro mira para otro lado" % dialogo.frases[0])
+	var lejos := hacia.length()
+	verificar(lejos > 0.75 and lejos < 2.0, "%s: a %.2f m" % [dialogo.frases[0], lejos])
 
 
 func _ojos_de(quien: String) -> Vector3:
-	var numero := _simulacion.director.numero_de(quien)
-	if numero == Cuadro.PRIMER_AMIGO:
-		return _simulacion.director.hana.gata.global_position + Vector3.UP * 0.3
-	if numero == _gato.numero:
+	var foto := _cuadro.actor(_simulacion.director.numero_de(quien))
+	if foto == null:
+		verificar(false, "%s habla y no esta" % quien)
 		return _gato.global_position + Vector3.UP * 0.3
-	return _simulacion.vecindario.perro(quien).global_position + Vector3.UP * 0.62
+	var alto := Conversacion.OJOS[foto.clase]
+	if foto.clase == Tipos.Clase.PERRO and foto.estado in Conversacion.TUMBADO:
+		alto = Conversacion.OJOS_TUMBADO
+	return foto.posicion + Vector3.UP * alto
+
+
+## Donde la historia pone a alguien hay piso: ni flota ni queda enterrado.
+func prueba_hay_piso_en_cada_lugar() -> void:
+	_empezar(EstadoHistoria.new())
+	await _un_paso()
+	var espacio := _gato.get_world_3d().direct_space_state
+	var vistos := {}
+	for mision in Catalogo.misiones_de(VIDA):
+		for paso in mision.pasos:
+			vistos[paso.desde] = true
+			for orden in paso.ordenes:
+				if orden[1] == "en" and orden[0] != "camioneta":
+					vistos[orden[2]] = true
+	vistos.erase("")
+	for nombre: String in vistos:
+		var lugar := _lugar(nombre)
+		var desde := lugar + Vector3.UP * 0.4
+		var rayo := PhysicsRayQueryParameters3D.create(desde, desde + Vector3.DOWN * 3.0, 1)
+		var choque := espacio.intersect_ray(rayo)
+		var alto: float = choque["position"].y if not choque.is_empty() else -99.0
+		verificar(
+			absf(alto - lugar.y) < 0.15,
+			"%s: esta a %.2f y el piso a %.2f" % [nombre, lugar.y, alto]
+		)
 
 
 func prueba_marcar_en_cualquier_orden() -> void:
@@ -242,5 +324,5 @@ func _lugar(nombre: String) -> Vector3:
 
 func _un_paso() -> void:
 	await get_tree().physics_frame
-	var cuadro := _simulacion.paso(PASO)
-	_simulacion.historia.paso(cuadro.actor(_gato.numero))
+	_cuadro = _simulacion.paso(PASO)
+	_simulacion.historia.paso(_cuadro.actor(_gato.numero), _cuadro)

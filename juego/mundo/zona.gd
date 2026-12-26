@@ -103,6 +103,10 @@ func objeto(nombre: StringName) -> Objeto:
 	return null
 
 
+func objetos_llamados(nombre: StringName) -> Array[Objeto]:
+	return _objetos.filter(func(candidato: Objeto) -> bool: return candidato.nombre == nombre)
+
+
 ## Si hay varios iguales, el que esta mas cerca de ese punto.
 func objeto_cerca(nombre: StringName, punto: Vector3) -> Objeto:
 	var mejor: Objeto = null

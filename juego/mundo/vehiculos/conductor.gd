@@ -26,6 +26,8 @@ var _susto := 0.0
 var _tiempo := 0.0
 var _paro := false
 var _parado := 0.0
+## La historia la quiere quieta.
+var _esperando := false
 
 
 func _ready() -> void:
@@ -33,6 +35,9 @@ func _ready() -> void:
 
 
 func paso(delta: float) -> void:
+	if _esperando:
+		vehiculo.quiere = 0.0
+		return
 	_tiempo += delta
 	_susto = maxf(_susto - delta, 0.0)
 	vehiculo.sacudon = Vector3.ZERO
@@ -60,7 +65,26 @@ func termino() -> bool:
 	return _paro
 
 
+func esperar() -> void:
+	_esperando = true
+	vehiculo.sacudon = Vector3.ZERO
+
+
+## Queda parada en el punto del recorrido mas cercano a ese lugar.
+func estacionar(donde: Vector3) -> void:
+	irse(false)
+	vehiculo.poner(vehiculo.trayecto.metros_de(donde))
+	esperar()
+
+
+## Se fue del barrio, o volvio.
+func irse(si: bool) -> void:
+	_esperando = si
+	vehiculo.ausentarse(si)
+
+
 func empezar_de_nuevo() -> void:
+	irse(false)
 	aciertos = 0
 	_paro = false
 	_parado = 0.0

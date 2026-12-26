@@ -7,7 +7,6 @@ extends RigidBody3D
 signal sucedio(hecho: Hecho)
 
 const CAIDA := 0.35
-const SEGUNDOS_PARA_VOLVER := 25.0
 const QUIETO := 0.02
 const SEGUNDOS_ENTRE_GOLPES := 0.25
 
@@ -19,11 +18,13 @@ const SEGUNDOS_ENTRE_GOLPES := 0.25
 @export var agarre := Transform3D.IDENTITY
 ## Si se lo llevan mas lejos que esto de su lugar, cuenta como robado. 0: nunca.
 @export var radio_robo := 0.0
+@export var vuelve_en := 25.0
 
 var numero := 0
 var _casa := Transform3D.IDENTITY
 var _causante := 0
 var _tirado := false
+var _ruido := RuidoObjeto.new()
 var _robado := false
 var _fuera_de_lugar := 0.0
 var _desde_golpe := INF
@@ -71,6 +72,8 @@ func paso(delta: float, altura_agua: float) -> void:
 			_marcar_tirado(Hecho.Tipo.TIRADO)
 	_flotar(delta, altura_agua)
 	_vigilar_robo()
+	if _agarrable != null and _ruido.sono(_agarrable, linear_velocity.length()):
+		sucedio.emit(Hecho.crear(Hecho.Tipo.SONO, _agarrable.ultimo, nombre, global_position))
 	if not _viaja:
 		_ordenar(delta)
 
@@ -191,7 +194,7 @@ func _ordenar(delta: float) -> void:
 		_fuera_de_lugar = 0.0
 		return
 	_fuera_de_lugar += delta
-	if _fuera_de_lugar > SEGUNDOS_PARA_VOLVER and linear_velocity.length() < QUIETO:
+	if _fuera_de_lugar > vuelve_en and linear_velocity.length() < QUIETO:
 		volver_a_su_lugar()
-	elif _fuera_de_lugar > SEGUNDOS_PARA_VOLVER * 2.0:
+	elif _fuera_de_lugar > vuelve_en * 2.0:
 		volver_a_su_lugar()

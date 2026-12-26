@@ -2,6 +2,11 @@ class_name GuiaActo1
 extends RefCounted
 ## Por donde ir en cada paso del acto 1. Lo usan la prueba y la escena que saca fotos jugando.
 
+const POR_LA_PESCADERIA: Array = [Vector3(23.5, 0.02, 3.5), Vector3(23.5, 6.42, 5.8)]
+const AL_MERCADO := Vector3(-2.7, 0.02, 9.5)
+const EN_LA_TIENDA := Vector3(16.2, 6.22, -14.2)
+## La entrada del callejon, para el que viene de lejos.
+const ENTRADA := Vector3(12.4, 0.02, -2.4)
 const POR_EL_CALLEJON: Array = [
 	Vector3(12.8, 0.02, -13),
 	Vector3(12.8, 0.02, -11.5),
@@ -12,6 +17,8 @@ const POR_EL_TABLON: Array = [Vector3(15.6, 6.22, -14.3), Vector3(9.4, 9.42, -14
 const POR_LA_PARRA: Array = [Vector3(-32.4, 0.02, -2.6), Vector3(-32.4, 5.62, -3.4)]
 ## El borde de cada techo desde donde se baja o se sigue.
 const DE_TIENDA := Vector3(19, 6.57, -4.58)
+## Cruza la calle por el cable: abajo estan los perros.
+const AL_CABLE := Vector3(22, 6.57, -4.62)
 const DE_PESCADERIA := Vector3(17, 6.42, 9)
 const DE_MERCADO := Vector3(-6, 6.02, 12)
 const CAMINOS: Dictionary[String, Array] = {
@@ -75,10 +82,10 @@ const CAMINOS: Dictionary[String, Array] = {
 		Vector3(16.2, 6.22, -14.2),
 		"zarpazo",
 		"zarpazo",
-		Vector3(19, 6.57, -4.58),
-		Vector3(18.6, 0.02, -1.6),
-		Vector3(23.5, 0.02, 3.7),
-		Vector3(23.5, 6.42, 5.8),
+		Vector3(22, 6.57, -4.62),
+		Vector3(22, 6.63, -2.0),
+		Vector3(22, 6.63, 2.0),
+		Vector3(22, 6.77, 4.62),
 		Vector3(17, 6.42, 9),
 		Vector3(12.5, 6.42, 15.7),
 		"zarpazo",
@@ -155,10 +162,13 @@ func desde_el_techo() -> Array:
 	var camino: Array = CAMINOS.get(cartel, [])
 	var lugar := _gato.guarida.origin
 	var al_sur := lugar.z > 0.0
+	if lugar.x < -26.0 and lugar.y < 6.5 and not al_sur:
+		# En el refugio: primero por la enredadera al techo.
+		return CAMINOS["mision.techos.subir"].slice(1, 4) + camino
 	if cartel == "mision.techos.marcar":
 		if al_sur:
 			return camino.slice(camino.find(DE_PESCADERIA if lugar.x > 0.0 else DE_MERCADO))
-		return camino.slice(camino.find(DE_TIENDA)) if lugar.x > 14.0 else []
+		return camino.slice(camino.find(AL_CABLE)) if lugar.x > 14.0 else []
 	if cartel == "mision.techos.pescado":
 		if al_sur:
 			return camino.slice(6) if lugar.x > 0.0 else camino
@@ -168,20 +178,27 @@ func desde_el_techo() -> Array:
 
 ## Por el callejon se sube al techo de la tienda y, por el tablon, a todos los demas.
 func desde_la_calle() -> Array:
+	var aca := _gato.global_position
+	if aca.y > 1.0 and aca.y < 5.0:
+		# Quedo en un toldo o en una cornisa: primero baja a la calle.
+		return [Vector3(aca.x, 0.02, 2.2 * signf(aca.z)), ENTRADA] + _subir_desde_la_calle()
+	var adentro := aca.x > 10.0 and aca.x < 14.0 and aca.z < -3.0
+	var camino := _subir_desde_la_calle()
+	if not adentro and not camino.is_empty() and camino[0] == POR_EL_CALLEJON[0]:
+		return [ENTRADA] + camino
+	return camino
+
+
+func _subir_desde_la_calle() -> Array:
 	var cartel := _simulacion.historia.paso_actual().cartel
 	var camino: Array = CAMINOS.get(cartel, [])
 	match cartel:
 		"mision.corre.techos":
 			return POR_EL_CALLEJON + POR_EL_TABLON + camino
 		"mision.techos.subir":
-			return POR_LA_PARRA + camino
+			return camino if _gato.global_position.y > 5.0 else POR_LA_PARRA + camino
 		"mision.techos.marcar":
-			var vuelta: Array = [Vector3(7.5, 9.42, -14.0), "zarpazo", "zarpazo"]
-			vuelta += [
-				Vector3(1.5, 9.42, -9.4), Vector3(0.08, 9.77, -9.4), Vector3(-1.5, 8.42, -9.4)
-			]
-			vuelta += [Vector3(-8.5, 8.42, -12.7), "zarpazo", "zarpazo"]
-			return POR_EL_CALLEJON + POR_EL_TABLON + vuelta + camino.slice(7)
+			return _lo_que_falta_marcar(camino)
 		"mision.techos.pescado":
 			return _con_o_sin_pescado(camino)
 	return camino
@@ -194,3 +211,18 @@ func _con_o_sin_pescado(camino: Array) -> Array:
 	if _gato.foto().carga == 0:
 		return POR_EL_CALLEJON + [Vector3(19, 6.57, -4.58)] + camino.slice(8)
 	return POR_EL_CALLEJON + camino.slice(camino.find("usar") + 6)
+
+
+## Desde la calle, segun que postes ya tienen su marca.
+func _lo_que_falta_marcar(camino: Array) -> Array:
+	var ya := _simulacion.historia.estado.marcados
+	if "PostePescaderia" in ya:
+		return camino.slice(camino.find(AL_MERCADO))
+	if "PosteTienda" in ya:
+		return POR_LA_PESCADERIA + camino.slice(camino.find(DE_PESCADERIA))
+	if "PosteKenji" in ya and "PosteEscalera" in ya:
+		return POR_EL_CALLEJON + camino.slice(camino.find(EN_LA_TIENDA))
+	var vuelta: Array = [Vector3(7.5, 9.42, -14.0), "zarpazo", "zarpazo"]
+	vuelta += [Vector3(1.5, 9.42, -9.4), Vector3(0.08, 9.77, -9.4), Vector3(-1.5, 8.42, -9.4)]
+	vuelta += [Vector3(-8.5, 8.42, -12.7), "zarpazo", "zarpazo"]
+	return POR_EL_CALLEJON + POR_EL_TABLON + vuelta + camino.slice(7)

@@ -2,8 +2,10 @@ extends Prueba
 ## El acto 1 de punta a punta, jugado por un bot habil y por uno torpe.
 
 const PASO := 1.0 / 60.0
+## Las misiones del acto 1.
+const ACTO := 2
 const VIDA := "tokio"
-## Si un solo paso lleva mas que esto, esta trabado.
+## Si pasa todo esto sin avanzar nada, ni un poste, esta trabado.
 const PACIENCIA := 480.0
 var _simulacion: Simulacion
 var _gato: Gato
@@ -32,19 +34,23 @@ func _jugar(torpe: bool, limite: float) -> float:
 	var segundos := 0.0
 	var paso_antes: DatosPaso = null
 	var desde := 0.0
+	var marcados := 0
 	while segundos < limite * 60.0:
 		await get_tree().physics_frame
 		var cuadro := _simulacion.paso(PASO)
 		segundos += PASO
-		_simulacion.historia.paso(cuadro.actor(_gato.numero))
+		_simulacion.historia.paso(cuadro.actor(_gato.numero), cuadro)
 		guia.contarle(_bot, cuadro)
 		_pasar_dialogo()
-		if _simulacion.historia.termino():
+		if ACTO <= _simulacion.historia.estado.hechas.size():
 			return segundos / 60.0
 		if _simulacion.historia.paso_actual() != paso_antes:
 			paso_antes = _simulacion.historia.paso_actual()
 			desde = segundos
 			print("  %5.1f s  %s%s" % [segundos, paso_antes.cartel, paso_antes.dialogo])
+		if _simulacion.historia.estado.marcados.size() != marcados:
+			marcados = _simulacion.historia.estado.marcados.size()
+			desde = segundos
 		if segundos - desde > PACIENCIA:
 			verificar(false, "trabado en %s" % _bot.donde())
 			return INF

@@ -1,43 +1,114 @@
 {
   "corre": {
-    "vida": "tokio",
+    "vida": "tokio", "sigue": ["techos"],
     "pasos": [
-      {"clave": "despertar", "tipo": "llegar", "lugares": ["SalidaPasaje"], "radio": 1.8, "desde": "Caja",
-        "ordenes": ["capitan en Encuentro", "tic en EncuentroTic", "tac en EncuentroTac", "banda mira"]},
+      {"clave": "despertar", "tipo": "llegar", "lugares": ["SalidaPasaje"], "radio": 1.8, "desde": "Caja", "ordenes": ["capitan en Encuentro", "tic en EncuentroTic", "tac en EncuentroTac", "banda mira"]},
       {"clave": "encuentro", "tipo": "hablar", "dialogo": "encuentro", "desde": "SalidaPasaje", "ordenes": []},
-      {"clave": "huir", "tipo": "llegar", "lugares": ["Callejon2"], "radio": 2.6, "desde": "Carrera",
-        "ordenes": ["capitan en Encuentro", "tic en EncuentroTic", "tac en EncuentroTac", "banda corre 0.88"]},
-      {"clave": "sube", "tipo": "hablar", "dialogo": "sube", "desde": "Callejon2",
-        "ordenes": ["capitan en Corte1", "tic en Corte2", "tac en Corte3", "banda mira", "hana en HanaEscalera", "cae Balde Corte2"]},
-      {"clave": "trepar", "tipo": "llegar", "lugares": ["TechoEscalera"], "radio": 3.0, "desde": "Callejon2",
-        "ordenes": ["hana va PeldanoEscalera OrillaEscalera TechoEscalera"]},
-      {"clave": "techos", "tipo": "llegar", "lugares": ["Refugio"], "radio": 1.7, "desde": "TechoEscalera",
-        "ordenes": ["banda suelta", "hana va Borde1 TechoKenji Borde2 TechoAiko Borde3 AleroCasa Parra HanaBalcon"]},
-      {"clave": "ventana", "tipo": "hablar", "dialogo": "ventana", "desde": "Refugio", "gana": "refugio",
-        "ordenes": ["hana en HanaBalcon"]}
+      {"clave": "huir", "tipo": "llegar", "lugares": ["Callejon2"], "radio": 2.6, "desde": "Carrera", "ordenes": ["capitan en Encuentro", "tic en EncuentroTic", "tac en EncuentroTac", "banda corre 0.88"]},
+      {"clave": "sube", "tipo": "hablar", "dialogo": "sube", "desde": "Callejon2", "ordenes": ["capitan en Corte1", "tic en Corte2", "tac en Corte3", "banda mira", "hana en HanaEscalera", "cae Balde Corte2"]},
+      {"clave": "trepar", "tipo": "llegar", "lugares": ["TechoEscalera"], "radio": 3.0, "desde": "Callejon2", "ordenes": ["hana va PeldanoEscalera OrillaEscalera TechoEscalera"]},
+      {"clave": "techos", "tipo": "llegar", "lugares": ["Refugio"], "radio": 1.7, "desde": "TechoEscalera", "ordenes": ["banda suelta", "hana va Borde1 TechoKenji Borde2 TechoAiko Borde3 AleroCasa Parra HanaBalcon"]},
+      {"clave": "ventana", "tipo": "hablar", "dialogo": "ventana", "desde": "Refugio", "gana": "refugio", "ordenes": ["hana en HanaBalcon"]}
     ]
   },
   "techos": {
-    "vida": "tokio",
+    "vida": "tokio", "sigue": ["mellizos", "bombo", "aiko"], "elige": "jugador",
     "pasos": [
-      {"clave": "manana", "tipo": "hablar", "dialogo": "manana", "desde": "Refugio",
-        "ordenes": ["banda suelta", "hana en HanaBalcon"]},
-      {"clave": "subir", "tipo": "llegar", "lugares": ["TechoCasa"], "radio": 1.6, "desde": "Refugio", "ayuda": "PieParra",
-        "ordenes": ["hana en HanaTecho"]},
-      {"clave": "regla", "tipo": "hablar", "dialogo": "regla", "desde": "TechoCasa", "gana": "mapa",
-        "ordenes": ["hana en HanaTecho"]},
-      {"clave": "marcar", "tipo": "marcar", "desde": "Refugio", "radio": 1.0,
-        "lugares": ["PosteKenji", "PosteEscalera", "PosteTienda", "PosteMercado", "PostePescaderia"],
-        "ordenes": ["gato recuerda", "hana va AleroCasa Borde3 TechoAiko Borde2 TechoKenji"]},
+      {"clave": "manana", "tipo": "hablar", "dialogo": "manana", "desde": "Refugio", "ordenes": ["banda suelta", "hana en HanaBalcon"]},
+      {"clave": "subir", "tipo": "llegar", "lugares": ["TechoCasa"], "radio": 1.6, "desde": "Refugio", "ayuda": "PieParra", "ordenes": ["hana en HanaTecho"]},
+      {"clave": "regla", "tipo": "hablar", "dialogo": "regla", "desde": "TechoCasa", "gana": "mapa", "ordenes": ["hana en HanaTecho"]},
+      {"clave": "marcar", "tipo": "marcar", "desde": "Refugio", "radio": 1.0, "lugares": ["PosteKenji", "PosteEscalera", "PosteTienda", "PosteMercado", "PostePescaderia"], "ordenes": ["gato recuerda", "hana va AleroCasa Borde3 TechoAiko Borde2 TechoKenji"]},
       {"clave": "alquiler", "tipo": "hablar", "dialogo": "alquiler", "ordenes": ["hana al_lado"]},
-      {"clave": "pescado", "tipo": "traer", "objeto": "pescado", "lugares": ["Tanque"], "radio": 0.9, "desde": "Refugio",
-        "ordenes": ["gato recuerda", "hana en HanaTanque"]},
-      {"clave": "una_noche", "tipo": "hablar", "dialogo": "una_noche", "desde": "Tanque",
-        "ordenes": ["hana en HanaTanque"]},
-      {"clave": "dar", "tipo": "dar", "objeto": "pescado", "lugares": ["HanaTanque"], "radio": 1.7, "desde": "Tanque",
-        "ordenes": ["hana en HanaTanque", "gato toma pescado"]},
-      {"clave": "gracias", "tipo": "hablar", "dialogo": "gracias", "desde": "Tanque", "gana": "equilibrio",
-        "ordenes": ["hana en HanaTanque"]}
+      {"clave": "pescado", "tipo": "traer", "objetos": ["pescado"], "lugares": ["Tanque"], "radio": 0.9, "desde": "Refugio", "ordenes": ["gato recuerda", "hana en HanaTanque", "banda en Atras1", "banda suelta"]},
+      {"clave": "una_noche", "tipo": "hablar", "dialogo": "una_noche", "desde": "Tanque", "ordenes": ["hana en HanaTanque"]},
+      {"clave": "dar", "tipo": "dar", "objetos": ["pescado"], "lugares": ["HanaTanque"], "radio": 1.7, "desde": "Tanque", "ordenes": ["hana en HanaTanque", "gato toma pescado"]},
+      {"clave": "gracias", "tipo": "hablar", "dialogo": "gracias", "desde": "Tanque", "gana": "equilibrio", "ordenes": ["hana en HanaTanque"]},
+      {"tipo": "hablar", "dialogo": "tinta", "ordenes": ["hana en HanaTanque", "tinta en TintaTanque"], "desde": "Tanque"}
+    ]
+  },
+  "mellizos": {
+    "vida": "tokio", "comienza": "InicioMellizos", "sigue": ["noche_1", "noche_2", "noche_3"], "despues": ["tic tregua", "tac tregua"],
+    "pasos": [
+      {"tipo": "hablar", "dialogo": "mellizos_1", "ordenes": ["cielo tarde", "hana se_va", "tinta en TintaMellizos", "capitan en Faroles4", "capitan suelta", "tic en FrenteMellizos", "tac en Faroles1", "tic suelta", "tac suelta"], "desde": "InicioMellizos"},
+      {"clave": "chocar", "tipo": "distraer", "lugares": ["Mercado1"], "radio": 1.0, "desde": "InicioMellizos", "ordenes": ["tinta se_va", "tic suelta", "tac suelta"], "objetos": ["lata"], "quienes": ["tic", "tac"], "veces": 3},
+      {"tipo": "hablar", "dialogo": "mellizos_2", "ordenes": ["tic en TicEnredado", "tac en TacEnredado", "tic feliz", "tac feliz"], "desde": "FrenteMellizos", "gana": "pedazo_1"}
+    ]
+  },
+  "bombo": {
+    "vida": "tokio", "comienza": "InicioBombo", "sigue": ["noche_1", "noche_2", "noche_3"], "despues": ["bombo suelta", "si bombo=amigo bombo tregua"],
+    "pasos": [
+      {"tipo": "hablar", "dialogo": "bombo_1", "ordenes": ["cielo tarde", "hana se_va", "tinta en TintaBombo", "capitan en Faroles4", "capitan suelta", "bombo en BomboDuerme", "bombo duerme", "cierra PuertaDeposito"], "desde": "InicioBombo"},
+      {"clave": "agua", "tipo": "llegar", "lugares": ["Charco"], "radio": 0.9, "ordenes": ["bombo en BomboDuerme", "bombo duerme"], "desde": "InicioBombo"},
+      {"clave": "puerta", "tipo": "sigilo", "lugares": ["PestilloDeposito"], "radio": 0.8, "ordenes": ["bombo en BomboDuerme", "bombo duerme"], "desde": "Charco", "quienes": ["bombo"], "si_falla": ["bombo corre 0.86"]},
+      {"clave": "trabas", "tipo": "abrir", "lugares": ["PestilloDeposito"], "radio": 1.1, "ordenes": ["bombo en BomboDuerme", "bombo duerme"], "desde": "PestilloDeposito"},
+      {"clave": "foto", "tipo": "traer", "lugares": ["SalidaDeposito"], "radio": 1.2, "ordenes": ["bombo en BomboDuerme", "bombo duerme", "abre PuertaDeposito"], "desde": "PestilloDeposito", "objetos": ["pedazo"]},
+      {"tipo": "hablar", "dialogo": "bombo_2", "ordenes": ["gato deja", "guarda pedazo", "bombo en BomboDuerme", "bombo echado"], "desde": "SalidaDeposito"},
+      {"clave": "siesta", "tipo": "decidir", "lugares": ["BomboDuerme"], "radio": 1.9, "ordenes": ["bombo en BomboDuerme", "bombo echado"], "desde": "SalidaDeposito", "elige": "bombo"},
+      {"tipo": "hablar", "dialogo": "bombo_fin_{bombo}", "ordenes": ["si bombo=amigo bombo duerme", "si bombo=corrio tinta al_lado"], "gana": "pedazo_2"}
+    ]
+  },
+  "aiko": {
+    "vida": "tokio", "comienza": "InicioAiko", "sigue": ["noche_1", "noche_2", "noche_3"],
+    "pasos": [
+      {"tipo": "hablar", "dialogo": "aiko_1", "ordenes": ["cielo tarde", "hana se_va", "tinta se_va", "kenji en KenjiHabla", "aiko en AikoVentana", "capitan en Faroles4", "tic en Faroles3", "tac en Faroles3", "bombo en Placita2", "banda suelta"], "desde": "InicioAiko"},
+      {"clave": "fideos", "tipo": "traer", "lugares": ["BalconAiko"], "radio": 1.0, "desde": "InicioAiko", "ordenes": ["aiko en AikoVentana"], "objetos": ["fideos"]},
+      {"tipo": "hablar", "dialogo": "aiko_2", "ordenes": ["gato deja", "aiko en AikoVentana", "aiko mira"], "desde": "BalconAiko"},
+      {"clave": "ojitos", "tipo": "pedir", "lugares": ["OjitosAiko"], "radio": 1.5, "ordenes": ["aiko en AikoVentana", "aiko mira"], "desde": "OjitosAiko", "quienes": ["aiko"], "veces": 2},
+      {"tipo": "hablar", "dialogo": "aiko_3", "ordenes": ["aiko en AikoVentana", "aiko mira"], "desde": "OjitosAiko", "gana": "pedazo_3"}
+    ]
+  },
+  "noche_1": {
+    "vida": "tokio", "sigue": ["mellizos", "bombo", "aiko"], "elige": "jugador",
+    "pasos": [
+      {"clave": "tanque", "tipo": "llegar", "desde": "Refugio", "lugares": ["Tanque"], "radio": 1.0, "ordenes": ["gato recuerda", "cielo noche", "tinta se_va", "hana en HanaTanque"]},
+      {"tipo": "hablar", "dialogo": "noche_1", "ordenes": ["cielo noche", "hana en HanaTanque"], "desde": "Tanque"},
+      {"clave": "carrera", "tipo": "recorrer", "lugares": ["Aro1", "Aro2", "Aro3", "Aro4"], "radio": 1.5, "ordenes": ["gato recuerda", "hana corre Aro1 Aro2 Aro3 Aro4 HanaAntena"], "desde": "Tanque", "quienes": ["hana"], "elige": "carrera"},
+      {"tipo": "hablar", "dialogo": "carrera_{carrera}", "ordenes": ["hana en HanaAntena", "gato en Antena"], "gana": "antena"}
+    ]
+  },
+  "noche_2": {
+    "vida": "tokio", "sigue": ["mellizos", "bombo", "aiko"], "elige": "jugador",
+    "pasos": [
+      {"clave": "tanque", "tipo": "llegar", "desde": "Refugio", "lugares": ["Tanque"], "radio": 1.0, "ordenes": ["gato recuerda", "cielo noche", "tinta se_va", "hana en HanaTanque"]},
+      {"tipo": "hablar", "dialogo": "noche_2", "ordenes": ["cielo noche", "hana en HanaTanque"], "desde": "Tanque"},
+      {"clave": "regalo", "tipo": "traer", "lugares": ["Tanque"], "radio": 0.9, "ordenes": ["gato recuerda", "hana en HanaTanque"], "objetos": ["flor", "sonajero", "pescado"], "elige": "regalo"},
+      {"clave": "dar", "tipo": "dar", "lugares": ["HanaTanque"], "radio": 1.7, "ordenes": ["hana en HanaTanque", "gato toma {regalo}"], "desde": "Tanque", "objetos": ["{regalo}"]},
+      {"tipo": "hablar", "dialogo": "regalo_{regalo}", "ordenes": ["hana en HanaTanque"], "desde": "Tanque", "gana": "panuelo"}
+    ]
+  },
+  "noche_3": {
+    "vida": "tokio", "sigue": ["duelo"],
+    "pasos": [
+      {"clave": "tanque", "tipo": "llegar", "desde": "Refugio", "lugares": ["Tanque"], "radio": 1.0, "ordenes": ["gato recuerda", "cielo noche", "tinta se_va", "hana en HanaTanque"]},
+      {"tipo": "hablar", "dialogo": "noche_3", "ordenes": ["cielo noche", "hana en HanaTanque"], "desde": "Tanque"}
+    ]
+  },
+  "duelo": {
+    "vida": "tokio", "sigue": ["camioneta"], "despues": ["banda tregua"],
+    "pasos": [
+      {"clave": "ir", "tipo": "llegar", "desde": "Refugio", "lugares": ["InicioDuelo"], "radio": 1.6, "ordenes": ["cielo noche", "hana se_va", "tinta se_va", "camioneta se_va", "kenji se_va", "aiko se_va", "tic se_va", "tac se_va", "bombo se_va", "capitan en CapitanEspera", "capitan sentado"]},
+      {"tipo": "hablar", "dialogo": "duelo_1", "ordenes": ["capitan en CapitanEspera", "capitan mira"], "desde": "InicioDuelo"},
+      {"clave": "trampas", "tipo": "duelo", "lugares": ["TrampaToldo", "TrampaRed", "TrampaTina", "TrampaCajones"], "radio": 1.0, "ordenes": ["capitan en CapitanEspera", "capitan corre 0.76"], "desde": "InicioDuelo", "quienes": ["capitan"], "veces": 3},
+      {"tipo": "hablar", "dialogo": "duelo_2", "ordenes": ["capitan en CapitanVencido", "capitan rendido"], "desde": "LunaDuelo"},
+      {"tipo": "hablar", "dialogo": "duelo_3", "ordenes": ["capitan en CapitanVencido", "capitan sentado"], "desde": "LunaDuelo", "gana": "pedazo_4"}
+    ]
+  },
+  "camioneta": {
+    "vida": "tokio", "sigue": ["ventana"],
+    "pasos": [
+      {"tipo": "hablar", "dialogo": "camioneta_1", "ordenes": ["cielo noche", "capitan se_va", "tic en TicEsquina", "tac en TacEsquina", "tic mira", "tac mira", "camioneta encierra si", "camioneta en EsquinaOeste"], "desde": "ToldoPersecucion"},
+      {"clave": "subir", "tipo": "lograr", "quienes": ["conductor"], "lugares": ["EsquinaOeste"], "radio": 1.0, "ordenes": ["capitan se_va", "camioneta encierra si", "camioneta en EsquinaOeste", "camioneta arranca", "bombo en BomboEnLaCalle", "bombo echado", "tic en TicEsquina", "tac en TacEsquina"], "desde": "ToldoPersecucion", "hecho": "SUBIO"},
+      {"clave": "tirar", "desde": "ToldoPersecucion", "tipo": "lograr", "quienes": ["conductor"], "lugares": ["EsquinaOeste"], "radio": 1.0, "ordenes": ["bombo va Placita2 sentado"], "hecho": "ACERTO", "veces": 3},
+      {"clave": "frenar", "desde": "ToldoPersecucion", "tipo": "lograr", "quienes": ["conductor"], "lugares": ["EsquinaOeste"], "radio": 1.0, "ordenes": ["camioneta rendida"], "hecho": "FRENO"},
+      {"clave": "jaula", "tipo": "abrir", "lugares": ["JaulaCamioneta"], "radio": 1.1, "ordenes": ["capitan se_va", "camioneta encierra si", "camioneta en CamionetaQuieta"], "desde": "LunaLibre"},
+      {"tipo": "hablar", "dialogo": "rescate", "ordenes": ["camioneta en CamionetaQuieta", "camioneta encierra no", "capitan en CapitanLibre", "capitan feliz"], "desde": "LunaLibre", "gana": "foto_entera"}
+    ]
+  },
+  "ventana": {
+    "vida": "tokio", "sigue": [],
+    "pasos": [
+      {"tipo": "hablar", "dialogo": "final", "ordenes": ["cielo amanecer", "camioneta se_va", "hana en FinalHana", "tinta en FinalTinta", "capitan en FinalCapitan", "capitan sentado", "tic en FinalTic", "tac en FinalTac", "bombo en FinalBombo", "tic sentado", "tac sentado", "bombo duerme"], "desde": "FinalLuna"},
+      {"tipo": "hablar", "dialogo": "epilogo", "ordenes": ["cielo tarde", "hana se_va", "tinta se_va", "tic se_va", "tac se_va", "bombo se_va", "nieta en NietaBalcon", "capitan en CapitanBalcon", "capitan echado"]}
     ]
   }
 }

@@ -120,12 +120,14 @@
   },
   "tokio": {
     "zona": "tokio",
+    "elenco": ["hana:tricolor", "tinta:negro"],
     "ambiente": "calle",
     "pelaje": "luna",
     "movimiento": "gato",
     "vecinos": [
       "kenji",
-      "aiko"
+      "aiko",
+      "nieta"
     ],
     "perros": {
       "capitan": [
@@ -150,6 +152,6 @@
     },
     "travesuras": [],
     "suenos": [],
-    "despierta_en": ""
+    "despierta_en": "francia"
   }
 }

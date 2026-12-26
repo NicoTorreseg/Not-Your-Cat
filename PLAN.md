@@ -86,9 +86,11 @@ de todas las anteriores, no por fecha.
 - [x] **5. El acto 1 completo.** Dos misiones como datos, cámara de escena, Hana, mapa y la casa. El bot
       hábil lo termina en 9 minutos y el torpe también llega.
       *¿Alguien que no conoce el juego quiere seguir?*
-- [ ] **6. El barrio entero y el acto 2.** Tres historias en cualquier orden y las noches con Hana.
+- [x] **6. El barrio entero y el acto 2.** Tres historias en cualquier orden (tirar latas, entrar sin
+      despertar a Bombo y abrir trabas, hacer ojitos) y las tres noches con Hana.
       *¿Qué misión aburre?*
-- [ ] **7. El acto 3 y el final.** El duelo, la camioneta de verdad y el paso al valle del pan.
+- [x] **7. El acto 3 y el final.** El duelo con trampas, la camioneta de verdad, la foto entera y el
+      paso al valle del pan, con el regalo de Hana puesto.
       *¿Emociona?*
 - [ ] **8. Los extras del MVP.** Tres minijuegos, misiones secundarias, siete habilidades y cinco
       accesorios. *¿Dan ganas de repetir un minijuego?*

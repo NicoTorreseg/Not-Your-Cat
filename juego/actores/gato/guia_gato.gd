@@ -11,6 +11,8 @@ const PASOS_FRENADO := 24
 const LENTO := 0.12
 const DISTANCIA_PARA_SOSTENER := 0.8
 
+## Parte de su rapidez con la que va.
+var ganas := 1.0
 var _gato: Gato
 var _camino: Array[Vector3] = []
 ## Hace cuantos pasos que empuja contra algo bajo sin avanzar.
@@ -50,7 +52,7 @@ func leer() -> Intencion:
 	if _choca_con_algo(en_suelo):
 		botones |= Tipos.Boton.SALTAR | Tipos.Boton.SALTO_SOSTENIDO
 	var fuerza := 1.0 if plano.length() > 0.7 or not en_suelo else 0.5
-	return Intencion.crear(plano.normalized() * fuerza, botones)
+	return Intencion.crear(plano.normalized() * fuerza * ganas, botones)
 
 
 ## Un borde o un cajon en el camino: se salta, como haria cualquiera.

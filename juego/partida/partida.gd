@@ -23,8 +23,6 @@ var _camara := CamaraSeguimiento.new()
 var _pantalla := PantallaJuego.new()
 var _foto := FotoActor.new()
 var _desde_medidas := 0.0
-## Adonde manda la historia, lo mas cerca primero.
-var _metas: Array[Vector3] = []
 var _vestuario: Vestuario
 var _relator: Relator
 
@@ -84,7 +82,7 @@ func _physics_process(delta: float) -> void:
 		if hecho.tipo == Hecho.Tipo.DURMIO and hecho.quien == _gato.numero:
 			_relator.dormir(hecho.que)
 	_pantalla.mostrar_situacion(cuadro, _foto, _relator.uso(_gato.uso_posible()))
-	_metas = _relator.paso(cuadro, _foto)
+	_relator.paso(cuadro, _foto)
 
 
 func _process(delta: float) -> void:
@@ -98,8 +96,6 @@ func _process(delta: float) -> void:
 		_pantalla.mostrar_medidas(CalidadGrafica.resumen())
 		_pantalla.mostrar_fama(_cuaderno.resumen())
 		_escenario.senalar(_zona.lugar_guarida().origin, _cuaderno.tiene_sueno())
-		if not _metas.is_empty():
-			_escenario.senalar(_metas[0], true, true)
 
 
 ## Al pasar la app a segundo plano se guarda: en un celular puede no volver.
@@ -144,7 +140,9 @@ func _empezar_historia() -> void:
 	var simulacion := _origen as Simulacion
 	simulacion.contar(_cuaderno.progreso.historia, misiones, _gato)
 	_relator.contar(simulacion.historia, simulacion.director, _zona, _gato)
-	_escenario.vestir(Cuadro.PRIMER_AMIGO, Catalogo.pelajes["tricolor"], null)
+	for nombre in _vida.elenco:
+		var numero := simulacion.director.numero_de(nombre)
+		_escenario.vestir(numero, Catalogo.pelajes[_vida.elenco[nombre]], null)
 
 
 func _entrar_de_invitado() -> void:

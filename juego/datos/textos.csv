@@ -54,7 +54,7 @@ calidad.alta,high,alta
 calidad.automatica,%s (auto),%s (auto)
 aviso.atrapado,Caught!,¡Te atraparon!
 aviso.atrapado.detalle,You wake up in your den,Despiertas en tu guarida
-aviso.atrapado.otra,"Shake it off. One more time!","Sacúdete. ¡Otra vez!"
+aviso.atrapado.otra,Shake it off. One more time!,Sacúdete. ¡Otra vez!
 aviso.atrapado.techo,You wriggle free and climb back up,Te sueltas y vuelves al techo
 aviso.fama,+%d fame,+%d de fama
 aviso.recuerda,%s remembers,%s recuerda
@@ -121,7 +121,7 @@ vecino.dueno.recuerdo,"I swear I saw you in Japan. You were black and white, but
 vecino.kenji.nombre,Kenji,Kenji
 vecino.kenji.recuerdo,"You used to sit right there, next to a dog. Funny pair.","Antes te sentabas justo ahí, al lado de un perro. Qué pareja."
 vecino.aiko.nombre,Mrs. Aiko,La señora Aiko
-vecino.aiko.recuerdo,"I took your picture once, on my balcony. I still have it.","Una vez te tomé una foto en mi balcón. Todavía la tengo."
+vecino.aiko.recuerdo,"I took your picture once, on my balcony. I still have it.",Una vez te tomé una foto en mi balcón. Todavía la tengo.
 travesura.balde.nombre,Bucket overboard!,"¡Al agua, balde!"
 travesura.balde.pista,"A bucket, very close to the edge of the pier.",Un balde muy cerca del borde del muelle.
 travesura.pescado.nombre,Catch of the day,Pesca del día
@@ -226,6 +226,7 @@ mision.techos.subir,Climb the vine up to the roof,Trepa por la enredadera hasta 
 mision.techos.marcar,Swipe the five scratching posts,Dale un zarpazo a los cinco postes
 mision.techos.pescado,Bring a fish up to the water tank,Lleva un pescado al tanque de agua
 mision.techos.dar,Give Hana the fish,Dale el pescado a Hana
+mision.elegir,Three stories. Follow any of the paw prints,Tres historias. Sigue cualquiera de las huellas
 mision.cuenta,%d of %d,%d de %d
 mision.lejos,%d m,%d m
 historia.gano.refugio,You have a place to sleep,Tienes dónde dormir
@@ -271,7 +272,180 @@ dialogo.una_noche.3,One night.,Una noche.
 dialogo.una_noche.4,That big dog. He knew me.,Ese perro grande. Me conocía.
 dialogo.una_noche.5,Captain doesn't chase strangers like that. What did you do to him?,Capitán no persigue así a un desconocido. ¿Qué le hiciste?
 dialogo.una_noche.6,I wish I knew.,Ojalá lo supiera.
-dialogo.gracias.1,"For me? The whole thing? ...Nobody ever brings the whole thing.","¿Para mí? ¿Entero? ...Nadie lo trae nunca entero."
+dialogo.gracias.1,For me? The whole thing? ...Nobody ever brings the whole thing.,¿Para mí? ¿Entero? ...Nadie lo trae nunca entero.
 dialogo.gracias.2,Hold still. And not a word about this.,Quédate quieto. Y de esto ni una palabra.
 dialogo.gracias.3,...,...
 dialogo.gracias.4,I didn't say anything.,No dije nada.
+mision.mellizos,Tic and Tac,Tic y Tac
+mision.mellizos.chocar,Carry a can in your mouth and swipe to throw it. The twins run to any noise,Lleva una lata en la boca y tírala con un zarpazo. Los mellizos corren a cualquier ruido
+mision.bombo,The one who sleeps,El que duerme
+mision.bombo.agua,Step in the puddle to hide your scent,Pisa el charco para tapar tu olor
+mision.bombo.puerta,"Reach the storeroom door. Slowly: if you run, he wakes up","Llega a la puerta del depósito. Despacio: si corres, se despierta"
+mision.bombo.trabas,Swipe when the needle crosses the notch,Dale un zarpazo cuando la aguja pase por la muesca
+mision.bombo.foto,Take the piece of the photo outside,Saca el pedazo de la foto
+mision.bombo.siesta,"Lie down next to him, or run","Acuéstate a su lado, o corre"
+mision.aiko,The closed window,La ventana cerrada
+mision.aiko.fideos,Take the noodles to Mrs. Aiko's balcony,Lleva los fideos al balcón de la señora Aiko
+mision.aiko.ojitos,Beg while she is looking at you,Pide con ojitos cuando te esté mirando
+mision.noche_1,First night: the lights,Primera noche: las luces
+mision.noche_1.tanque,Hana is waiting at the water tank,Hana te espera en el tanque de agua
+mision.noche_1.carrera,Beat her to the antenna!,¡Llega a la antena antes que ella!
+mision.noche_2,Second night: the fear,Segunda noche: el miedo
+mision.noche_2.tanque,Go back to the water tank,Vuelve al tanque de agua
+mision.noche_2.regalo,"Bring her something: a flower, a bell or a fish","Llévale algo: una flor, un cascabel o un pescado"
+mision.noche_2.dar,Give it to Hana,Dáselo a Hana
+mision.noche_3,Third night: the paw print,Tercera noche: la huella
+mision.noche_3.tanque,Hana wants to see the photo,Hana quiere ver la foto
+mision.duelo,The duel,El duelo
+mision.duelo.ir,Captain is alone in front of the market,Capitán está solo frente al mercado
+mision.duelo.trampas,Lure him under a trap and swipe the rope post,Haz que pase bajo una trampa y dale un zarpazo al poste de la soga
+mision.camioneta,The gray van,La camioneta gris
+mision.camioneta.subir,Bombo will stop it. Jump onto its roof!,Bombo la va a frenar. ¡Salta al techo!
+mision.camioneta.tirar,Hold on in the turns. Throw things at the windshield,Aférrate en las curvas. Tírale cosas al parabrisas
+mision.camioneta.frenar,It's stopping! Don't fall off,¡Está frenando! No te caigas
+mision.camioneta.jaula,"Open the cage, behind the van","Abre la jaula, detrás de la camioneta"
+mision.ventana,The open window,La ventana abierta
+historia.gano.pedazo_1,First piece of the photo,Primer pedazo de la foto
+historia.gano.pedazo_1.detalle,Tic and Tac won't chase you anymore,Tic y Tac ya no te persiguen
+historia.gano.pedazo_2,Second piece of the photo,Segundo pedazo de la foto
+historia.gano.pedazo_2.detalle,And now you can open latches,Y ahora sabes abrir pestillos
+historia.gano.pedazo_3,Third piece of the photo,Tercer pedazo de la foto
+historia.gano.pedazo_3.detalle,One is missing. You know who has it,Falta uno. Ya sabes quién lo tiene
+historia.gano.pedazo_4,The last piece,El último pedazo
+historia.gano.pedazo_4.detalle,Captain never stopped guarding the window,Capitán nunca dejó de cuidar la ventana
+historia.gano.antena,The antenna is yours. She says it's hers,La antena es tuya. Ella dice que es suya
+historia.gano.antena.detalle,Follow another paw print when you wake up,"Cuando despiertes, sigue otra huella"
+historia.gano.panuelo,She kept it,Se lo guardó
+historia.gano.panuelo.detalle,"What you give stays, even in the next life","Lo que regalas queda, también en la próxima vida"
+historia.gano.foto_entera,The photo is whole,La foto está completa
+historia.gano.foto_entera.detalle,"This time, you came back for him","Esta vez, volviste por él"
+quien.tinta,Ink,Tinta
+quien.tic,Tic,Tic
+quien.tac,Tac,Tac
+quien.bombo,Drum,Bombo
+quien.kenji,Kenji,Kenji
+quien.aiko,Mrs. Aiko,Señora Aiko
+quien.nieta,A girl with a backpack,Una chica con mochila
+quien.conductor,The driver,El conductor
+vecino.nieta.nombre,The granddaughter,La nieta
+vecino.nieta.recuerdo,Grandma drew you on every page.,La abuela te dibujó en todas las páginas.
+dialogo.tinta.1,So this is the one who fell off the moon. I'm Ink. I know everything.,Así que este es el que se cayó de la luna. Soy Tinta. Yo sé todo.
+dialogo.tinta.2,Do you know who I am?,¿Sabes quién soy?
+dialogo.tinta.3,Almost everything. But I know where the pieces of that photo went.,Casi todo. Pero sé adónde fueron a parar los pedazos de esa foto.
+dialogo.tinta.4,"Here we go. She charges, you know.",Ya empezamos. Mira que ella cobra.
+dialogo.tinta.5,Three pieces. The twins have one. Drum sleeps on another. Mrs. Aiko keeps the third.,"Son tres. Uno lo tienen los mellizos. Bombo duerme sobre otro. El tercero, la señora Aiko."
+dialogo.tinta.6,Start wherever you like. Nobody's waiting for you. Yet.,Empieza por donde quieras. Nadie te espera. Todavía.
+dialogo.mellizos_1.1,The twins own this street. Nobody walks here without a scare.,Los mellizos son los dueños de esta calle. Nadie pasa sin llevarse un susto.
+dialogo.mellizos_1.2,How do I get past two of them?,"¿Y cómo paso, si son dos?"
+dialogo.mellizos_1.3,They chase any noise. Any. Throw a can and they'll both go. At full speed.,Corren hacia cualquier ruido. Cualquiera. Tira una lata y van los dos. A toda velocidad.
+dialogo.mellizos_1.4,To the very same spot. You see where I'm going with this.,Al mismo lugar exacto. Ya ves por dónde viene la idea.
+dialogo.mellizos_2.1,Nobody ever...,Nadie nunca...
+dialogo.mellizos_2.2,...played with us like that!,...jugó así con nosotros!
+dialogo.mellizos_2.3,Again! Again...,¡Otra vez! Otra...
+dialogo.mellizos_2.4,...vez! Wait. Captain said we had to bite you.,...vez! Espera. Capitán dijo que había que morderte.
+dialogo.mellizos_2.5,And you always do what he says?,¿Y ustedes siempre hacen lo que él dice?
+dialogo.mellizos_2.6,He's always sad. We just want him to...,Es que siempre está triste. Solo queremos que...
+dialogo.mellizos_2.7,"...say ""good boys"". Once. Here, this was his. You keep it.","...nos diga ""bien hecho"". Una vez. Toma, esto era de él. Quédatelo."
+dialogo.bombo_1.1,Behind that door is the market storeroom. In front of the door is Drum.,Detrás de esa puerta está el depósito del mercado. Delante de la puerta está Bombo.
+dialogo.bombo_1.2,He's asleep.,Está dormido.
+dialogo.bombo_1.3,"His eyes are. His nose never sleeps. Step in the puddle, it covers any smell.","Los ojos. La nariz no duerme nunca. Pisa el charco, que tapa cualquier olor."
+dialogo.bombo_1.4,"Then walk. Don't run. And for the locks, use one claw. With patience.","Después camina. No corras. Y para las trabas, una sola uña. Y paciencia."
+dialogo.bombo_2.1,...You smell like a puddle.,...Hueles a charco.
+dialogo.bombo_2.2,I was just leaving.,Ya me iba.
+dialogo.bombo_2.3,Everybody leaves. Nobody ever stays for a nap.,Todos se van. Nadie se queda nunca a dormir la siesta.
+dialogo.bombo_2.4,The floor is warm here. I'm just saying.,"El piso aquí está tibio. Digo, nada más."
+dialogo.bombo_fin_amigo.1,You snore.,Roncas.
+dialogo.bombo_fin_amigo.2,Look who's talking.,Mira quién habla.
+dialogo.bombo_fin_amigo.3,Keep the paper. It was a bad pillow. You're a better one.,Quédate con el papel. Era mala almohada. Tú eres mejor.
+dialogo.bombo_fin_corrio.1,You ran. Everybody runs.,Corriste. Todos corren.
+dialogo.bombo_fin_corrio.2,He's three times my size!,¡Es tres veces más grande que yo!
+dialogo.bombo_fin_corrio.3,"And he just wanted company. Well, you got the piece. He'll get over it.","Y solo quería compañía. En fin, tienes el pedazo. Ya se le va a pasar."
+dialogo.aiko_1.1,"You again! It's been ages. Where's your friend, the puppy?","¡Tú otra vez! Hacía mucho. ¿Y tu amigo, el cachorro?"
+dialogo.aiko_1.2,What puppy?,¿Qué cachorro?
+dialogo.aiko_1.3,"Listen, the lady upstairs next door hasn't eaten. She won't open to anyone.","Oye, la señora de al lado no comió. No le abre la puerta a nadie."
+dialogo.aiko_1.4,Take her that box. By the rooftops. And don't spill it.,Llévale esa caja. Por los techos. Y no la vuelques.
+dialogo.aiko_2.1,No. No cats. I said no more cats.,No. Gatos no. Dije que nunca más un gato.
+dialogo.aiko_2.2,I brought noodles.,Traje fideos.
+dialogo.aiko_2.3,That won't work on me. I'm going to look the other way. See?,Conmigo eso no funciona. Voy a mirar para otro lado. ¿Ves?
+dialogo.aiko_2.4,She peeked.,Espió.
+dialogo.aiko_3.1,"Oh, fine. Come here. Those eyes... I know those eyes. I photographed them.","Ay, está bien. Ven. Esos ojos... Yo conozco esos ojos. Los fotografié."
+dialogo.aiko_3.2,"She lived across the street, with a lantern, a cat and a puppy she'd found.","Ella vivía enfrente, con un farol, un gato y un cachorro que había encontrado."
+dialogo.aiko_3.3,One night the gray van came for the puppy. He was hiding on the sidewalk.,Una noche vino la camioneta gris por el cachorro. Estaba escondido en la acera.
+dialogo.aiko_3.4,And a black and white cat stepped right in front of it. So they took you instead.,Y un gato blanco y negro se le puso delante. Y te llevaron a ti.
+dialogo.aiko_3.5,I didn't leave him...,Yo no lo abandoné...
+dialogo.aiko_3.6,He never knew. He's still guarding that window. Take it. It's yours.,Él nunca lo supo. Sigue cuidando esa ventana. Toma. Es tuya.
+dialogo.noche_1.1,From here you can see every light in the city. I counted them once.,Desde aquí se ven todas las luces de la ciudad. Una vez las conté.
+dialogo.noche_1.2,How many are there?,¿Cuántas son?
+dialogo.noche_1.3,I fell asleep at four.,Me dormí en la cuatro.
+dialogo.noche_1.4,Race you to the antenna. I'll give you a head start. Kidding.,Te corro hasta la antena. Te doy ventaja. Mentira.
+dialogo.carrera_gano.1,I let you win. Write that down.,Te dejé ganar. Anótalo.
+dialogo.carrera_gano.2,You were running with your ears back.,Venías corriendo con las orejas para atrás.
+dialogo.carrera_gano.3,It's aerodynamic.,Es aerodinámico.
+dialogo.carrera_gano.4,"...Again tomorrow? I mean, if you're still around.","...¿Mañana otra vez? Digo, si sigues por aquí."
+dialogo.carrera_perdio.1,"I had time for a nap, a bath and another nap.","Tuve tiempo de dormir la siesta, bañarme y dormir otra siesta."
+dialogo.carrera_perdio.2,I was admiring the view.,Venía mirando el paisaje.
+dialogo.carrera_perdio.3,Sure. The view of my tail.,Claro. El paisaje de mi cola.
+dialogo.carrera_perdio.4,"...Again tomorrow? I mean, if you're still around.","...¿Mañana otra vez? Digo, si sigues por aquí."
+dialogo.noche_2.1,You always go down to the street like it's nothing.,Tú siempre bajas a la calle como si nada.
+dialogo.noche_2.2,And you never do. Why?,Y tú nunca. ¿Por qué?
+dialogo.noche_2.3,"I went down once. Alone. The lights came, and the noise... I almost didn't make it back.","Bajé una vez. Sola. Vinieron las luces, el ruido... Casi no vuelvo."
+dialogo.noche_2.4,Next time you won't be alone.,La próxima no vas a estar sola.
+dialogo.noche_2.5,There's no next time. Go get me something nice from down there. Off you go.,"No hay próxima. Anda, tráeme algo lindo de abajo. Ve."
+dialogo.regalo_flor.1,A flower. You can't even eat it.,Una flor. Ni siquiera se come.
+dialogo.regalo_flor.2,It smells like the street. Like the good part of the street.,Huele a calle. A la parte buena de la calle.
+dialogo.regalo_flor.3,I can take it back.,Puedo devolverla.
+dialogo.regalo_flor.4,You touch it and I'll scratch you.,La tocas y te rasguño.
+dialogo.regalo_sonajero.1,A bell? So everyone knows where I am?,¿Un cascabel? ¿Para que todos sepan dónde estoy?
+dialogo.regalo_sonajero.2,...It has a nice sound. I hate that it has a nice sound.,...Suena lindo. Odio que suene lindo.
+dialogo.regalo_sonajero.3,So I know where you are.,Para saber yo dónde estás.
+dialogo.regalo_sonajero.4,That's the worst line I've ever heard. Say it again.,Es lo peor que me dijeron en la vida. Dilo otra vez.
+dialogo.regalo_pescado.1,Another fish. You have exactly one idea.,Otro pescado. Tienes una sola idea.
+dialogo.regalo_pescado.2,Luckily it's a very good one.,Por suerte es muy buena.
+dialogo.regalo_pescado.3,We could split it.,Lo podemos compartir.
+dialogo.regalo_pescado.4,"You get the tail. That's love, for a cat.","Para ti la cola. Eso, en un gato, es amor."
+dialogo.noche_3.1,"Come on, put it together. I want to see her.","A ver, júntala. Quiero verla."
+dialogo.noche_3.2,"There. The woman, the lantern... and me.","Ahí está. La mujer, el farol... y yo."
+dialogo.noche_3.3,Look at the corner. That paw isn't a cat's.,Mira la esquina. Esa pata no es de gato.
+dialogo.noche_3.4,I know. It's Captain's.,Ya sé. Es de Capitán.
+dialogo.noche_3.5,The one who wants to bite you.,El que te quiere morder.
+dialogo.noche_3.6,He thinks I left him. I have to tell him.,Cree que lo abandoné. Se lo tengo que decir.
+dialogo.noche_3.7,"He'll be at the market. Alone. Luna... come back, okay?","Va a estar en el mercado. Solo. Luna... vuelve, ¿sí?"
+dialogo.duelo_1.1,"You came alone. Brave, or stupid.",Viniste solo. O eres valiente o eres tonto.
+dialogo.duelo_1.2,I came to talk. That night...,Vine a hablar. Esa noche...
+dialogo.duelo_1.3,Don't. I waited for you at that window. Every night.,No. Te esperé en esa ventana. Todas las noches.
+dialogo.duelo_1.4,You have to listen to me.,Me tienes que escuchar.
+dialogo.duelo_1.5,Then make me stop running.,Entonces haz que deje de correr.
+dialogo.duelo_2.1,She didn't come back. Neither did you. I stayed to look after the window.,Ella no volvió. Tú tampoco. Me quedé cuidando la ventana.
+dialogo.duelo_2.2,That night there was a puppy on the sidewalk.,Esa noche había un cachorro en la acera.
+dialogo.duelo_2.3,I hid.,Yo me escondí.
+dialogo.duelo_2.4,I know. I stood in front.,Ya sé. Yo me puse delante.
+dialogo.duelo_2.5,...It was you. In the van. It was you.,...Eras tú. En la camioneta. Eras tú.
+dialogo.duelo_2.6,"I'd forgotten. I forget everything. But not you, it seems.","Me lo había olvidado. Me olvido de todo. Pero de ti no, parece."
+dialogo.duelo_2.7,"You talk too much, for a cat.","Hablas demasiado, para ser un gato."
+dialogo.duelo_3.1,Those lights...,Esas luces...
+dialogo.duelo_3.2,"There you are, kitty. Been looking for you.","Ahí estás, gatito. Te andaba buscando."
+dialogo.duelo_3.3,It's the van. It's coming for you.,Es la camioneta. Viene por ti.
+dialogo.camioneta_1.1,They took him! They took...,¡Se lo llevaron! ¡Se...
+dialogo.camioneta_1.2,"...Captain! It can't get out, the barrier's down!","...llevaron a Capitán! No puede salir, ¡bajó la barrera!"
+dialogo.camioneta_1.3,Drum is lying down in the middle of the street. On purpose!,Bombo se acostó en el medio de la calle. ¡A propósito!
+dialogo.camioneta_1.4,Then I've got one jump. I only need one.,Entonces tengo un salto. Me alcanza con uno.
+dialogo.rescate.1,What are you doing here?,¿Qué haces aquí?
+dialogo.rescate.2,Same as last time.,Lo mismo que la otra vez.
+dialogo.rescate.3,...Good boy.,...Bien hecho.
+dialogo.rescate.4,"A cat, four dogs... You know what? My shift is over.","Un gato, todos estos perros... ¿Sabes qué? Se terminó mi turno."
+dialogo.rescate.5,Come on. Let's go home.,Vamos. Vamos a casa.
+dialogo.final.1,"I came down. To the street. For you. If you tell anyone, I'll deny it.","Bajé. A la calle. Por ti. Si lo cuentas, lo niego."
+dialogo.final.2,I climbed a ladder. I'm never doing that again.,Yo trepé una escalera. No lo hago nunca más.
+dialogo.final.3,"It says something on the back. ""They're not mine...""","Atrás dice algo. ""No son míos..."""
+dialogo.final.4,"""...But if you see them, leave the window open for them.""","""...Pero si los ves, déjales la ventana abierta."""
+dialogo.final.5,...,...
+dialogo.final.6,I knew it. I know everything.,Yo sabía. Yo sé todo.
+dialogo.final.7,You always forget. Are you going to remember this?,Siempre te olvidas. ¿Te vas a acordar de esto?
+dialogo.final.8,I don't think so.,No creo.
+dialogo.final.9,Then I'll remember it for you.,Entonces me acuerdo yo.
+dialogo.epilogo.1,One day late. I always get here one day late.,Llegué un día tarde. Siempre llego un día tarde.
+dialogo.epilogo.2,Hey there. Is that lantern yours? My grandma had one just like it.,"Hola, tú. ¿Ese farol es tuyo? Mi abuela tenía uno igual."
+dialogo.epilogo.3,Look. She drew this cat. Do you know him?,Mira. Ella dibujó a este gato. ¿Lo conoces?
+dialogo.epilogo.4,Woof.,Guau.
+dialogo.epilogo.5,I knew it. Come on. I think I know where he woke up.,Lo sabía. Vamos. Creo que sé dónde se despertó.
+dialogo.duelo_3.4,Not this time. This time I'm the one in front.,Esta vez no. Esta vez me pongo yo delante.

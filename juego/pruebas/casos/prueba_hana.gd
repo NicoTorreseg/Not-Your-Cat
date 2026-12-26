@@ -39,7 +39,7 @@ func prueba_si_se_cae_igual_llega() -> void:
 
 func prueba_hana_espera_al_que_se_queda_atras() -> void:
 	_empezar(0, 5)
-	_simulacion.director.hana.guiar(_gato)
+	_simulacion.director.elenco["hana"].guiar(_gato)
 	for i in 60 * 14:
 		await _un_paso()
 	var lejos := _hana.global_position.distance_to(_gato.global_position)
@@ -63,7 +63,7 @@ func prueba_darle_el_pescado() -> void:
 	for i in 5:
 		await _un_paso()
 	iguales(_gato.manos.nombre_carga(), &"pescado", "retoma con el pescado en la boca")
-	verificar(_simulacion.historia.puede_dar(_gato.foto()), "el boton dice Dar")
+	verificar(_simulacion.historia.regla().puede_dar(_gato.foto()), "el boton dice Dar")
 	_gato.fuente = FuenteGuion.new().tramo(1, Vector3.ZERO, Tipos.Boton.USAR)
 	for i in 30:
 		await _un_paso()
@@ -134,7 +134,7 @@ func _caminar(camino: Array[Vector3], limite: float) -> Array[StringName]:
 
 func _llega(lugar: String, limite: float) -> bool:
 	var donde := _simulacion.zona.lugar(lugar).origin
-	_simulacion.director.hana.guiar(null)
+	_simulacion.director.elenco["hana"].guiar(null)
 	for i in roundi(limite * 60.0):
 		await _un_paso()
 		if _hana.global_position.distance_to(donde) < 0.5:
@@ -145,7 +145,7 @@ func _llega(lugar: String, limite: float) -> bool:
 func _un_paso() -> Cuadro:
 	await get_tree().physics_frame
 	var cuadro := _simulacion.paso(PASO)
-	_simulacion.historia.paso(cuadro.actor(_gato.numero))
+	_simulacion.historia.paso(cuadro.actor(_gato.numero), cuadro)
 	return cuadro
 
 
@@ -161,7 +161,7 @@ func _empezar(mision: int, paso: int) -> void:
 	estado.paso = paso
 	_simulacion.contar(estado, Catalogo.misiones_de(VIDA), _gato)
 	_simulacion.historia.arrancar()
-	_hana = _simulacion.director.hana.gata
+	_hana = _simulacion.director.elenco["hana"].gata
 
 
 func _exit_tree() -> void:

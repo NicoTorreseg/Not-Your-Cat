@@ -83,7 +83,7 @@ func hallar(prenda: String) -> bool:
 
 ## Si ya se gano esa prenda: con fama, o porque la encontro.
 func tiene_prenda(clave: String, datos: DatosAccesorio) -> bool:
-	return clave in hallazgos if datos.escondido else fama >= datos.fama
+	return clave in hallazgos or (not datos.escondido and fama >= datos.fama)
 
 
 func distintas() -> int:
